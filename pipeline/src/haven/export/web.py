@@ -4,11 +4,15 @@ Layout (all little-endian typed arrays; ``manifest.json`` describes every file a
 
 * ``cells.bin``     Uint32 pairs (low, high) of each H3 index, in table order.
 * ``context.bin``   Float32 population, Uint16 country / region / place lookup indices.
-* ``base.bin``      Per indicator: Uint16 quantised baseline value and Uint8 normalised score.
+* ``base.bin``      Per indicator: Uint16 quantised baseline value and Uint16 normalised score.
 * ``{scenario}.bin`` Per indicator: Uint16 2050 value, Uint8 low/high (quantised on the same
-  range), Uint8 model agreement, Uint8 normalised score; then rank-stability and analogue fields.
+  range), Uint8 model agreement, Uint16 normalised score; then rank-stability and analogue fields.
 * ``lookup.json``   Country, region and place names.
 * ``countries.geojson`` Simplified Natural Earth 1:50m country outlines for the basemap.
+
+Every file except ``manifest.json`` is stored gzip-compressed (``*.gz``, deterministic, mtime 0)
+and decompressed in the browser with ``DecompressionStream``; static hosts such as GitHub Pages do
+not compress binary files themselves.
 
 Missing values use the maximum code (65535 / 255). Values are decoded as
 ``lo + code / (max_code − 1) × (hi − lo)``. Reference Combined scores computed in Python are
@@ -17,6 +21,7 @@ included so the browser's re-implementation of the scoring model can be checked 
 
 from __future__ import annotations
 
+import gzip
 import json
 import logging
 from pathlib import Path
@@ -100,6 +105,11 @@ def _norm_u8(v: NDArray[np.floating]) -> NDArray[np.uint8]:
     return quantise(v, 0.0, 1.0, 8).astype(np.uint8)
 
 
+def _norm_u16(v: NDArray[np.floating]) -> NDArray[np.uint16]:
+    """Scores the browser recombines (indicator norms, reference scores): 16-bit for parity."""
+    return quantise(v, 0.0, 1.0, 16).astype(np.uint16)
+
+
 def _lookup(values: pd.Series) -> tuple[list[str], NDArray[np.uint16]]:
     cats = pd.Categorical(values.fillna("—"))
     return [str(c) for c in cats.categories], cats.codes.astype(np.uint16)
@@ -114,9 +124,20 @@ def export_basemap(out_dir: Path) -> int:
     return path.stat().st_size
 
 
+def gzip_file(path: Path) -> Path:
+    """Replace ``path`` with a deterministic ``path.gz`` (no timestamp or file name inside)."""
+    out = path.with_name(path.name + ".gz")
+    with out.open("wb") as raw, gzip.GzipFile(filename="", fileobj=raw, mode="wb", mtime=0) as gz:
+        gz.write(path.read_bytes())
+    path.unlink()
+    return out
+
+
 def run_export(out_dir: Path = WEB_DATA_DIR) -> dict[str, int]:
     """Write all web assets and return their sizes in bytes."""
     out_dir.mkdir(parents=True, exist_ok=True)
+    for stale in [*out_dir.glob("*.bin"), *out_dir.glob("*.gz"), *out_dir.glob("*.geojson")]:
+        stale.unlink()
     reg = load_indicators()
     cfg = load_scoring()
     ccfg = load_climate()
@@ -177,7 +198,7 @@ def run_export(out_dir: Path = WEB_DATA_DIR) -> dict[str, int]:
         lo, hi = ranges[ind.id]
         bw.add(f"{ind.id}.value", quantise(base[f"{ind.id}__base"].to_numpy(), lo, hi, 16))
         if ind.in_score:
-            bw.add(f"{ind.id}.norm", _norm_u8(scores[f"n__{ind.id}__base"].to_numpy()))
+            bw.add(f"{ind.id}.norm", _norm_u16(scores[f"n__{ind.id}__base"].to_numpy()))
     sizes["base.bin"] = bw.write(out_dir / "base.bin")
     base_fields = bw.fields
 
@@ -192,7 +213,7 @@ def run_export(out_dir: Path = WEB_DATA_DIR) -> dict[str, int]:
             sw.add(f"{ind.id}.hi", quantise(fut[f"{ind.id}__{s}__hi"].to_numpy(), lo, hi, 8))
             sw.add(f"{ind.id}.agree", _norm_u8(fut[f"{ind.id}__{s}__agree"].to_numpy()))
             if ind.in_score:
-                sw.add(f"{ind.id}.norm", _norm_u8(scores[f"n__{ind.id}__{s}"].to_numpy()))
+                sw.add(f"{ind.id}.norm", _norm_u16(scores[f"n__{ind.id}__{s}"].to_numpy()))
         sw.add("model_top10", _norm_u8(unc[f"model_top10_share__{s}"].to_numpy()))
         sw.add("weight_top10", _norm_u8(unc[f"weight_top10_share__{s}"].to_numpy()))
         sw.add("change_agree", _norm_u8(unc[f"model_change_agree__{s}"].to_numpy()))
@@ -204,12 +225,26 @@ def run_export(out_dir: Path = WEB_DATA_DIR) -> dict[str, int]:
         sw.add("analog_dist", quantise(ana[f"analog_dist__{s}"].to_numpy(), 0.0, 5.0, 8))
         sw.add("analog_novel", ana[f"analog_novel__{s}"].to_numpy().astype(np.uint8))
         for p in cfg.presets:
-            sw.add(f"ref.{p}.combined", _norm_u8(scores[f"{p}__combined_{s}"].to_numpy()))
-        sw.add("ref.haven_today", _norm_u8(scores[f"{cfg.default_preset}__haven_today"].to_numpy()))
+            sw.add(f"ref.{p}.combined", _norm_u16(scores[f"{p}__combined_{s}"].to_numpy()))
+        sw.add(
+            "ref.haven_today", _norm_u16(scores[f"{cfg.default_preset}__haven_today"].to_numpy())
+        )
         sizes[f"{s}.bin"] = sw.write(out_dir / f"{s}.bin")
         scen_fields[s] = sw.fields
 
     sizes["countries.geojson"] = export_basemap(out_dir)
+    files = {
+        "cells": "cells.bin",
+        "context": "context.bin",
+        "lookup": "lookup.json",
+        "base": "base.bin",
+        "countries": "countries.geojson",
+        **{s: f"{s}.bin" for s in scenarios},
+    }
+    raw_sizes = dict(sizes)
+    for key, name in files.items():
+        files[key] = gzip_file(out_dir / name).name
+    sizes = {f"{k}.gz": (out_dir / f"{k}.gz").stat().st_size for k in raw_sizes}
     src = load_sources()
     manifest = {
         "version": 1,
@@ -248,23 +283,18 @@ def run_export(out_dir: Path = WEB_DATA_DIR) -> dict[str, int]:
         "default_preset": cfg.default_preset,
         "blend": cfg.blend.model_dump(),
         "rankings": cfg.rankings.model_dump(),
-        "files": {
-            "cells": "cells.bin",
-            "context": "context.bin",
-            "lookup": "lookup.json",
-            "base": "base.bin",
-            "countries": "countries.geojson",
-            **{s: f"{s}.bin" for s in scenarios},
-        },
+        "files": files,
         "fields": {"context": ctx.fields, "base": base_fields, **scen_fields},
         "sizes": sizes,
+        "raw_sizes": raw_sizes,
         "attribution": [{"name": v.name, "licence": v.licence, "url": v.url} for v in src.values()],
     }
     (out_dir / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1))
     sizes["manifest.json"] = (out_dir / "manifest.json").stat().st_size
     total = sum(sizes.values())
+    log.info("uncompressed: %.2f MB", sum(raw_sizes.values()) / 1e6)
     log.info(
-        "web assets: %.2f MB total; %s",
+        "web assets: %.2f MB total (compressed); %s",
         total / 1e6,
         {k: f"{v / 1e6:.2f} MB" for k, v in sizes.items()},
     )

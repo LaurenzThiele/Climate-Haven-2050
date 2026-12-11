@@ -146,10 +146,17 @@ def rankings(
     RANKINGS_DIR.mkdir(parents=True, exist_ok=True)
     stem = RANKINGS_DIR / f"{preset}__{scen}"
     places = df[df["population"] >= rc.min_population]
-    top = places.sort_values(cols[0], ascending=False).head(rc.top_n)
+
+    def one_per_place(d: pd.DataFrame) -> pd.DataFrame:
+        # Several cells can share the nearest named place; keep each place's first (best) cell.
+        named = d["place"].notna()
+        dup = d.duplicated(["place", "place_country"]) & named
+        return d[~dup]
+
+    top = one_per_place(places.sort_values(cols[0], ascending=False)).head(rc.top_n)
     top.insert(0, "rank", np.arange(1, len(top) + 1))
     top.to_csv(f"{stem}__cells.csv", index=False, float_format="%.4f")
-    dec = places.sort_values(cols[2]).head(rc.top_n)
+    dec = one_per_place(places.sort_values(cols[2])).head(rc.top_n)
     dec.insert(0, "rank", np.arange(1, len(dec) + 1))
     dec.to_csv(f"{stem}__declines.csv", index=False, float_format="%.4f")
     reg = weighted_group_mean(df, "region_code", cols)

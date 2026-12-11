@@ -47,7 +47,11 @@ def _read(rel: str) -> NDArray[np.float64]:
         if ds.shape != (GAEZ_GRID.ny, GAEZ_GRID.nx):
             raise ValueError(f"unexpected GAEZ grid {ds.shape} for {rel}")
         a = ds.read(1).astype(np.float64)
-    a[a < 0] = np.nan  # -9 ocean / -1 no data
+    # -9 marks ocean. -1 covers land GAEZ excludes from crop modelling (hot and cold deserts,
+    # boreal and polar zones: no length of growing period), which is "not suitable" (0), not
+    # missing; see docs/DECISIONS.md.
+    a[a == -1] = 0.0
+    a[a < 0] = np.nan
     return a
 
 

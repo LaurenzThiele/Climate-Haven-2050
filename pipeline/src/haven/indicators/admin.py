@@ -52,7 +52,11 @@ def admin_attributes(cells: pd.DataFrame) -> pd.DataFrame:
     countries = countries.rename(columns={"NAME": "country", "INCOME_GRP": "income_group"})
     c = _attribute(pts, countries, ["iso3", "country", "gdp_pc_usd", "income_group"])
     admin1 = gpd.read_file(natural_earth("admin1"))
-    admin1 = admin1.rename(columns={"name": "region", "adm1_code": "region_code"})
+    # Natural Earth admin-1 already has a (sub-national grouping) "region" column; drop it so
+    # the admin-1 name can take that name.
+    admin1 = admin1.drop(columns=["region"], errors="ignore").rename(
+        columns={"name": "region", "adm1_code": "region_code"}
+    )
     r = _attribute(pts, admin1, ["region_code", "region"])
     out = pd.concat([pts[["h3"]], c, r], axis=1)
     out["gdp_pc_usd"] = pd.to_numeric(out["gdp_pc_usd"], errors="coerce")

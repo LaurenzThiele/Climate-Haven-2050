@@ -44,3 +44,24 @@ def test_great_circle() -> None:
     assert great_circle_km(np.array([0.0]), np.array([0.0]), np.array([0.0]), np.array([1.0]))[
         0
     ] == pytest.approx(111.2, abs=0.2)
+
+
+def test_separation_aware_novelty_reference() -> None:
+    # Pairs of near-identical climates 100 km apart; distinct climates between pairs, far apart.
+    # The plain nearest-neighbour reference is ~0 (the twin), so any change looks novel; the
+    # separation-aware reference compares against climates at least 500 km away instead.
+    rng = np.random.default_rng(0)
+    centres = rng.normal(size=(40, 5)) * 3
+    present = np.repeat(centres, 2, axis=0)
+    present[1::2] += 1e-3
+    lat = np.repeat(np.arange(40) * 10.0 - 60, 2)
+    lat[1::2] += 0.9  # ~100 km north of its twin
+    lon = np.zeros_like(lat)
+    future = present + 0.5
+    cand = np.ones(len(present), dtype=bool)
+    plain = match_analogs(present, future, cand)
+    aware = match_analogs(present, future, cand, coords=(lat, lon))
+    assert plain.threshold < 0.01
+    assert aware.threshold > 1.0
+    assert plain.novel.mean() > 0.9
+    assert aware.novel.mean() < 0.1

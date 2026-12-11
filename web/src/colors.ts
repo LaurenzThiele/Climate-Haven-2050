@@ -1,0 +1,70 @@
+/**
+ * Colour ramps. Sequential = one hue light→dark (stepped separately for the dark theme);
+ * diverging = red (worse) ↔ grey midpoint ↔ blue (better), arms matched in OKLCH lightness.
+ * Ramps were checked with the dataviz palette validator (monotone lightness, single hue).
+ */
+export type RGB = [number, number, number];
+
+const hex = (h: string): RGB => [
+  parseInt(h.slice(1, 3), 16),
+  parseInt(h.slice(3, 5), 16),
+  parseInt(h.slice(5, 7), 16),
+];
+
+export const RAMPS = {
+  light: {
+    // Haven: blue, light (low) → dark (high).
+    haven: ["#e3effd", "#cce3fd", "#9dc8f7", "#6aabf1", "#338ced", "#2370cd", "#1757ac", "#0e3d7e"],
+    // Confidence: orange, light (models split) → dark (all agree).
+    confidence: ["#fbe9e1", "#fad8c9", "#f1b499", "#e68c64", "#da6222", "#b94a00", "#953900", "#6b2800"],
+    diverging: [
+      "#721c1d", "#9d2b2c", "#de5955", "#f4b0aa", "#efefef",
+      "#9dc8f7", "#338ced", "#1757ac", "#0e3d7e",
+    ],
+    land: "#e4e4e4",
+    border: "#ffffff",
+    background: "#f9f9f9",
+  },
+  dark: {
+    // Dark theme: low values recede into the surface, high values are brightest.
+    haven: ["#14243a", "#0e3d7e", "#1757ac", "#2370cd", "#338ced", "#6aabf1", "#9dc8f7", "#cce3fd"],
+    confidence: ["#2e1d14", "#6b2800", "#953900", "#b94a00", "#da6222", "#e68c64", "#f1b499", "#fad8c9"],
+    diverging: [
+      "#f4b0aa", "#ea8780", "#de5955", "#9d2b2c", "#383838",
+      "#1757ac", "#338ced", "#6aabf1", "#9dc8f7",
+    ],
+    land: "#2a2a2a",
+    border: "#191919",
+    background: "#0b0b0b",
+  },
+} as const;
+
+export type Theme = keyof typeof RAMPS;
+export type RampName = "haven" | "confidence" | "diverging";
+
+export function rampColors(theme: Theme, name: RampName): readonly string[] {
+  return RAMPS[theme][name];
+}
+
+/** Piecewise-linear interpolation over evenly spaced stops; t in [0, 1]. */
+export function interpolate(stops: readonly string[], t: number): RGB {
+  const rgb = stops.map(hex);
+  if (!(t >= 0)) t = 0;
+  if (t > 1) t = 1;
+  const x = t * (rgb.length - 1);
+  const i = Math.min(Math.floor(x), rgb.length - 2);
+  const f = x - i;
+  const a = rgb[i];
+  const b = rgb[i + 1];
+  return [
+    Math.round(a[0] + (b[0] - a[0]) * f),
+    Math.round(a[1] + (b[1] - a[1]) * f),
+    Math.round(a[2] + (b[2] - a[2]) * f),
+  ];
+}
+
+export function cssGradient(stops: readonly string[]): string {
+  return `linear-gradient(to right, ${stops.join(", ")})`;
+}
+
+export { hex as hexToRgb };

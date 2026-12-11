@@ -10,9 +10,12 @@ and 12 monthly precipitation totals:
 Features are standardised by their standard deviation across present-day habitable cells, so one
 unit is "one global standard deviation". For every cell the 2050 feature vector is matched to the
 nearest present-day vector among *candidate* cells (populated cells, so the analogue is a place
-people live). The matching distance is compared with the typical distance between present-day
-climates: if it exceeds the 99th percentile of present-day nearest-neighbour distances, the cell's
-2050 climate has **no good analogue today** (a novel climate, Williams & Jackson 2007).
+people live). The matching distance is compared with how close present-day climates are to each
+other *across distance*: for every candidate, the distance to the most similar candidate at least
+``MIN_SEP_KM`` away. (Plain nearest-neighbour distances would be the next hexagon over, a near-zero
+reference that flags almost any change as novel.) If a cell's 2050 match is further than the 99th
+percentile of that reference, its 2050 climate has **no good analogue today** (a novel climate,
+Williams & Jackson 2007).
 """
 
 from __future__ import annotations
@@ -36,6 +39,8 @@ ANALOGS_PATH: Path = PROCESSED_DIR / "h3_r4_analogs.parquet"
 FEATURES = ["t_annual", "t_warmest", "t_coldest", "log_p_annual", "p_seasonality"]
 CANDIDATE_MIN_POP = 10_000
 NOVELTY_QUANTILE = 0.99
+MIN_SEP_KM = 500.0
+REF_NEIGHBOURS = 64
 EARTH_KM = 6371.0088
 Array = NDArray[np.float64]
 
@@ -62,9 +67,18 @@ class AnalogResult:
 
 
 def match_analogs(
-    present: Array, future: Array, candidates: NDArray[np.bool_], quantile: float = NOVELTY_QUANTILE
+    present: Array,
+    future: Array,
+    candidates: NDArray[np.bool_],
+    quantile: float = NOVELTY_QUANTILE,
+    coords: tuple[Array, Array] | None = None,
+    min_sep_km: float = MIN_SEP_KM,
 ) -> AnalogResult:
-    """Nearest present-day candidate for each future vector, in standardised feature space."""
+    """Nearest present-day candidate for each future vector, in standardised feature space.
+
+    ``coords`` (lat, lon in degrees) enables the separation-aware novelty reference; without it
+    the reference is the plain nearest-neighbour distance (excluding self-matches).
+    """
     ok_present = np.isfinite(present).all(axis=1)
     sd = present[ok_present].std(axis=0)
     sd[sd == 0] = 1.0
@@ -72,9 +86,21 @@ def match_analogs(
     zf = future / sd
     cand = np.nonzero(candidates & ok_present)[0]
     tree = KDTree(zp[cand])
-    # Novelty threshold from present-day nearest-neighbour distances (excluding self-matches).
-    d_ref, _ = tree.query(zp[cand], k=2)
-    threshold = float(np.quantile(d_ref[:, 1], quantile))
+    if coords is None:
+        d_ref, _ = tree.query(zp[cand], k=2)
+        ref = d_ref[:, 1]
+    else:
+        k = min(REF_NEIGHBOURS, len(cand))
+        d_ref, i_ref = tree.query(zp[cand], k=k)
+        lat, lon = coords
+        km = great_circle_km(
+            lat[cand][:, None], lon[cand][:, None], lat[cand[i_ref]], lon[cand[i_ref]]
+        )
+        far = km >= min_sep_km
+        first = np.argmax(far, axis=1)
+        # No candidate that far among the k nearest: k-th distance is a lower bound.
+        ref = np.where(far.any(axis=1), d_ref[np.arange(len(cand)), first], d_ref[:, -1])
+    threshold = float(np.quantile(ref, quantile))
     out_idx = np.full(len(future), -1, dtype=np.int64)
     out_dist = np.full(len(future), np.nan)
     ok_future = np.isfinite(zf).all(axis=1)
@@ -113,7 +139,12 @@ def run_analogs() -> pd.DataFrame:
     lat, lon = base["lat"].to_numpy(), base["lon"].to_numpy()
     for s in load_climate().periods["future"].scenarios:
         fut = feats(s)
-        r = match_analogs(present, fut, candidates)
+        r = match_analogs(
+            present,
+            fut,
+            candidates,
+            coords=(lat.astype(np.float64), lon.astype(np.float64)),
+        )
         ok = r.index >= 0
         idx = np.where(ok, r.index, 0)
         h3_ids = base["h3"].to_numpy().astype(object)
