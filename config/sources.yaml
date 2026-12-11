@@ -25,6 +25,7 @@ sources:
       admin1: 10m_cultural/ne_10m_admin_1_states_provinces
       places: 10m_cultural/ne_10m_populated_places
       countries_110m: 110m_cultural/ne_110m_admin_0_countries
+      countries_50m: 50m_cultural/ne_50m_admin_0_countries
     base_url: https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2
   aqueduct_projections:
     name: WRI Aqueduct Water Stress Projections (baseline, 2020/2030/2040; SSP2-RCP4.5, SSP2-RCP8.5)
@@ -81,6 +82,16 @@ sources:
       https://doi.org/10.5281/zenodo.7254221
     resolution: 10 m; read at the 32× COG overview (~320 m)
     base_url: https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map
+  era5_weatherbench2:
+    name: ERA5 daily aggregates (WeatherBench 2, 1.5°) — validation only
+    provider: ECMWF Copernicus Climate Change Service; regridded and published by Google Research (WeatherBench 2) on Google Cloud Storage
+    url: https://weatherbench2.readthedocs.io/en/latest/data-guide.html
+    licence: Copernicus licence for ERA5 (free use with attribution); WeatherBench 2 derived data CC BY 4.0
+    citation: >-
+      Hersbach, H. et al. (2020). The ERA5 global reanalysis. Q. J. R. Meteorol. Soc. 146, 1999–2049;
+      Rasp, S. et al. (2024). WeatherBench 2. J. Adv. Model. Earth Syst. 16, e2023MS004019.
+    resolution: 1.5° daily (240 × 121, conservative regridding)
+    base_url: gs://weatherbench2/datasets/era5_daily/1959-2023_01_10-1h-240x121_equiangular_with_poles_conservative.zarr
   ipcc_ar6_slr:
     name: IPCC AR6 WG1 global mean sea-level projections (Table 9.9 / SPM)
     provider: IPCC AR6 Working Group I, Chapter 9 (Fox-Kemper et al. 2021)

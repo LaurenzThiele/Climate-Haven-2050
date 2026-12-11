@@ -43,7 +43,6 @@ from scipy import ndimage
 from haven.grid.build import load_grid, rasterize_layer, zonal_mean
 from haven.indicators.dem import (
     GDAL_ENV,
-    PX_PER_DEG,
     tile_list,
     tile_origin,
     tile_url,
@@ -62,7 +61,6 @@ BIN_EDGES: NDArray[np.float64] = np.concatenate(
     [[MIN_ELEV, -5.0, -2.0, -1.0], np.arange(0.0, 6.0001, 0.1), [7.0, 8.0, 10.0, 15.0, 20.0]]
 )
 COASTAL_RINGS = 2
-SKIP_ABOVE_M = 30.0
 
 # IPCC AR6 WG1 Table 9.9: GMSL rise (m) in 2050 relative to 1995–2014, median and likely range.
 AR6_GMSL_2050: dict[str, dict[str, float]] = {
@@ -94,13 +92,6 @@ def coastal_zone(cells: gpd.GeoDataFrame, ocean_frac: NDArray[np.float64]) -> ND
     for c in touching:
         zone.update(h3.grid_disk(c, COASTAL_RINGS))
     return cells["h3"].isin(zone).to_numpy()
-
-
-def _tile_min(coarse: NDArray[np.float32], name: str) -> float:
-    lat, lon = tile_origin(name)
-    r0, c0 = (90 - (lat + 1)) * PX_PER_DEG, (lon + 180) * PX_PER_DEG
-    block = coarse[r0 : r0 + PX_PER_DEG, c0 : c0 + PX_PER_DEG]
-    return float(np.nanmin(block)) if np.isfinite(block).any() else -np.inf
 
 
 def _tile_box(name: str) -> tuple[float, float, float, float]:

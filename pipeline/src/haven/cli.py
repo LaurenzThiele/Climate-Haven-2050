@@ -70,5 +70,39 @@ def qa(include_future: bool = True) -> None:
     run_qa(include_future=include_future)
 
 
+@app.command("score")
+def score() -> None:
+    """Scoring model, presets and rankings."""
+    from haven.score.pipeline import run_scoring
+
+    run_scoring()
+
+
+@app.command("uncertainty")
+def uncertainty() -> None:
+    """Model and weight rank stability, indicator correlations, ERA5 validation."""
+    from haven.validate.era5 import run_validation
+    from haven.validate.uncertainty import run_uncertainty
+
+    run_uncertainty()
+    run_validation()
+
+
+@app.command("analogs")
+def analogs() -> None:
+    """Climate analogues for every habitable cell."""
+    from haven.analogs.match import run_analogs
+
+    run_analogs()
+
+
+@app.command("export")
+def export() -> None:
+    """Compact web assets in web/public/data."""
+    from haven.export.web import run_export
+
+    run_export()
+
+
 if __name__ == "__main__":
     app()
