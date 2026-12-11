@@ -19,8 +19,7 @@ scores, uncertainty, analogues, web data, figures, findings and notebook regener
 | 7 Web export | done: gzip assets 13 MB, JS/Python parity test passes |
 | 8 Web app | done; screenshots + GIF in docs/figures/app |
 | 9 Polish | done: README case study, findings, coverage (40 %, docs/coverage.txt) |
-| 10 Final audit | in progress |
+| 10 Final audit | done: clean-clone lint/test/build pass, export byte-identical, CI green |
 
 ## Remaining steps
-1. Clean-clone audit (lint, tests, build, export reproducibility).
-2. Tag v1.0.0, open the PR into main, delete the auto-resume scheduled task, final report.
+None. v1.0.0 tagged; PR into main opened. Optional upgrades are listed in docs/methodology.md.
