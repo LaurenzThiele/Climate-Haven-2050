@@ -3,36 +3,24 @@
 Living status file. Read this first when resuming.
 
 ## Current phase
-Phases 1–8 code complete; waiting for the full 8-model NEX-GDDP-CMIP6 run
-(`uv run haven nex --workers 3`, log `data/interim/logs/nex.log`, resumable). A dry run of the
-whole chain on the first 3 models (`haven future --partial` → score → uncertainty → analogs →
-export) passed every plausibility check, and the web app runs on its output.
+Phase 10 (final audit). Full 8-model run complete (240/240 NEX jobs, 14:10 UTC); all tables,
+scores, uncertainty, analogues, web data, figures, findings and notebook regenerated from it.
 
 ## Phase status
 | Phase | Status |
 |---|---|
 | 0 Scaffolding | done (CI green) |
 | 1 Grid + baseline slice | done: H3 r4 grid, mask, DEM, population; QA checks pass |
-| 2 Future + ensemble | code done; final run waits for NEX (160/240 jobs at 13:25) |
+| 2 Future + ensemble | done (8 models, all checks pass) |
 | 3 All indicators | done: 13 indicators, aqueduct / coastal / GAEZ cached |
-| 4 Scoring | code done, dry-run OK |
-| 5 Uncertainty & validation | code done, dry-run OK (ERA5 r ≥ 0.91 for all four checks) |
-| 6 Analogues | code done; novelty reference made separation-aware (D24) |
+| 4 Scoring | done |
+| 5 Uncertainty & validation | done (ERA5 r ≥ 0.91; notebook executed) |
+| 6 Analogues | done |
 | 7 Web export | done: gzip assets 13 MB, JS/Python parity test passes |
-| 8 Web app | first version runs (desktop, mobile, dark); screenshots pending final data |
-| 9 Polish | pending |
-| 10 Final audit | pending |
+| 8 Web app | done; screenshots + GIF in docs/figures/app |
+| 9 Polish | done: README case study, findings, coverage (40 %, docs/coverage.txt) |
+| 10 Final audit | in progress |
 
-## Remaining steps (in order)
-1. When NEX finishes: `uv run haven future && uv run haven score && uv run haven uncertainty &&
-   uv run haven analogs && uv run haven export` (or `make export`).
-2. Inspect QA figures (`docs/figures/qa`), rankings, analogues; write findings.
-3. Commit processed summaries, rankings and `web/public/data` (final data only).
-4. Notebook `notebooks/uncertainty_validation.ipynb`, `docs/methodology.md`, `docs/data-sources.md`.
-5. Web: findings fragment for the About page, screenshots (`node web/scripts/screenshot.cjs`),
-   Pages workflow, web job in CI.
-6. README case study, coverage, tag v1.0.0, clean-clone audit, PR into main.
-7. Delete the hourly auto-resume scheduled task once the final report is sent.
-
-## Open issues
-- Makefile targets `indicators` and `docs` still need their CLI commands.
+## Remaining steps
+1. Clean-clone audit (lint, tests, build, export reproducibility).
+2. Tag v1.0.0, open the PR into main, delete the auto-resume scheduled task, final report.

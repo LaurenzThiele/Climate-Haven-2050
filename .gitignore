@@ -14,6 +14,10 @@ data/processed/*
 !data/processed/.gitkeep
 !data/processed/summary_*.csv
 !data/processed/rankings/
+!data/processed/findings.json
+!data/processed/validation_era5.csv
+!data/processed/indicator_correlation.csv
+!data/processed/region_model_stability.csv
 web/node_modules/
 web/dist/
 *.part

@@ -1,0 +1,1328 @@
+{
+ "version": 1,
+ "n_cells": 76186,
+ "h3_resolution": 4,
+ "scenarios": [
+  {
+   "id": "ssp245",
+   "label": "SSP2-4.5",
+   "description": "Intermediate emissions; roughly current-policy trajectory"
+  },
+  {
+   "id": "ssp585",
+   "label": "SSP5-8.5",
+   "description": "Very high emissions; a high-end stress test, not an expected outcome"
+  }
+ ],
+ "models": [
+  "INM-CM5-0",
+  "NorESM2-MM",
+  "MIROC6",
+  "GFDL-ESM4",
+  "MPI-ESM1-2-HR",
+  "MRI-ESM2-0",
+  "EC-Earth3",
+  "ACCESS-CM2"
+ ],
+ "baseline_period": "1995–2014",
+ "future_period": "2041–2060",
+ "indicators": [
+  {
+   "id": "hot_days",
+   "name": "Hot days (Tmax > 35 °C)",
+   "theme": "heat",
+   "units": "days/yr",
+   "direction": "lower_is_better",
+   "optimum": null,
+   "in_score": true,
+   "description": "Days per year when the daily maximum temperature exceeds 35 °C.",
+   "range": [
+    0.0,
+    348.6847599239752
+   ],
+   "source": "NASA NEX-GDDP-CMIP6 v2.0",
+   "licence": "CC BY-SA 4.0",
+   "has_ensemble": true,
+   "range_label": "10th–90th percentile of models"
+  },
+  {
+   "id": "humid_heat_days",
+   "name": "Dangerous humid-heat days (wet-bulb ≥ 28 °C)",
+   "theme": "heat",
+   "units": "days/yr",
+   "direction": "lower_is_better",
+   "optimum": null,
+   "in_score": true,
+   "description": "Days when heat and humidity combine to limit the body's ability to cool by sweating; sustained activity becomes dangerous above roughly 28 °C wet-bulb.",
+   "range": [
+    0.0,
+    366.0
+   ],
+   "source": "NASA NEX-GDDP-CMIP6 v2.0",
+   "licence": "CC BY-SA 4.0",
+   "has_ensemble": true,
+   "range_label": "10th–90th percentile of models"
+  },
+  {
+   "id": "tropical_nights",
+   "name": "Tropical nights (Tmin > 20 °C)",
+   "theme": "heat",
+   "units": "nights/yr",
+   "direction": "lower_is_better",
+   "optimum": null,
+   "in_score": true,
+   "description": "Nights that stay above 20 °C, preventing recovery from daytime heat.",
+   "range": [
+    0.0,
+    366.0
+   ],
+   "source": "NASA NEX-GDDP-CMIP6 v2.0",
+   "licence": "CC BY-SA 4.0",
+   "has_ensemble": true,
+   "range_label": "10th–90th percentile of models"
+  },
+  {
+   "id": "mean_temp",
+   "name": "Annual mean temperature",
+   "theme": "comfort",
+   "units": "°C",
+   "direction": "lower_is_better",
+   "optimum": 13.0,
+   "in_score": true,
+   "description": "Scored as distance from 13 °C, the mean annual temperature around which human population has historically concentrated (the \"human climate niche\").",
+   "range": [
+    -23.438184312980177,
+    33.742175640936125
+   ],
+   "source": "NASA NEX-GDDP-CMIP6 v2.0",
+   "licence": "CC BY-SA 4.0",
+   "has_ensemble": true,
+   "range_label": "10th–90th percentile of models"
+  },
+  {
+   "id": "seasonal_range",
+   "name": "Seasonal temperature range",
+   "theme": "comfort",
+   "units": "°C",
+   "direction": "lower_is_better",
+   "optimum": null,
+   "in_score": true,
+   "description": "Difference between the warmest and coldest month; a measure of continentality.",
+   "range": [
+    0.6126824676494877,
+    62.66630522721189
+   ],
+   "source": "NASA NEX-GDDP-CMIP6 v2.0",
+   "licence": "CC BY-SA 4.0",
+   "has_ensemble": true,
+   "range_label": "10th–90th percentile of models"
+  },
+  {
+   "id": "frost_days",
+   "name": "Frost days (Tmin < 0 °C)",
+   "theme": "cold",
+   "units": "days/yr",
+   "direction": "lower_is_better",
+   "optimum": null,
+   "in_score": true,
+   "description": "Days with sub-zero minimum temperature. Fewer frost days is scored as better (lower heating needs, longer growing season), so declining frost is a genuine improvement in cold climates; this is the one indicator where warming improves the score.",
+   "range": [
+    0.0,
+    364.9528868612508
+   ],
+   "source": "NASA NEX-GDDP-CMIP6 v2.0",
+   "licence": "CC BY-SA 4.0",
+   "has_ensemble": true,
+   "range_label": "10th–90th percentile of models"
+  },
+  {
+   "id": "water_stress",
+   "name": "Baseline water stress",
+   "theme": "water",
+   "units": "score 0–5",
+   "direction": "lower_is_better",
+   "optimum": null,
+   "in_score": true,
+   "description": "Ratio of water withdrawals to renewable supply, scored 0–5 (1 = 10 %, 4 = 80 %); arid, low-use basins score 5. Future values are for 2040, the latest Aqueduct horizon.",
+   "range": [
+    0.0,
+    5.00000000000004
+   ],
+   "source": "WRI Aqueduct Water Stress Projections (baseline, 2020/2030/2040; SSP2-RCP4.5, SSP2-RCP8.5)",
+   "licence": "CC BY 4.0",
+   "has_ensemble": false,
+   "range_label": "single projection"
+  },
+  {
+   "id": "dry_spells",
+   "name": "Longest dry spell (CDD)",
+   "theme": "water",
+   "units": "days",
+   "direction": "lower_is_better",
+   "optimum": null,
+   "in_score": true,
+   "description": "The longest run of consecutive dry days in a year (ETCCDI CDD).",
+   "range": [
+    3.6640143365008737,
+    366.0
+   ],
+   "source": "NASA NEX-GDDP-CMIP6 v2.0",
+   "licence": "CC BY-SA 4.0",
+   "has_ensemble": true,
+   "range_label": "10th–90th percentile of models"
+  },
+  {
+   "id": "annual_precip",
+   "name": "Annual precipitation",
+   "theme": "water",
+   "units": "mm/yr",
+   "direction": "higher_is_better",
+   "optimum": null,
+   "in_score": false,
+   "description": "Context only (not scored); water availability is captured by water stress and dry spells.",
+   "range": [
+    0.0,
+    8208.795191605797
+   ],
+   "source": "NASA NEX-GDDP-CMIP6 v2.0",
+   "licence": "CC BY-SA 4.0",
+   "has_ensemble": true,
+   "range_label": "10th–90th percentile of models"
+  },
+  {
+   "id": "heavy_rain",
+   "name": "Heaviest 5-day rainfall (Rx5day)",
+   "theme": "extremes",
+   "units": "mm",
+   "direction": "lower_is_better",
+   "optimum": null,
+   "in_score": true,
+   "description": "Largest 5-day precipitation total of the year, a proxy for flood-producing rainfall.",
+   "range": [
+    0.0,
+    598.6140412435731
+   ],
+   "source": "NASA NEX-GDDP-CMIP6 v2.0",
+   "licence": "CC BY-SA 4.0",
+   "has_ensemble": true,
+   "range_label": "10th–90th percentile of models"
+  },
+  {
+   "id": "coastal_exposure",
+   "name": "Coastal flood exposure",
+   "theme": "coast",
+   "units": "share of land",
+   "direction": "lower_is_better",
+   "optimum": null,
+   "in_score": true,
+   "description": "Share of the cell's land lying at or below a 2 m extreme coastal water level, raised by IPCC AR6 global-mean sea-level rise to 2050 (bathtub model, no flood defences).",
+   "range": [
+    0.0,
+    1.0
+   ],
+   "source": "Copernicus DEM GLO-90 (COG)",
+   "licence": "Copernicus DEM licence",
+   "has_ensemble": false,
+   "range_label": "AR6 likely range (17–83 %)"
+  },
+  {
+   "id": "fire_weather",
+   "name": "Hot-dry days (fire-weather proxy)",
+   "theme": "fire",
+   "units": "days/yr",
+   "direction": "lower_is_better",
+   "optimum": null,
+   "in_score": true,
+   "description": "Days that are both hot and dry, a simple proxy for fire-favourable weather (no wind or fuel information; not a substitute for the Canadian Fire Weather Index).",
+   "range": [
+    0.0,
+    327.5364494467323
+   ],
+   "source": "NASA NEX-GDDP-CMIP6 v2.0",
+   "licence": "CC BY-SA 4.0",
+   "has_ensemble": true,
+   "range_label": "10th–90th percentile of models"
+  },
+  {
+   "id": "crop_suitability",
+   "name": "Staple-crop suitability",
+   "theme": "food",
+   "units": "index 0–10,000",
+   "direction": "higher_is_better",
+   "optimum": null,
+   "in_score": true,
+   "description": "How well the land can grow at least one major staple crop under rain-fed conditions.",
+   "range": [
+    0.0,
+    10000.000000000011
+   ],
+   "source": "FAO/IIASA GAEZ v4 crop suitability index (theme 4, res05)",
+   "licence": "CC BY-NC-SA 3.0 IGO",
+   "has_ensemble": true,
+   "range_label": "10th–90th percentile of models"
+  }
+ ],
+ "themes": [
+  "coast",
+  "cold",
+  "comfort",
+  "extremes",
+  "fire",
+  "food",
+  "heat",
+  "water"
+ ],
+ "presets": {
+  "balanced": {
+   "label": "Balanced",
+   "description": "Every climate-and-environment theme counts, heat and water most.",
+   "weights": {
+    "heat": 0.22,
+    "comfort": 0.12,
+    "cold": 0.06,
+    "water": 0.18,
+    "extremes": 0.1,
+    "coast": 0.1,
+    "fire": 0.07,
+    "food": 0.15
+   }
+  },
+  "escape_heat": {
+   "label": "Escape the heat",
+   "description": "Prioritises low heat stress and a temperate climate.",
+   "weights": {
+    "heat": 0.45,
+    "comfort": 0.2,
+    "cold": 0.03,
+    "water": 0.1,
+    "extremes": 0.05,
+    "coast": 0.05,
+    "fire": 0.07,
+    "food": 0.05
+   }
+  },
+  "water_security": {
+   "label": "Water security",
+   "description": "Prioritises low water stress, short dry spells and food production.",
+   "weights": {
+    "heat": 0.1,
+    "comfort": 0.05,
+    "cold": 0.03,
+    "water": 0.45,
+    "extremes": 0.07,
+    "coast": 0.05,
+    "fire": 0.1,
+    "food": 0.15
+   }
+  },
+  "coastal_safety": {
+   "label": "Coastal safety",
+   "description": "Prioritises protection from coastal flooding and extreme rainfall.",
+   "weights": {
+    "heat": 0.12,
+    "comfort": 0.08,
+    "cold": 0.03,
+    "water": 0.12,
+    "extremes": 0.2,
+    "coast": 0.35,
+    "fire": 0.05,
+    "food": 0.05
+   }
+  }
+ },
+ "default_preset": "balanced",
+ "blend": {
+  "haven": 0.7,
+  "change": 0.3
+ },
+ "rankings": {
+  "top_n": 50,
+  "min_population": 50000.0,
+  "min_country_population": 1000000.0,
+  "top_share": 0.1
+ },
+ "files": {
+  "cells": "cells.bin.gz",
+  "context": "context.bin.gz",
+  "lookup": "lookup.json.gz",
+  "base": "base.bin.gz",
+  "countries": "countries.geojson.gz",
+  "ssp245": "ssp245.bin.gz",
+  "ssp585": "ssp585.bin.gz"
+ },
+ "fields": {
+  "context": {
+   "population": {
+    "offset": 0,
+    "length": 76186,
+    "dtype": "f32"
+   },
+   "country": {
+    "offset": 304744,
+    "length": 76186,
+    "dtype": "u16"
+   },
+   "region": {
+    "offset": 457116,
+    "length": 76186,
+    "dtype": "u16"
+   },
+   "place": {
+    "offset": 609488,
+    "length": 76186,
+    "dtype": "u16"
+   },
+   "adaptive": {
+    "offset": 761860,
+    "length": 76186,
+    "dtype": "u8"
+   }
+  },
+  "base": {
+   "hot_days.value": {
+    "offset": 0,
+    "length": 76186,
+    "dtype": "u16"
+   },
+   "hot_days.norm": {
+    "offset": 152372,
+    "length": 76186,
+    "dtype": "u16"
+   },
+   "humid_heat_days.value": {
+    "offset": 304744,
+    "length": 76186,
+    "dtype": "u16"
+   },
+   "humid_heat_days.norm": {
+    "offset": 457116,
+    "length": 76186,
+    "dtype": "u16"
+   },
+   "tropical_nights.value": {
+    "offset": 609488,
+    "length": 76186,
+    "dtype": "u16"
+   },
+   "tropical_nights.norm": {
+    "offset": 761860,
+    "length": 76186,
+    "dtype": "u16"
+   },
+   "mean_temp.value": {
+    "offset": 914232,
+    "length": 76186,
+    "dtype": "u16"
+   },
+   "mean_temp.norm": {
+    "offset": 1066604,
+    "length": 76186,
+    "dtype": "u16"
+   },
+   "seasonal_range.value": {
+    "offset": 1218976,
+    "length": 76186,
+    "dtype": "u16"
+   },
+   "seasonal_range.norm": {
+    "offset": 1371348,
+    "length": 76186,
+    "dtype": "u16"
+   },
+   "frost_days.value": {
+    "offset": 1523720,
+    "length": 76186,
+    "dtype": "u16"
+   },
+   "frost_days.norm": {
+    "offset": 1676092,
+    "length": 76186,
+    "dtype": "u16"
+   },
+   "water_stress.value": {
+    "offset": 1828464,
+    "length": 76186,
+    "dtype": "u16"
+   },
+   "water_stress.norm": {
+    "offset": 1980836,
+    "length": 76186,
+    "dtype": "u16"
+   },
+   "dry_spells.value": {
+    "offset": 2133208,
+    "length": 76186,
+    "dtype": "u16"
+   },
+   "dry_spells.norm": {
+    "offset": 2285580,
+    "length": 76186,
+    "dtype": "u16"
+   },
+   "annual_precip.value": {
+    "offset": 2437952,
+    "length": 76186,
+    "dtype": "u16"
+   },
+   "heavy_rain.value": {
+    "offset": 2590324,
+    "length": 76186,
+    "dtype": "u16"
+   },
+   "heavy_rain.norm": {
+    "offset": 2742696,
+    "length": 76186,
+    "dtype": "u16"
+   },
+   "coastal_exposure.value": {
+    "offset": 2895068,
+    "length": 76186,
+    "dtype": "u16"
+   },
+   "coastal_exposure.norm": {
+    "offset": 3047440,
+    "length": 76186,
+    "dtype": "u16"
+   },
+   "fire_weather.value": {
+    "offset": 3199812,
+    "length": 76186,
+    "dtype": "u16"
+   },
+   "fire_weather.norm": {
+    "offset": 3352184,
+    "length": 76186,
+    "dtype": "u16"
+   },
+   "crop_suitability.value": {
+    "offset": 3504556,
+    "length": 76186,
+    "dtype": "u16"
+   },
+   "crop_suitability.norm": {
+    "offset": 3656928,
+    "length": 76186,
+    "dtype": "u16"
+   }
+  },
+  "ssp245": {
+   "hot_days.value": {
+    "offset": 0,
+    "length": 76186,
+    "dtype": "u16"
+   },
+   "hot_days.lo": {
+    "offset": 152372,
+    "length": 76186,
+    "dtype": "u8"
+   },
+   "hot_days.hi": {
+    "offset": 228560,
+    "length": 76186,
+    "dtype": "u8"
+   },
+   "hot_days.agree": {
+    "offset": 304748,
+    "length": 76186,
+    "dtype": "u8"
+   },
+   "hot_days.norm": {
+    "offset": 380936,
+    "length": 76186,
+    "dtype": "u16"
+   },
+   "humid_heat_days.value": {
+    "offset": 533308,
+    "length": 76186,
+    "dtype": "u16"
+   },
+   "humid_heat_days.lo": {
+    "offset": 685680,
+    "length": 76186,
+    "dtype": "u8"
+   },
+   "humid_heat_days.hi": {
+    "offset": 761868,
+    "length": 76186,
+    "dtype": "u8"
+   },
+   "humid_heat_days.agree": {
+    "offset": 838056,
+    "length": 76186,
+    "dtype": "u8"
+   },
+   "humid_heat_days.norm": {
+    "offset": 914244,
+    "length": 76186,
+    "dtype": "u16"
+   },
+   "tropical_nights.value": {
+    "offset": 1066616,
+    "length": 76186,
+    "dtype": "u16"
+   },
+   "tropical_nights.lo": {
+    "offset": 1218988,
+    "length": 76186,
+    "dtype": "u8"
+   },
+   "tropical_nights.hi": {
+    "offset": 1295176,
+    "length": 76186,
+    "dtype": "u8"
+   },
+   "tropical_nights.agree": {
+    "offset": 1371364,
+    "length": 76186,
+    "dtype": "u8"
+   },
+   "tropical_nights.norm": {
+    "offset": 1447552,
+    "length": 76186,
+    "dtype": "u16"
+   },
+   "mean_temp.value": {
+    "offset": 1599924,
+    "length": 76186,
+    "dtype": "u16"
+   },
+   "mean_temp.lo": {
+    "offset": 1752296,
+    "length": 76186,
+    "dtype": "u8"
+   },
+   "mean_temp.hi": {
+    "offset": 1828484,
+    "length": 76186,
+    "dtype": "u8"
+   },
+   "mean_temp.agree": {
+    "offset": 1904672,
+    "length": 76186,
+    "dtype": "u8"
+   },
+   "mean_temp.norm": {
+    "offset": 1980860,
+    "length": 76186,
+    "dtype": "u16"
+   },
+   "seasonal_range.value": {
+    "offset": 2133232,
+    "length": 76186,
+    "dtype": "u16"
+   },
+   "seasonal_range.lo": {
+    "offset": 2285604,
+    "length": 76186,
+    "dtype": "u8"
+   },
+   "seasonal_range.hi": {
+    "offset": 2361792,
+    "length": 76186,
+    "dtype": "u8"
+   },
+   "seasonal_range.agree": {
+    "offset": 2437980,
+    "length": 76186,
+    "dtype": "u8"
+   },
+   "seasonal_range.norm": {
+    "offset": 2514168,
+    "length": 76186,
+    "dtype": "u16"
+   },
+   "frost_days.value": {
+    "offset": 2666540,
+    "length": 76186,
+    "dtype": "u16"
+   },
+   "frost_days.lo": {
+    "offset": 2818912,
+    "length": 76186,
+    "dtype": "u8"
+   },
+   "frost_days.hi": {
+    "offset": 2895100,
+    "length": 76186,
+    "dtype": "u8"
+   },
+   "frost_days.agree": {
+    "offset": 2971288,
+    "length": 76186,
+    "dtype": "u8"
+   },
+   "frost_days.norm": {
+    "offset": 3047476,
+    "length": 76186,
+    "dtype": "u16"
+   },
+   "water_stress.value": {
+    "offset": 3199848,
+    "length": 76186,
+    "dtype": "u16"
+   },
+   "water_stress.lo": {
+    "offset": 3352220,
+    "length": 76186,
+    "dtype": "u8"
+   },
+   "water_stress.hi": {
+    "offset": 3428408,
+    "length": 76186,
+    "dtype": "u8"
+   },
+   "water_stress.agree": {
+    "offset": 3504596,
+    "length": 76186,
+    "dtype": "u8"
+   },
+   "water_stress.norm": {
+    "offset": 3580784,
+    "length": 76186,
+    "dtype": "u16"
+   },
+   "dry_spells.value": {
+    "offset": 3733156,
+    "length": 76186,
+    "dtype": "u16"
+   },
+   "dry_spells.lo": {
+    "offset": 3885528,
+    "length": 76186,
+    "dtype": "u8"
+   },
+   "dry_spells.hi": {
+    "offset": 3961716,
+    "length": 76186,
+    "dtype": "u8"
+   },
+   "dry_spells.agree": {
+    "offset": 4037904,
+    "length": 76186,
+    "dtype": "u8"
+   },
+   "dry_spells.norm": {
+    "offset": 4114092,
+    "length": 76186,
+    "dtype": "u16"
+   },
+   "annual_precip.value": {
+    "offset": 4266464,
+    "length": 76186,
+    "dtype": "u16"
+   },
+   "annual_precip.lo": {
+    "offset": 4418836,
+    "length": 76186,
+    "dtype": "u8"
+   },
+   "annual_precip.hi": {
+    "offset": 4495024,
+    "length": 76186,
+    "dtype": "u8"
+   },
+   "annual_precip.agree": {
+    "offset": 4571212,
+    "length": 76186,
+    "dtype": "u8"
+   },
+   "heavy_rain.value": {
+    "offset": 4647400,
+    "length": 76186,
+    "dtype": "u16"
+   },
+   "heavy_rain.lo": {
+    "offset": 4799772,
+    "length": 76186,
+    "dtype": "u8"
+   },
+   "heavy_rain.hi": {
+    "offset": 4875960,
+    "length": 76186,
+    "dtype": "u8"
+   },
+   "heavy_rain.agree": {
+    "offset": 4952148,
+    "length": 76186,
+    "dtype": "u8"
+   },
+   "heavy_rain.norm": {
+    "offset": 5028336,
+    "length": 76186,
+    "dtype": "u16"
+   },
+   "coastal_exposure.value": {
+    "offset": 5180708,
+    "length": 76186,
+    "dtype": "u16"
+   },
+   "coastal_exposure.lo": {
+    "offset": 5333080,
+    "length": 76186,
+    "dtype": "u8"
+   },
+   "coastal_exposure.hi": {
+    "offset": 5409268,
+    "length": 76186,
+    "dtype": "u8"
+   },
+   "coastal_exposure.agree": {
+    "offset": 5485456,
+    "length": 76186,
+    "dtype": "u8"
+   },
+   "coastal_exposure.norm": {
+    "offset": 5561644,
+    "length": 76186,
+    "dtype": "u16"
+   },
+   "fire_weather.value": {
+    "offset": 5714016,
+    "length": 76186,
+    "dtype": "u16"
+   },
+   "fire_weather.lo": {
+    "offset": 5866388,
+    "length": 76186,
+    "dtype": "u8"
+   },
+   "fire_weather.hi": {
+    "offset": 5942576,
+    "length": 76186,
+    "dtype": "u8"
+   },
+   "fire_weather.agree": {
+    "offset": 6018764,
+    "length": 76186,
+    "dtype": "u8"
+   },
+   "fire_weather.norm": {
+    "offset": 6094952,
+    "length": 76186,
+    "dtype": "u16"
+   },
+   "crop_suitability.value": {
+    "offset": 6247324,
+    "length": 76186,
+    "dtype": "u16"
+   },
+   "crop_suitability.lo": {
+    "offset": 6399696,
+    "length": 76186,
+    "dtype": "u8"
+   },
+   "crop_suitability.hi": {
+    "offset": 6475884,
+    "length": 76186,
+    "dtype": "u8"
+   },
+   "crop_suitability.agree": {
+    "offset": 6552072,
+    "length": 76186,
+    "dtype": "u8"
+   },
+   "crop_suitability.norm": {
+    "offset": 6628260,
+    "length": 76186,
+    "dtype": "u16"
+   },
+   "model_top10": {
+    "offset": 6780632,
+    "length": 76186,
+    "dtype": "u8"
+   },
+   "weight_top10": {
+    "offset": 6856820,
+    "length": 76186,
+    "dtype": "u8"
+   },
+   "change_agree": {
+    "offset": 6933008,
+    "length": 76186,
+    "dtype": "u8"
+   },
+   "analog": {
+    "offset": 7009196,
+    "length": 76186,
+    "dtype": "i32"
+   },
+   "analog_dist": {
+    "offset": 7313940,
+    "length": 76186,
+    "dtype": "u8"
+   },
+   "analog_novel": {
+    "offset": 7390128,
+    "length": 76186,
+    "dtype": "u8"
+   },
+   "ref.balanced.combined": {
+    "offset": 7466316,
+    "length": 76186,
+    "dtype": "u16"
+   },
+   "ref.escape_heat.combined": {
+    "offset": 7618688,
+    "length": 76186,
+    "dtype": "u16"
+   },
+   "ref.water_security.combined": {
+    "offset": 7771060,
+    "length": 76186,
+    "dtype": "u16"
+   },
+   "ref.coastal_safety.combined": {
+    "offset": 7923432,
+    "length": 76186,
+    "dtype": "u16"
+   },
+   "ref.haven_today": {
+    "offset": 8075804,
+    "length": 76186,
+    "dtype": "u16"
+   }
+  },
+  "ssp585": {
+   "hot_days.value": {
+    "offset": 0,
+    "length": 76186,
+    "dtype": "u16"
+   },
+   "hot_days.lo": {
+    "offset": 152372,
+    "length": 76186,
+    "dtype": "u8"
+   },
+   "hot_days.hi": {
+    "offset": 228560,
+    "length": 76186,
+    "dtype": "u8"
+   },
+   "hot_days.agree": {
+    "offset": 304748,
+    "length": 76186,
+    "dtype": "u8"
+   },
+   "hot_days.norm": {
+    "offset": 380936,
+    "length": 76186,
+    "dtype": "u16"
+   },
+   "humid_heat_days.value": {
+    "offset": 533308,
+    "length": 76186,
+    "dtype": "u16"
+   },
+   "humid_heat_days.lo": {
+    "offset": 685680,
+    "length": 76186,
+    "dtype": "u8"
+   },
+   "humid_heat_days.hi": {
+    "offset": 761868,
+    "length": 76186,
+    "dtype": "u8"
+   },
+   "humid_heat_days.agree": {
+    "offset": 838056,
+    "length": 76186,
+    "dtype": "u8"
+   },
+   "humid_heat_days.norm": {
+    "offset": 914244,
+    "length": 76186,
+    "dtype": "u16"
+   },
+   "tropical_nights.value": {
+    "offset": 1066616,
+    "length": 76186,
+    "dtype": "u16"
+   },
+   "tropical_nights.lo": {
+    "offset": 1218988,
+    "length": 76186,
+    "dtype": "u8"
+   },
+   "tropical_nights.hi": {
+    "offset": 1295176,
+    "length": 76186,
+    "dtype": "u8"
+   },
+   "tropical_nights.agree": {
+    "offset": 1371364,
+    "length": 76186,
+    "dtype": "u8"
+   },
+   "tropical_nights.norm": {
+    "offset": 1447552,
+    "length": 76186,
+    "dtype": "u16"
+   },
+   "mean_temp.value": {
+    "offset": 1599924,
+    "length": 76186,
+    "dtype": "u16"
+   },
+   "mean_temp.lo": {
+    "offset": 1752296,
+    "length": 76186,
+    "dtype": "u8"
+   },
+   "mean_temp.hi": {
+    "offset": 1828484,
+    "length": 76186,
+    "dtype": "u8"
+   },
+   "mean_temp.agree": {
+    "offset": 1904672,
+    "length": 76186,
+    "dtype": "u8"
+   },
+   "mean_temp.norm": {
+    "offset": 1980860,
+    "length": 76186,
+    "dtype": "u16"
+   },
+   "seasonal_range.value": {
+    "offset": 2133232,
+    "length": 76186,
+    "dtype": "u16"
+   },
+   "seasonal_range.lo": {
+    "offset": 2285604,
+    "length": 76186,
+    "dtype": "u8"
+   },
+   "seasonal_range.hi": {
+    "offset": 2361792,
+    "length": 76186,
+    "dtype": "u8"
+   },
+   "seasonal_range.agree": {
+    "offset": 2437980,
+    "length": 76186,
+    "dtype": "u8"
+   },
+   "seasonal_range.norm": {
+    "offset": 2514168,
+    "length": 76186,
+    "dtype": "u16"
+   },
+   "frost_days.value": {
+    "offset": 2666540,
+    "length": 76186,
+    "dtype": "u16"
+   },
+   "frost_days.lo": {
+    "offset": 2818912,
+    "length": 76186,
+    "dtype": "u8"
+   },
+   "frost_days.hi": {
+    "offset": 2895100,
+    "length": 76186,
+    "dtype": "u8"
+   },
+   "frost_days.agree": {
+    "offset": 2971288,
+    "length": 76186,
+    "dtype": "u8"
+   },
+   "frost_days.norm": {
+    "offset": 3047476,
+    "length": 76186,
+    "dtype": "u16"
+   },
+   "water_stress.value": {
+    "offset": 3199848,
+    "length": 76186,
+    "dtype": "u16"
+   },
+   "water_stress.lo": {
+    "offset": 3352220,
+    "length": 76186,
+    "dtype": "u8"
+   },
+   "water_stress.hi": {
+    "offset": 3428408,
+    "length": 76186,
+    "dtype": "u8"
+   },
+   "water_stress.agree": {
+    "offset": 3504596,
+    "length": 76186,
+    "dtype": "u8"
+   },
+   "water_stress.norm": {
+    "offset": 3580784,
+    "length": 76186,
+    "dtype": "u16"
+   },
+   "dry_spells.value": {
+    "offset": 3733156,
+    "length": 76186,
+    "dtype": "u16"
+   },
+   "dry_spells.lo": {
+    "offset": 3885528,
+    "length": 76186,
+    "dtype": "u8"
+   },
+   "dry_spells.hi": {
+    "offset": 3961716,
+    "length": 76186,
+    "dtype": "u8"
+   },
+   "dry_spells.agree": {
+    "offset": 4037904,
+    "length": 76186,
+    "dtype": "u8"
+   },
+   "dry_spells.norm": {
+    "offset": 4114092,
+    "length": 76186,
+    "dtype": "u16"
+   },
+   "annual_precip.value": {
+    "offset": 4266464,
+    "length": 76186,
+    "dtype": "u16"
+   },
+   "annual_precip.lo": {
+    "offset": 4418836,
+    "length": 76186,
+    "dtype": "u8"
+   },
+   "annual_precip.hi": {
+    "offset": 4495024,
+    "length": 76186,
+    "dtype": "u8"
+   },
+   "annual_precip.agree": {
+    "offset": 4571212,
+    "length": 76186,
+    "dtype": "u8"
+   },
+   "heavy_rain.value": {
+    "offset": 4647400,
+    "length": 76186,
+    "dtype": "u16"
+   },
+   "heavy_rain.lo": {
+    "offset": 4799772,
+    "length": 76186,
+    "dtype": "u8"
+   },
+   "heavy_rain.hi": {
+    "offset": 4875960,
+    "length": 76186,
+    "dtype": "u8"
+   },
+   "heavy_rain.agree": {
+    "offset": 4952148,
+    "length": 76186,
+    "dtype": "u8"
+   },
+   "heavy_rain.norm": {
+    "offset": 5028336,
+    "length": 76186,
+    "dtype": "u16"
+   },
+   "coastal_exposure.value": {
+    "offset": 5180708,
+    "length": 76186,
+    "dtype": "u16"
+   },
+   "coastal_exposure.lo": {
+    "offset": 5333080,
+    "length": 76186,
+    "dtype": "u8"
+   },
+   "coastal_exposure.hi": {
+    "offset": 5409268,
+    "length": 76186,
+    "dtype": "u8"
+   },
+   "coastal_exposure.agree": {
+    "offset": 5485456,
+    "length": 76186,
+    "dtype": "u8"
+   },
+   "coastal_exposure.norm": {
+    "offset": 5561644,
+    "length": 76186,
+    "dtype": "u16"
+   },
+   "fire_weather.value": {
+    "offset": 5714016,
+    "length": 76186,
+    "dtype": "u16"
+   },
+   "fire_weather.lo": {
+    "offset": 5866388,
+    "length": 76186,
+    "dtype": "u8"
+   },
+   "fire_weather.hi": {
+    "offset": 5942576,
+    "length": 76186,
+    "dtype": "u8"
+   },
+   "fire_weather.agree": {
+    "offset": 6018764,
+    "length": 76186,
+    "dtype": "u8"
+   },
+   "fire_weather.norm": {
+    "offset": 6094952,
+    "length": 76186,
+    "dtype": "u16"
+   },
+   "crop_suitability.value": {
+    "offset": 6247324,
+    "length": 76186,
+    "dtype": "u16"
+   },
+   "crop_suitability.lo": {
+    "offset": 6399696,
+    "length": 76186,
+    "dtype": "u8"
+   },
+   "crop_suitability.hi": {
+    "offset": 6475884,
+    "length": 76186,
+    "dtype": "u8"
+   },
+   "crop_suitability.agree": {
+    "offset": 6552072,
+    "length": 76186,
+    "dtype": "u8"
+   },
+   "crop_suitability.norm": {
+    "offset": 6628260,
+    "length": 76186,
+    "dtype": "u16"
+   },
+   "model_top10": {
+    "offset": 6780632,
+    "length": 76186,
+    "dtype": "u8"
+   },
+   "weight_top10": {
+    "offset": 6856820,
+    "length": 76186,
+    "dtype": "u8"
+   },
+   "change_agree": {
+    "offset": 6933008,
+    "length": 76186,
+    "dtype": "u8"
+   },
+   "analog": {
+    "offset": 7009196,
+    "length": 76186,
+    "dtype": "i32"
+   },
+   "analog_dist": {
+    "offset": 7313940,
+    "length": 76186,
+    "dtype": "u8"
+   },
+   "analog_novel": {
+    "offset": 7390128,
+    "length": 76186,
+    "dtype": "u8"
+   },
+   "ref.balanced.combined": {
+    "offset": 7466316,
+    "length": 76186,
+    "dtype": "u16"
+   },
+   "ref.escape_heat.combined": {
+    "offset": 7618688,
+    "length": 76186,
+    "dtype": "u16"
+   },
+   "ref.water_security.combined": {
+    "offset": 7771060,
+    "length": 76186,
+    "dtype": "u16"
+   },
+   "ref.coastal_safety.combined": {
+    "offset": 7923432,
+    "length": 76186,
+    "dtype": "u16"
+   },
+   "ref.haven_today": {
+    "offset": 8075804,
+    "length": 76186,
+    "dtype": "u16"
+   }
+  }
+ },
+ "sizes": {
+  "cells.bin.gz": 104920,
+  "context.bin.gz": 323661,
+  "lookup.json.gz": 71529,
+  "base.bin.gz": 2665564,
+  "ssp245.bin.gz": 4917864,
+  "ssp585.bin.gz": 4941425,
+  "countries.geojson.gz": 322381
+ },
+ "raw_sizes": {
+  "cells.bin": 609488,
+  "context.bin": 838046,
+  "lookup.json": 250268,
+  "base.bin": 3809300,
+  "ssp245.bin": 8228176,
+  "ssp585.bin": 8228176,
+  "countries.geojson": 1107687
+ },
+ "attribution": [
+  {
+   "name": "NASA NEX-GDDP-CMIP6 v2.0",
+   "licence": "CC BY-SA 4.0 (most models) / CC BY 4.0 (per-file `cmip6_license` attribute)",
+   "url": "https://registry.opendata.aws/nex-gddp-cmip6/"
+  },
+  {
+   "name": "Natural Earth 1:10m physical and cultural vectors (v5.1)",
+   "licence": "Public domain",
+   "url": "https://github.com/nvkelso/natural-earth-vector"
+  },
+  {
+   "name": "WRI Aqueduct Water Stress Projections (baseline, 2020/2030/2040; SSP2-RCP4.5, SSP2-RCP8.5)",
+   "licence": "CC BY 4.0",
+   "url": "https://www.wri.org/data/aqueduct-projected-water-stress-country-rankings"
+  },
+  {
+   "name": "Copernicus DEM GLO-90 (COG)",
+   "licence": "Copernicus DEM licence (free, worldwide, for any lawful use with attribution): © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+   "url": "https://registry.opendata.aws/copernicus-dem/"
+  },
+  {
+   "name": "FAO/IIASA GAEZ v4 crop suitability index (theme 4, res05)",
+   "licence": "CC BY-NC-SA 3.0 IGO (non-commercial)",
+   "url": "https://gaez.fao.org/"
+  },
+  {
+   "name": "Meta / CIESIN High Resolution Settlement Layer (HRSL) general population v1.5",
+   "licence": "CC BY 4.0",
+   "url": "https://registry.opendata.aws/dataforgood-fb-hrsl/"
+  },
+  {
+   "name": "ESA WorldCover 10 m 2021 v200 (built-up class, for dasymetric population fallback)",
+   "licence": "CC BY 4.0",
+   "url": "https://registry.opendata.aws/esa-worldcover-vito/"
+  },
+  {
+   "name": "ERA5 daily aggregates (WeatherBench 2, 1.5°) — validation only",
+   "licence": "Copernicus licence for ERA5 (free use with attribution); WeatherBench 2 derived data CC BY 4.0",
+   "url": "https://weatherbench2.readthedocs.io/en/latest/data-guide.html"
+  },
+  {
+   "name": "IPCC AR6 WG1 global mean sea-level projections (Table 9.9 / SPM)",
+   "licence": "IPCC terms of use (reuse with citation)",
+   "url": "https://www.ipcc.ch/report/ar6/wg1/chapter/chapter-9/"
+  }
+ ]
+}
