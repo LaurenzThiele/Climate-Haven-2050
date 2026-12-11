@@ -1,0 +1,8 @@
+# Spatial unit and habitability mask.
+resolution: 4               # H3 resolution 4: mean cell area ~1,770 km² (~41 km edge-to-edge)
+raster_step_deg: 0.0166666666667  # 1 arc-minute helper rasters for land/lake/ice fractions
+mask:
+  min_land_frac: 0.10       # exclude cells that are essentially ocean or lake (< 10 % land)
+  max_ice_frac: 0.50        # exclude cells mostly covered by permanent ice (Natural Earth glaciated areas)
+  max_elevation_m: 4000     # exclude cells whose mean land elevation exceeds 4,000 m
+  min_lat: -60.0            # Antarctica and sub-Antarctic islands are outside NEX-GDDP coverage

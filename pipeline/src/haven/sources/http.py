@@ -17,7 +17,7 @@ import json
 import logging
 import time
 from pathlib import Path
-from threading import Lock
+from threading import RLock
 
 import requests
 
@@ -26,7 +26,7 @@ from haven.paths import CONFIG_DIR
 log = logging.getLogger(__name__)
 
 LOCKFILE: Path = CONFIG_DIR / "checksums.lock.json"
-_LOCK = Lock()
+_LOCK = RLock()
 _CHUNK = 1 << 20
 
 
@@ -44,18 +44,21 @@ def file_digest(path: Path, algo: str = "sha256") -> str:
 
 
 def _load_lock() -> dict[str, str]:
-    if LOCKFILE.exists():
-        data: dict[str, str] = json.loads(LOCKFILE.read_text())
-        return data
-    return {}
+    with _LOCK:
+        if LOCKFILE.exists():
+            data: dict[str, str] = json.loads(LOCKFILE.read_text())
+            return data
+        return {}
 
 
 def _record_lock(url: str, digest: str) -> None:
     with _LOCK:
-        lock = _load_lock()
+        lock: dict[str, str] = json.loads(LOCKFILE.read_text()) if LOCKFILE.exists() else {}
         if lock.get(url) != digest:
             lock[url] = digest
-            LOCKFILE.write_text(json.dumps(dict(sorted(lock.items())), indent=1) + "\n")
+            tmp = LOCKFILE.with_suffix(".tmp")
+            tmp.write_text(json.dumps(dict(sorted(lock.items())), indent=1) + "\n")
+            tmp.replace(LOCKFILE)
 
 
 def fetch(

@@ -15,3 +15,18 @@ def test_climate_config_jobs() -> None:
     assert fut.years[0] == 2041 and fut.years[-1] <= 2060
     expected = len(cfg.models) * (len(base.years) + len(fut.years) * len(fut.scenarios))
     assert len(cfg.jobs()) == expected
+
+
+def test_indicator_registry_is_valid() -> None:
+    from haven.config import load_indicators
+    from haven.sources.registry import load_sources
+
+    reg = load_indicators()
+    ids = [i.id for i in reg.indicators]
+    assert len(ids) == len(set(ids)), "indicator ids must be unique"
+    sources = load_sources()
+    for ind in reg.indicators:
+        assert ind.source in sources, f"{ind.id}: unknown source {ind.source}"
+        if ind.bounds is not None:
+            assert ind.bounds[0] < ind.bounds[1]
+    assert {i.theme for i in reg.scored} >= {"heat", "water", "coast", "food"}

@@ -34,6 +34,7 @@ TMP_DIR: Path = RAW_DIR / "nex_gddp" / "tmp"
 LANDMASK_PATH: Path = ANNUAL_DIR / "landmask.npz"
 FILL_THRESHOLD = 1e19  # provider fill value is 1e20
 DAY_BLOCK = 61  # days decoded at once (bounds memory to ~0.3 GB per variable)
+POINT_BLOCK = 30_000  # land points per index computation block
 
 
 def output_path(model: str, scenario: str, year: int) -> Path:
@@ -64,6 +65,26 @@ def _months(path: Path) -> NDArray[np.int64]:
     coder = xr.coders.CFDatetimeCoder(use_cftime=True)
     with xr.open_dataset(path, engine="h5netcdf", decode_times=coder) as ds:
         return np.array([t.month for t in ds.time.values], dtype=np.int64)
+
+
+def _indices_chunked(
+    data: dict[str, NDArray[np.float32]], months: NDArray[np.int64]
+) -> dict[str, NDArray[np.float64]]:
+    """Run :func:`annual_indices` over blocks of points to bound peak memory (~1 GB)."""
+    n_pts = data["tasmax"].shape[1]
+    parts: list[dict[str, NDArray[np.float64]]] = []
+    for i in range(0, n_pts, POINT_BLOCK):
+        sl = slice(i, i + POINT_BLOCK)
+        parts.append(
+            annual_indices(
+                data["tasmax"][:, sl],
+                data["tasmin"][:, sl],
+                data["pr"][:, sl],
+                data["hurs"][:, sl],
+                months,
+            )
+        )
+    return {k: np.concatenate([p[k] for p in parts]) for k in parts[0]}
 
 
 def ensure_landmask(cfg: ClimateConfig) -> NDArray[np.bool_]:
@@ -111,7 +132,8 @@ def run_job(model_name: str, scenario: str, year: int) -> str:
         t_dl = time.time() - t0
         data = {v: _read_land(p, v, mask)[0] for v, p in paths.items()}
         months = _months(paths["tasmax"])
-        idx = annual_indices(data["tasmax"], data["tasmin"], data["pr"], data["hurs"], months)
+        idx = _indices_chunked(data, months)
+        del data
         n_missing = int(np.isnan(idx["tmean"]).sum())
         out.parent.mkdir(parents=True, exist_ok=True)
         tmp = out.with_suffix(".tmp.npz")
@@ -137,9 +159,12 @@ def run_all(workers: int = 3, models: list[str] | None = None) -> None:
     log.info("NEX-GDDP jobs: %d total, %d pending", len(jobs), len(pending))
     with ProcessPoolExecutor(max_workers=workers) as pool:
         futures = {pool.submit(run_job, *j): j for j in pending}
+        failed: list[tuple[str, str, int]] = []
         for i, fut in enumerate(as_completed(futures), 1):
             try:
                 log.info("[%d/%d] %s", i, len(pending), fut.result())
             except Exception:
                 log.exception("job failed: %s", futures[fut])
-                raise
+                failed.append(futures[fut])
+    if failed:
+        raise RuntimeError(f"{len(failed)} NEX jobs failed (re-run to retry): {failed}")

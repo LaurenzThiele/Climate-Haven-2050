@@ -97,7 +97,7 @@ class IndicatorSpec(BaseModel):
     source: str
     licence: str
     citation: str
-    method: Literal["nex_ensemble", "aqueduct", "coastal", "gaez", "dem_mask"]
+    method: Literal["nex_ensemble", "aqueduct", "coastal", "gaez"]
     variable: str
     aggregation: str
     baseline_period: str
@@ -107,7 +107,7 @@ class IndicatorSpec(BaseModel):
         default=None,
         description="Comfort-type indicators score the distance from this optimum.",
     )
-    log_scale: bool = False
+    bounds: tuple[float, float] | None = None
     in_score: bool = True
 
     @field_validator("id")
