@@ -170,7 +170,7 @@ def compute_findings() -> dict[str, Any]:
 
 
 def _pct(x: float) -> str:
-    return f"{100 * x:.0f} %"
+    return "less than 1 %" if 0 < x < 0.005 else f"{100 * x:.0f} %"
 
 
 def _pts(x: float) -> str:
@@ -198,11 +198,18 @@ def render(f: dict[str, Any]) -> list[tuple[str, str]]:
     best = max(a["bands"], key=lambda x: x["pop_mean_change"])
     worst = min(a["bands"], key=lambda x: x["pop_mean_change"])
     robust = min(a["top10_robust_models"], a["top10_robust_weights"])
+    novel_text = (
+        f"{_pct(a['novel_pop_share']).capitalize()} of people ({_pct(b['novel_pop_share'])} under "
+        f"{b['label']}) face a 2050 climate that has no close match anywhere on land today; "
+        f"novel climates cover {_pct(a['novel_area_share'])} of habitable land "
+        f"({_pct(b['novel_area_share'])}), and {_pct(a['novel_tropics_share'])} of those "
+        f"cells are in the tropics."
+    )
     verdict = (
         "so the top of the ranking is robust to model choice and weights"
         if robust >= 0.6
-        else "so individual top places depend noticeably on model choice or weights; regions are "
-        "more stable than single cells"
+        else "so individual top places depend noticeably on model choice or weights and single "
+        "cells should be read with care"
     )
     tc = f["top_correlations"][0]
     return [
@@ -214,7 +221,9 @@ def render(f: dict[str, Any]) -> list[tuple[str, str]]:
             f"populated places are {top_p}.",
         ),
         (
-            "Most people live where the climate gets worse",
+            "Most people live where the climate gets worse"
+            if a["pop_share_declining"] > 0.5
+            else "Most people live where the climate holds or improves",
             f"**{_pct(a['pop_share_declining'])} of the world's population** ({a['label']}) and "
             f"{_pct(b['pop_share_declining'])} ({b['label']}) live in cells whose Haven score "
             f"falls by 2041–2060. Population-weighted change by latitude: {bands}; the "
@@ -238,9 +247,7 @@ def render(f: dict[str, Any]) -> list[tuple[str, str]]:
             f"matches their own 2050 climate ({a['label']}) is more than "
             f"**{a['analogue_median_km_pop']:,.0f} km away**, and for "
             f"{_pct(a['analogue_share_equatorward_pop'])} it lies towards the equator. "
-            f"{_pct(a['novel_pop_share'])} of people ({_pct(b['novel_pop_share'])} under "
-            f"{b['label']}) face a 2050 climate with no close present-day analogue; "
-            f"{_pct(a['novel_tropics_share'])} of these novel-climate cells are in the tropics.",
+            + novel_text,
         ),
         (
             "Checks",

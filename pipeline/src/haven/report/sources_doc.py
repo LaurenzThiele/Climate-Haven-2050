@@ -17,7 +17,7 @@ edit by hand.* Licences apply to the derived data as well: several inputs are sh
 
 
 def _cell(text: str) -> str:
-    return " ".join(str(text).split()).replace("|", "\\\\|")
+    return " ".join(str(text).split()).replace("|", "\\|")
 
 
 def write_sources_doc(path: Path = DOCS_DIR / "data-sources.md") -> Path:

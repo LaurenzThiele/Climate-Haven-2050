@@ -1,5 +1,7 @@
-// Screenshots of the running app (desktop + mobile). Usage: node scripts/screenshot.cjs [url] [outdir] [scale]
+// Screenshots of the running app (desktop, dark, mobile) and an animated GIF of the map
+// (today -> 2050 -> change). Usage: node scripts/screenshot.cjs [url] [outdir] [scale]
 const { chromium, devices } = require("playwright");
+const { execFileSync } = require("node:child_process");
 const path = require("node:path");
 
 const url = process.argv[2] ?? "http://localhost:5173/";
@@ -33,6 +35,33 @@ const scale = Number(process.argv[4] ?? 2);
     await page.screenshot({ path: path.join(out, `${s.name}.png`) });
     await ctx.close();
   }
+  // GIF frames: the map panel only.
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
+  const page = await ctx.newPage();
+  const frames = [
+    "view=haven&t=today&s=ssp585&p=balanced",
+    "view=haven&t=2050&s=ssp585&p=balanced",
+    "view=change&t=2050&s=ssp585&p=balanced",
+    "view=confidence&t=2050&s=ssp585&p=balanced",
+  ];
+  const tmp = path.join(out, "_frames");
+  require("node:fs").mkdirSync(tmp, { recursive: true });
+  for (const [k, hash] of frames.entries()) {
+    await page.goto(`${url}#${hash}`);
+    await page.reload();
+    await page.waitForSelector("#loading", { state: "hidden", timeout: 60000 });
+    await page.waitForTimeout(2500);
+    // Map plus legend side by side, so each frame says what it shows.
+    await page.screenshot({ path: path.join(tmp, `f${k}.png`), clip: { x: 0, y: 0, width: 1060, height: 900 } });
+  }
+  await ctx.close();
+  execFileSync("ffmpeg", [
+    "-y", "-loglevel", "error", "-framerate", "0.5", "-i", path.join(tmp, "f%d.png"),
+    "-vf", "scale=900:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=128[p];[b][p]paletteuse",
+    "-loop", "0", path.join(out, "haven-2050.gif"),
+  ]);
+  require("node:fs").rmSync(tmp, { recursive: true });
+
   await browser.close();
   if (errors.length) {
     console.error(errors.join("\n"));
