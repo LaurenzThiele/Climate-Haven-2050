@@ -65,3 +65,17 @@ def test_separation_aware_novelty_reference() -> None:
     assert aware.threshold > 1.0
     assert plain.novel.mean() > 0.9
     assert aware.novel.mean() < 0.1
+
+
+def test_novelty_pool_counts_unpopulated_climates() -> None:
+    # A cold climate exists today only in an unpopulated cell. Warming moves a colder cell into
+    # it: the populated analogue is far, but the climate is not novel because it exists on land.
+    present = np.array([[float(t)] * 3 + [6.0, 0.5] for t in (-30, -12, 0, 10, 20)])
+    future = present.copy()
+    future[0, :3] = -12.0  # coldest cell warms into the (unpopulated) -12 climate
+    cand = np.array([False, False, True, True, True])
+    pop_only = match_analogs(present, future, cand)
+    pooled = match_analogs(present, future, cand, novelty_pool=np.ones(5, dtype=bool))
+    assert pop_only.novel[0]
+    assert not pooled.novel[0]
+    assert pooled.index[0] == pop_only.index[0] == 2

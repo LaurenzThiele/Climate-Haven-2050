@@ -73,9 +73,13 @@ def match_analogs(
     quantile: float = NOVELTY_QUANTILE,
     coords: tuple[Array, Array] | None = None,
     min_sep_km: float = MIN_SEP_KM,
+    novelty_pool: NDArray[np.bool_] | None = None,
 ) -> AnalogResult:
     """Nearest present-day candidate for each future vector, in standardised feature space.
 
+    The analogue is the nearest *candidate* (a populated place). Novelty is judged against
+    ``novelty_pool`` (default: the candidates), normally every habitable cell, because a climate
+    is novel only if it exists nowhere on land today, not merely where many people live.
     ``coords`` (lat, lon in degrees) enables the separation-aware novelty reference; without it
     the reference is the plain nearest-neighbour distance (excluding self-matches).
     """
@@ -86,28 +90,34 @@ def match_analogs(
     zf = future / sd
     cand = np.nonzero(candidates & ok_present)[0]
     tree = KDTree(zp[cand])
+    pool_mask = candidates if novelty_pool is None else novelty_pool
+    pool = np.nonzero(pool_mask & ok_present)[0]
+    pool_tree = tree if novelty_pool is None else KDTree(zp[pool])
     if coords is None:
-        d_ref, _ = tree.query(zp[cand], k=2)
+        d_ref, _ = pool_tree.query(zp[pool], k=2)
         ref = d_ref[:, 1]
     else:
-        k = min(REF_NEIGHBOURS, len(cand))
-        d_ref, i_ref = tree.query(zp[cand], k=k)
+        k = min(REF_NEIGHBOURS, len(pool))
+        d_ref, i_ref = pool_tree.query(zp[pool], k=k)
         lat, lon = coords
         km = great_circle_km(
-            lat[cand][:, None], lon[cand][:, None], lat[cand[i_ref]], lon[cand[i_ref]]
+            lat[pool][:, None], lon[pool][:, None], lat[pool[i_ref]], lon[pool[i_ref]]
         )
         far = km >= min_sep_km
         first = np.argmax(far, axis=1)
-        # No candidate that far among the k nearest: k-th distance is a lower bound.
-        ref = np.where(far.any(axis=1), d_ref[np.arange(len(cand)), first], d_ref[:, -1])
+        # No pool cell that far among the k nearest: the k-th distance is a lower bound.
+        ref = np.where(far.any(axis=1), d_ref[np.arange(len(pool)), first], d_ref[:, -1])
     threshold = float(np.quantile(ref, quantile))
     out_idx = np.full(len(future), -1, dtype=np.int64)
     out_dist = np.full(len(future), np.nan)
+    novel = np.zeros(len(future), dtype=bool)
     ok_future = np.isfinite(zf).all(axis=1)
     d, i = tree.query(zf[ok_future], k=1)
     out_idx[ok_future] = cand[i[:, 0]]
     out_dist[ok_future] = d[:, 0]
-    return AnalogResult(out_idx, out_dist, out_dist > threshold, threshold)
+    d_pool, _ = pool_tree.query(zf[ok_future], k=1)
+    novel[ok_future] = d_pool[:, 0] > threshold
+    return AnalogResult(out_idx, out_dist, novel, threshold)
 
 
 def great_circle_km(lat1: Array, lon1: Array, lat2: Array, lon2: Array) -> Array:
@@ -144,6 +154,7 @@ def run_analogs() -> pd.DataFrame:
             fut,
             candidates,
             coords=(lat.astype(np.float64), lon.astype(np.float64)),
+            novelty_pool=np.ones(len(base), dtype=bool),
         )
         ok = r.index >= 0
         idx = np.where(ok, r.index, 0)

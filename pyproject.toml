@@ -72,7 +72,7 @@ select = ["E", "F", "W", "I", "B", "UP", "N", "SIM", "RUF", "NPY", "PD", "PTH"]
 ignore = ["PD901", "PD011", "RUF001", "RUF002", "RUF003"]
 
 [tool.ruff.lint.per-file-ignores]
-"notebooks/*" = ["E402", "B018"]
+"notebooks/*" = ["E402", "B018", "E501", "PD010", "PD013"]
 
 [tool.mypy]
 python_version = "3.12"

@@ -7,7 +7,8 @@ export default defineConfig({
   base: process.env.BASE_PATH ?? "./",
   build: {
     target: "es2022",
-    chunkSizeWarningLimit: 2000,
+    // deck.gl + MapLibre are one ~2.1 MB chunk (~0.6 MB gzipped); splitting buys nothing here.
+    chunkSizeWarningLimit: 2500,
     rollupOptions: {
       input: {
         main: resolve(__dirname, "index.html"),
