@@ -31,6 +31,8 @@ PLACES: dict[str, tuple[float, float]] = {
     "Dhaka": (23.81, 90.41),
     "Denver": (39.74, -104.99),
     "Phoenix": (33.45, -112.07),
+    "Katherine": (-14.47, 132.26),  # tropical savanna, northern Australia
+    "Reykjavik": (64.15, -21.94),
 }
 
 
@@ -66,6 +68,12 @@ EXPECTATIONS = [
     Expectation("coastal_exposure__base", "Dhaka", ">", "Denver"),
     Expectation("coastal_exposure__base", "Denver", "==", 0),
     Expectation("dry_spells__base", "Riyadh", ">", "London"),
+    # Fire models: tropical savanna burns far more than temperate Europe or deserts.
+    Expectation("burned_area__base", "Katherine", ">", 5),
+    Expectation("burned_area__base", "London", "<", 1),
+    Expectation("burned_area__base", "Katherine", ">", "Riyadh"),
+    # Crowding: a megacity is denser than Iceland.
+    Expectation("pop_density__base", "Dhaka", ">", "Reykjavik"),
 ]
 
 

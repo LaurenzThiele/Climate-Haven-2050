@@ -3,23 +3,25 @@
 Living status file. Read this first when resuming.
 
 ## Current phase
-Phase 10 (final audit). Full 8-model run complete (240/240 NEX jobs, 14:10 UTC); all tables,
-scores, uncertainty, analogues, web data, figures, findings and notebook regenerated from it.
+Data upgrades (v1.1, branch `claude/data-upgrades-1797044374`): SSP3-7.0 added and six source
+upgrades (decisions D28–D39). v1.0 (two scenarios) is on `main`.
 
-## Phase status
-| Phase | Status |
+## Upgrade status
+| Item | Status |
 |---|---|
-| 0 Scaffolding | done (CI green) |
-| 1 Grid + baseline slice | done: H3 r4 grid, mask, DEM, population; QA checks pass |
-| 2 Future + ensemble | done (8 models, all checks pass) |
-| 3 All indicators | done: 13 indicators, aqueduct / coastal / GAEZ cached |
-| 4 Scoring | done |
-| 5 Uncertainty & validation | done (ERA5 r ≥ 0.91; notebook executed) |
-| 6 Analogues | done |
-| 7 Web export | done: gzip assets 13 MB, JS/Python parity test passes |
-| 8 Web app | done; screenshots + GIF in docs/figures/app |
-| 9 Polish | done: README case study, findings, coverage (40 %, docs/coverage.txt) |
-| 10 Final audit | done: clean-clone lint/test/build pass, export byte-identical, CI green |
+| SSP3-7.0 NEX (8 models × 10 years) | downloading (resumable: `uv run haven nex`) |
+| Aqueduct 4.0 water stress (2050; SSP2-4.5 bridged by warming level) | done |
+| Coastal: GTSM 100-yr levels (CDS) + AR6 regional SLR (Zenodo range reads) | done |
+| ISIMIP3b crops (food 2050) + burned area (new fire indicator) | downloading (range reads, cached in data/interim/isimip) |
+| ISIMIP3b runoff vs Aqueduct (evaluation) | code done; runs in `haven uncertainty` |
+| ERA5 0.25° validation via CDS | queued at CDS (daily stats one month per request) |
+| SSP population 2050 + pressure theme (weight 0) + 2050-population rankings | done |
+| ND-GAIN readiness | loader + option done; zip cannot be fetched automatically (bot-trap 403), GDP proxy stays default |
+| Rebuild tables/scores/uncertainty/analogues/web, docs, screenshots, PR | pending |
 
 ## Remaining steps
-None. v1.0.0 tagged; PR into main opened. Optional upgrades are listed in docs/methodology.md.
+1. Wait for NEX ssp370, ISIMIP and ERA5 caches; then `uv run haven future && haven qa && haven score
+   && haven uncertainty && haven analogs && haven export && haven indicators && haven docs`.
+2. Check the web payload (< 20 MB) and parity test; regenerate screenshots (`make screenshots`).
+3. Update README key findings, docs/findings.md (generated), then `make lint test`, commit, push,
+   open the PR into `main`.
