@@ -2,6 +2,7 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import "./style.css";
 
 import { H3HexagonLayer } from "@deck.gl/geo-layers";
+import { ScatterplotLayer } from "@deck.gl/layers";
 import { MapboxOverlay } from "@deck.gl/mapbox";
 import { cellToLatLng } from "h3-js";
 import maplibregl from "maplibre-gl";
@@ -148,7 +149,9 @@ async function main(): Promise<void> {
   const overlay = new MapboxOverlay({ interleaved: true, layers: [] });
   map.addControl(overlay);
 
-  const indices = Uint32Array.from({ length: n }, (_, i) => i);
+  // Plain array: deck.gl resolves `object` only for arrays, not typed arrays. The handlers use
+  // the picked index, which equals the cell index.
+  const indices: number[] = Array.from({ length: n }, (_, i) => i);
   const tooltip = $("#tooltip");
 
   function valueFor(c: number): number {
@@ -216,7 +219,7 @@ async function main(): Promise<void> {
           // Interleaved with MapLibre: drawn beneath the country borders.
           ...({ beforeId: "borders" } as object),
           id: "hex",
-          data: indices as unknown as number[],
+          data: indices,
           getHexagon: (i: number) => ds.cells[i],
           getFillColor: (i: number) => [colors[i * 4], colors[i * 4 + 1], colors[i * 4 + 2], colors[i * 4 + 3]],
           extruded: false,
@@ -225,9 +228,9 @@ async function main(): Promise<void> {
           pickable: true,
           coverage: 1,
           updateTriggers: { getFillColor: colorVersion },
-          onHover: ({ object, x, y }) => showTooltip(object as number | undefined, x, y),
-          onClick: ({ object }) => {
-            if (object !== undefined && object !== null) select(object as number, false);
+          onHover: ({ index, x, y }) => showTooltip(index >= 0 ? index : undefined, x, y),
+          onClick: ({ index }) => {
+            if (index >= 0) select(index, false);
           },
         }),
         new H3HexagonLayer<number>({
@@ -242,13 +245,32 @@ async function main(): Promise<void> {
           getLineWidth: 2.5,
           updateTriggers: { getLineColor: [sel, st.theme] },
         }),
+        // Fixed-size rings so the selection (and its analogue, orange) is visible at any zoom.
+        new ScatterplotLayer<number>({
+          id: "highlight-ring",
+          data: highlight,
+          getPosition: (i: number) => {
+            const [lat, lng] = cellToLatLng(ds.cells[i]);
+            return [lng, lat];
+          },
+          filled: false,
+          stroked: true,
+          radiusUnits: "pixels",
+          getRadius: 9,
+          lineWidthUnits: "pixels",
+          getLineWidth: 2.5,
+          getLineColor: (i: number) =>
+            i === sel ? (st.theme === "dark" ? [255, 255, 255] : [25, 25, 25]) : [244, 114, 48],
+          updateTriggers: { getLineColor: [sel, st.theme] },
+        }),
       ],
     });
   }
 
   function cellName(c: number): string {
     const place = ds.lookup.places[ds.place[c]].replace(/, $/, "");
-    return place.startsWith("—") ? ds.lookup.regions[ds.region[c]] : `Near ${place}`;
+    // Without a named place within 150 km, use the region name ("Region · Country" in the lookup).
+    return place.startsWith("—") ? ds.lookup.regions[ds.region[c]].split(" · ")[0] : `Near ${place}`;
   }
 
   function showTooltip(c: number | undefined, x: number, y: number): void {

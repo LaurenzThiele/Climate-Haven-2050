@@ -28,9 +28,11 @@ const scale = Number(process.argv[4] ?? 2);
     await page.waitForSelector("#loading", { state: "hidden", timeout: 60000 });
     await page.waitForTimeout(2500);
     if (s.name === "desktop-haven-2050") {
-      // Open a ranking row to populate the details panel.
-      await page.click("#rank-table tbody tr");
-      await page.waitForTimeout(2000);
+      // Select a hexagon by clicking the map (regression check for map picking).
+      await page.mouse.click(700, 300);
+      await page.waitForTimeout(1500);
+      const picked = await page.evaluate(() => document.querySelector("#details .place")?.textContent);
+      if (!picked) errors.push("clicking the map did not select a cell");
     }
     await page.screenshot({ path: path.join(out, `${s.name}.png`) });
     await ctx.close();
