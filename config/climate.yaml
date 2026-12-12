@@ -24,7 +24,8 @@ periods:
   # Every second year of each 20-year window (10 of 20 years) to bound download volume
   # (~245 MB per variable-year-model). Climatologies are means over the sampled years.
   baseline: {scenario: historical, start: 1995, end: 2014, step: 2}
-  future:   {scenario: [ssp245, ssp585], start: 2041, end: 2060, step: 2}
+  future:   {scenario: [ssp245, ssp370, ssp585], start: 2041, end: 2060, step: 2}
 scenarios:
   ssp245: {label: "SSP2-4.5", description: "Intermediate emissions; roughly current-policy trajectory"}
+  ssp370: {label: "SSP3-7.0", description: "High emissions with regional rivalry and slow development; the 'business as usual' pathway of Aqueduct 4.0 and ISIMIP3b"}
   ssp585: {label: "SSP5-8.5", description: "Very high emissions; a high-end stress test, not an expected outcome"}

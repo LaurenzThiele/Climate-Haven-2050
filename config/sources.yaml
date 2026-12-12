@@ -27,18 +27,18 @@ sources:
       countries_110m: 110m_cultural/ne_110m_admin_0_countries
       countries_50m: 50m_cultural/ne_50m_admin_0_countries
     base_url: https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2
-  aqueduct_projections:
-    name: WRI Aqueduct Water Stress Projections (baseline, 2020/2030/2040; SSP2-RCP4.5, SSP2-RCP8.5)
-    provider: World Resources Institute (official Resource Watch bucket, dataset wat.006)
-    url: https://www.wri.org/data/aqueduct-projected-water-stress-country-rankings
+  aqueduct40:
+    name: WRI Aqueduct 4.0 water risk data (baseline annual; 2030/2050/2080 under opt/bau/pes)
+    provider: World Resources Institute (official download, files.wri.org)
+    url: https://www.wri.org/data/aqueduct-global-maps-40-data
     licence: CC BY 4.0
     citation: >-
-      Luck, M., Landis, M., Gassert, F. (2015). Aqueduct Water Stress Projections: Decadal
-      Projections of Water Supply and Demand Using CMIP5 GCMs. Technical Note. World Resources
-      Institute. https://www.wri.org/research/aqueduct-water-stress-projections-decadal-projections-water-supply-and-demand-using-cmip5
-    resolution: Aqueduct hydrological catchments (15,006 basins)
+      Kuzma, S., Bierkens, M.F.P., Lakshman, S., Luo, T., Saccoccia, L., Sutanudjaja, E.H.,
+      Van Beek, R. (2023). Aqueduct 4.0: Updated decision-relevant global water risk indicators.
+      Technical Note. World Resources Institute. https://doi.org/10.46830/writn.23.00061
+    resolution: HydroBASINS level-6 catchments (16,395)
     files:
-      projections: https://wri-public-data.s3.amazonaws.com/resourcewatch/wat_006_projected_water_stress.zip
+      water_risk: https://files.wri.org/aqueduct/aqueduct-4-0-water-risk-data.zip
   copernicus_dem:
     name: Copernicus DEM GLO-90 (COG)
     provider: ESA / Airbus, AWS Open Data Registry

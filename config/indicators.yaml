@@ -110,16 +110,17 @@ indicators:
     units: score 0–5
     direction: lower_is_better
     method: aqueduct
-    variable: ws40
-    aggregation: area-weighted mean of the Aqueduct 0–5 score over sub-basins
-    baseline_period: 2010 (Aqueduct baseline); future = 2040
+    variable: ws_x_s
+    aggregation: area-weighted mean of the Aqueduct 0–5 score over catchments
+    baseline_period: 1979–2019 (Aqueduct 4.0 baseline); future = 2050
     bounds: [0, 5]
-    source: aqueduct_projections
+    source: aqueduct40
     licence: CC BY 4.0
-    citation: Luck et al. (2015)
+    citation: Kuzma et al. (2023)
     description: >-
       Ratio of water withdrawals to renewable supply, scored 0–5 (1 = 10 %, 4 = 80 %);
-      arid, low-use basins score 5. Future values are for 2040, the latest Aqueduct horizon.
+      arid, low-use catchments score 5. Aqueduct 4.0, 2050 horizon; SSP2-4.5 is interpolated
+      between SSP1-2.6 and SSP3-7.0 by global warming level.
 
   - id: dry_spells
     name: Longest dry spell (CDD)

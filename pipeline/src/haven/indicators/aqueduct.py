@@ -1,90 +1,93 @@
-"""Water stress (baseline and ~2040) from the WRI Aqueduct Water Stress Projections.
+"""Water stress (baseline and 2050) from WRI Aqueduct 4.0.
 
-Water stress is the ratio of total water withdrawals to available renewable supply. Raw ratios are
-extremely skewed (up to 10⁵ in desert basins), so we use Aqueduct's own 0–5 score transform
-(Aqueduct 3.0 technical note): thresholds 10 %, 20 %, 40 % and 80 % map to scores 1, 2, 3 and 4,
-log-linearly in between, capped to [0, 5]. Basins labelled "Arid and low water use" receive the
-maximum score of 5 (the Aqueduct convention), in both baseline and future.
+Water stress is the ratio of total water withdrawals to available renewable surface and ground
+water supply, expressed on Aqueduct's 0–5 score (thresholds 10 %, 20 %, 40 % and 80 % map to
+scores 1, 2, 3 and 4, log-linearly in between). Basins labelled "Arid and low water use" carry
+the maximum score of 5, the Aqueduct convention. Aqueduct 4.0 publishes both the score (``_s``)
+and the raw ratio (``_r``) per HydroBASINS level-6 catchment; we use the published score.
 
-Scenario mapping (Aqueduct code → our scenario): ``24`` SSP2-RCP4.5 → SSP2-4.5;
-``28`` SSP2-RCP8.5 → SSP5-8.5 (same radiative forcing, SSP2 socio-economics). Horizon: 2040.
+* Baseline: ``bws_score`` of the 4.0 baseline annual layer (1979–2019 hydrology). The baseline
+  table is split by admin units and aquifers, but water stress is constant per catchment
+  (``pfaf_id``), so one value per catchment is taken.
+* 2050: the 2050 water-stress score of the future annual layer under Aqueduct's three scenarios,
+  mapped to ours as ``opt`` → SSP1-2.6, ``bau`` → SSP3-7.0, ``pes`` → SSP5-8.5 (Aqueduct 4.0
+  technical note). SSP2-4.5 is not published; it is interpolated between SSP1-2.6 and SSP3-7.0 by
+  global warming level (see :mod:`haven.scenarios`).
+
+The future layer comes from a CMIP6-forced model ensemble while the baseline is the
+observation-driven run, so the two are not strictly the same model chain. Across catchments the
+2050 score correlates with the baseline at r ≈ 0.94 and the median catchment change is 0; we
+accept the small methodological step and document it.
 """
 
 from __future__ import annotations
 
 import logging
+from pathlib import Path
 
-import geopandas as gpd
 import numpy as np
 import pandas as pd
-from numpy.typing import NDArray
+import pyogrio
 
 from haven.grid.build import load_grid
 from haven.grid.weights import RegularGrid, aggregate_mean
 from haven.indicators.hexagg import cached_weights, ids_to_values, rasterize_ids
+from haven.scenarios import interpolate_by_warming
 from haven.sources.registry import source_file, unzip
 
 log = logging.getLogger(__name__)
 
-SCENARIO_CODES = {"ssp245": "24", "ssp585": "28"}
-ARID_LABEL = "Arid and low water use"
-NODATA_LABEL = "No data"
+# Aqueduct 4.0 future scenario prefix → our scenario.
+AQ_SCENARIOS = {"ssp126": "opt", "ssp370": "bau", "ssp585": "pes"}
+NODATA = -9999.0
 # 2.5 arc-minute helper raster (≈ 4.6 km): ~85 pixels per resolution-4 hexagon.
 AQ_GRID = RegularGrid(west=-180.0, south=-90.0, east=180.0, north=90.0, nx=8640, ny=4320)
 
 
-def water_stress_score(ratio: NDArray[np.floating]) -> NDArray[np.float64]:
-    """Aqueduct 0–5 score of a withdrawal-to-supply ratio (10 %→1, 20 %→2, 40 %→3, 80 %→4)."""
-    r = np.asarray(ratio, dtype=np.float64)
-    with np.errstate(divide="ignore", invalid="ignore"):
-        score = np.log(r / 0.1) / np.log(2.0) + 1.0
-    score = np.clip(score, 0.0, 5.0)
-    score[r <= 0] = 0.0
-    return score
+def basin_scores(baseline: pd.DataFrame, future: pd.DataFrame) -> pd.DataFrame:
+    """Baseline and 2050 water-stress scores (0–5) per catchment, indexed by ``pfaf_id``.
 
-
-def basin_scores(basins: pd.DataFrame) -> pd.DataFrame:
-    """Baseline and 2040 water-stress scores per basin."""
-    out = pd.DataFrame(index=basins.index)
-    baselines = []
-    for scen, code in SCENARIO_CODES.items():
-        fut = basins[f"ws40{code}tr"].to_numpy(dtype=np.float64)
-        change = basins[f"ws40{code}cr"].to_numpy(dtype=np.float64)
-        with np.errstate(divide="ignore", invalid="ignore"):
-            # A change factor of 0 encodes "undefined change" (near-zero baseline use or arid
-            # basins); there we assume no change, i.e. baseline = 2040 value.
-            baselines.append(np.where(change > 0, fut / change, fut))
-        out[scen] = water_stress_score(fut)
-    # Both scenario files share one baseline; average guards against rounding differences.
-    base = np.nanmean(np.vstack(baselines), axis=0)
-    out["baseline"] = water_stress_score(base)
-    label = basins[f"ws40{SCENARIO_CODES['ssp245']}tl"]
-    arid = (label == ARID_LABEL).to_numpy()
-    nodata = (label == NODATA_LABEL).to_numpy()
-    out.loc[arid, :] = 5.0
-    out.loc[nodata, :] = np.nan
+    Args:
+        baseline: Columns ``pfaf_id`` and ``bws_score`` (several rows per catchment allowed).
+        future: Columns ``pfaf_id`` and ``{opt,bau,pes}50_ws_x_s``.
+    """
+    base = baseline.groupby("pfaf_id")["bws_score"].first().astype(np.float64)
+    base[base <= NODATA] = np.nan
+    fut = future.set_index("pfaf_id")
+    out = pd.DataFrame(index=fut.index.union(base.index))
+    out["baseline"] = base.reindex(out.index)
+    for scen, prefix in AQ_SCENARIOS.items():
+        v = fut[f"{prefix}50_ws_x_s"].astype(np.float64).reindex(out.index)
+        v[v <= NODATA] = np.nan
+        out[scen] = v.clip(0.0, 5.0)
+    out["ssp245"] = interpolate_by_warming(out["ssp126"], out["ssp370"])
     return out
 
 
+def _gdb(folder: Path) -> Path:
+    return next(p for p in folder.rglob("*.gdb") if p.is_dir())
+
+
 def water_stress_h3() -> pd.DataFrame:
-    """Area-weighted mean water-stress score per land H3 cell: baseline, ssp245, ssp585."""
-    folder = unzip(source_file("aqueduct_projections", "projections"))
-    shp = next(folder.rglob("aqueduct_projections_*.shp"))
-    cols = ["BasinID"] + [
-        f"ws40{c}{k}" for c in SCENARIO_CODES.values() for k in ("tr", "cr", "tl")
-    ]
-    basins = gpd.read_file(shp, columns=cols)
-    scores = basin_scores(basins)
+    """Area-weighted mean water-stress score per land H3 cell for the baseline and each SSP."""
+    folder = unzip(source_file("aqueduct40", "water_risk"))
+    gdb = _gdb(folder)
+    baseline = pyogrio.read_dataframe(
+        gdb, layer="baseline_annual", columns=["pfaf_id", "bws_score"], read_geometry=False
+    )
+    cols = ["pfaf_id"] + [f"{p}50_ws_x_s" for p in AQ_SCENARIOS.values()]
+    future = pyogrio.read_dataframe(gdb, layer="future_annual", columns=cols)
+    scores = basin_scores(baseline, future).reindex(future["pfaf_id"].to_numpy())
     log.info(
-        "Aqueduct: %d basins, %d arid, %d no data",
-        len(basins),
+        "Aqueduct 4.0: %d catchments, %d arid/extreme (5), %d without baseline",
+        len(scores),
         int((scores["baseline"] == 5).sum()),
         int(scores["baseline"].isna().sum()),
     )
-    ids = rasterize_ids(basins, AQ_GRID)
+    ids = rasterize_ids(future, AQ_GRID)
     cells = load_grid(habitable_only=False)
     w = cached_weights("aqueduct_2p5min", AQ_GRID, cells)
     out = pd.DataFrame({"h3": cells["h3"]})
-    for col in ("baseline", "ssp245", "ssp585"):
+    for col in ("baseline", "ssp126", "ssp245", "ssp370", "ssp585"):
         out[col] = aggregate_mean(w, ids_to_values(ids, scores[col].to_numpy()))
     return out
