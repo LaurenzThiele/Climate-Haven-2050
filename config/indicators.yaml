@@ -175,15 +175,16 @@ indicators:
     direction: lower_is_better
     method: coastal
     variable: share_below_esl
-    aggregation: share of cell land ≤ 2 m extreme water allowance + sea-level rise (Copernicus DEM, 90 m)
-    baseline_period: 1995-2014 sea level
+    aggregation: share of cell land ≤ local 100-year water level + regional sea-level rise (Copernicus DEM, 90 m)
+    baseline_period: 1985–2014 extremes (GTSM); sea-level rise relative to 1995–2014
     bounds: [0, 1]
     source: copernicus_dem
-    licence: Copernicus DEM licence
-    citation: ESA Copernicus DEM; Fox-Kemper et al. (2021) AR6 Table 9.9
+    licence: Copernicus DEM licence; CC BY 4.0 (GTSM, AR6)
+    citation: ESA Copernicus DEM; C3S GTSM indicators (Muis et al. 2020); Garner et al. (2021) AR6 sea level
     description: >-
-      Share of the cell's land lying at or below a 2 m extreme coastal water level, raised by
-      IPCC AR6 global-mean sea-level rise to 2050 (bathtub model, no flood defences).
+      Share of the cell's land lying at or below the local 1-in-100-year coastal water level
+      (tide + surge, GTSM reanalysis), raised by IPCC AR6 regional relative sea-level rise to
+      2050 including vertical land motion (bathtub model, no flood defences).
 
   - id: fire_weather
     name: Hot-dry days (fire-weather proxy)

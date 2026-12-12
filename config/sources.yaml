@@ -39,6 +39,30 @@ sources:
     resolution: HydroBASINS level-6 catchments (16,395)
     files:
       water_risk: https://files.wri.org/aqueduct/aqueduct-4-0-water-risk-data.zip
+  ar6_sea_level:
+    name: IPCC AR6 Sea Level Projections, regional, medium confidence (version 20210809)
+    provider: NASA/IPCC via Zenodo (record 6382554); single NetCDF members read with HTTP range requests
+    url: https://doi.org/10.5281/zenodo.6382554
+    licence: CC BY 4.0
+    citation: >-
+      Garner, G. G., Hermans, T., Kopp, R. E., Slangen, A. B. A., Edwards, T. L., Levermann, A.,
+      Nowicki, S., Palmer, M. D., Smith, C., Fox-Kemper, B., Hewitt, H. T., Xiao, C. et al.
+      (2021). IPCC AR6 Sea Level Projections (Version 20210809). Zenodo.
+      https://doi.org/10.5281/zenodo.6382554
+    resolution: 1° global grid of relative sea-level change (incl. vertical land motion); quantiles
+    files:
+      regional_confidence: https://zenodo.org/records/6382554/files/ar6-regional-confidence.zip
+  gtsm_extremes:
+    name: Global sea level change indicators from 1950 to 2050 (GTSM reanalysis, 100-year total water level, 1985–2014)
+    provider: Copernicus Climate Change Service (C3S) Climate Data Store, dataset sis-water-level-change-indicators-cmip6
+    url: https://cds.climate.copernicus.eu/datasets/sis-water-level-change-indicators-cmip6
+    licence: CC BY 4.0
+    citation: >-
+      Copernicus Climate Change Service (2022). Global sea level change indicators from 1950 to
+      2050 derived from reanalysis and high resolution CMIP6 climate projections. C3S Climate
+      Data Store. https://doi.org/10.24381/cds.6edf04e0 (model: Muis, S. et al. 2020, Frontiers
+      in Marine Science 7:263, https://doi.org/10.3389/fmars.2020.00263)
+    resolution: ~43,000 coastal output stations
   copernicus_dem:
     name: Copernicus DEM GLO-90 (COG)
     provider: ESA / Airbus, AWS Open Data Registry

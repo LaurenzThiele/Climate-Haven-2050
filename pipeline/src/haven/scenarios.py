@@ -25,8 +25,11 @@ def gwl_weight(target: str, low: str, high: str) -> float:
 
 
 def interpolate_by_warming(
-    v_low: ArrayLike, v_high: ArrayLike, target: str = "ssp245",
-    low: str = "ssp126", high: str = "ssp370",
+    v_low: ArrayLike,
+    v_high: ArrayLike,
+    target: str = "ssp245",
+    low: str = "ssp126",
+    high: str = "ssp370",
 ) -> NDArray[np.float64]:
     """Linear interpolation of a 2050 quantity between two scenarios by global warming level."""
     f = gwl_weight(target, low, high)
