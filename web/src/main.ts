@@ -35,8 +35,9 @@ const THEME_LABELS: Record<string, string> = {
   water: "Water",
   extremes: "Heavy rain",
   coast: "Coastal flooding",
-  fire: "Fire weather",
+  fire: "Fire",
   food: "Food production",
+  pressure: "Crowding",
 };
 
 const VIEW_HINTS: Record<View, string> = {
@@ -455,7 +456,7 @@ async function main(): Promise<void> {
   // ---------- rankings ----------
   let rows: RankRow[] = [];
   function renderRankings(): void {
-    rows = rank(ds, scores, st.rank);
+    rows = rank(ds, scores, st.rank, ds.scen[st.scenario].raw("population_2050") as Float32Array);
     const rc = m.rankings;
     const hints: Record<RankKind, string> = {
       places: `Top ${rc.top_n} cells with at least ${population(rc.min_population)} people, by Combined score (${Math.round(m.blend.haven * 100)} % Haven 2050 + ${Math.round(m.blend.change * 100)} % Change rank).`,
@@ -538,7 +539,7 @@ async function main(): Promise<void> {
       .join("");
     $("#details").innerHTML = `
       <h2 class="place">${escapeHtml(cellName(c))}</h2>
-      <p class="sub">${escapeHtml(ds.lookup.regions[ds.region[c]])} · ${lat.toFixed(1)}°, ${lng.toFixed(1)}° · ${population(ds.population[c])} people in this cell</p>
+      <p class="sub">${escapeHtml(ds.lookup.regions[ds.region[c]])} · ${lat.toFixed(1)}°, ${lng.toFixed(1)}° · ${population(ds.population[c])} people today, ${population((ds.scen[st.scenario].raw("population_2050") as Float32Array)[c])} in 2050 (${escapeHtml(scenLabel())})</p>
       <div class="tiles">
         <div class="tile"><span class="k">Haven today</span><span class="v">${score100(scores.havenToday[c])}</span></div>
         <div class="tile"><span class="k">Haven 2050</span><span class="v">${score100(scores.haven[c])}</span></div>

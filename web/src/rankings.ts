@@ -1,4 +1,7 @@
-/** Population-weighted rankings, mirroring haven.score.pipeline.rankings. */
+/**
+ * Rankings weighted by 2050 population (per scenario), mirroring haven.score.pipeline.rankings.
+ * `pop` is the scenario's 2050 population per cell.
+ */
 import type { Dataset } from "./data";
 import type { Scores } from "./score";
 
@@ -16,7 +19,7 @@ export interface RankRow {
 
 export type RankKind = "places" | "regions" | "countries" | "declines";
 
-function cellRow(ds: Dataset, s: Scores, c: number): RankRow {
+function cellRow(ds: Dataset, s: Scores, c: number, pop: Float32Array): RankRow {
   const place = ds.lookup.places[ds.place[c]].replace(/, $/, "");
   return {
     label: place.startsWith("—") ? ds.lookup.countries[ds.country[c]] : place,
@@ -25,12 +28,17 @@ function cellRow(ds: Dataset, s: Scores, c: number): RankRow {
     haven: s.haven[c],
     havenToday: s.havenToday[c],
     change: s.change[c],
-    population: ds.population[c],
+    population: pop[c],
     cell: c,
   };
 }
 
-function groupRows(ds: Dataset, s: Scores, key: Uint16Array, names: string[]): RankRow[] {
+function groupRows(
+  s: Scores,
+  key: Uint16Array,
+  names: string[],
+  popOf: Float32Array,
+): RankRow[] {
   const n = names.length;
   const pop = new Float64Array(n);
   const acc = { combined: new Float64Array(n), haven: new Float64Array(n), today: new Float64Array(n), change: new Float64Array(n) };
@@ -38,9 +46,9 @@ function groupRows(ds: Dataset, s: Scores, key: Uint16Array, names: string[]): R
   const best = new Int32Array(n).fill(-1);
   for (let c = 0; c < key.length; c++) {
     const g = key[c];
-    const p = ds.population[c];
+    const p = popOf[c];
     pop[g] += p;
-    if (best[g] < 0 || p > ds.population[best[g]]) best[g] = c;
+    if (best[g] < 0 || p > popOf[best[g]]) best[g] = c;
     const vals = { combined: s.combined[c], haven: s.haven[c], today: s.havenToday[c], change: s.change[c] };
     for (const k of Object.keys(vals) as (keyof typeof vals)[]) {
       const v = vals[k];
@@ -68,14 +76,14 @@ function groupRows(ds: Dataset, s: Scores, key: Uint16Array, names: string[]): R
   return rows;
 }
 
-export function rank(ds: Dataset, s: Scores, kind: RankKind): RankRow[] {
+export function rank(ds: Dataset, s: Scores, kind: RankKind, pop: Float32Array): RankRow[] {
   const rc = ds.manifest.rankings;
   const byCombined = (a: RankRow, b: RankRow) => b.combined - a.combined;
   if (kind === "places" || kind === "declines") {
     const rows: RankRow[] = [];
     for (let c = 0; c < ds.cells.length; c++) {
-      if (ds.population[c] >= rc.min_population && s.combined[c] === s.combined[c]) {
-        rows.push(cellRow(ds, s, c));
+      if (pop[c] >= rc.min_population && s.combined[c] === s.combined[c]) {
+        rows.push(cellRow(ds, s, c, pop));
       }
     }
     rows.sort(kind === "places" ? byCombined : (a, b) => a.change - b.change);
@@ -93,12 +101,12 @@ export function rank(ds: Dataset, s: Scores, kind: RankKind): RankRow[] {
     return out;
   }
   if (kind === "regions") {
-    return groupRows(ds, s, ds.region, ds.lookup.regions)
+    return groupRows(s, ds.region, ds.lookup.regions, pop)
       .filter((r) => r.population >= rc.min_population)
       .sort(byCombined)
       .slice(0, rc.top_n);
   }
-  return groupRows(ds, s, ds.country, ds.lookup.countries)
+  return groupRows(s, ds.country, ds.lookup.countries, pop)
     .filter((r) => r.population >= rc.min_country_population)
     .sort(byCombined);
 }

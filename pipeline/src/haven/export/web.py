@@ -214,6 +214,7 @@ def run_export(out_dir: Path = WEB_DATA_DIR) -> dict[str, int]:
             sw.add(f"{ind.id}.agree", _norm_u8(fut[f"{ind.id}__{s}__agree"].to_numpy()))
             if ind.in_score:
                 sw.add(f"{ind.id}.norm", _norm_u16(scores[f"n__{ind.id}__{s}"].to_numpy()))
+        sw.add("population_2050", base[f"population_2050_{s}"].fillna(0).to_numpy(np.float32))
         sw.add("model_top10", _norm_u8(unc[f"model_top10_share__{s}"].to_numpy()))
         sw.add("weight_top10", _norm_u8(unc[f"weight_top10_share__{s}"].to_numpy()))
         sw.add("change_agree", _norm_u8(unc[f"model_change_agree__{s}"].to_numpy()))
