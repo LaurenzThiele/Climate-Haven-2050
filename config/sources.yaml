@@ -251,3 +251,119 @@ sources:
     resolution: TL2/TL3 regions of about 25 countries; nominal index 2015 = 100
     files:
       all: https://sdmx.oecd.org/public/rest/data/OECD.SDD.TPS,DSD_RHPI@DF_RHPI_ALL,/all?format=csvfilewithlabels
+  cn_nbs70:
+    name: NBS 70 large and medium cities, monthly second-hand and new residential price indices (compilation)
+    provider: National Bureau of Statistics of China; compiled and cleaned by Chang Gao (GitHub changao1)
+    url: https://github.com/changao1/70-China-cities-housing-index-data-by-national-bureau-of-statistics
+    licence: >-
+      Compilation: MIT License (Chang Gao), pinned to commit ea4ab25ca2ceabfeb37b6a392f8a83c3aeca89f8.
+      Underlying figures: official NBS releases ("来源：国家统计局", footer "版权所有: 国家统计局");
+      NBS's own terms of use were NOT VERIFIED (www.stats.gov.cn not reachable from the build
+      environment). Only derived growth rates are published; the city price indices are not.
+    citation: National Bureau of Statistics of China. Sales price indices of residential buildings in 70 large and medium-sized cities, monthly releases 2011–2026; compiled by C. Gao (2026), commit ea4ab25.
+    resolution: 70 cities (4 municipalities, 65 prefecture-level cities, Dali), month-on-month indices, 2011–2026
+    files:
+      merged: https://raw.githubusercontent.com/changao1/70-China-cities-housing-index-data-by-national-bureau-of-statistics/ea4ab25ca2ceabfeb37b6a392f8a83c3aeca89f8/merged_housing_data_eng.csv
+  tw_moi_plvr:
+    name: Taiwan actual price registration (實價登錄), real-estate sales records by season
+    provider: Ministry of the Interior, Department of Land Administration (內政部地政司)
+    url: https://plvr.land.moi.gov.tw/DownloadOpenData
+    licence: >-
+      Open Government Data License, version 1.0 (政府資料開放授權條款-第1版,
+      https://data.gov.tw/license), which states it is compatible with CC BY 4.0. Attribution
+      required: 內政部不動產交易實價查詢服務網.
+    citation: Ministry of the Interior (Taiwan) (2026). Real estate actual price registration open data, seasons 104S1–105S3 and 113S1–114S3.
+    resolution: individual transactions with township; aggregated here to 22 counties and cities (median NT$/m², residential buildings)
+    files:
+      s104S1: https://plvr.land.moi.gov.tw/DownloadSeason?season=104S1&type=zip&fileName=lvr_landcsv.zip
+      s104S2: https://plvr.land.moi.gov.tw/DownloadSeason?season=104S2&type=zip&fileName=lvr_landcsv.zip
+      s104S3: https://plvr.land.moi.gov.tw/DownloadSeason?season=104S3&type=zip&fileName=lvr_landcsv.zip
+      s104S4: https://plvr.land.moi.gov.tw/DownloadSeason?season=104S4&type=zip&fileName=lvr_landcsv.zip
+      s105S1: https://plvr.land.moi.gov.tw/DownloadSeason?season=105S1&type=zip&fileName=lvr_landcsv.zip
+      s105S2: https://plvr.land.moi.gov.tw/DownloadSeason?season=105S2&type=zip&fileName=lvr_landcsv.zip
+      s105S3: https://plvr.land.moi.gov.tw/DownloadSeason?season=105S3&type=zip&fileName=lvr_landcsv.zip
+      s113S1: https://plvr.land.moi.gov.tw/DownloadSeason?season=113S1&type=zip&fileName=lvr_landcsv.zip
+      s113S2: https://plvr.land.moi.gov.tw/DownloadSeason?season=113S2&type=zip&fileName=lvr_landcsv.zip
+      s113S3: https://plvr.land.moi.gov.tw/DownloadSeason?season=113S3&type=zip&fileName=lvr_landcsv.zip
+      s113S4: https://plvr.land.moi.gov.tw/DownloadSeason?season=113S4&type=zip&fileName=lvr_landcsv.zip
+      s114S1: https://plvr.land.moi.gov.tw/DownloadSeason?season=114S1&type=zip&fileName=lvr_landcsv.zip
+      s114S2: https://plvr.land.moi.gov.tw/DownloadSeason?season=114S2&type=zip&fileName=lvr_landcsv.zip
+      s114S3: https://plvr.land.moi.gov.tw/DownloadSeason?season=114S3&type=zip&fileName=lvr_landcsv.zip
+  ssb_06035:
+    name: Statistics Norway table 06035, freehold dwellings sold, price per m² by municipality
+    provider: Statistics Norway (SSB), PxWebApi v2; municipality codes from SSB KLASS classification 131
+    url: https://www.ssb.no/en/statbank/table/06035
+    licence: >-
+      CC BY 4.0 (https://www.ssb.no/en/diverse/lisens: "We use the licence Creative Commons
+      Attribution 4.0 International (CC BY 4.0)"). Attribution: Statistics Norway.
+    citation: Statistics Norway (2026). Table 06035, Freeholder dwellings, by type of building, average price per square metre and number of sales, municipality, 2002–2024.
+    resolution: municipalities, annual mean NOK/m² of detached houses, 2002–2024
+    files:
+      prices: https://data.ssb.no/api/pxwebapi/v2/tables/06035/data?lang=en&outputFormat=csv&valueCodes%5BTid%5D=2015,2024&valueCodes%5BRegion%5D=*&valueCodes%5BBoligtype%5D=01&valueCodes%5BContentsCode%5D=KvPris,Omsetninger
+      codes_2015: https://data.ssb.no/api/klass/v1/classifications/131/codesAt.json?date=2015-06-01
+      changes: https://data.ssb.no/api/klass/v1/classifications/131/changes.json?from=2015-01-01&to=2025-01-01
+  gus_bdl:
+    name: Statistics Poland, Local Data Bank (BDL), median price per m² of residential premises sold, by powiat
+    provider: Statistics Poland (GUS), BDL API variable 633677
+    url: https://bdl.stat.gov.pl/bdl/start
+    licence: >-
+      CC BY 4.0 (BDL footer: "Licencja międzynarodowa Creative Commons BY 4.0 – Uznanie
+      autorstwa"). Attribution: Statistics Poland (GUS), Local Data Bank.
+    citation: Statistics Poland (2026). Local Data Bank, variable 633677, median price per 1 m² of residential premises sold in market transactions, powiats, 2015 and 2024.
+    resolution: 380 powiats, median PLN/m² (flats), 2010–2025
+    files:
+      p0: https://bdl.stat.gov.pl/api/v1/data/by-variable/633677?unit-level=5&format=json&lang=en&page-size=100&page=0&year=2015&year=2024
+      p1: https://bdl.stat.gov.pl/api/v1/data/by-variable/633677?unit-level=5&format=json&lang=en&page-size=100&page=1&year=2015&year=2024
+      p2: https://bdl.stat.gov.pl/api/v1/data/by-variable/633677?unit-level=5&format=json&lang=en&page-size=100&page=2&year=2015&year=2024
+      p3: https://bdl.stat.gov.pl/api/v1/data/by-variable/633677?unit-level=5&format=json&lang=en&page-size=100&page=3&year=2015&year=2024
+  cbs_83625:
+    name: Statistics Netherlands table 83625NED, average sale price of existing owner-occupied dwellings by municipality
+    provider: Statistics Netherlands (CBS), OData API
+    url: https://opendata.cbs.nl/statline/#/CBS/nl/dataset/83625NED
+    licence: >-
+      CC BY 4.0 (https://www.cbs.nl/en-gb/about-us/website/copyright: "Unless otherwise stated,
+      the content of this website is subject to Creative Commons Attribution (CC BY 4.0)").
+      Attribution: Statistics Netherlands (CBS).
+    citation: Statistics Netherlands (2026). Bestaande koopwoningen; gemiddelde verkoopprijzen, regio (83625NED).
+    resolution: municipalities, annual mean price per dwelling (€), 1995–2025
+    files:
+      regions: https://opendata.cbs.nl/ODataApi/odata/83625NED/RegioS
+      y2015: https://opendata.cbs.nl/ODataApi/odata/83625NED/TypedDataSet?$filter=Perioden%20eq%20'2015JJ00'
+      y2024: https://opendata.cbs.nl/ODataApi/odata/83625NED/TypedDataSet?$filter=Perioden%20eq%20'2024JJ00'
+  cso_hpa02:
+    name: Central Statistics Office Ireland, table HPA02, market-based household purchases of residential dwellings by county
+    provider: Central Statistics Office (CSO), PxStat API
+    url: https://data.cso.ie/table/HPA02
+    licence: >-
+      CC BY 4.0 (https://www.cso.ie/en/aboutus/whoweare/copyrightpolicy/: "Statistical information
+      on this website is accessible free of charge and licensed under Creative Commons Attribution
+      (CC BY 4.0)"). Attribution: Central Statistics Office, Ireland.
+    citation: Central Statistics Office (2026). HPA02, Market-based Household Purchases of Residential Dwellings, by county, 2010–2025.
+    resolution: 26 counties, annual median price per dwelling (€), stamp-duty executions
+    files:
+      csv: https://ws.cso.ie/public/api.restful/PxStat.Data.Cube_API.ReadDataset/HPA02/CSV/1.0/en
+  dvf_communes:
+    name: DVF house and flat prices by commune, 2014–2025 (DVF millésime 2026, Terralyse aggregation)
+    provider: Terralyse on data.gouv.fr, aggregating DGFiP Demandes de valeurs foncières (DVF)
+    url: https://www.data.gouv.fr/datasets/prix-immobilier-par-commune-ventes-2014-a-2025-dvf-millesime-2026
+    licence: >-
+      Licence Ouverte / Open Licence 2.0 (data.gouv.fr licence field "lov2"; the file's source
+      column reads "DVF (demandes de valeurs foncières, DGFiP, Licence Ouverte 2.0)").
+      Attribution: DGFiP, DVF; aggregation Terralyse.
+    citation: Terralyse (2026). Prix immobilier par commune, ventes 2014 à 2025 (DVF millésime 2026). data.gouv.fr. Source data DGFiP DVF.
+    resolution: about 5,250 communes with enough sales, annual median €/m², 2014–2025 (no DVF for Alsace-Moselle and Mayotte)
+    files:
+      series: https://static.data.gouv.fr/resources/prix-immobilier-par-commune-ventes-2014-a-2025-dvf-millesime-2026/20261026-112727/prix-immobilier-communes-series-2014-2025.csv
+  dane_ipvn:
+    name: DANE new-dwelling price index (IPVN) by urban and metropolitan area
+    provider: Departamento Administrativo Nacional de Estadística (DANE), Colombia
+    url: https://www.dane.gov.co/index.php/estadisticas-por-tema/precios-y-costos/indice-de-precios-de-la-vivienda-nueva-ipvn
+    licence: >-
+      DANE terms (https://www.dane.gov.co/index.php/terminos-y-condiciones): "Se autoriza el uso,
+      aprovechamiento, transformación y análisis de la información contenida en esta portal,
+      siempre y cuando se haga la siguiente cita textual: Fuente: Departamento Administrativo
+      Nacional de Estadística: www.dane.gov.co".
+    citation: "Fuente: Departamento Administrativo Nacional de Estadística: www.dane.gov.co. Índice de Precios de la Vivienda Nueva (IPVN), III trimestre 2026."
+    resolution: 15 urban and metropolitan areas (53 municipalities), quarterly index of new dwellings, 2016–2026
+    files:
+      areas: https://www.dane.gov.co/files/operaciones/IPVN/anex-IPVN-IndicesAreaUrbaMetro-IIItrim2026.xlsx

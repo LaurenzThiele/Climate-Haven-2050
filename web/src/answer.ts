@@ -418,6 +418,12 @@ const LEVEL_FMT: Record<string, (v: number) => string> = {
   "£ average price (mix-adjusted)": (v) => `£${Math.round(v / 1000).toLocaleString("en")}k average home`,
   "SEK average purchase price": (v) => `${(v / 1e6).toFixed(1)} M SEK average house`,
   "¥/m² residential land": (v) => `¥${Math.round(v).toLocaleString("en")} per m² of residential land`,
+  "NOK/m² detached houses (mean)": (v) => `${Math.round(v).toLocaleString("en")} NOK per m² (detached houses)`,
+  "PLN/m² flats (median)": (v) => `${Math.round(v).toLocaleString("en")} PLN per m² (flats, median)`,
+  "€ average price per dwelling": (v) => `€${Math.round(v / 1000).toLocaleString("en")}k average home`,
+  "€/m² (median of sales)": (v) => `€${Math.round(v).toLocaleString("en")} per m² (median sale)`,
+  "€ median price per dwelling": (v) => `€${Math.round(v / 1000).toLocaleString("en")}k median home`,
+  "NT$/m² residential (median)": (v) => `NT$${Math.round(v).toLocaleString("en")} per m² (median sale)`,
 };
 
 export function housingSection(

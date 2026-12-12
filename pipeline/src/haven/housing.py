@@ -69,9 +69,27 @@ class Units:
     by: str  # "niva" (match names), "niva_idx" (Niva row given) or "points"
 
 
-def raw_file(source: str, key: str, dirname: str, filename: str) -> Path:
-    """Download (cached) ``files[key]`` of a registry source to data/raw/housing/<dirname>."""
-    return fetch(load_sources()[source].files[key], HOUSING_DIR / dirname / filename)
+def raw_file(
+    source: str, key: str, dirname: str, filename: str, *, use_lockfile: bool = True
+) -> Path:
+    """Download (cached) ``files[key]`` of a registry source to data/raw/housing/<dirname>.
+
+    ``use_lockfile=False`` for API responses that the provider regenerates (revisions, time
+    stamps): those are cached but not pinned to a checksum.
+    """
+    return fetch(
+        load_sources()[source].files[key],
+        HOUSING_DIR / dirname / filename,
+        use_lockfile=use_lockfile,
+    )
+
+
+def niva_index(iso3: str, names: list[str], col: str = "NAME_2") -> list[int]:
+    """Niva unit index for each exact ``col`` name within a country (-1 when absent)."""
+    n = niva_regions_units()
+    n = n[n["iso3"] == iso3]
+    pos = {v: i for i, v in zip(n.index, n[col], strict=True)}
+    return [int(pos.get(x, -1)) for x in names]
 
 
 def norm(name: object) -> str:
@@ -370,6 +388,475 @@ def oecd_regions() -> list[Units]:
     return out
 
 
+def _wmean(v: pd.Series, w: pd.Series) -> float:
+    """Weighted mean over the finite values (NaN when there are none)."""
+    ok = np.isfinite(v) & np.isfinite(w) & (w > 0)
+    return float(np.average(v[ok], weights=w[ok])) if ok.any() else np.nan
+
+
+# Statistics Norway: 2015 county codes → GADM admin-1 names (GADM spells Østfold "Ãstfold").
+NO_COUNTY = {
+    "01": "Ãstfold", "02": "Akershus", "03": "Oslo", "04": "Hedmark", "05": "Oppland",
+    "06": "Buskerud", "07": "Vestfold", "08": "Telemark", "09": "Aust-Agder",
+    "10": "Vest-Agder", "11": "Rogaland", "12": "Hordaland", "14": "Sogn og Fjordane",
+    "15": "Møre og Romsdal", "16": "Sør-Trøndelag", "17": "Nord-Trøndelag", "18": "Nordland",
+    "19": "Troms", "20": "Finnmark",
+}  # fmt: skip
+
+
+def ssb_norway() -> Units:
+    """Statistics Norway table 06035: mean price per m² of detached houses by municipality.
+
+    The table holds each year's own municipality codes, and the 2017–2024 reforms merged
+    many of them. 2015 codes are carried forward through SSB KLASS code changes; a 2024
+    municipality's growth compares its 2024 price with the sales-weighted mean 2015 price of
+    its predecessors, and is given to each predecessor (the GADM units are pre-reform).
+    """
+    import json
+
+    f = raw_file(
+        "ssb_06035", "prices", "no_ssb", "06035_detached_2015_2024.csv", use_lockfile=False
+    )
+    codes = json.loads(
+        raw_file(
+            "ssb_06035", "codes_2015", "no_ssb", "klass131_2015.json", use_lockfile=False
+        ).read_text()
+    )["codes"]
+    changes = json.loads(
+        raw_file(
+            "ssb_06035", "changes", "no_ssb", "klass131_changes.json", use_lockfile=False
+        ).read_text()
+    )["codeChanges"]
+    d = pd.read_csv(f, dtype={"Region": str}, na_values=[".", ".."])
+    d = d[d["Region"].str.fullmatch(r"\d{4}")].set_index("Region")
+
+    def num(c: str) -> pd.Series:
+        return pd.Series(pd.to_numeric(d[c].astype(str), errors="coerce"), index=d.index)
+
+    p15, p24 = num(f"KvPris {Y0}"), num(f"KvPris {Y1}")
+    n15, n24 = num(f"Omsetninger {Y0}"), num(f"Omsetninger {Y1}")
+    changes = sorted(changes, key=lambda c: c["changeOccurred"])
+
+    def forward(code: str) -> str:
+        for c in changes:
+            if c["oldCode"] == code:
+                code = c["newCode"]
+        return code
+
+    old = pd.DataFrame([{"code": c["code"], "name": c["name"]} for c in codes])
+    old = old[old["code"].str.fullmatch(r"\d{4}")]
+    old["new"] = old["code"].map(forward)
+    old["p15"] = old["code"].map(p15)
+    old["n15"] = old["code"].map(n15).fillna(1.0)
+    v15 = {k: _wmean(g["p15"], g["n15"]) for k, g in old.groupby("new")}  # predecessors' 2015 price
+    g = old["new"].map(
+        lambda k: annual_growth(np.array([v15[k]]), np.array([p24.get(k, np.nan)]), Y1 - Y0)[0]
+    )
+    names = [re.sub(r" \(.*\)$", "", str(n)) for n in old["name"]]
+    t = pd.DataFrame(
+        {
+            "name1": old["code"].str[:2].map(NO_COUNTY).to_numpy(),
+            # "Våler (Østfold)" → "Våler"; Sami and Norwegian names "Deatnu - Tana": try both.
+            "name2": [n.split(" - ")[0] for n in names],
+            "alt2": [n.split(" - ")[-1] for n in names],
+            "growth": g.to_numpy(dtype=np.float64),
+            "level": old["new"].map(p24).to_numpy(dtype=np.float64),
+            "weight": old["new"].map(n24).fillna(1.0).to_numpy(dtype=np.float64) + 1.0,
+        }
+    )
+    return Units("ssb_06035", "NOR", Y0, Y1, "NOK/m² detached houses (mean)", t, "niva")
+
+
+# Statistics Poland TERYT voivodeship codes → GADM admin-1 names.
+PL_VOIV = {
+    "02": "Dolnośląskie", "04": "Kujawsko-Pomorskie", "06": "Lubelskie", "08": "Lubuskie",
+    "10": "Łódzkie", "12": "Małopolskie", "14": "Mazowieckie", "16": "Opolskie",
+    "18": "Podkarpackie", "20": "Podlaskie", "22": "Pomorskie", "24": "Śląskie",
+    "26": "Świętokrzyskie", "28": "Warmińsko-Mazurskie", "30": "Wielkopolskie",
+    "32": "Zachodniopomorskie",
+}  # fmt: skip
+
+
+# Land powiats whose adjective does not start like their seat's name (voivodeship, adjective).
+PL_SEAT = {
+    ("02", "górowski"): "Góra", ("02", "karkonoski"): "Jelenia Góra",
+    ("02", "średzki"): "Środa Śląska", ("30", "średzki"): "Środa Wielkopolska",
+    ("12", "suski"): "Sucha Beskidzka", ("20", "bielski"): "Bielsk Podlaski",
+    ("24", "bielski"): "Bielsko-Biała", ("24", "częstochowski"): "Częstochowa",
+    ("30", "kolski"): "Koło", ("30", "pilski"): "Piła", ("32", "wałecki"): "Wałcz",
+    ("28", "ełcki"): "Ełk", ("06", "rycki"): "Ryki", ("18", "niżański"): "Nisko",
+}  # fmt: skip
+
+
+def _pl_match(bdl: pd.DataFrame) -> list[int]:
+    """Niva index of each powiat.
+
+    GADM names a land powiat by its seat ("Bolesławiec") where GUS uses the adjective
+    ("Powiat bolesławiecki"), and a city with powiat status "X (City)" where both exist. A land
+    powiat takes the seat in its voivodeship whose name shares the longest prefix with the
+    adjective (at least 3 letters; irregular ones in ``PL_SEAT``), ties broken by overall
+    string similarity. Where GADM has one unit for a city and the land powiat around it, both
+    fall in it (a weighted mean).
+    """
+    from difflib import SequenceMatcher
+
+    n = niva_regions_units()
+    n = n[n["iso3"] == "POL"]
+    out = [-1] * len(bdl)
+    for i, (uid, name) in enumerate(zip(bdl["id"], bdl["name"], strict=True)):
+        cand = n[n["NAME_1"] == PL_VOIV.get(uid[2:4], "")]
+        city = re.match(r"City with powiat status (?:Capital City )?(.+?)(?: since \d+)?$", name)
+        if city:
+            x = city.group(1)
+            for want in (f"{x} (City)", x):
+                hit = cand.index[cand["NAME_2"] == want]
+                if len(hit):
+                    out[i] = int(hit[0])
+                    break
+            continue
+        land = cand[~cand["NAME_2"].str.endswith("(City)")]
+        seat = PL_SEAT.get((uid[2:4], re.sub(r"^Powiat ", "", name)))
+        if seat is not None:
+            hit = land.index[[norm(v) == norm(seat) for v in land["NAME_2"]]]
+            out[i] = int(hit[0]) if len(hit) else -1
+            continue
+        adj = norm(re.sub(r"^Powiat ", "", name))
+        score = []
+        for j, seat in zip(land.index, land["NAME_2"], strict=True):
+            a, b = adj, norm(seat)
+            k = 0
+            while k < min(len(a), len(b)) and a[k] == b[k]:
+                k += 1
+            score.append((k, SequenceMatcher(None, a, b).ratio(), int(j)))
+        score.sort(reverse=True)
+        if not score or score[0][0] < 3:
+            continue
+        if len(score) == 1 or score[1][0] < score[0][0] or score[0][1] - score[1][1] > 0.1:
+            out[i] = score[0][2]
+    return out
+
+
+def gus_poland() -> Units:
+    """Statistics Poland BDL: median price per m² of residential premises sold, by powiat."""
+    import json
+
+    rows = []
+    for p in range(4):
+        f = raw_file(
+            "gus_bdl", f"p{p}", "pl_gus_bdl", f"bdl_633677_2015_2024_p{p}.json", use_lockfile=False
+        )
+        for r in json.loads(f.read_text())["results"]:
+            v = {int(x["year"]): x["val"] for x in r["values"]}
+            rows.append({"id": r["id"], "name": r["name"], "v0": v.get(Y0), "v1": v.get(Y1)})
+    b = pd.DataFrame(rows)
+    v0 = pd.to_numeric(b["v0"], errors="coerce").to_numpy(dtype=np.float64)
+    v1 = pd.to_numeric(b["v1"], errors="coerce").to_numpy(dtype=np.float64)
+    t = pd.DataFrame(
+        {
+            "niva": _pl_match(b),
+            "growth": annual_growth(v0, v1, Y1 - Y0),
+            "level": v1,
+            "weight": 1.0,
+        }
+    )
+    log.info("gus_bdl: %d of %d powiats placed", int((t["niva"] >= 0).sum()), len(t))
+    t = t[t["niva"] >= 0].reset_index(drop=True)
+    return Units("gus_bdl", "POL", Y0, Y1, "PLN/m² flats (median)", t, "niva_idx")
+
+
+# CBS municipality titles that GADM spells differently or that are ambiguous by name alone.
+NL_ALIAS = {
+    "Bergen (NH.)": ("Noord-Holland", "Bergen"),
+    "Bergen (L.)": ("Limburg", "Bergen"),
+    "Hengelo": ("Overijssel", "Hengelo"),
+    "Hengelo (O.)": ("Overijssel", "Hengelo"),
+    "Groningen (gemeente)": ("Groningen", "Groningen"),
+    "Utrecht (gemeente)": ("Utrecht", "Utrecht"),
+}
+
+
+def cbs_netherlands() -> Units:
+    """Statistics Netherlands 83625NED: mean sale price of existing dwellings by municipality.
+
+    Municipalities with the same code in both years only; merged ones are left to the
+    coarser OECD regional index.
+    """
+    import json
+
+    def load(key: str, fn: str) -> list[dict[str, object]]:
+        f = raw_file("cbs_83625", key, "nl_cbs", fn, use_lockfile=False)
+        out: list[dict[str, object]] = json.loads(f.read_text())["value"]
+        return out
+
+    title = {str(r["Key"]).strip(): str(r["Title"]) for r in load("regions", "regios.json")}
+    val = {}
+    for y, key in ((Y0, "y2015"), (Y1, "y2024")):
+        val[y] = {
+            str(r["RegioS"]).strip(): r["GemiddeldeVerkoopprijs_1"]
+            for r in load(key, f"typed_{y}.json")
+            if r["GemiddeldeVerkoopprijs_1"] is not None
+        }
+    gm = sorted(k for k in val[Y0].keys() & val[Y1].keys() if k.startswith("GM"))
+    names = [NL_ALIAS.get(title[k], ("", title[k])) for k in gm]
+    v0 = np.array([val[Y0][k] for k in gm], dtype=np.float64)
+    v1 = np.array([val[Y1][k] for k in gm], dtype=np.float64)
+    t = pd.DataFrame(
+        {
+            "name1": [a for a, _ in names],
+            "name2": [b for _, b in names],
+            "growth": annual_growth(v0, v1, Y1 - Y0),
+            "level": v1,
+            "weight": 1.0,
+        }
+    )
+    return Units("cbs_83625", "NLD", Y0, Y1, "€ average price per dwelling", t, "niva")
+
+
+def dvf_france() -> Units:
+    """DVF (DGFiP) median price per m² by commune, aggregated to départements.
+
+    Growth per commune with sales in both years, then the département's sales-weighted mean;
+    the level is the sales-weighted mean of the communes' 2024 medians. DVF does not cover
+    Alsace-Moselle (Bas-Rhin, Haut-Rhin, Moselle); those keep the OECD index.
+    """
+    f = raw_file(
+        "dvf_communes", "series", "fr_dvf", "prix-immobilier-communes-series-2014-2025.csv"
+    )
+    d = pd.read_csv(f, dtype={"code_insee": str, "code_departement": str})
+    w = d.pivot_table(
+        index=["code_insee", "departement"], columns="annee", values=["prix_m2_median", "ventes"]
+    )
+    c = pd.DataFrame(
+        {
+            "growth": annual_growth(
+                w[("prix_m2_median", Y0)].to_numpy(), w[("prix_m2_median", Y1)].to_numpy(), Y1 - Y0
+            ),
+            "level": w[("prix_m2_median", Y1)].to_numpy(),
+            "sales": w[("ventes", Y1)].to_numpy(),
+        },
+        index=w.index.get_level_values("departement"),
+    )
+    rows = []
+    for dep, g in c.groupby(level=0):
+        rows.append(
+            {
+                "name2": dep,
+                "growth": _wmean(g["growth"], g["sales"]),
+                "level": _wmean(g["level"], g["sales"]),
+                "weight": float(g["sales"].sum()),
+            }
+        )
+    return Units(
+        "dvf_communes", "FRA", Y0, Y1, "€/m² (median of sales)", pd.DataFrame(rows), "niva"
+    )
+
+
+def cso_ireland() -> Units:
+    """CSO HPA02: median price of market-based household purchases by county (executions)."""
+    f = raw_file("cso_hpa02", "csv", "ie_cso", "HPA02_api.csv", use_lockfile=False)
+    d = pd.read_csv(f, encoding="utf-8-sig", dtype=str)
+    d = d[
+        (d["Dwelling Status"] == "All Dwelling Statuses")
+        & (d["Stamp Duty Event"] == "Executions")
+        & (d["Type of Buyer"] == "All Buyer Types")
+        & (d["Type of Sale"] == "All Sale Types")
+        & (d["County"] != "All Counties")
+    ]
+    d = d.assign(year=d["Year"].astype(int), v=pd.to_numeric(d["VALUE"], errors="coerce"))
+    med = d[d["Statistic Label"] == "Median Price"].pivot_table(
+        index="County", columns="year", values="v"
+    )
+    vol = d[d["Statistic Label"] == "Volume of Sales"].pivot_table(
+        index="County", columns="year", values="v"
+    )
+    t = pd.DataFrame(
+        {
+            "name2": [{"Laois": "Laoighis"}.get(x, x) for x in med.index],
+            "growth": annual_growth(med[Y0].to_numpy(), med[Y1].to_numpy(), Y1 - Y0),
+            "level": med[Y1].to_numpy(),
+            "weight": vol[Y1].reindex(med.index).fillna(1.0).to_numpy(),
+        }
+    )
+    return Units("cso_hpa02", "IRL", Y0, Y1, "€ median price per dwelling", t, "niva")
+
+
+# MOI release seasons (ROC year + S quarter) that hold the end years' transactions.
+TW_SEASONS = ["104S1", "104S2", "104S3", "104S4", "105S1", "105S2", "105S3",
+              "113S1", "113S2", "113S3", "113S4", "114S1", "114S2", "114S3"]  # fmt: skip
+# County prefix of the file description → GADM name of the Niva unit.
+TW_COUNTY = {
+    "臺北市": "Taipei", "新北市": "New Taipei", "桃園市": "Taoyuan", "桃園縣": "Taoyuan",
+    "臺中市": "Taichung", "臺南市": "Tainan", "高雄市": "Kaohsiung", "基隆市": "Keelung",
+    "新竹市": "Hsinchu City", "新竹縣": "Hsinchu County", "苗栗縣": "Miaoli",
+    "彰化縣": "Changhua", "南投縣": "Nantou", "雲林縣": "Yulin", "嘉義市": "Chiayi City",
+    "嘉義縣": "Chiayi County", "屏東縣": "Pingtung", "宜蘭縣": "Yilan", "花蓮縣": "Hualien",
+    "臺東縣": "Taitung", "澎湖縣": "Penghu", "金門縣": "Kinmen", "連江縣": "Lienkiang",
+}  # fmt: skip
+# Non-residential building types and non-arm's-length notes.
+TW_EXCLUDE_TYPES = ("店面", "辦公", "廠辦", "工廠", "倉庫", "其他", "農舍")
+TW_SPECIAL = (
+    "親友", "員工", "特殊關係", "共有人", "瑕疵", "急買急賣", "政府機關", "法拍", "債權債務",
+)  # fmt: skip
+
+
+def moi_taiwan() -> Units:
+    """Taiwan actual-price registration: median NT$/m² of residential sales by county.
+
+    Sales with a building whose main use is residential, a positive unit price and no note
+    of a special relationship or forced sale, dated in the end years (one record per
+    transaction id; releases overlap).
+    """
+    import csv
+    import io
+
+    recs: dict[str, tuple[str, int, float]] = {}
+    for s in TW_SEASONS:
+        z = raw_file("tw_moi_plvr", f"s{s}", "tw_moi_plvr", f"{s}_lvr_landcsv.zip")
+        with zipfile.ZipFile(z) as zf:
+            man = {
+                r["name"]: r["description"]
+                for r in csv.DictReader(io.TextIOWrapper(zf.open("manifest.csv"), "utf-8-sig"))
+            }
+            for name in zf.namelist():
+                county = TW_COUNTY.get(man.get(name, "")[:3])
+                if not name.endswith("_lvr_land_a.csv") or county is None:
+                    continue
+                rows = csv.reader(io.TextIOWrapper(zf.open(name), "utf-8-sig"))
+                hdr = next(rows)
+                next(rows)  # English header
+                ix = {h: i for i, h in enumerate(hdr)}
+                for r in rows:
+                    if len(r) < len(hdr) - 5:
+                        continue
+                    day = r[ix["交易年月日"]].strip()
+                    if not day.isdigit() or len(day) < 6:
+                        continue
+                    y = int(day[:-4]) + 1911
+                    if y not in (Y0, Y1):
+                        continue
+                    if (
+                        "建物" not in r[ix["交易標的"]]
+                        or "住" not in r[ix["主要用途"]]
+                        or any(x in r[ix["建物型態"]] for x in TW_EXCLUDE_TYPES)
+                        or any(x in r[ix["備註"]] for x in TW_SPECIAL)
+                    ):
+                        continue
+                    try:
+                        up = float(r[ix["單價元平方公尺"]])
+                    except ValueError:
+                        continue
+                    if up > 0:
+                        recs[r[ix["編號"]]] = (county, y, up)
+    d = pd.DataFrame(list(recs.values()), columns=["county", "year", "up"])
+    med = d.pivot_table(index="county", columns="year", values="up", aggfunc="median")
+    cnt = d.pivot_table(index="county", columns="year", values="up", aggfunc="size")
+    t = pd.DataFrame(
+        {
+            "niva": niva_index("TWN", list(med.index)),
+            "growth": annual_growth(med[Y0].to_numpy(), med[Y1].to_numpy(), Y1 - Y0),
+            "level": med[Y1].to_numpy(),
+            "weight": cnt[Y1].to_numpy(dtype=np.float64),
+        }
+    )
+    t = t[t["niva"] >= 0].reset_index(drop=True)
+    return Units("tw_moi_plvr", "TWN", Y0, Y1, "NT$/m² residential (median)", t, "niva_idx")
+
+
+# NBS city names (pinyin) that GADM spells differently.
+CN_ALIAS: dict[str, tuple[str, str]] = {
+    "Dali": ("Yunnan", "Dali Bai"),
+    "Xiangyang": ("Hubei", "Xiangfan"),  # renamed in 2010
+    "Fuzhou": ("Fujian", "Fuzhou"),  # not Fuzhou, Jiangxi
+}
+
+
+def nbs_china() -> Units:
+    """NBS 70-city second-hand residential price index, chained from month-on-month indices.
+
+    The monthly indices (previous month = 100) are chained from January ``Y0`` to December
+    ``Y1``; growth compares the annual means of the chained level. Only cities with every
+    month present are used. Index only: NBS publishes no price levels here.
+    """
+    f = raw_file("cn_nbs70", "merged", "cn_nbs70", "merged_housing_data_eng.csv")
+    d = pd.read_csv(f)
+    d = d[d["year"].between(Y0, Y1)].sort_values(["city", "year", "month"])
+    d = d.assign(lr=np.log(pd.to_numeric(d["existing_home_price_index"], errors="coerce") / 100))
+    full = d.groupby("city")["lr"].apply(
+        lambda s: bool(s.notna().all()) and len(s) == 12 * (Y1 - Y0 + 1)
+    )
+    d = d[d["city"].map(full)]
+    d = d.assign(level=np.exp(d.groupby("city")["lr"].cumsum()))
+    a = d.pivot_table(index="city", columns="year", values="level", aggfunc="mean")
+    t = pd.DataFrame(
+        {
+            "name1": [CN_ALIAS.get(c, ("", c))[0] for c in a.index],
+            "name2": [CN_ALIAS.get(c, ("", c))[1] for c in a.index],
+            "growth": annual_growth(a[Y0].to_numpy(), a[Y1].to_numpy(), Y1 - Y0),
+            "level": np.nan,
+            "weight": 1.0,
+        }
+    )
+    return Units("cn_nbs70", "CHN", Y0, Y1, "index", t, "niva")
+
+
+# DANE IPVN areas (column header without footnote digits) → member municipalities (GADM
+# admin-1, admin-2 names), from the table's footnotes. Soacha is counted with Bogotá.
+CO_AREAS: dict[str, list[tuple[str, str]]] = {
+    "Medellín AM": [("Antioquia", m) for m in ("Medellín", "Barbosa", "Bello", "Caldas",
+                    "Copacabana", "Envigado", "Girardota", "Itagüí", "La Estrella", "Rionegro",
+                    "Sabaneta")],
+    "Barranquilla AM": [("Atlántico", m) for m in ("Barranquilla", "Galapa", "Malambo",
+                        "Puerto Colombia", "Soledad")],
+    "Cartagena AU": [("Bolívar", "Cartagena de Indias"), ("Bolívar", "Turbaco")],
+    "Manizales AU": [("Caldas", "Manizales"), ("Caldas", "Villamaría")],
+    "Popayán AU": [("Cauca", "Popayán")],
+    "Neiva AU": [("Huila", "Neiva")],
+    "Villavicencio AU": [("Meta", "Villavicencio")],
+    "Pasto AU": [("Nariño", "San Juan de Pasto")],
+    "Cúcuta AM": [("Norte de Santander", m) for m in ("San José de Cúcuta", "El Zulia",
+                  "Los Patios", "Villa del Rosario")],
+    "Armenia AU": [("Quindío", "Armenia")],
+    "Pereira AM": [("Risaralda", "Pereira"), ("Risaralda", "Dosquebradas")],
+    "Bucaramanga AM": [("Santander", m) for m in ("Bucaramanga", "Floridablanca", "Girón",
+                       "Piedecuesta")],
+    "Ibagué AU": [("Tolima", "Ibagué")],
+    "Cali AU": [("Valle del Cauca", m) for m in ("Santiago de Cali", "Jamundí", "Palmira",
+                "Yumbo")],
+    "Bogotá + Soacha": [("Cundinamarca", "Santafé de Bogotá"), ("Cundinamarca", "Soacha")],
+    "Cundinamarca": [("Cundinamarca", m) for m in ("Cajicá", "Chía", "Cota", "Facatativá",
+                     "Funza", "Fusagasugá", "La Calera", "Madrid", "Mosquera", "Sopó",
+                     "Zipaquirá")],
+}  # fmt: skip
+CO_Y0 = 2016  # the IPVN series starts in 2016 Q1
+
+
+def dane_colombia() -> Units:
+    """DANE new-dwelling price index (IPVN) by urban and metropolitan area, 2016–``Y1``.
+
+    Annual means of the quarterly index; each area's growth goes to its member
+    municipalities. New dwellings only; index, no level.
+    """
+    f = raw_file("dane_ipvn", "areas", "co_dane_ipvn", "anex-IPVN-IndicesAreaUrbaMetro.xlsx")
+    d = pd.read_excel(f, header=8)
+    d = d.rename(columns={d.columns[0]: "year"})
+    d["year"] = pd.to_numeric(d["year"], errors="coerce").ffill()
+    d = d[
+        pd.to_numeric(
+            d["Trimestre"].map({"I": 1, "II": 2, "III": 3, "IV": 4}), errors="coerce"
+        ).notna()
+    ]
+    cols = {re.sub(r"\d+$", "", str(c)).strip(): c for c in d.columns}
+    rows = []
+    for area, members in CO_AREAS.items():
+        s = pd.to_numeric(d[cols[area]], errors="coerce").groupby(d["year"]).mean()
+        g = float(annual_growth(np.array([s[CO_Y0]]), np.array([s[Y1]]), Y1 - CO_Y0)[0])
+        rows += [
+            {"name1": a, "name2": m, "growth": g, "level": np.nan, "weight": 1.0}
+            for a, m in members
+        ]
+    return Units("dane_ipvn", "COL", CO_Y0, Y1, "index (new dwellings)", pd.DataFrame(rows), "niva")
+
+
 def niva_regions_units() -> pd.DataFrame:
     """Niva unit attributes (names, ISO3), without geometry."""
     from haven.regions import niva_units
@@ -382,6 +869,14 @@ SOURCES: list[Callable[[], Units | list[Units]]] = [
     uk_hpi_gbr,
     fhfa_usa,
     scb_sweden,
+    ssb_norway,
+    gus_poland,
+    cbs_netherlands,
+    dvf_france,
+    cso_ireland,
+    moi_taiwan,
+    nbs_china,
+    dane_colombia,
     mlit_japan,
     oecd_regions,
 ]
@@ -398,6 +893,8 @@ def place_on_niva(u: Units, niva: pd.DataFrame) -> pd.Series:
     then an alternative name column (``alt2``) the same way.
     """
     n = niva[niva["iso3"] == u.iso3]
+    # Countries whose Niva units stop at admin-1 (Ireland's counties): the admin-1 name.
+    n = n.assign(NAME_2=n["NAME_2"].fillna(n["NAME_1"]))
     k12 = {(norm(a), norm(b)): i for i, a, b in zip(n.index, n["NAME_1"], n["NAME_2"], strict=True)}
     c2 = pd.Series([norm(b) for b in n["NAME_2"]]).value_counts()
     k2 = {norm(b): i for i, b in zip(n.index, n["NAME_2"], strict=True) if c2[norm(b)] == 1}

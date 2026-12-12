@@ -64,7 +64,7 @@ a validation against ERA5 reanalysis.
 | | |
 |---|---|
 | **Your place** | Search a town, region or district (or share your location) and get a straight answer: the Haven score today and in 2050, why it moves, its climate twin, observed migration and local house prices where open data exist |
-| **Five map views** | *Haven score*, *Change*, *Confidence*, *Migration* (2000–2019) and *Housing* (price growth 2015–2024 vs the country), all on administrative regions |
+| **Five map views** | *Haven score*, *Change*, *Confidence*, *Migration* (2000–2019) and *Housing* (price growth 2015–2024 vs the country, official local data for 24 countries and 1.7 bn people), all on administrative regions |
 | **Scenarios** | SSP2-4.5 (intermediate, near current policies), SSP3-7.0 (regional rivalry, high emissions) and SSP5-8.5 (high-end stress test) |
 | **Your priorities** | Presets *Balanced*, *Escape the heat*, *Water security* and *Coastal safety*, or your own theme weights. All scores are recomputed in the browser |
 | **Rankings** | Places (≥ 50,000 people), regions and countries (population-weighted), and the largest declines |

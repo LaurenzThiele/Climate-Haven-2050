@@ -10,14 +10,23 @@
 | [UK House Price Index, full file (September 2026 release)](https://www.gov.uk/government/statistical-data-sets/uk-house-price-index-data-downloads-september-2026) | local authorities and English counties, monthly mix-adjusted average price, 1995–2026 | HM Land Registry with ONS, Registers of Scotland and Land & Property Services NI | Open Government Licence v3.0 (gov.uk page: "All content is available under the Open Government Licence v3.0, except where otherwise stated"). Attribution: Contains HM Land Registry data © Crown copyright and database right 2026. |
 | [FHFA House Price Index, all-transactions, annual, counties and states (developmental indexes)](https://www.fhfa.gov/data/hpi/datasets) | 2,795 counties and 51 states, 1975–2025 (nominal, not seasonally adjusted) | U.S. Federal Housing Finance Agency | U.S. federal government work. FHFA website notice (fhfa.gov/about/fhfa-policies/website-privacy-policy, section 10): "Generally, information and materials produced by Federal agencies, including FHFA, are in the public domain and may be copied and distributed without permission". |
 | [Statistics Sweden, real estate prices, one- and two-dwelling buildings by region (BO0501B)](https://api.scb.se/OV0104/v1/doris/en/ssd/BO/BO0501/BO0501B/FastprisSHRegionAr) | 290 kommuner, annual average purchase price, 1981–2025 | Statistics Sweden | CC0 (SCB PxWebApi configuration, https://api.scb.se/ov0104/v2beta/api/v2/config). Source - Statistics Sweden. |
+| [Statistics Norway table 06035, freehold dwellings sold, price per m² by municipality](https://www.ssb.no/en/statbank/table/06035) | municipalities, annual mean NOK/m² of detached houses, 2002–2024 | Statistics Norway | CC BY 4.0 (https://www.ssb.no/en/diverse/lisens: "We use the licence Creative Commons Attribution 4.0 International (CC BY 4.0)"). Attribution: Statistics Norway. |
+| [Statistics Poland, Local Data Bank (BDL), median price per m² of residential premises sold, by powiat](https://bdl.stat.gov.pl/bdl/start) | 380 powiats, median PLN/m² (flats), 2010–2025 | Statistics Poland | CC BY 4.0 (BDL footer: "Licencja międzynarodowa Creative Commons BY 4.0 – Uznanie autorstwa"). Attribution: Statistics Poland (GUS), Local Data Bank. |
+| [Statistics Netherlands table 83625NED, average sale price of existing owner-occupied dwellings by municipality](https://opendata.cbs.nl/statline/#/CBS/nl/dataset/83625NED) | municipalities, annual mean price per dwelling (€), 1995–2025 | Statistics Netherlands | CC BY 4.0 (https://www.cbs.nl/en-gb/about-us/website/copyright: "Unless otherwise stated, the content of this website is subject to Creative Commons Attribution (CC BY 4.0)"). Attribution: Statistics Netherlands (CBS). |
+| [DVF house and flat prices by commune, 2014–2025 (DVF millésime 2026, Terralyse aggregation)](https://www.data.gouv.fr/datasets/prix-immobilier-par-commune-ventes-2014-a-2025-dvf-millesime-2026) | about 5,250 communes with enough sales, annual median €/m², 2014–2025 (no DVF for Alsace-Moselle and Mayotte) | Terralyse on data.gouv.fr, aggregating DGFiP Demandes de valeurs foncières | Licence Ouverte / Open Licence 2.0 (data.gouv.fr licence field "lov2"; the file's source column reads "DVF (demandes de valeurs foncières, DGFiP, Licence Ouverte 2.0)"). Attribution: DGFiP, DVF; aggregation Terralyse. |
+| [Central Statistics Office Ireland, table HPA02, market-based household purchases of residential dwellings by county](https://data.cso.ie/table/HPA02) | 26 counties, annual median price per dwelling (€), stamp-duty executions | Central Statistics Office | CC BY 4.0 (https://www.cso.ie/en/aboutus/whoweare/copyrightpolicy/: "Statistical information on this website is accessible free of charge and licensed under Creative Commons Attribution (CC BY 4.0)"). Attribution: Central Statistics Office, Ireland. |
+| [Taiwan actual price registration (實價登錄), real-estate sales records by season](https://plvr.land.moi.gov.tw/DownloadOpenData) | individual transactions with township; aggregated here to 22 counties and cities (median NT$/m², residential buildings) | Ministry of the Interior, Department of Land Administration | Open Government Data License, version 1.0 (政府資料開放授權條款-第1版, https://data.gov.tw/license), which states it is compatible with CC BY 4.0. Attribution required: 內政部不動產交易實價查詢服務網. |
+| [NBS 70 large and medium cities, monthly second-hand and new residential price indices (compilation)](https://github.com/changao1/70-China-cities-housing-index-data-by-national-bureau-of-statistics) | 70 cities (4 municipalities, 65 prefecture-level cities, Dali), month-on-month indices, 2011–2026 | National Bureau of Statistics of China; compiled and cleaned by Chang Gao | Compilation: MIT License (Chang Gao), pinned to commit ea4ab25ca2ceabfeb37b6a392f8a83c3aeca89f8. Underlying figures: official NBS releases ("来源：国家统计局", footer "版权所有: 国家统计局"); NBS's own terms of use were NOT VERIFIED (www.stats.gov.cn not reachable from the build environment). Only derived growth rates are published; the city price indices are not. |
+| [DANE new-dwelling price index (IPVN) by urban and metropolitan area](https://www.dane.gov.co/index.php/estadisticas-por-tema/precios-y-costos/indice-de-precios-de-la-vivienda-nueva-ipvn) | 15 urban and metropolitan areas (53 municipalities), quarterly index of new dwellings, 2016–2026 | Departamento Administrativo Nacional de Estadística | DANE terms (https://www.dane.gov.co/index.php/terminos-y-condiciones): "Se autoriza el uso, aprovechamiento, transformación y análisis de la información contenida en esta portal, siempre y cuando se haga la siguiente cita textual: Fuente: Departamento Administrativo Nacional de Estadística: www.dane.gov.co". |
 | [Japan official land price (Chika Koji), National Land Numerical Information L01, 2026](https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-L01-2026.html) | about 25,600 survey points with their price history 1983–2026 (yen per m² of land) | Ministry of Land, Infrastructure, Transport and Tourism | CC BY 4.0 for data from 2019 on (listing page: "2019年（平成31年）以降：オープンデータ（CC_BY_4.0）"); terms https://nlftp.mlit.go.jp/ksj/other/agreement_01.html. Source - 国土数値情報（地価公示データ）, MLIT. |
 | [OECD National and regional house price indices (RHPI), annual, large (TL2) and small (TL3) regions](https://sdmx.oecd.org/public/rest/dataflow/OECD.SDD.TPS/DSD_RHPI@DF_RHPI_ALL/latest) | TL2/TL3 regions of about 25 countries; nominal index 2015 = 100 | OECD Statistics and Data Directorate, SDMX dataflow OECD.SDD.TPS,DSD_RHPI@DF_RHPI_ALL | NOT VERIFIED. The OECD terms page (https://www.oecd.org/en/about/terms-conditions.html) could not be read from the build environment (HTTP 403); the dataflow carries no licence annotation. Confirm the OECD terms before publishing derived values. |
 
-12,404 H3 cells in 20 countries, home to 1.15 bn people, have a local growth rate; 1,100 also have a price level (Germany, the UK, Sweden, Japan).
+13,414 H3 cells in 24 countries, home to 1.68 bn people, have a local growth rate; 1,979 also have a price level (DEU, FRA, GBR, IRL, JPN, NLD, NOR, POL, SWE, TWN).
 
 ## Method
 
-* **Growth:** log-annualised nominal change between the two end years, per source unit (US county, UK local authority, Swedish kommun, German 1 km grid and Japanese survey points aggregated per cell, OECD region). Where a source ends earlier (Australia, 2021) its last year is used.
+* **Growth:** log-annualised nominal change between the two end years, per source unit (US county, UK local authority, Swedish and Norwegian municipality, Polish powiat, Dutch municipality, French département, Irish county, Taiwanese county, Chinese city, Colombian metropolitan area, German 1 km grid and Japanese survey points aggregated per cell, OECD region). Where a source starts later (Colombia, 2016) or ends earlier (Australia, 2021) its own years are used. Chinese growth chains the NBS month-on-month index of second-hand homes; Taiwanese and French growth compares median prices per m² of recorded sales.
+* **Several sources in one country:** the finest source fills a cell first; the OECD regional index fills the cells a national source does not reach (merged Dutch municipalities, Alsace-Moselle, which DVF does not cover).
 * **Relative to the country:** each cell's growth minus the population-weighted mean of the same source in the same country. Inflation, interest rates and national policy cancel out; what is left is where in a country prices rose faster.
 * **Statistics:** population-weighted Spearman correlations within countries (country fixed effect on the rank scale), as in the migration analysis.
 
@@ -25,27 +34,27 @@
 
 | Relative price growth vs | ρ within country |
 |---|---:|
-| Haven today | -0.13 |
-| Haven change (SSP2-4.5) | -0.06 |
-| Haven 2050 (SSP2-4.5) | -0.12 |
+| Haven today | -0.18 |
+| Haven change (SSP2-4.5) | -0.05 |
+| Haven 2050 (SSP2-4.5) | -0.17 |
 | Haven change (SSP3-7.0) | -0.07 |
-| Haven 2050 (SSP3-7.0) | -0.12 |
-| Haven change (SSP5-8.5) | -0.10 |
-| Haven 2050 (SSP5-8.5) | -0.13 |
-| Net migration 2000–2019 | +0.32 |
-| People per cell (log) | +0.04 |
+| Haven 2050 (SSP3-7.0) | -0.18 |
+| Haven change (SSP5-8.5) | -0.05 |
+| Haven 2050 (SSP5-8.5) | -0.17 |
+| Net migration 2000–2019 | +0.37 |
+| People per cell (log) | +0.13 |
 
-Price **levels** (Germany, UK, Sweden, Japan) vs Haven today: -0.18; vs Haven change (SSP2-4.5): -0.41; vs people per cell: +0.73.
+Price **levels** (DEU, FRA, GBR, IRL, JPN, NLD, NOR, POL, SWE, TWN; relative to the country mean) vs Haven today: -0.19; vs Haven change (SSP2-4.5): -0.34; vs people per cell: +0.70.
 
 ### By projected change within each country (SSP2-4.5)
 
 | Fifth | Haven change (points) | Price growth vs country (pp/yr) | People (M) |
 |---|---:|---:|---:|
-| 1 (steepest decline) | -3.2 | +0.24 | 225 |
-| 2 | -2.5 | +0.01 | 236 |
-| 3 | -1.9 | -0.12 | 226 |
-| 4 | -1.3 | +0.00 | 233 |
-| 5 (mildest change) | -0.6 | -0.14 | 227 |
+| 1 (steepest decline) | -3.2 | +0.12 | 332 |
+| 2 | -2.5 | +0.12 | 344 |
+| 3 | -2.0 | -0.13 | 335 |
+| 4 | -1.4 | -0.03 | 340 |
+| 5 (mildest change) | -0.7 | -0.07 | 334 |
 
 ![House prices by fifth of projected change](figures/housing_by_change_ssp245.png)
 
@@ -53,30 +62,35 @@ Price **levels** (Germany, UK, Sweden, Japan) vs Haven today: -0.18; vs Haven ch
 
 | Country | Main source | Cells | People (M) | Growth (%/yr, nominal) | ρ with Haven change | ρ with net migration |
 |---|---|---:|---:|---:|---:|---:|
+| CHN | cn_nbs70 | 740 | 481 | +2.0 | -0.05 | +0.53 |
 | USA | fhfa_hpi | 3842 | 321 | +6.8 | -0.06 | +0.51 |
 | MEX | oecd_rhpi | 1037 | 129 | +7.8 | -0.17 | +0.22 |
 | JPN | mlit_land_price | 301 | 125 | +0.5 | -0.36 | +0.53 |
 | DEU | rwi_geo_redx | 136 | 69 | +6.6 | -0.16 | +0.09 |
 | GBR | uk_hpi | 203 | 66 | +3.9 | +0.51 | -0.09 |
-| FRA | oecd_rhpi | 352 | 64 | +2.6 | +0.42 | +0.52 |
+| FRA | dvf_communes | 352 | 64 | +3.1 | +0.39 | +0.49 |
 | TUR | oecd_rhpi | 229 | 62 | +31.9 | -0.23 | +0.05 |
 | ITA | oecd_rhpi | 202 | 60 | +1.1 | +0.41 | +0.15 |
 | KOR | oecd_rhpi | 99 | 51 | +1.1 | +0.20 | +0.17 |
 | ESP | oecd_rhpi | 316 | 45 | +4.9 | -0.22 | +0.28 |
 | CAN | oecd_rhpi | 2155 | 38 | +3.2 | -0.10 | -0.12 |
-| POL | oecd_rhpi | 195 | 37 | +8.1 | -0.32 | -0.10 |
+| POL | gus_bdl | 194 | 37 | +8.7 | -0.16 | -0.37 |
+| COL | dane_ipvn | 26 | 27 | +7.3 | +0.43 | -0.39 |
 | AUS | oecd_rhpi | 2533 | 25 | +4.8 | +0.13 | +0.34 |
-| NLD | oecd_rhpi | 24 | 15 | +7.6 | +0.49 | +0.54 |
+| TWN | tw_moi_plvr | 33 | 24 | +6.5 | -0.24 | -0.68 |
+| NLD | cbs_83625 | 24 | 15 | +7.8 | +0.15 | +0.19 |
 | HUN | oecd_rhpi | 52 | 10 | +13.9 | -0.29 | +0.01 |
 | SWE | scb_fastpris | 374 | 10 | +4.3 | -0.30 | -0.61 |
 | CHE | oecd_rhpi | 22 | 7 | +3.8 | +0.20 | -0.35 |
 | DNK | oecd_rhpi | 48 | 6 | +3.8 | -0.06 | +0.58 |
-| IRL | oecd_rhpi | 50 | 5 | +7.0 | -0.21 | +0.10 |
+| NOR | ssb_06035 | 212 | 5 | +3.8 | +0.11 | +0.04 |
+| IRL | cso_hpa02 | 50 | 5 | +8.0 | -0.29 | +0.04 |
 | FIN | oecd_rhpi | 234 | 4 | -0.7 | -0.57 | +0.83 |
 
 ## Limitations
 
-* Sources differ: hedonic asking-price indices (Germany), mix-adjusted average prices (UK), average prices not quality adjusted (Sweden), official land prices (Japan), repeat-sales or hedonic indices (US, OECD countries). Only within-country comparisons are made for that reason.
+* Sources differ: hedonic asking-price indices (Germany), mix-adjusted average prices (UK), average or median prices not quality adjusted (Sweden, Norway, Poland, the Netherlands, France, Ireland, Taiwan), official land prices (Japan), new dwellings only (Colombia), official city indices (China), repeat-sales or hedonic indices (US, OECD countries). Only within-country comparisons are made for that reason.
+* China covers the 70 NBS cities only (about 480 M people), and only the index; the underlying NBS terms of use could not be verified (see the sources table).
 * OECD regions are large: one value covers a whole state or province, so those countries add few independent observations.
 * Nominal growth. Relative growth is unaffected by national inflation, but the national figures in the country table are not comparable across countries.
 * The OECD licence could not be verified from the build environment (see the sources table); RWI-GEO-REDX forbids redistributing the dataset, so only cell aggregates are published.

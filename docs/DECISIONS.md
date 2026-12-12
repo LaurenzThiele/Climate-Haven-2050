@@ -61,3 +61,22 @@ country, so border cells filled from a neighbour's data are compared with that n
 changed the country count from 26 grid countries to the 20 source countries; ρ moved by <0.01).
 Map clicks are picked through MapLibre's click event, because the interleaved deck.gl overlay
 did not forward clicks to the layer.
+
+## D45 — Eight more national house-price sources (2026-12-12)
+
+Added official open sources for China (NBS 70-city second-hand index, via a pinned MIT-licensed
+GitHub compilation), Taiwan (MOI actual-price registration, county medians per m²), Norway (SSB
+06035, detached houses, carried across the 2017–2024 municipal mergers with KLASS code changes),
+Poland (GUS BDL powiat medians; GADM names powiats by seat, so adjectives are matched by prefix
+plus a short table of irregular ones), the Netherlands (CBS 83625NED, municipalities with the
+same code in both years), France (DVF commune medians aggregated to départements), Ireland (CSO
+HPA02 county medians) and Colombia (DANE IPVN, new dwellings, from 2016). Coverage went from 20
+countries and 1.1 bn people to 24 countries and 1.68 bn; within-country ρ of relative growth
+with net migration is +0.37 and with Haven change (SSP2-4.5) −0.05, so the finding stands.
+The OECD regional index still fills cells a national source misses (merged Dutch municipalities,
+Alsace-Moselle). API responses are cached but not pinned in the checksum lock, since providers
+regenerate them. Not used: Mexico SHF (gob.mx terms forbid redistribution), the Anjuke/58.com
+panels (scraped, rights unclear), Finland's StatFin (CC BY 4.0, but only at the same region
+level as the OECD series already used) and Luxembourg (46 communes, apartments only). Blocked
+by bot protection: Stats SA, Statbel, NZ tenancy; INE Portugal returned 403. The NBS's own terms
+of use could not be read from the build environment; only derived growth rates are published.

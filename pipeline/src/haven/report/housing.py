@@ -31,7 +31,7 @@ import pandas as pd
 from numpy.typing import NDArray
 
 from haven.config import load_climate
-from haven.housing import HOUSING_CELLS_PATH, Y0, Y1
+from haven.housing import HOUSING_CELLS_PATH, HOUSING_META_PATH, Y0, Y1
 from haven.paths import DOCS_DIR, FIGURES_DIR, PROCESSED_DIR
 from haven.regions import MIGRATION_CELLS_PATH
 from haven.report.migration import HAIR, INK, MUTED, _within, wcorr, wrank
@@ -116,6 +116,7 @@ def compute(d: pd.DataFrame) -> dict[str, Any]:
         "population_bn": float(g["population"].sum() / 1e9),
         "countries": int(g["iso3"].nunique()),
         "level_cells": int(np.isfinite(d["rel_level"]).sum()),
+        "level_countries": sorted(d.loc[np.isfinite(d["rel_level"]), "iso3"].unique().tolist()),
         "growth_vs": {},
         "level_vs": {},
         "scenarios": {},
@@ -227,14 +228,9 @@ def render(f: dict[str, Any]) -> str:
     sids = list(f["scenarios"])
     a = f["scenarios"][sids[0]]
     src = load_sources()
-    used = [
-        "rwi_geo_redx",
-        "uk_hpi",
-        "fhfa_hpi",
-        "scb_fastpris",
-        "mlit_land_price",
-        "oecd_rhpi",
-    ]
+    meta = json.loads(HOUSING_META_PATH.read_text())
+    used = list(dict.fromkeys(m["source"] for m in meta))
+    lvl = ", ".join(f["level_countries"])
     lines = [
         "# Are house prices moving towards better climates?",
         "",
@@ -255,14 +251,21 @@ def render(f: dict[str, Any]) -> str:
         "",
         f"{f['n_cells']:,} H3 cells in {f['countries']} countries, home to "
         f"{f['population_bn']:.2f} bn people, have a local growth rate; {f['level_cells']:,} "
-        "also have a price level (Germany, the UK, Sweden, Japan).",
+        f"also have a price level ({lvl}).",
         "",
         "## Method",
         "",
         "* **Growth:** log-annualised nominal change between the two end years, per source unit "
-        "(US county, UK local authority, Swedish kommun, German 1 km grid and Japanese survey "
-        "points aggregated per cell, OECD region). Where "
-        "a source ends earlier (Australia, 2021) its last year is used.",
+        "(US county, UK local authority, Swedish and Norwegian municipality, Polish powiat, "
+        "Dutch municipality, French département, Irish county, Taiwanese county, Chinese city, "
+        "Colombian metropolitan area, German 1 km grid and Japanese survey points aggregated "
+        "per cell, OECD region). Where a source starts later (Colombia, 2016) or ends earlier "
+        "(Australia, 2021) its own years are used. Chinese growth chains the NBS month-on-month "
+        "index of second-hand homes; Taiwanese and French growth compares median prices per m² "
+        "of recorded sales.",
+        "* **Several sources in one country:** the finest source fills a cell first; the OECD "
+        "regional index fills the cells a national source does not reach (merged Dutch "
+        "municipalities, Alsace-Moselle, which DVF does not cover).",
         "* **Relative to the country:** each cell's growth minus the population-weighted mean of "
         "the same source in the same country. Inflation, interest rates and national policy "
         "cancel out; what is left is where in a country prices rose faster.",
@@ -283,7 +286,7 @@ def render(f: dict[str, Any]) -> str:
         f"| Net migration 2000–2019 | {_p(f['growth_vs']['net_migration'])} |",
         f"| People per cell (log) | {_p(f['growth_vs']['log_people'])} |",
         "",
-        f"Price **levels** (Germany, UK, Sweden, Japan) vs Haven today: "
+        f"Price **levels** ({lvl}; relative to the country mean) vs Haven today: "
         f"{_p(f['level_vs']['haven_today'])}; vs Haven change ({a['label']}): "
         f"{_p(a['level_vs_change'])}; vs people per cell: {_p(f['level_vs']['log_people'])}.",
         "",
@@ -318,9 +321,12 @@ def render(f: dict[str, Any]) -> str:
         "## Limitations",
         "",
         "* Sources differ: hedonic asking-price indices (Germany), mix-adjusted average prices "
-        "(UK), average prices not quality adjusted (Sweden), official land prices (Japan), "
-        "repeat-sales or hedonic indices (US, OECD countries). Only within-country "
-        "comparisons are made for that reason.",
+        "(UK), average or median prices not quality adjusted (Sweden, Norway, Poland, the "
+        "Netherlands, France, Ireland, Taiwan), official land prices (Japan), new dwellings "
+        "only (Colombia), official city indices (China), repeat-sales or hedonic indices (US, "
+        "OECD countries). Only within-country comparisons are made for that reason.",
+        "* China covers the 70 NBS cities only (about 480 M people), and only the index; the "
+        "underlying NBS terms of use could not be verified (see the sources table).",
         "* OECD regions are large: one value covers a whole state or province, so those "
         "countries add few independent observations.",
         "* Nominal growth. Relative growth is unaffected by national inflation, but the "

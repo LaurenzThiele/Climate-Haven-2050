@@ -2708,6 +2708,62 @@
     "level_unit": "SEK average purchase price"
    },
    {
+    "source": "ssb_06035",
+    "iso3": "NOR",
+    "y0": 2015,
+    "y1": 2024,
+    "level_unit": "NOK/m² detached houses (mean)"
+   },
+   {
+    "source": "gus_bdl",
+    "iso3": "POL",
+    "y0": 2015,
+    "y1": 2024,
+    "level_unit": "PLN/m² flats (median)"
+   },
+   {
+    "source": "cbs_83625",
+    "iso3": "NLD",
+    "y0": 2015,
+    "y1": 2024,
+    "level_unit": "€ average price per dwelling"
+   },
+   {
+    "source": "dvf_communes",
+    "iso3": "FRA",
+    "y0": 2015,
+    "y1": 2024,
+    "level_unit": "€/m² (median of sales)"
+   },
+   {
+    "source": "cso_hpa02",
+    "iso3": "IRL",
+    "y0": 2015,
+    "y1": 2024,
+    "level_unit": "€ median price per dwelling"
+   },
+   {
+    "source": "tw_moi_plvr",
+    "iso3": "TWN",
+    "y0": 2015,
+    "y1": 2024,
+    "level_unit": "NT$/m² residential (median)"
+   },
+   {
+    "source": "cn_nbs70",
+    "iso3": "CHN",
+    "y0": 2015,
+    "y1": 2024,
+    "level_unit": "index"
+   },
+   {
+    "source": "dane_ipvn",
+    "iso3": "COL",
+    "y0": 2016,
+    "y1": 2024,
+    "level_unit": "index (new dwellings)"
+   },
+   {
     "source": "mlit_land_price",
     "iso3": "JPN",
     "y0": 2015,
@@ -2821,10 +2877,40 @@
    }
   ],
   "sources": {
+   "cbs_83625": {
+    "name": "Statistics Netherlands table 83625NED, average sale price of existing owner-occupied dwellings by municipality",
+    "licence": "CC BY 4.0 (https://www.cbs.nl/en-gb/about-us/website/copyright: \"Unless otherwise stated, the content of this website is subject to Creative Commons Attribution (CC BY 4.0)\"). Attribution: Statistics Netherlands (CBS).",
+    "url": "https://opendata.cbs.nl/statline/#/CBS/nl/dataset/83625NED"
+   },
+   "cn_nbs70": {
+    "name": "NBS 70 large and medium cities, monthly second-hand and new residential price indices (compilation)",
+    "licence": "Compilation: MIT License (Chang Gao), pinned to commit ea4ab25ca2ceabfeb37b6a392f8a83c3aeca89f8. Underlying figures: official NBS releases (\"来源：国家统计局\", footer \"版权所有: 国家统计局\"); NBS's own terms of use were NOT VERIFIED (www.stats.gov.cn not reachable from the build environment). Only derived growth rates are published; the city price indices are not.",
+    "url": "https://github.com/changao1/70-China-cities-housing-index-data-by-national-bureau-of-statistics"
+   },
+   "cso_hpa02": {
+    "name": "Central Statistics Office Ireland, table HPA02, market-based household purchases of residential dwellings by county",
+    "licence": "CC BY 4.0 (https://www.cso.ie/en/aboutus/whoweare/copyrightpolicy/: \"Statistical information on this website is accessible free of charge and licensed under Creative Commons Attribution (CC BY 4.0)\"). Attribution: Central Statistics Office, Ireland.",
+    "url": "https://data.cso.ie/table/HPA02"
+   },
+   "dane_ipvn": {
+    "name": "DANE new-dwelling price index (IPVN) by urban and metropolitan area",
+    "licence": "DANE terms (https://www.dane.gov.co/index.php/terminos-y-condiciones): \"Se autoriza el uso, aprovechamiento, transformación y análisis de la información contenida en esta portal, siempre y cuando se haga la siguiente cita textual: Fuente: Departamento Administrativo Nacional de Estadística: www.dane.gov.co\".",
+    "url": "https://www.dane.gov.co/index.php/estadisticas-por-tema/precios-y-costos/indice-de-precios-de-la-vivienda-nueva-ipvn"
+   },
+   "dvf_communes": {
+    "name": "DVF house and flat prices by commune, 2014–2025 (DVF millésime 2026, Terralyse aggregation)",
+    "licence": "Licence Ouverte / Open Licence 2.0 (data.gouv.fr licence field \"lov2\"; the file's source column reads \"DVF (demandes de valeurs foncières, DGFiP, Licence Ouverte 2.0)\"). Attribution: DGFiP, DVF; aggregation Terralyse.",
+    "url": "https://www.data.gouv.fr/datasets/prix-immobilier-par-commune-ventes-2014-a-2025-dvf-millesime-2026"
+   },
    "fhfa_hpi": {
     "name": "FHFA House Price Index, all-transactions, annual, counties and states (developmental indexes)",
     "licence": "U.S. federal government work. FHFA website notice (fhfa.gov/about/fhfa-policies/website-privacy-policy, section 10): \"Generally, information and materials produced by Federal agencies, including FHFA, are in the public domain and may be copied and distributed without permission\".",
     "url": "https://www.fhfa.gov/data/hpi/datasets"
+   },
+   "gus_bdl": {
+    "name": "Statistics Poland, Local Data Bank (BDL), median price per m² of residential premises sold, by powiat",
+    "licence": "CC BY 4.0 (BDL footer: \"Licencja międzynarodowa Creative Commons BY 4.0 – Uznanie autorstwa\"). Attribution: Statistics Poland (GUS), Local Data Bank.",
+    "url": "https://bdl.stat.gov.pl/bdl/start"
    },
    "mlit_land_price": {
     "name": "Japan official land price (Chika Koji), National Land Numerical Information L01, 2026",
@@ -2846,6 +2932,16 @@
     "licence": "CC0 (SCB PxWebApi configuration, https://api.scb.se/ov0104/v2beta/api/v2/config). Source - Statistics Sweden.",
     "url": "https://api.scb.se/OV0104/v1/doris/en/ssd/BO/BO0501/BO0501B/FastprisSHRegionAr"
    },
+   "ssb_06035": {
+    "name": "Statistics Norway table 06035, freehold dwellings sold, price per m² by municipality",
+    "licence": "CC BY 4.0 (https://www.ssb.no/en/diverse/lisens: \"We use the licence Creative Commons Attribution 4.0 International (CC BY 4.0)\"). Attribution: Statistics Norway.",
+    "url": "https://www.ssb.no/en/statbank/table/06035"
+   },
+   "tw_moi_plvr": {
+    "name": "Taiwan actual price registration (實價登錄), real-estate sales records by season",
+    "licence": "Open Government Data License, version 1.0 (政府資料開放授權條款-第1版, https://data.gov.tw/license), which states it is compatible with CC BY 4.0. Attribution required: 內政部不動產交易實價查詢服務網.",
+    "url": "https://plvr.land.moi.gov.tw/DownloadOpenData"
+   },
    "uk_hpi": {
     "name": "UK House Price Index, full file (September 2026 release)",
     "licence": "Open Government Licence v3.0 (gov.uk page: \"All content is available under the Open Government Licence v3.0, except where otherwise stated\"). Attribution: Contains HM Land Registry data © Crown copyright and database right 2026.",
@@ -2864,19 +2960,19 @@
    }
   },
   "housing": {
-   "countries": 20,
-   "population_bn": 1.1478183844914704,
-   "migration_rho": 0.3225002566964956,
+   "countries": 24,
+   "population_bn": 1.684891266758277,
+   "migration_rho": 0.36908966437875423,
    "change_rho": {
-    "ssp245": -0.06304593880205984,
-    "ssp370": -0.07436721366609853,
-    "ssp585": -0.09616616636144334
+    "ssp245": -0.05454176183669345,
+    "ssp370": -0.07190013523805905,
+    "ssp585": -0.04999512261797152
    }
   }
  },
  "sizes": {
   "cells.bin.gz": 104920,
-  "context.bin.gz": 514387,
+  "context.bin.gz": 525675,
   "regions.bin.gz": 864847,
   "adm1.geojson.gz": 890768,
   "lookup.json.gz": 345366,
@@ -2998,6 +3094,46 @@
    "name": "OECD National and regional house price indices (RHPI), annual, large (TL2) and small (TL3) regions",
    "licence": "NOT VERIFIED. The OECD terms page (https://www.oecd.org/en/about/terms-conditions.html) could not be read from the build environment (HTTP 403); the dataflow carries no licence annotation. Confirm the OECD terms before publishing derived values.",
    "url": "https://sdmx.oecd.org/public/rest/dataflow/OECD.SDD.TPS/DSD_RHPI@DF_RHPI_ALL/latest"
+  },
+  {
+   "name": "NBS 70 large and medium cities, monthly second-hand and new residential price indices (compilation)",
+   "licence": "Compilation: MIT License (Chang Gao), pinned to commit ea4ab25ca2ceabfeb37b6a392f8a83c3aeca89f8. Underlying figures: official NBS releases (\"来源：国家统计局\", footer \"版权所有: 国家统计局\"); NBS's own terms of use were NOT VERIFIED (www.stats.gov.cn not reachable from the build environment). Only derived growth rates are published; the city price indices are not.",
+   "url": "https://github.com/changao1/70-China-cities-housing-index-data-by-national-bureau-of-statistics"
+  },
+  {
+   "name": "Taiwan actual price registration (實價登錄), real-estate sales records by season",
+   "licence": "Open Government Data License, version 1.0 (政府資料開放授權條款-第1版, https://data.gov.tw/license), which states it is compatible with CC BY 4.0. Attribution required: 內政部不動產交易實價查詢服務網.",
+   "url": "https://plvr.land.moi.gov.tw/DownloadOpenData"
+  },
+  {
+   "name": "Statistics Norway table 06035, freehold dwellings sold, price per m² by municipality",
+   "licence": "CC BY 4.0 (https://www.ssb.no/en/diverse/lisens: \"We use the licence Creative Commons Attribution 4.0 International (CC BY 4.0)\"). Attribution: Statistics Norway.",
+   "url": "https://www.ssb.no/en/statbank/table/06035"
+  },
+  {
+   "name": "Statistics Poland, Local Data Bank (BDL), median price per m² of residential premises sold, by powiat",
+   "licence": "CC BY 4.0 (BDL footer: \"Licencja międzynarodowa Creative Commons BY 4.0 – Uznanie autorstwa\"). Attribution: Statistics Poland (GUS), Local Data Bank.",
+   "url": "https://bdl.stat.gov.pl/bdl/start"
+  },
+  {
+   "name": "Statistics Netherlands table 83625NED, average sale price of existing owner-occupied dwellings by municipality",
+   "licence": "CC BY 4.0 (https://www.cbs.nl/en-gb/about-us/website/copyright: \"Unless otherwise stated, the content of this website is subject to Creative Commons Attribution (CC BY 4.0)\"). Attribution: Statistics Netherlands (CBS).",
+   "url": "https://opendata.cbs.nl/statline/#/CBS/nl/dataset/83625NED"
+  },
+  {
+   "name": "Central Statistics Office Ireland, table HPA02, market-based household purchases of residential dwellings by county",
+   "licence": "CC BY 4.0 (https://www.cso.ie/en/aboutus/whoweare/copyrightpolicy/: \"Statistical information on this website is accessible free of charge and licensed under Creative Commons Attribution (CC BY 4.0)\"). Attribution: Central Statistics Office, Ireland.",
+   "url": "https://data.cso.ie/table/HPA02"
+  },
+  {
+   "name": "DVF house and flat prices by commune, 2014–2025 (DVF millésime 2026, Terralyse aggregation)",
+   "licence": "Licence Ouverte / Open Licence 2.0 (data.gouv.fr licence field \"lov2\"; the file's source column reads \"DVF (demandes de valeurs foncières, DGFiP, Licence Ouverte 2.0)\"). Attribution: DGFiP, DVF; aggregation Terralyse.",
+   "url": "https://www.data.gouv.fr/datasets/prix-immobilier-par-commune-ventes-2014-a-2025-dvf-millesime-2026"
+  },
+  {
+   "name": "DANE new-dwelling price index (IPVN) by urban and metropolitan area",
+   "licence": "DANE terms (https://www.dane.gov.co/index.php/terminos-y-condiciones): \"Se autoriza el uso, aprovechamiento, transformación y análisis de la información contenida en esta portal, siempre y cuando se haga la siguiente cita textual: Fuente: Departamento Administrativo Nacional de Estadística: www.dane.gov.co\".",
+   "url": "https://www.dane.gov.co/index.php/estadisticas-por-tema/precios-y-costos/indice-de-precios-de-la-vivienda-nueva-ipvn"
   }
  ]
 }
