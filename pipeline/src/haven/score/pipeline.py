@@ -19,6 +19,7 @@ from numpy.typing import NDArray
 
 from haven.config import IndicatorSpec, load_climate, load_indicators
 from haven.paths import PROCESSED_DIR
+from haven.regions import Regions, load_regions
 from haven.score.model import (
     PooledScale,
     ScoringConfig,
@@ -125,8 +126,33 @@ def weighted_group_mean(df: pd.DataFrame, key: str, cols: list[str]) -> pd.DataF
     return pd.DataFrame(parts)
 
 
+def region_table(
+    df: pd.DataFrame, regions: Regions, cols: list[str], country_names: pd.Series
+) -> pd.DataFrame:
+    """Population-weighted means of ``cols`` per ADM1 region (cells split by population share)."""
+    pop = df["population"].to_numpy(dtype=np.float64)
+    u = regions.units
+    out = pd.DataFrame(
+        {
+            "shape_id": u["shape_id"].to_numpy(),
+            "region": u["name"].to_numpy(),
+            "iso3": u["iso3"].to_numpy(),
+            "country": u["iso3"].map(country_names).to_numpy(),
+            "population": regions.population(pop),
+        }
+    )
+    for c in cols:
+        out[c] = regions.aggregate(df[c].to_numpy(), pop)
+    return out
+
+
 def rankings(
-    scores: pd.DataFrame, base: pd.DataFrame, preset: str, scen: str, cfg: ScoringConfig
+    scores: pd.DataFrame,
+    base: pd.DataFrame,
+    preset: str,
+    scen: str,
+    cfg: ScoringConfig,
+    adm1: Regions,
 ) -> None:
     """Write cell, region, country and decline rankings for one preset and scenario."""
     rc = cfg.rankings
@@ -175,12 +201,11 @@ def rankings(
     dec = one_per_place(places.sort_values(cols[2])).head(rc.top_n)
     dec.insert(0, "rank", np.arange(1, len(dec) + 1))
     dec.to_csv(f"{stem}__declines.csv", index=False, float_format="%.4f")
-    reg = weighted_group_mean(df, "region_code", cols)
-    names = df.groupby("region_code")[["region", "country", "iso3"]].first()
-    reg = names.join(reg).sort_values(cols[0], ascending=False)
+    country_names = df.groupby("iso3")["country"].first()
+    reg = region_table(df, adm1, cols, country_names).sort_values(cols[0], ascending=False)
     reg = reg[reg["population"] >= rc.min_population]
     reg.insert(0, "rank", np.arange(1, len(reg) + 1))
-    reg.reset_index().to_csv(f"{stem}__regions.csv", index=False, float_format="%.4f")
+    reg.to_csv(f"{stem}__regions.csv", index=False, float_format="%.4f")
     cty = weighted_group_mean(df, "iso3", cols)
     cty = df.groupby("iso3")[["country"]].first().join(cty)
     cty = cty[cty["population"] >= rc.min_country_population].sort_values(cols[0], ascending=False)
@@ -203,8 +228,9 @@ def run_scoring() -> pd.DataFrame:
             out[f"{name}__{col}"] = vals
     scores = pd.DataFrame(out)
     scores.to_parquet(SCORES_PATH, index=False)
+    adm1 = load_regions()["adm1"]
     for name in cfg.presets:
         for s in si.scenarios:
-            rankings(scores, si.base, name, s, cfg)
+            rankings(scores, si.base, name, s, cfg, adm1)
     log.info("scores written for %d presets × %d scenarios", len(cfg.presets), len(si.scenarios))
     return scores

@@ -1,39 +1,39 @@
 index,scenario,model_top10_share,combined_model_sd,region,country
 ABW-5150,ssp245,0.0000,0.0378,Aruba,Aruba
-AFG-1741,ssp245,0.0000,0.0329,Badghis,Afghanistan
-AFG-1742,ssp245,0.0000,0.0394,Hirat,Afghanistan
-AFG-1743,ssp245,0.0000,0.0357,Bamyan,Afghanistan
-AFG-1744,ssp245,0.0000,0.0540,Balkh,Afghanistan
-AFG-1745,ssp245,0.0000,0.0271,Faryab,Afghanistan
-AFG-1746,ssp245,0.0000,0.0595,Jawzjan,Afghanistan
-AFG-1747,ssp245,0.0000,0.0458,Ghor,Afghanistan
-AFG-1748,ssp245,0.0000,0.0391,Sari Pul,Afghanistan
-AFG-1749,ssp245,0.0000,0.0523,Farah,Afghanistan
-AFG-1750,ssp245,0.0000,0.0575,Hilmand,Afghanistan
-AFG-1751,ssp245,0.0000,0.0422,Nimroz,Afghanistan
-AFG-1752,ssp245,0.0000,0.0390,Uruzgan,Afghanistan
-AFG-1753,ssp245,0.0000,0.0317,Uruzgan,Afghanistan
-AFG-1754,ssp245,0.0000,0.0768,Kandahar,Afghanistan
-AFG-1755,ssp245,0.0000,0.0471,Zabul,Afghanistan
-AFG-1757,ssp245,0.0000,0.0497,Ghazni,Afghanistan
-AFG-1758,ssp245,0.0000,0.0771,Khost,Afghanistan
-AFG-1759,ssp245,0.0000,0.0515,Paktika,Afghanistan
-AFG-1760,ssp245,0.0000,0.0415,Badakhshan,Afghanistan
-AFG-1761,ssp245,0.0000,0.0416,Nuristan,Afghanistan
-AFG-1762,ssp245,0.0000,0.0561,Kunar,Afghanistan
-AFG-1763,ssp245,0.0000,0.0413,Kunduz,Afghanistan
-AFG-1764,ssp245,0.0000,0.0576,Nangarhar,Afghanistan
-AFG-1765,ssp245,0.0000,0.0398,Takhar,Afghanistan
-AFG-1766,ssp245,0.0000,0.0387,Baghlan,Afghanistan
-AFG-1767,ssp245,0.1250,0.0512,Kabul,Afghanistan
+AFG-1741,ssp245,0.0000,0.0330,Badghis,Afghanistan
+AFG-1742,ssp245,0.0000,0.0373,Hirat,Afghanistan
+AFG-1743,ssp245,0.0000,0.0272,Bamyan,Afghanistan
+AFG-1744,ssp245,0.0000,0.0450,Balkh,Afghanistan
+AFG-1745,ssp245,0.0000,0.0262,Faryab,Afghanistan
+AFG-1746,ssp245,0.0000,0.0543,Jawzjan,Afghanistan
+AFG-1747,ssp245,0.0000,0.0329,Ghor,Afghanistan
+AFG-1748,ssp245,0.0000,0.0327,Sari Pul,Afghanistan
+AFG-1749,ssp245,0.0000,0.0460,Farah,Afghanistan
+AFG-1750,ssp245,0.0000,0.0438,Hilmand,Afghanistan
+AFG-1751,ssp245,0.0000,0.0367,Nimroz,Afghanistan
+AFG-1752,ssp245,0.0000,0.0354,Uruzgan,Afghanistan
+AFG-1753,ssp245,0.0000,0.0220,Uruzgan,Afghanistan
+AFG-1754,ssp245,0.0000,0.0482,Kandahar,Afghanistan
+AFG-1755,ssp245,0.0000,0.0397,Zabul,Afghanistan
+AFG-1757,ssp245,0.0000,0.0472,Ghazni,Afghanistan
+AFG-1758,ssp245,0.0000,0.0749,Khost,Afghanistan
+AFG-1759,ssp245,0.0000,0.0478,Paktika,Afghanistan
+AFG-1760,ssp245,0.0000,0.0433,Badakhshan,Afghanistan
+AFG-1761,ssp245,0.0000,0.0441,Nuristan,Afghanistan
+AFG-1762,ssp245,0.0000,0.0516,Kunar,Afghanistan
+AFG-1763,ssp245,0.0000,0.0410,Kunduz,Afghanistan
+AFG-1764,ssp245,0.0000,0.0560,Nangarhar,Afghanistan
+AFG-1765,ssp245,0.0000,0.0464,Takhar,Afghanistan
+AFG-1766,ssp245,0.0000,0.0314,Baghlan,Afghanistan
+AFG-1767,ssp245,0.0000,0.0479,Kabul,Afghanistan
 AFG-1768,ssp245,0.0000,0.0444,Kapisa,Afghanistan
-AFG-1769,ssp245,0.0000,0.0328,Parwan,Afghanistan
-AFG-1770,ssp245,0.0000,0.0621,Laghman,Afghanistan
-AFG-1771,ssp245,0.0000,0.0598,Logar,Afghanistan
+AFG-1769,ssp245,0.0000,0.0339,Parwan,Afghanistan
+AFG-1770,ssp245,0.0000,0.0589,Laghman,Afghanistan
+AFG-1771,ssp245,0.0000,0.0608,Logar,Afghanistan
 AFG-1772,ssp245,0.0000,0.0341,Parwan,Afghanistan
-AFG-1773,ssp245,0.0000,0.0460,Samangan,Afghanistan
-AFG-1774,ssp245,0.0000,0.0503,Wardak,Afghanistan
-AFG-3413,ssp245,0.1250,0.0718,Paktya,Afghanistan
+AFG-1773,ssp245,0.0000,0.0320,Samangan,Afghanistan
+AFG-1774,ssp245,0.0000,0.0495,Wardak,Afghanistan
+AFG-3413,ssp245,0.1250,0.0730,Paktya,Afghanistan
 AGO-1874,ssp245,0.0000,0.0370,Lunda Norte,Angola
 AGO-1875,ssp245,0.0000,0.0315,Lunda Sul,Angola
 AGO-1876,ssp245,0.0000,0.0699,Malanje,Angola
@@ -107,34 +107,34 @@ ARM-1673,ssp245,0.0000,0.0846,Kotayk,Armenia
 ARM-1674,ssp245,0.1250,0.0684,Lori,Armenia
 ARM-1732,ssp245,0.0000,0.0396,Syunik,Armenia
 ARM-1733,ssp245,0.1250,0.0684,Vayots Dzor,Armenia
-ATF-5916,ssp245,0.8750,0.0383,Archipel des Kerguelen,Fr. S. Antarctic Lands
+ATF-5916,ssp245,0.8750,0.0381,Archipel des Kerguelen,Fr. S. Antarctic Lands
 ATG-5097,ssp245,0.0000,0.0765,Saint Mary,Antigua and Barb.
-AUS-2650,ssp245,0.0000,0.0204,Northern Territory,Australia
-AUS-2651,ssp245,0.0000,0.0839,Western Australia,Australia
+AUS-2650,ssp245,0.0000,0.0271,Northern Territory,Australia
+AUS-2651,ssp245,0.0000,0.0897,Western Australia,Australia
 AUS-2653,ssp245,0.3750,0.0941,Australian Capital Territory,Australia
-AUS-2654,ssp245,0.0000,0.0525,New South Wales,Australia
-AUS-2655,ssp245,0.1250,0.0808,South Australia,Australia
-AUS-2656,ssp245,0.0000,0.0725,Victoria,Australia
-AUS-2657,ssp245,0.0000,0.0523,Queensland,Australia
+AUS-2654,ssp245,0.0000,0.0623,New South Wales,Australia
+AUS-2655,ssp245,0.1250,0.0815,South Australia,Australia
+AUS-2656,ssp245,0.1250,0.0756,Victoria,Australia
+AUS-2657,ssp245,0.0000,0.0573,Queensland,Australia
 AUS-2660,ssp245,0.8750,0.0388,Tasmania,Australia
 AUT-2320,ssp245,0.2500,0.0309,Vorarlberg,Austria
 AUT-2322,ssp245,0.1250,0.0838,Burgenland,Austria
 AUT-2323,ssp245,0.2500,0.0476,Steiermark,Austria
 AUT-2325,ssp245,0.7500,0.0206,Kärnten,Austria
-AUT-2326,ssp245,0.3750,0.0500,Oberösterreich,Austria
+AUT-2326,ssp245,0.2500,0.0500,Oberösterreich,Austria
 AUT-2327,ssp245,0.5000,0.0449,Salzburg,Austria
 AUT-2329,ssp245,0.3750,0.0495,Tirol,Austria
 AUT-2330,ssp245,0.1250,0.0628,Niederösterreich,Austria
 AZE-1677,ssp245,0.0000,0.0787,Daşkəsən,Azerbaijan
 AZE-1678,ssp245,0.1250,0.0816,Gədəbəy,Azerbaijan
 AZE-1681,ssp245,0.0000,0.0686,Goranboy,Azerbaijan
-AZE-1682,ssp245,0.0000,0.0590,Kəlbəcər,Azerbaijan
+AZE-1682,ssp245,0.0000,0.0647,Kəlbəcər,Azerbaijan
 AZE-1684,ssp245,0.0000,0.0739,Qazax,Azerbaijan
 AZE-1685,ssp245,0.0000,0.0658,Şəmkir,Azerbaijan
 AZE-1686,ssp245,0.0000,0.0606,Samux,Azerbaijan
-AZE-1687,ssp245,0.0000,0.0167,Tovuz,Azerbaijan
+AZE-1687,ssp245,0.0000,0.0268,Tovuz,Azerbaijan
 AZE-1688,ssp245,0.0000,0.0614,Yevlakh Rayon,Azerbaijan
-AZE-1689,ssp245,0.0000,0.0701,Bakı,Azerbaijan
+AZE-1689,ssp245,0.0000,0.0703,Bakı,Azerbaijan
 AZE-1690,ssp245,0.0000,0.0552,Abşeron,Azerbaijan
 AZE-1691,ssp245,0.0000,0.0641,Ağdam,Azerbaijan
 AZE-1692,ssp245,0.0000,0.0586,Ağdaş,Azerbaijan
@@ -152,7 +152,7 @@ AZE-1707,ssp245,0.0000,0.0734,Lankaran,Azerbaijan
 AZE-1708,ssp245,0.0000,0.0627,Masallı,Azerbaijan
 AZE-1710,ssp245,0.0000,0.0696,Neftçala,Azerbaijan
 AZE-1711,ssp245,0.0000,0.0794,Qobustan,Azerbaijan
-AZE-1712,ssp245,0.0000,0.0781,Siyəzən,Azerbaijan
+AZE-1712,ssp245,0.0000,0.0800,Siyəzən,Azerbaijan
 AZE-1713,ssp245,0.0000,0.0572,Saatlı,Azerbaijan
 AZE-1714,ssp245,0.0000,0.0682,Sabirabad,Azerbaijan
 AZE-1715,ssp245,0.0000,0.0624,Salyan,Azerbaijan
@@ -403,19 +403,19 @@ CAF-812,ssp245,0.0000,0.0443,Vakaga,Central African Rep.
 CAF-866,ssp245,0.0000,0.0744,Haute-Kotto,Central African Rep.
 CAF-867,ssp245,0.0000,0.0581,Haut-Mbomou,Central African Rep.
 CAF-868,ssp245,0.0000,0.0652,Mbomou,Central African Rep.
-CAN-630,ssp245,0.0000,0.0544,Manitoba,Canada
-CAN-631,ssp245,0.3750,0.0576,Saskatchewan,Canada
+CAN-630,ssp245,0.0000,0.0542,Manitoba,Canada
+CAN-631,ssp245,0.3750,0.0550,Saskatchewan,Canada
 CAN-632,ssp245,0.6250,0.0410,Alberta,Canada
-CAN-633,ssp245,0.1250,0.0452,British Columbia,Canada
-CAN-634,ssp245,0.0000,0.0188,Nunavut,Canada
+CAN-633,ssp245,0.1250,0.0485,British Columbia,Canada
+CAN-634,ssp245,0.0000,0.0229,Nunavut,Canada
 CAN-635,ssp245,0.0000,0.0298,Northwest Territories,Canada
-CAN-636,ssp245,0.6250,0.0391,Yukon,Canada
-CAN-682,ssp245,0.0000,0.0302,Ontario,Canada
-CAN-683,ssp245,0.1250,0.0270,Québec,Canada
-CAN-684,ssp245,0.2500,0.0723,New Brunswick,Canada
-CAN-685,ssp245,0.0000,0.0237,Nova Scotia,Canada
-CAN-686,ssp245,1.0000,0.0153,Newfoundland and Labrador,Canada
-CAN-687,ssp245,0.0000,0.0262,Prince Edward Island,Canada
+CAN-636,ssp245,0.6250,0.0376,Yukon,Canada
+CAN-682,ssp245,0.0000,0.0303,Ontario,Canada
+CAN-683,ssp245,0.1250,0.0268,Québec,Canada
+CAN-684,ssp245,0.1250,0.0729,New Brunswick,Canada
+CAN-685,ssp245,0.0000,0.0279,Nova Scotia,Canada
+CAN-686,ssp245,1.0000,0.0124,Newfoundland and Labrador,Canada
+CAN-687,ssp245,0.0000,0.0284,Prince Edward Island,Canada
 CHE-161,ssp245,1.0000,0.0298,Neuchâtel,Switzerland
 CHE-162,ssp245,0.7500,0.0721,Aargau,Switzerland
 CHE-163,ssp245,0.7500,0.0530,Lucerne,Switzerland
@@ -445,37 +445,37 @@ CHL-2702,ssp245,0.0000,0.0478,Bío-Bío,Chile
 CHL-2703,ssp245,0.0000,0.0193,Libertador General Bernardo O'Higgins,Chile
 CHL-2704,ssp245,0.7500,0.0305,Los Lagos,Chile
 CHL-2705,ssp245,0.0000,0.0261,Maule,Chile
-CHN-1150,ssp245,0.0000,0.0403,Gansu,China
-CHN-1151,ssp245,0.0000,0.0268,Qinghai,China
-CHN-1152,ssp245,0.0000,0.0725,Guangxi,China
-CHN-1153,ssp245,0.0000,0.0394,Guizhou,China
-CHN-1154,ssp245,0.0000,0.0446,Chongqing,China
-CHN-1155,ssp245,0.0000,0.0358,Beijing,China
-CHN-1178,ssp245,0.0000,0.0532,Fujian,China
-CHN-1179,ssp245,0.0000,0.0256,Anhui,China
-CHN-1180,ssp245,0.0000,0.0401,Guangdong,China
-CHN-1662,ssp245,0.5000,0.0460,Xizang,China
-CHN-1756,ssp245,0.0000,0.0258,Xinjiang,China
-CHN-1775,ssp245,0.0000,0.0227,Hainan,China
-CHN-1803,ssp245,0.0000,0.0409,Ningxia,China
-CHN-1804,ssp245,0.0000,0.0489,Shaanxi,China
-CHN-1805,ssp245,0.0000,0.0320,Shanxi,China
-CHN-1807,ssp245,0.0000,0.0559,Hubei,China
-CHN-1808,ssp245,0.0000,0.0506,Hunan,China
-CHN-1809,ssp245,0.0000,0.0674,Sichuan,China
+CHN-1150,ssp245,0.0000,0.0438,Gansu,China
+CHN-1151,ssp245,0.0000,0.0240,Qinghai,China
+CHN-1152,ssp245,0.0000,0.0690,Guangxi,China
+CHN-1153,ssp245,0.0000,0.0381,Guizhou,China
+CHN-1154,ssp245,0.0000,0.0377,Chongqing,China
+CHN-1155,ssp245,0.0000,0.0356,Beijing,China
+CHN-1178,ssp245,0.0000,0.0428,Fujian,China
+CHN-1179,ssp245,0.0000,0.0272,Anhui,China
+CHN-1180,ssp245,0.0000,0.0435,Guangdong,China
+CHN-1662,ssp245,0.2500,0.0243,Xizang,China
+CHN-1756,ssp245,0.0000,0.0223,Xinjiang,China
+CHN-1775,ssp245,0.0000,0.0212,Hainan,China
+CHN-1803,ssp245,0.0000,0.0356,Ningxia,China
+CHN-1804,ssp245,0.0000,0.0455,Shaanxi,China
+CHN-1805,ssp245,0.0000,0.0321,Shanxi,China
+CHN-1807,ssp245,0.0000,0.0548,Hubei,China
+CHN-1808,ssp245,0.0000,0.0501,Hunan,China
+CHN-1809,ssp245,0.0000,0.0615,Sichuan,China
 CHN-1810,ssp245,0.0000,0.0292,Yunnan,China
 CHN-1811,ssp245,0.0000,0.0304,Hebei,China
-CHN-1812,ssp245,0.0000,0.0230,Henan,China
-CHN-1813,ssp245,0.0000,0.0349,Liaoning,China
-CHN-1814,ssp245,0.0000,0.0430,Shandong,China
-CHN-1816,ssp245,0.0000,0.0492,Tianjin,China
-CHN-1817,ssp245,0.0000,0.0373,Jiangxi,China
-CHN-1818,ssp245,0.0000,0.0275,Jiangsu,China
-CHN-1819,ssp245,0.0000,0.0400,Shanghai,China
-CHN-1820,ssp245,0.0000,0.0320,Zhejiang,China
-CHN-1828,ssp245,0.0000,0.0207,Jilin,China
-CHN-1838,ssp245,0.0000,0.0226,Inner Mongol,China
-CHN-1839,ssp245,0.0000,0.0311,Heilongjiang,China
+CHN-1812,ssp245,0.0000,0.0222,Henan,China
+CHN-1813,ssp245,0.0000,0.0337,Liaoning,China
+CHN-1814,ssp245,0.0000,0.0418,Shandong,China
+CHN-1816,ssp245,0.0000,0.0484,Tianjin,China
+CHN-1817,ssp245,0.0000,0.0365,Jiangxi,China
+CHN-1818,ssp245,0.0000,0.0269,Jiangsu,China
+CHN-1819,ssp245,0.0000,0.0395,Shanghai,China
+CHN-1820,ssp245,0.0000,0.0292,Zhejiang,China
+CHN-1828,ssp245,0.0000,0.0233,Jilin,China
+CHN-1838,ssp245,0.0000,0.0227,Inner Mongol,China
+CHN-1839,ssp245,0.0000,0.0317,Heilongjiang,China
 CIV-3431,ssp245,0.0000,0.0394,Savanes,Côte d'Ivoire
 CIV-3437,ssp245,0.0000,0.0436,Denguélé,Côte d'Ivoire
 CIV-3440,ssp245,0.0000,0.0271,Bafing,Côte d'Ivoire
@@ -529,7 +529,7 @@ COG-3346,ssp245,0.0000,0.0506,Plateaux,Congo
 COG-4855,ssp245,0.0000,0.0311,Brazzaville,Congo
 COL-1283,ssp245,0.0000,0.0374,Amazonas,Colombia
 COL-1314,ssp245,0.0000,0.0653,Antioquia,Colombia
-COL-1315,ssp245,0.1250,0.0436,Boyacá,Colombia
+COL-1315,ssp245,0.2500,0.0436,Boyacá,Colombia
 COL-1316,ssp245,0.0000,0.0139,Córdoba,Colombia
 COL-1317,ssp245,0.0000,0.0676,Santander,Colombia
 COL-1318,ssp245,0.0000,0.0395,La Guajira,Colombia
@@ -573,28 +573,28 @@ CRI-1330,ssp245,0.0000,0.0401,Puntarenas,Costa Rica
 CRI-1331,ssp245,0.0000,0.0543,San José,Costa Rica
 CRI-1333,ssp245,0.0000,0.0312,Alajuela,Costa Rica
 CRI-1334,ssp245,0.0000,0.0211,Guanacaste,Costa Rica
-CUB-1319,ssp245,0.0000,0.0563,Cienfuegos,Cuba
-CUB-1320,ssp245,0.0000,0.0581,Isla de la Juventud,Cuba
-CUB-1321,ssp245,0.0000,0.0475,Pinar del Río,Cuba
-CUB-1322,ssp245,0.0000,0.0413,Sancti Spíritus,Cuba
-CUB-1363,ssp245,0.0000,0.0767,Ciego de Ávila,Cuba
-CUB-1364,ssp245,0.0000,0.0308,Camagüey,Cuba
-CUB-1365,ssp245,0.0000,0.0639,Guantánamo,Cuba
-CUB-1366,ssp245,0.0000,0.0309,Granma,Cuba
-CUB-1367,ssp245,0.0000,0.0339,Holguín,Cuba
-CUB-1368,ssp245,0.0000,0.0272,Las Tunas,Cuba
-CUB-1369,ssp245,0.0000,0.0250,Santiago de Cuba,Cuba
+CUB-1319,ssp245,0.0000,0.0581,Cienfuegos,Cuba
+CUB-1320,ssp245,0.0000,0.0426,Isla de la Juventud,Cuba
+CUB-1321,ssp245,0.0000,0.0471,Pinar del Río,Cuba
+CUB-1322,ssp245,0.0000,0.0383,Sancti Spíritus,Cuba
+CUB-1363,ssp245,0.0000,0.0629,Ciego de Ávila,Cuba
+CUB-1364,ssp245,0.0000,0.0284,Camagüey,Cuba
+CUB-1365,ssp245,0.0000,0.0581,Guantánamo,Cuba
+CUB-1366,ssp245,0.0000,0.0315,Granma,Cuba
+CUB-1367,ssp245,0.0000,0.0395,Holguín,Cuba
+CUB-1368,ssp245,0.0000,0.0253,Las Tunas,Cuba
+CUB-1369,ssp245,0.0000,0.0289,Santiago de Cuba,Cuba
 CUB-1428,ssp245,0.0000,0.0650,Ciudad de la Habana,Cuba
 CUB-1429,ssp245,0.0000,0.0592,Artemisa,Cuba
-CUB-1430,ssp245,0.0000,0.0420,Matanzas,Cuba
-CUB-1431,ssp245,0.0000,0.0490,Villa Clara,Cuba
+CUB-1430,ssp245,0.0000,0.0383,Matanzas,Cuba
+CUB-1431,ssp245,0.0000,0.0483,Villa Clara,Cuba
 CUB-5489,ssp245,0.0000,0.0377,Mayabeque,Cuba
 CUW-5151,ssp245,0.0000,0.0430,Curaçao,Curaçao
 CYM+00?,ssp245,0.0000,0.0176,Cayman Islands,Cayman Is.
 CYN+00?,ssp245,0.0000,0.0406,Northern Cyprus,N. Cyprus
 CYP-3463,ssp245,0.0000,0.0564,Larnaca,Cyprus
 CYP-3464,ssp245,0.0000,0.0743,Nicosia,Cyprus U.N. Buffer Zone
-CYP-3465,ssp245,0.0000,0.0253,Paphos,Cyprus
+CYP-3465,ssp245,0.0000,0.0247,Paphos,Cyprus
 CYP-3489,ssp245,0.0000,0.0466,Limassol,Cyprus
 CZE-10368,ssp245,0.2500,0.0921,Ústecký,Czechia
 CZE-10369,ssp245,0.2500,0.0551,Plzeňský,Czechia
@@ -862,7 +862,7 @@ FJI-2617,ssp245,0.0000,0.0170,Central,Fiji
 FJI-2618,ssp245,0.0000,0.0699,Eastern,Fiji
 FJI-2619,ssp245,0.0000,0.0195,Northern,Fiji
 FJI-2620,ssp245,0.0000,0.0348,Western,Fiji
-FLK-5152,ssp245,0.6250,0.0240,Falkland Islands,Falkland Is.
+FLK-5152,ssp245,0.6250,0.0216,Falkland Islands,Falkland Is.
 FRA-1442,ssp245,0.0000,0.0501,Martinique,France
 FRA-2000,ssp245,0.0000,0.0452,Guyane française,France
 FRA-4601,ssp245,0.0000,0.0362,La Réunion,France
@@ -1000,7 +1000,7 @@ GBR-2047,ssp245,0.7500,0.0428,Somerset,United Kingdom
 GBR-2048,ssp245,0.3750,0.0502,Devon,United Kingdom
 GBR-2051,ssp245,0.2500,0.0411,Dorset,United Kingdom
 GBR-2053,ssp245,0.0000,0.0697,Cambridgeshire,United Kingdom
-GBR-2054,ssp245,0.8750,0.0379,Leicestershire,United Kingdom
+GBR-2054,ssp245,1.0000,0.0379,Leicestershire,United Kingdom
 GBR-2055,ssp245,0.7500,0.0416,Kingston upon Hull,United Kingdom
 GBR-2057,ssp245,0.5000,0.0512,North Lincolnshire,United Kingdom
 GBR-2059,ssp245,0.8750,0.0487,Derbyshire,United Kingdom
@@ -1064,7 +1064,7 @@ GBR-3409,ssp245,0.1250,0.0625,Kent,United Kingdom
 GBR-5665,ssp245,1.0000,0.0241,Gateshead,United Kingdom
 GBR-5667,ssp245,0.6250,0.0391,Sefton,United Kingdom
 GBR-5672,ssp245,1.0000,0.0410,Calderdale,United Kingdom
-GBR-5688,ssp245,0.6250,0.0467,Barnsley,United Kingdom
+GBR-5688,ssp245,0.7500,0.0467,Barnsley,United Kingdom
 GBR-5697,ssp245,0.5000,0.0503,Central Bedfordshire,United Kingdom
 GBR-5700,ssp245,0.3750,0.0634,West Berkshire,United Kingdom
 GBR-5702,ssp245,0.3750,0.0664,Bracknell Forest,United Kingdom
@@ -1156,11 +1156,11 @@ GRC-2992,ssp245,0.0000,0.0619,Ayion Oros,Greece
 GRC-3001,ssp245,0.0000,0.0383,Anatoliki Makedonia kai Thraki,Greece
 GRC-3013,ssp245,0.0000,0.0640,Notio Aigaio,Greece
 GRD-5073,ssp245,0.0000,0.0320,Saint John,Grenada
-GRL-2739,ssp245,0.0000,0.0655,Kommuneqarfik Sermersooq,Greenland
-GRL-2740,ssp245,0.0000,0.0524,Kommune Kujalleq,Greenland
-GRL-2741,ssp245,0.0000,0.0520,Qeqqata Kommunia,Greenland
+GRL-2739,ssp245,0.0000,0.0536,Kommuneqarfik Sermersooq,Greenland
+GRL-2740,ssp245,0.0000,0.0474,Kommune Kujalleq,Greenland
+GRL-2741,ssp245,0.0000,0.0458,Qeqqata Kommunia,Greenland
 GRL-2742,ssp245,0.0000,0.0236,Nationalparken,Greenland
-GRL-2743,ssp245,0.0000,0.0301,Qaasuitsup Kommunia,Greenland
+GRL-2743,ssp245,0.0000,0.0348,Qaasuitsup Kommunia,Greenland
 GTM-1943,ssp245,0.0000,0.0376,Huehuetenango,Guatemala
 GTM-1944,ssp245,0.0000,0.0247,Petén,Guatemala
 GTM-1945,ssp245,0.0000,0.0514,Quezaltenango,Guatemala
@@ -1348,37 +1348,37 @@ IRL-730,ssp245,1.0000,0.0169,Leitrim,Ireland
 IRL-76,ssp245,1.0000,0.0265,Clare,Ireland
 IRL-78,ssp245,0.8750,0.0344,Cork,Ireland
 IRL-79,ssp245,1.0000,0.0167,Cavan,Ireland
-IRN-3209,ssp245,0.0000,0.0759,Kohgiluyeh and Buyer Ahmad,Iran
-IRN-3210,ssp245,0.0000,0.0716,Bushehr,Iran
-IRN-3211,ssp245,0.0000,0.0479,Esfahan,Iran
-IRN-3212,ssp245,0.0000,0.0591,Fars,Iran
-IRN-3213,ssp245,0.0000,0.0416,Golestan,Iran
-IRN-3214,ssp245,0.0000,0.0425,Mazandaran,Iran
-IRN-3215,ssp245,0.0000,0.0354,Semnan,Iran
-IRN-3216,ssp245,0.0000,0.0247,Tehran,Iran
-IRN-3217,ssp245,0.0000,0.0396,Yazd,Iran
-IRN-3218,ssp245,0.0000,0.0605,Chahar Mahall and Bakhtiari,Iran
-IRN-3219,ssp245,0.0000,0.0587,Khuzestan,Iran
-IRN-3220,ssp245,0.0000,0.0459,Lorestan,Iran
-IRN-3221,ssp245,0.0000,0.0493,Ilam,Iran
-IRN-3228,ssp245,0.0000,0.0522,Hormozgan,Iran
-IRN-3230,ssp245,0.0000,0.0406,Ardebil,Iran
-IRN-3231,ssp245,0.0000,0.0450,Markazi,Iran
-IRN-3232,ssp245,0.0000,0.0710,Qom,Iran
-IRN-3233,ssp245,0.0000,0.0516,Hamadan,Iran
-IRN-3234,ssp245,0.0000,0.0522,Zanjan,Iran
-IRN-3235,ssp245,0.0000,0.0493,Qazvin,Iran
-IRN-3237,ssp245,0.0000,0.0527,West Azarbaijan,Iran
-IRN-3238,ssp245,0.0000,0.0527,East Azarbaijan,Iran
-IRN-3239,ssp245,0.0000,0.0612,Kermanshah,Iran
-IRN-3240,ssp245,0.0000,0.0367,Gilan,Iran
-IRN-3241,ssp245,0.0000,0.0518,Kordestan,Iran
-IRN-3244,ssp245,0.0000,0.0450,South Khorasan,Iran
-IRN-3245,ssp245,0.0000,0.0392,Razavi Khorasan,Iran
-IRN-3246,ssp245,0.0000,0.0474,North Khorasan,Iran
-IRN-3247,ssp245,0.0000,0.0386,Sistan and Baluchestan,Iran
-IRN-3248,ssp245,0.0000,0.0481,Kerman,Iran
-IRN-5490,ssp245,0.0000,0.0514,Alborz,Iran
+IRN-3209,ssp245,0.0000,0.0768,Kohgiluyeh and Buyer Ahmad,Iran
+IRN-3210,ssp245,0.0000,0.0794,Bushehr,Iran
+IRN-3211,ssp245,0.0000,0.0452,Esfahan,Iran
+IRN-3212,ssp245,0.0000,0.0610,Fars,Iran
+IRN-3213,ssp245,0.0000,0.0434,Golestan,Iran
+IRN-3214,ssp245,0.0000,0.0382,Mazandaran,Iran
+IRN-3215,ssp245,0.0000,0.0253,Semnan,Iran
+IRN-3216,ssp245,0.0000,0.0246,Tehran,Iran
+IRN-3217,ssp245,0.0000,0.0495,Yazd,Iran
+IRN-3218,ssp245,0.0000,0.0596,Chahar Mahall and Bakhtiari,Iran
+IRN-3219,ssp245,0.0000,0.0514,Khuzestan,Iran
+IRN-3220,ssp245,0.0000,0.0466,Lorestan,Iran
+IRN-3221,ssp245,0.0000,0.0425,Ilam,Iran
+IRN-3228,ssp245,0.0000,0.0562,Hormozgan,Iran
+IRN-3230,ssp245,0.0000,0.0359,Ardebil,Iran
+IRN-3231,ssp245,0.0000,0.0420,Markazi,Iran
+IRN-3232,ssp245,0.0000,0.0522,Qom,Iran
+IRN-3233,ssp245,0.0000,0.0507,Hamadan,Iran
+IRN-3234,ssp245,0.0000,0.0515,Zanjan,Iran
+IRN-3235,ssp245,0.0000,0.0437,Qazvin,Iran
+IRN-3237,ssp245,0.0000,0.0490,West Azarbaijan,Iran
+IRN-3238,ssp245,0.0000,0.0508,East Azarbaijan,Iran
+IRN-3239,ssp245,0.0000,0.0585,Kermanshah,Iran
+IRN-3240,ssp245,0.0000,0.0366,Gilan,Iran
+IRN-3241,ssp245,0.0000,0.0529,Kordestan,Iran
+IRN-3244,ssp245,0.0000,0.0404,South Khorasan,Iran
+IRN-3245,ssp245,0.0000,0.0385,Razavi Khorasan,Iran
+IRN-3246,ssp245,0.0000,0.0429,North Khorasan,Iran
+IRN-3247,ssp245,0.0000,0.0369,Sistan and Baluchestan,Iran
+IRN-3248,ssp245,0.0000,0.0391,Kerman,Iran
+IRN-5490,ssp245,0.0000,0.0508,Alborz,Iran
 IRQ-3046,ssp245,0.0000,0.0384,Dihok,Iraq
 IRQ-3049,ssp245,0.0000,0.0641,At-Ta'mim,Iraq
 IRQ-3050,ssp245,0.0000,0.0670,Arbil,Iraq
@@ -1399,14 +1399,14 @@ IRQ-3472,ssp245,0.0000,0.0585,Babil,Iraq
 ISL-690,ssp245,0.5000,0.0604,Vestfirðir,Iceland
 ISL-695,ssp245,0.2500,0.0478,Austurland,Iceland
 ISL-697,ssp245,0.5000,0.0560,Norðurland vestra,Iceland
-ISL-702,ssp245,0.5000,0.0738,Norðurland eystra,Iceland
+ISL-702,ssp245,0.3750,0.0738,Norðurland eystra,Iceland
 ISL-704,ssp245,0.2500,0.0337,Suðurnes,Iceland
 ISL-705,ssp245,0.2500,0.0524,Suðurland,Iceland
 ISL-710,ssp245,0.5000,0.0370,Vesturland,Iceland
-ISR-3053,ssp245,0.0000,0.0516,HaDarom,Israel
+ISR-3053,ssp245,0.0000,0.0501,HaDarom,Israel
 ISR-3054,ssp245,0.0000,0.0772,Haifa,Israel
-ISR-3055,ssp245,0.0000,0.0636,HaMerkaz,Israel
-ISR-3056,ssp245,0.0000,0.0757,HaZafon,Israel
+ISR-3055,ssp245,0.0000,0.0637,HaMerkaz,Israel
+ISR-3056,ssp245,0.0000,0.0758,HaZafon,Israel
 ITA-5358,ssp245,0.0000,0.0198,Modena,Italy
 ITA-5359,ssp245,0.0000,0.0099,Reggio Emilia,Italy
 ITA-5360,ssp245,0.0000,0.0529,Parma,Italy
@@ -1793,22 +1793,22 @@ LVA-5798,ssp245,0.7500,0.0834,Smiltenes,Latvia
 LVA-5800,ssp245,0.6250,0.0742,Varaklanu,Latvia
 LVA-934,ssp245,0.5000,0.0408,Ventspils,Latvia
 MAC+00?,ssp245,0.0000,0.0465,Macau,Macao
-MAR-1445,ssp245,0.0000,0.0642,Tanger - Tétouan,Morocco
-MAR-1446,ssp245,0.0000,0.0490,Fès - Boulemane,Morocco
-MAR-1447,ssp245,0.0000,0.0384,Taza - Al Hoceima - Taounate,Morocco
-MAR-1448,ssp245,0.0000,0.0496,Gharb - Chrarda - Béni Hssen,Morocco
-MAR-1449,ssp245,0.0000,0.0641,Chaouia - Ouardigha,Morocco
+MAR-1445,ssp245,0.0000,0.0498,Tanger - Tétouan,Morocco
+MAR-1446,ssp245,0.0000,0.0437,Fès - Boulemane,Morocco
+MAR-1447,ssp245,0.0000,0.0388,Taza - Al Hoceima - Taounate,Morocco
+MAR-1448,ssp245,0.0000,0.0469,Gharb - Chrarda - Béni Hssen,Morocco
+MAR-1449,ssp245,0.0000,0.0636,Chaouia - Ouardigha,Morocco
 MAR-1450,ssp245,0.0000,0.0772,Grand Casablanca,Morocco
-MAR-1451,ssp245,0.0000,0.0558,Rabat - Salé - Zemmour - Zaer,Morocco
-MAR-1452,ssp245,0.0000,0.0299,Meknès - Tafilalet,Morocco
-MAR-1453,ssp245,0.0000,0.0725,Tadla - Azilal,Morocco
-MAR-1454,ssp245,0.0000,0.0520,Oriental,Morocco
-MAR-1455,ssp245,0.0000,0.0694,Souss - Massa - Draâ,Morocco
-MAR-1456,ssp245,0.0000,0.0822,Marrakech - Tensift - Al Haouz,Morocco
-MAR-1457,ssp245,0.0000,0.0592,Doukkala - Abda,Morocco
-MAR-3456,ssp245,0.0000,0.0560,Laâyoune - Boujdour - Sakia El Hamra,Morocco
-MAR-3457,ssp245,0.0000,0.0240,Guelmim - Es-Semara,Morocco
-MAR-3469,ssp245,0.0000,0.0372,Oued el Dahab,Morocco
+MAR-1451,ssp245,0.0000,0.0463,Rabat - Salé - Zemmour - Zaer,Morocco
+MAR-1452,ssp245,0.0000,0.0312,Meknès - Tafilalet,Morocco
+MAR-1453,ssp245,0.0000,0.0655,Tadla - Azilal,Morocco
+MAR-1454,ssp245,0.0000,0.0374,Oriental,Morocco
+MAR-1455,ssp245,0.0000,0.0591,Souss - Massa - Draâ,Morocco
+MAR-1456,ssp245,0.0000,0.0683,Marrakech - Tensift - Al Haouz,Morocco
+MAR-1457,ssp245,0.0000,0.0534,Doukkala - Abda,Morocco
+MAR-3456,ssp245,0.0000,0.0464,Laâyoune - Boujdour - Sakia El Hamra,Morocco
+MAR-3457,ssp245,0.0000,0.0301,Guelmim - Es-Semara,Morocco
+MAR-3469,ssp245,0.0000,0.0355,Oued el Dahab,Morocco
 MDA-1614,ssp245,0.2500,0.0809,Donduseni,Moldova
 MDA-1615,ssp245,0.2500,0.0759,Edineţ,Moldova
 MDA-1617,ssp245,0.1250,0.0848,Rîşcani,Moldova
@@ -1902,20 +1902,20 @@ MLI-2809,ssp245,0.0000,0.0272,Mopti,Mali
 MLI-2810,ssp245,0.0000,0.0228,Ségou,Mali
 MLI-4860,ssp245,0.0000,0.0136,Koulikoro,Mali
 MLT-5925,ssp245,0.0000,0.0268,Mellieħa,Malta
-MMR-2473,ssp245,0.0000,0.0346,Kayah,Myanmar
-MMR-3266,ssp245,0.0000,0.0454,Kayin,Myanmar
-MMR-3267,ssp245,0.0000,0.0270,Mandalay,Myanmar
-MMR-3268,ssp245,0.0000,0.0702,Bago,Myanmar
-MMR-3269,ssp245,0.0000,0.0774,Yangon,Myanmar
-MMR-3270,ssp245,0.0000,0.0565,Mon,Myanmar
-MMR-3273,ssp245,0.0000,0.0246,Rakhine,Myanmar
-MMR-3274,ssp245,0.0000,0.0653,Chin,Myanmar
-MMR-3275,ssp245,0.0000,0.0593,Ayeyarwady,Myanmar
-MMR-3276,ssp245,0.0000,0.0302,Magway,Myanmar
-MMR-3277,ssp245,0.0000,0.0307,Shan,Myanmar
-MMR-3279,ssp245,0.0000,0.0172,Tanintharyi,Myanmar
-MMR-3296,ssp245,0.0000,0.0446,Kachin,Myanmar
-MMR-3302,ssp245,0.0000,0.0276,Sagaing,Myanmar
+MMR-2473,ssp245,0.0000,0.0367,Kayah,Myanmar
+MMR-3266,ssp245,0.0000,0.0450,Kayin,Myanmar
+MMR-3267,ssp245,0.0000,0.0244,Mandalay,Myanmar
+MMR-3268,ssp245,0.0000,0.0722,Bago,Myanmar
+MMR-3269,ssp245,0.0000,0.0760,Yangon,Myanmar
+MMR-3270,ssp245,0.0000,0.0530,Mon,Myanmar
+MMR-3273,ssp245,0.0000,0.0319,Rakhine,Myanmar
+MMR-3274,ssp245,0.0000,0.0474,Chin,Myanmar
+MMR-3275,ssp245,0.0000,0.0576,Ayeyarwady,Myanmar
+MMR-3276,ssp245,0.0000,0.0323,Magway,Myanmar
+MMR-3277,ssp245,0.0000,0.0300,Shan,Myanmar
+MMR-3279,ssp245,0.0000,0.0154,Tanintharyi,Myanmar
+MMR-3296,ssp245,0.0000,0.0370,Kachin,Myanmar
+MMR-3302,ssp245,0.0000,0.0237,Sagaing,Myanmar
 MNE-1496,ssp245,0.0000,0.0351,Bar,Montenegro
 MNE-1497,ssp245,0.0000,0.0472,Ulcinj,Montenegro
 MNE-1506,ssp245,0.0000,0.0356,Herceg Novi,Montenegro
@@ -2096,7 +2096,7 @@ NLD-896,ssp245,0.5000,0.1008,Gelderland,Netherlands
 NLD-897,ssp245,0.7500,0.0548,Groningen,Netherlands
 NLD-898,ssp245,0.5000,0.1013,Limburg,Netherlands
 NLD-899,ssp245,0.5000,0.1090,Overijssel,Netherlands
-NLD-902,ssp245,0.5000,0.0670,Flevoland,Netherlands
+NLD-902,ssp245,0.6250,0.0670,Flevoland,Netherlands
 NLD-903,ssp245,0.2500,0.0695,Zeeland,Netherlands
 NOR-1062,ssp245,0.2500,0.0245,Finnmark,Norway
 NOR-75,ssp245,0.1250,0.0297,Nordland,Norway
@@ -2327,16 +2327,16 @@ POL-3152,ssp245,0.7500,0.0585,Subcarpathian,Poland
 POL-3167,ssp245,0.5000,0.0591,Opole,Poland
 POL-3170,ssp245,0.5000,0.0325,Lesser Poland,Poland
 PRI-5260,ssp245,0.0000,0.0354,Puerto Rico,Puerto Rico
-PRK-3303,ssp245,0.0000,0.0349,Hwanghae-bukto,North Korea
-PRK-3304,ssp245,0.0000,0.0435,Hwanghae-namdo,North Korea
-PRK-3305,ssp245,0.0000,0.0444,P'yŏngyang,North Korea
-PRK-3307,ssp245,0.0000,0.0974,Hamgyŏng-bukto,North Korea
-PRK-3308,ssp245,0.0000,0.0370,Kangwŏn-do,North Korea
-PRK-3310,ssp245,0.0000,0.0519,Chagang-do,North Korea
-PRK-3311,ssp245,0.0000,0.0447,Hamgyŏng-namdo,North Korea
-PRK-3312,ssp245,0.0000,0.0447,P'yŏngan-bukto,North Korea
-PRK-3313,ssp245,0.0000,0.0461,P'yŏngan-namdo,North Korea
-PRK-3314,ssp245,0.0000,0.0731,Ryanggang,North Korea
+PRK-3303,ssp245,0.0000,0.0334,Hwanghae-bukto,North Korea
+PRK-3304,ssp245,0.0000,0.0434,Hwanghae-namdo,North Korea
+PRK-3305,ssp245,0.0000,0.0436,P'yŏngyang,North Korea
+PRK-3307,ssp245,0.0000,0.0883,Hamgyŏng-bukto,North Korea
+PRK-3308,ssp245,0.0000,0.0386,Kangwŏn-do,North Korea
+PRK-3310,ssp245,0.0000,0.0526,Chagang-do,North Korea
+PRK-3311,ssp245,0.0000,0.0456,Hamgyŏng-namdo,North Korea
+PRK-3312,ssp245,0.0000,0.0419,P'yŏngan-bukto,North Korea
+PRK-3313,ssp245,0.0000,0.0460,P'yŏngan-namdo,North Korea
+PRK-3314,ssp245,0.0000,0.0643,Ryanggang,North Korea
 PRK-5495,ssp245,0.3750,0.0981,Rasŏn,North Korea
 PRT-5498,ssp245,0.0000,0.0624,Setúbal,Portugal
 PRT-735,ssp245,0.0000,0.0367,Azores,Portugal
@@ -2405,7 +2405,7 @@ ROU-298,ssp245,0.6250,0.0655,Maramures,Romania
 ROU-299,ssp245,0.5000,0.0718,Mures,Romania
 ROU-300,ssp245,0.5000,0.0668,Salaj,Romania
 ROU-301,ssp245,0.5000,0.0823,Satu Mare,Romania
-ROU-302,ssp245,0.2500,0.0739,Arges,Romania
+ROU-302,ssp245,0.1250,0.0739,Arges,Romania
 ROU-303,ssp245,0.2500,0.0787,Sibiu,Romania
 ROU-304,ssp245,0.1250,0.0652,Vâlcea,Romania
 ROU-305,ssp245,0.1250,0.0511,Brasov,Romania
@@ -2423,96 +2423,96 @@ ROU-316,ssp245,0.0000,0.0626,Vaslui,Romania
 ROU-317,ssp245,0.1250,0.0507,Vrancea,Romania
 ROU-4844,ssp245,0.0000,0.0674,Ilfov,Romania
 ROU-4847,ssp245,0.0000,0.0652,Tulcea,Romania
-RUS-2167,ssp245,0.3750,0.0527,Tomsk,Russia
-RUS-2279,ssp245,0.0000,0.0116,Adygey,Russia
-RUS-2280,ssp245,0.0000,0.0588,Karachay-Cherkess,Russia
-RUS-2303,ssp245,0.0000,0.0659,Ingush,Russia
-RUS-2304,ssp245,0.0000,0.0524,Kabardin-Balkar,Russia
-RUS-2305,ssp245,0.0000,0.0604,North Ossetia,Russia
-RUS-2306,ssp245,0.0000,0.0496,Stavropol',Russia
-RUS-2321,ssp245,0.0000,0.0311,Chukchi Autonomous Okrug,Russia
+RUS-2167,ssp245,0.3750,0.0542,Tomsk,Russia
+RUS-2279,ssp245,0.0000,0.0111,Adygey,Russia
+RUS-2280,ssp245,0.0000,0.0555,Karachay-Cherkess,Russia
+RUS-2303,ssp245,0.0000,0.0557,Ingush,Russia
+RUS-2304,ssp245,0.0000,0.0571,Kabardin-Balkar,Russia
+RUS-2305,ssp245,0.0000,0.0582,North Ossetia,Russia
+RUS-2306,ssp245,0.0000,0.0509,Stavropol',Russia
+RUS-2321,ssp245,0.0000,0.0338,Chukchi Autonomous Okrug,Russia
 RUS-2324,ssp245,0.3750,0.0413,Kaliningrad,Russia
-RUS-2333,ssp245,0.1250,0.0306,Murmansk,Russia
-RUS-2334,ssp245,0.6250,0.0607,Novgorod,Russia
-RUS-2335,ssp245,0.7500,0.0670,Pskov,Russia
-RUS-2336,ssp245,0.5000,0.0683,Leningrad,Russia
+RUS-2333,ssp245,0.1250,0.0308,Murmansk,Russia
+RUS-2334,ssp245,0.6250,0.0594,Novgorod,Russia
+RUS-2335,ssp245,0.7500,0.0669,Pskov,Russia
+RUS-2336,ssp245,0.5000,0.0736,Leningrad,Russia
 RUS-2337,ssp245,0.3750,0.0938,City of St. Petersburg,Russia
-RUS-2342,ssp245,0.2500,0.0683,Bryansk,Russia
-RUS-2343,ssp245,0.6250,0.0267,Smolensk,Russia
-RUS-2353,ssp245,0.8750,0.0596,Karelia,Russia
-RUS-2354,ssp245,0.3750,0.0814,Arkhangel'sk,Russia
-RUS-2355,ssp245,0.2500,0.0561,Ivanovo,Russia
-RUS-2356,ssp245,0.3750,0.0526,Kostroma,Russia
-RUS-2357,ssp245,0.3750,0.0741,Nizhegorod,Russia
-RUS-2358,ssp245,0.6250,0.0655,Tver',Russia
-RUS-2359,ssp245,0.5000,0.0877,Vologda,Russia
-RUS-2360,ssp245,0.5000,0.0513,Yaroslavl',Russia
-RUS-2361,ssp245,0.2500,0.0578,Kaluga,Russia
-RUS-2362,ssp245,0.2500,0.0717,Kursk,Russia
-RUS-2363,ssp245,0.0000,0.0621,Lipetsk,Russia
-RUS-2364,ssp245,0.2500,0.0709,Moskovskaya,Russia
-RUS-2365,ssp245,0.5000,0.0681,Moskva,Russia
-RUS-2366,ssp245,0.1250,0.0647,Orel,Russia
-RUS-2367,ssp245,0.0000,0.0804,Rostov,Russia
-RUS-2368,ssp245,0.3750,0.0804,Tula,Russia
-RUS-2369,ssp245,0.0000,0.0529,Volgograd,Russia
-RUS-2370,ssp245,0.2500,0.0808,Belgorod,Russia
-RUS-2371,ssp245,0.0000,0.0208,Krasnodar,Russia
-RUS-2372,ssp245,0.2500,0.0696,Mordovia,Russia
-RUS-2373,ssp245,0.2500,0.0541,Penza,Russia
-RUS-2374,ssp245,0.1250,0.0802,Ryazan',Russia
-RUS-2375,ssp245,0.1250,0.0621,Tambov,Russia
-RUS-2376,ssp245,0.2500,0.0866,Vladimir,Russia
-RUS-2377,ssp245,0.1250,0.0826,Voronezh,Russia
-RUS-2378,ssp245,0.2500,0.0856,Bashkortostan,Russia
-RUS-2379,ssp245,0.0000,0.0590,Chelyabinsk,Russia
-RUS-2380,ssp245,0.0000,0.0502,Kurgan,Russia
-RUS-2381,ssp245,0.3750,0.0411,Nenets,Russia
-RUS-2382,ssp245,0.0000,0.0579,Yamal-Nenets,Russia
-RUS-2383,ssp245,0.1250,0.0571,Komi,Russia
-RUS-2384,ssp245,0.1250,0.0820,Kirov,Russia
-RUS-2385,ssp245,0.3750,0.0961,Mariy-El,Russia
-RUS-2386,ssp245,0.2500,0.0679,Sverdlovsk,Russia
-RUS-2387,ssp245,0.0000,0.0738,Udmurt,Russia
-RUS-2388,ssp245,0.0000,0.0680,Astrakhan',Russia
-RUS-2389,ssp245,0.2500,0.0899,Chuvash,Russia
-RUS-2390,ssp245,0.0000,0.0672,Kalmyk,Russia
-RUS-2391,ssp245,0.1250,0.0595,Orenburg,Russia
-RUS-2392,ssp245,0.2500,0.0646,Samara,Russia
-RUS-2393,ssp245,0.0000,0.0531,Saratov,Russia
-RUS-2394,ssp245,0.2500,0.0918,Tatarstan,Russia
-RUS-2395,ssp245,0.1250,0.0679,Ul'yanovsk,Russia
-RUS-2396,ssp245,0.3750,0.0698,Khanty-Mansiy,Russia
-RUS-2397,ssp245,0.1250,0.0253,Omsk,Russia
-RUS-2398,ssp245,0.0000,0.0235,Tyumen',Russia
-RUS-2399,ssp245,0.0000,0.0312,Altay,Russia
-RUS-2400,ssp245,0.1250,0.0580,Gorno-Altay,Russia
-RUS-2401,ssp245,0.2500,0.0735,Kemerovo,Russia
-RUS-2402,ssp245,0.5000,0.0444,Khakass,Russia
+RUS-2342,ssp245,0.2500,0.0674,Bryansk,Russia
+RUS-2343,ssp245,0.6250,0.0275,Smolensk,Russia
+RUS-2353,ssp245,0.8750,0.0620,Karelia,Russia
+RUS-2354,ssp245,0.3750,0.0807,Arkhangel'sk,Russia
+RUS-2355,ssp245,0.2500,0.0532,Ivanovo,Russia
+RUS-2356,ssp245,0.3750,0.0510,Kostroma,Russia
+RUS-2357,ssp245,0.3750,0.0748,Nizhegorod,Russia
+RUS-2358,ssp245,0.6250,0.0693,Tver',Russia
+RUS-2359,ssp245,0.5000,0.0868,Vologda,Russia
+RUS-2360,ssp245,0.6250,0.0509,Yaroslavl',Russia
+RUS-2361,ssp245,0.3750,0.0579,Kaluga,Russia
+RUS-2362,ssp245,0.2500,0.0707,Kursk,Russia
+RUS-2363,ssp245,0.0000,0.0624,Lipetsk,Russia
+RUS-2364,ssp245,0.2500,0.0783,Moskovskaya,Russia
+RUS-2365,ssp245,0.5000,0.0680,Moskva,Russia
+RUS-2366,ssp245,0.1250,0.0664,Orel,Russia
+RUS-2367,ssp245,0.0000,0.0807,Rostov,Russia
+RUS-2368,ssp245,0.3750,0.0800,Tula,Russia
+RUS-2369,ssp245,0.0000,0.0513,Volgograd,Russia
+RUS-2370,ssp245,0.3750,0.0813,Belgorod,Russia
+RUS-2371,ssp245,0.0000,0.0182,Krasnodar,Russia
+RUS-2372,ssp245,0.1250,0.0661,Mordovia,Russia
+RUS-2373,ssp245,0.2500,0.0531,Penza,Russia
+RUS-2374,ssp245,0.1250,0.0800,Ryazan',Russia
+RUS-2375,ssp245,0.1250,0.0592,Tambov,Russia
+RUS-2376,ssp245,0.2500,0.0862,Vladimir,Russia
+RUS-2377,ssp245,0.1250,0.0807,Voronezh,Russia
+RUS-2378,ssp245,0.2500,0.0961,Bashkortostan,Russia
+RUS-2379,ssp245,0.0000,0.0591,Chelyabinsk,Russia
+RUS-2380,ssp245,0.0000,0.0480,Kurgan,Russia
+RUS-2381,ssp245,0.6250,0.0412,Nenets,Russia
+RUS-2382,ssp245,0.0000,0.0582,Yamal-Nenets,Russia
+RUS-2383,ssp245,0.1250,0.0473,Komi,Russia
+RUS-2384,ssp245,0.1250,0.0894,Kirov,Russia
+RUS-2385,ssp245,0.3750,0.0983,Mariy-El,Russia
+RUS-2386,ssp245,0.2500,0.0698,Sverdlovsk,Russia
+RUS-2387,ssp245,0.1250,0.0787,Udmurt,Russia
+RUS-2388,ssp245,0.0000,0.0699,Astrakhan',Russia
+RUS-2389,ssp245,0.2500,0.0884,Chuvash,Russia
+RUS-2390,ssp245,0.0000,0.0703,Kalmyk,Russia
+RUS-2391,ssp245,0.1250,0.0572,Orenburg,Russia
+RUS-2392,ssp245,0.2500,0.0625,Samara,Russia
+RUS-2393,ssp245,0.0000,0.0543,Saratov,Russia
+RUS-2394,ssp245,0.2500,0.0927,Tatarstan,Russia
+RUS-2395,ssp245,0.1250,0.0688,Ul'yanovsk,Russia
+RUS-2396,ssp245,0.5000,0.0731,Khanty-Mansiy,Russia
+RUS-2397,ssp245,0.1250,0.0246,Omsk,Russia
+RUS-2398,ssp245,0.0000,0.0215,Tyumen',Russia
+RUS-2399,ssp245,0.0000,0.0292,Altay,Russia
+RUS-2400,ssp245,0.1250,0.0452,Gorno-Altay,Russia
+RUS-2401,ssp245,0.2500,0.0705,Kemerovo,Russia
+RUS-2402,ssp245,0.5000,0.0432,Khakass,Russia
 RUS-2403,ssp245,0.2500,0.0504,Novosibirsk,Russia
-RUS-2416,ssp245,0.0000,0.0755,Chechnya,Russia
-RUS-2417,ssp245,0.0000,0.0492,Dagestan,Russia
-RUS-2602,ssp245,0.3750,0.0642,Irkutsk,Russia
-RUS-2603,ssp245,0.5000,0.0488,Krasnoyarsk,Russia
-RUS-2605,ssp245,0.2500,0.0486,Tuva,Russia
-RUS-2606,ssp245,0.1250,0.0754,Buryat,Russia
-RUS-2609,ssp245,0.2500,0.0287,Amur,Russia
-RUS-2610,ssp245,0.0000,0.0364,Chita,Russia
-RUS-2611,ssp245,0.0000,0.0616,Primor'ye,Russia
-RUS-2612,ssp245,0.0000,0.0561,Sakha (Yakutia),Russia
-RUS-2613,ssp245,0.0000,0.0446,Yevrey,Russia
-RUS-2614,ssp245,0.5000,0.0650,Khabarovsk,Russia
-RUS-2615,ssp245,0.0000,0.0244,Maga Buryatdan,Russia
-RUS-2616,ssp245,0.2500,0.0378,Sakhalin,Russia
-RUS-283,ssp245,0.0000,0.0660,Crimea,Russia
-RUS-3200,ssp245,0.0000,0.0473,Perm',Russia
-RUS-3468,ssp245,0.0000,0.0477,Kamchatka,Russia
-RUS-5482,ssp245,0.0000,0.0470,Sevastopol,Russia
+RUS-2416,ssp245,0.0000,0.0716,Chechnya,Russia
+RUS-2417,ssp245,0.0000,0.0457,Dagestan,Russia
+RUS-2602,ssp245,0.3750,0.0646,Irkutsk,Russia
+RUS-2603,ssp245,0.5000,0.0479,Krasnoyarsk,Russia
+RUS-2605,ssp245,0.1250,0.0384,Tuva,Russia
+RUS-2606,ssp245,0.0000,0.0688,Buryat,Russia
+RUS-2609,ssp245,0.2500,0.0316,Amur,Russia
+RUS-2610,ssp245,0.0000,0.0380,Chita,Russia
+RUS-2611,ssp245,0.0000,0.0582,Primor'ye,Russia
+RUS-2612,ssp245,0.0000,0.0433,Sakha (Yakutia),Russia
+RUS-2613,ssp245,0.0000,0.0435,Yevrey,Russia
+RUS-2614,ssp245,0.5000,0.0649,Khabarovsk,Russia
+RUS-2615,ssp245,0.1250,0.0270,Maga Buryatdan,Russia
+RUS-2616,ssp245,0.2500,0.0359,Sakhalin,Russia
+RUS-283,ssp245,0.0000,0.0592,Crimea,Russia
+RUS-3200,ssp245,0.0000,0.0478,Perm',Russia
+RUS-3468,ssp245,0.0000,0.0484,Kamchatka,Russia
+RUS-5482,ssp245,0.0000,0.0381,Sevastopol,Russia
 RWA-3491,ssp245,0.0000,0.0575,Southern,Rwanda
 RWA-3492,ssp245,0.0000,0.0482,Western,Rwanda
 RWA-3493,ssp245,0.0000,0.0428,Eastern,Rwanda
 RWA-3494,ssp245,0.0000,0.0329,Northern,Rwanda
-SAH+00?,ssp245,0.0000,0.0202,Western Sahara,W. Sahara
+SAH+00?,ssp245,0.0000,0.0350,Western Sahara,W. Sahara
 SAU-1096,ssp245,0.0000,0.0917,Najran,Saudi Arabia
 SAU-1097,ssp245,0.0000,0.0176,Ar Riyad,Saudi Arabia
 SAU-1098,ssp245,0.0000,0.0384,Ash Sharqiyah,Saudi Arabia
@@ -2526,23 +2526,23 @@ SAU-885,ssp245,0.0000,0.0835,Al Bahah,Saudi Arabia
 SAU-886,ssp245,0.0000,0.0940,`Asir,Saudi Arabia
 SAU-887,ssp245,0.0000,0.0623,Jizan,Saudi Arabia
 SAU-888,ssp245,0.0000,0.0373,Makkah,Saudi Arabia
-SDN-148,ssp245,0.0000,0.0556,Blue Nile,Sudan
-SDN-149,ssp245,0.0000,0.0509,Red Sea,Sudan
-SDN-5856,ssp245,0.0000,0.0260,Southern Darfur,Sudan
-SDN-5857,ssp245,0.0000,0.0354,Eastern Darfur,Sudan
-SDN-5858,ssp245,0.0000,0.0609,Western Darfur,Sudan
-SDN-5859,ssp245,0.0000,0.0185,Central Darfur,Sudan
-SDN-874,ssp245,0.0000,0.0511,Khartoum,Sudan
-SDN-875,ssp245,0.0000,0.0237,Gezira,Sudan
-SDN-876,ssp245,0.0000,0.0583,Gedarif,Sudan
-SDN-877,ssp245,0.0000,0.0257,River Nile,Sudan
-SDN-878,ssp245,0.0000,0.0378,Northern,Sudan
-SDN-879,ssp245,0.0000,0.0429,White Nile,Sudan
-SDN-880,ssp245,0.0000,0.0601,Sennar,Sudan
-SDN-881,ssp245,0.0000,0.0423,North Darfur,Sudan
-SDN-882,ssp245,0.0000,0.0343,South Kordufan,Sudan
-SDN-883,ssp245,0.0000,0.0426,North Kordufan,Sudan
-SDN-884,ssp245,0.0000,0.0595,Kassala,Sudan
+SDN-148,ssp245,0.0000,0.0439,Blue Nile,Sudan
+SDN-149,ssp245,0.0000,0.0372,Red Sea,Sudan
+SDN-5856,ssp245,0.0000,0.0180,Southern Darfur,Sudan
+SDN-5857,ssp245,0.0000,0.0258,Eastern Darfur,Sudan
+SDN-5858,ssp245,0.0000,0.0663,Western Darfur,Sudan
+SDN-5859,ssp245,0.0000,0.0294,Central Darfur,Sudan
+SDN-874,ssp245,0.0000,0.0443,Khartoum,Sudan
+SDN-875,ssp245,0.0000,0.0243,Gezira,Sudan
+SDN-876,ssp245,0.0000,0.0542,Gedarif,Sudan
+SDN-877,ssp245,0.0000,0.0258,River Nile,Sudan
+SDN-878,ssp245,0.0000,0.0287,Northern,Sudan
+SDN-879,ssp245,0.0000,0.0374,White Nile,Sudan
+SDN-880,ssp245,0.0000,0.0568,Sennar,Sudan
+SDN-881,ssp245,0.0000,0.0373,North Darfur,Sudan
+SDN-882,ssp245,0.0000,0.0295,South Kordufan,Sudan
+SDN-883,ssp245,0.0000,0.0263,North Kordufan,Sudan
+SDN-884,ssp245,0.0000,0.0617,Kassala,Sudan
 SDS-147,ssp245,0.0000,0.0357,Northern Bahr el Ghazal,S. Sudan
 SDS-863,ssp245,0.0000,0.0364,Lakes,S. Sudan
 SDS-864,ssp245,0.0000,0.0473,Western Equatoria,S. Sudan
@@ -2568,7 +2568,7 @@ SEN-774,ssp245,0.0000,0.0124,Kolda,Senegal
 SEN-775,ssp245,0.0000,0.0655,Ziguinchor,Senegal
 SEN-779,ssp245,0.0000,0.0191,Tambacounda,Senegal
 SGP-4872,ssp245,0.0000,0.0244,South West,Singapore
-SGS+00?,ssp245,0.1250,0.0253,South Georgia and the South Sandwich Islands,S. Geo. and the Is.
+SGS+00?,ssp245,0.1250,0.0252,South Georgia and the South Sandwich Islands,S. Geo. and the Is.
 SLB-1260,ssp245,0.0000,0.0193,Malaita,Solomon Is.
 SLB-1261,ssp245,0.1250,0.0258,Rennell and Bellona,Solomon Is.
 SLB-1262,ssp245,0.0000,0.0523,Central,Solomon Is.
@@ -2593,20 +2593,20 @@ SLV-1353,ssp245,0.0000,0.0226,San Vicente,El Salvador
 SLV-1354,ssp245,0.0000,0.0200,Usulután,El Salvador
 SLV-1357,ssp245,0.0000,0.0590,Chalatenango,El Salvador
 SLV-1358,ssp245,0.0000,0.0502,Santa Ana,El Salvador
-SOL+00?,ssp245,0.0000,0.0667,Somaliland,Somaliland
-SOM-1,ssp245,0.0000,0.0236,Bari,Somalia
-SOM-2312,ssp245,0.0000,0.0578,Bakool,Somalia
-SOM-2313,ssp245,0.0000,0.0394,Bay,Somalia
-SOM-2314,ssp245,0.0000,0.0504,Gedo,Somalia
-SOM-2315,ssp245,0.0000,0.0320,Jubbada Dhexe,Somalia
-SOM-2316,ssp245,0.0000,0.0679,Shabeellaha Hoose,Somalia
+SOL+00?,ssp245,0.0000,0.0535,Somaliland,Somaliland
+SOM-1,ssp245,0.0000,0.0258,Bari,Somalia
+SOM-2312,ssp245,0.0000,0.0493,Bakool,Somalia
+SOM-2313,ssp245,0.0000,0.0332,Bay,Somalia
+SOM-2314,ssp245,0.0000,0.0416,Gedo,Somalia
+SOM-2315,ssp245,0.0000,0.0357,Jubbada Dhexe,Somalia
+SOM-2316,ssp245,0.0000,0.0621,Shabeellaha Hoose,Somalia
 SOM-2407,ssp245,0.0000,0.0937,Banaadir,Somalia
-SOM-2408,ssp245,0.0000,0.0447,Galguduud,Somalia
-SOM-2409,ssp245,0.0000,0.0543,Hiiraan,Somalia
-SOM-2410,ssp245,0.0000,0.0578,Shabeellaha Dhexe,Somalia
-SOM-2412,ssp245,0.0000,0.0823,Mudug,Somalia
-SOM-2413,ssp245,0.0000,0.0659,Nugaal,Somalia
-SOM-2645,ssp245,0.0000,0.1087,Jubbada Hoose,Somalia
+SOM-2408,ssp245,0.0000,0.0502,Galguduud,Somalia
+SOM-2409,ssp245,0.0000,0.0453,Hiiraan,Somalia
+SOM-2410,ssp245,0.0000,0.0524,Shabeellaha Dhexe,Somalia
+SOM-2412,ssp245,0.0000,0.0461,Mudug,Somalia
+SOM-2413,ssp245,0.0000,0.0481,Nugaal,Somalia
+SOM-2645,ssp245,0.0000,0.0688,Jubbada Hoose,Somalia
 SPM-4867,ssp245,0.2500,0.0326,Miquelon-Langlade,St. Pierre and Miquelon
 SRB-1059,ssp245,0.0000,0.0315,Južno-Backi,Serbia
 SRB-1060,ssp245,0.0000,0.0308,Južno-Banatski,Serbia
@@ -2685,18 +2685,18 @@ SWZ-534,ssp245,0.0000,0.0748,Hhohho,eSwatini
 SWZ-535,ssp245,0.0000,0.0663,Lubombo,eSwatini
 SWZ-536,ssp245,0.0000,0.0895,Manzini,eSwatini
 SWZ-537,ssp245,0.0000,0.0795,Shiselweni,eSwatini
-SYR-134,ssp245,0.0000,0.0552,Lattakia,Syria
-SYR-135,ssp245,0.0000,0.0442,Tartus,Syria
-SYR-136,ssp245,0.0000,0.0296,Ar Raqqah,Syria
-SYR-137,ssp245,0.0000,0.0382,Aleppo,Syria
-SYR-138,ssp245,0.0000,0.0324,Hamah,Syria
-SYR-139,ssp245,0.0000,0.0420,Homs (Hims),Syria
-SYR-140,ssp245,0.0000,0.0357,Idlib,Syria
-SYR-141,ssp245,0.0000,0.0360,Hasaka (Al Haksa),Syria
-SYR-142,ssp245,0.0000,0.0492,Dayr Az Zawr,Syria
-SYR-143,ssp245,0.0000,0.0255,As Suwayda',Syria
-SYR-144,ssp245,0.0000,0.0274,Rif Dimashq,Syria
-SYR-146,ssp245,0.0000,0.0290,Dar`a,Syria
+SYR-134,ssp245,0.0000,0.0558,Lattakia,Syria
+SYR-135,ssp245,0.0000,0.0378,Tartus,Syria
+SYR-136,ssp245,0.0000,0.0315,Ar Raqqah,Syria
+SYR-137,ssp245,0.0000,0.0366,Aleppo,Syria
+SYR-138,ssp245,0.0000,0.0259,Hamah,Syria
+SYR-139,ssp245,0.0000,0.0252,Homs (Hims),Syria
+SYR-140,ssp245,0.0000,0.0339,Idlib,Syria
+SYR-141,ssp245,0.0000,0.0321,Hasaka (Al Haksa),Syria
+SYR-142,ssp245,0.0000,0.0507,Dayr Az Zawr,Syria
+SYR-143,ssp245,0.0000,0.0221,As Suwayda',Syria
+SYR-144,ssp245,0.0000,0.0157,Rif Dimashq,Syria
+SYR-146,ssp245,0.0000,0.0346,Dar`a,Syria
 SYR-5261,ssp245,0.0000,0.0307,UNDOF,Syria
 TCA-5003,ssp245,0.0000,0.0128,Middle Caicos,Turks and Caicos Is.
 TCD-1464,ssp245,0.0000,0.0297,Hadjer-Lamis,Chad
@@ -3044,29 +3044,29 @@ UGA-5620,ssp245,0.0000,0.0649,Kalungu,Uganda
 UGA-5621,ssp245,0.0000,0.0586,Rubirizi,Uganda
 UGA-5623,ssp245,0.0000,0.0521,Sheema,Uganda
 UGA-5625,ssp245,0.0000,0.0755,Nwoya,Uganda
-UKR-284,ssp245,0.0000,0.0404,Mykolayiv,Ukraine
-UKR-285,ssp245,0.5000,0.0795,Chernihiv,Ukraine
-UKR-286,ssp245,0.5000,0.0809,Rivne,Ukraine
-UKR-288,ssp245,0.0000,0.0694,Chernivtsi,Ukraine
-UKR-289,ssp245,0.2500,0.0589,Ivano-Frankivs'k,Ukraine
-UKR-290,ssp245,0.0000,0.0555,Khmel'nyts'kyy,Ukraine
-UKR-291,ssp245,0.7500,0.0633,L'viv,Ukraine
-UKR-292,ssp245,0.3750,0.0660,Ternopil',Ukraine
-UKR-293,ssp245,0.5000,0.0631,Transcarpathia,Ukraine
-UKR-318,ssp245,0.7500,0.0684,Volyn,Ukraine
-UKR-319,ssp245,0.1250,0.0650,Cherkasy,Ukraine
-UKR-320,ssp245,0.0000,0.0525,Kirovohrad,Ukraine
-UKR-321,ssp245,0.3750,0.0742,Kiev,Ukraine
-UKR-322,ssp245,0.0000,0.0327,Odessa,Ukraine
-UKR-323,ssp245,0.0000,0.0552,Vinnytsya,Ukraine
-UKR-324,ssp245,0.2500,0.0530,Zhytomyr,Ukraine
-UKR-325,ssp245,0.2500,0.0639,Sumy,Ukraine
-UKR-326,ssp245,0.0000,0.0502,Dnipropetrovs'k,Ukraine
-UKR-327,ssp245,0.0000,0.0812,Donets'k,Ukraine
-UKR-328,ssp245,0.1250,0.0796,Kharkiv,Ukraine
-UKR-329,ssp245,0.1250,0.1036,Luhans'k,Ukraine
-UKR-330,ssp245,0.3750,0.0598,Poltava,Ukraine
-UKR-331,ssp245,0.0000,0.0711,Zaporizhzhya,Ukraine
+UKR-284,ssp245,0.0000,0.0403,Mykolayiv,Ukraine
+UKR-285,ssp245,0.2500,0.0772,Chernihiv,Ukraine
+UKR-286,ssp245,0.5000,0.0778,Rivne,Ukraine
+UKR-288,ssp245,0.0000,0.0591,Chernivtsi,Ukraine
+UKR-289,ssp245,0.2500,0.0562,Ivano-Frankivs'k,Ukraine
+UKR-290,ssp245,0.0000,0.0574,Khmel'nyts'kyy,Ukraine
+UKR-291,ssp245,0.7500,0.0623,L'viv,Ukraine
+UKR-292,ssp245,0.2500,0.0635,Ternopil',Ukraine
+UKR-293,ssp245,0.5000,0.0555,Transcarpathia,Ukraine
+UKR-318,ssp245,0.7500,0.0703,Volyn,Ukraine
+UKR-319,ssp245,0.1250,0.0634,Cherkasy,Ukraine
+UKR-320,ssp245,0.0000,0.0528,Kirovohrad,Ukraine
+UKR-321,ssp245,0.5000,0.0761,Kiev,Ukraine
+UKR-322,ssp245,0.0000,0.0268,Odessa,Ukraine
+UKR-323,ssp245,0.0000,0.0540,Vinnytsya,Ukraine
+UKR-324,ssp245,0.2500,0.0504,Zhytomyr,Ukraine
+UKR-325,ssp245,0.3750,0.0637,Sumy,Ukraine
+UKR-326,ssp245,0.0000,0.0489,Dnipropetrovs'k,Ukraine
+UKR-327,ssp245,0.0000,0.0845,Donets'k,Ukraine
+UKR-328,ssp245,0.1250,0.0794,Kharkiv,Ukraine
+UKR-329,ssp245,0.1250,0.1012,Luhans'k,Ukraine
+UKR-330,ssp245,0.3750,0.0628,Poltava,Ukraine
+UKR-331,ssp245,0.0000,0.0681,Zaporizhzhya,Ukraine
 UKR-4826,ssp245,0.5000,0.0862,Kiev City,Ukraine
 UKR-4827,ssp245,0.0000,0.0588,Kherson,Ukraine
 URY-10,ssp245,0.0000,0.0401,Salto,Uruguay
@@ -3151,30 +3151,30 @@ UZB-370,ssp245,0.0000,0.0487,Jizzakh,Uzbekistan
 UZB-371,ssp245,0.0000,0.0654,Sirdaryo,Uzbekistan
 UZB-372,ssp245,0.0000,0.0645,Tashkent,Uzbekistan
 VCT-5068,ssp245,0.0000,0.0219,Saint Patrick,St. Vin. and Gren.
-VEN-23,ssp245,0.0000,0.0528,Falcón,Venezuela
-VEN-25,ssp245,0.0000,0.0398,Apure,Venezuela
-VEN-26,ssp245,0.0000,0.0332,Barinas,Venezuela
-VEN-27,ssp245,0.0000,0.0397,Mérida,Venezuela
-VEN-28,ssp245,0.0000,0.0441,Táchira,Venezuela
-VEN-29,ssp245,0.0000,0.0468,Trujillo,Venezuela
-VEN-31,ssp245,0.0000,0.0275,Zulia,Venezuela
-VEN-32,ssp245,0.0000,0.0260,Cojedes,Venezuela
-VEN-33,ssp245,0.0000,0.0338,Carabobo,Venezuela
+VEN-23,ssp245,0.0000,0.0408,Falcón,Venezuela
+VEN-25,ssp245,0.0000,0.0441,Apure,Venezuela
+VEN-26,ssp245,0.0000,0.0325,Barinas,Venezuela
+VEN-27,ssp245,0.0000,0.0290,Mérida,Venezuela
+VEN-28,ssp245,0.0000,0.0399,Táchira,Venezuela
+VEN-29,ssp245,0.0000,0.0480,Trujillo,Venezuela
+VEN-31,ssp245,0.0000,0.0273,Zulia,Venezuela
+VEN-32,ssp245,0.0000,0.0258,Cojedes,Venezuela
+VEN-33,ssp245,0.0000,0.0323,Carabobo,Venezuela
 VEN-34,ssp245,0.0000,0.0315,Lara,Venezuela
-VEN-35,ssp245,0.0000,0.0246,Portuguesa,Venezuela
-VEN-36,ssp245,0.0000,0.0265,Yaracuy,Venezuela
-VEN-38,ssp245,0.0000,0.0572,Amazonas,Venezuela
-VEN-39,ssp245,0.0000,0.0187,Bolívar,Venezuela
-VEN-40,ssp245,0.0000,0.0139,Anzoátegui,Venezuela
-VEN-41,ssp245,0.0000,0.0144,Aragua,Venezuela
-VEN-42,ssp245,0.0000,0.0306,Vargas,Venezuela
+VEN-35,ssp245,0.0000,0.0228,Portuguesa,Venezuela
+VEN-36,ssp245,0.0000,0.0256,Yaracuy,Venezuela
+VEN-38,ssp245,0.0000,0.0737,Amazonas,Venezuela
+VEN-39,ssp245,0.0000,0.0193,Bolívar,Venezuela
+VEN-40,ssp245,0.0000,0.0148,Anzoátegui,Venezuela
+VEN-41,ssp245,0.0000,0.0161,Aragua,Venezuela
+VEN-42,ssp245,0.0000,0.0312,Vargas,Venezuela
 VEN-44,ssp245,0.0000,0.0406,Dependencias Federales,Venezuela
-VEN-45,ssp245,0.0000,0.0172,Guárico,Venezuela
-VEN-46,ssp245,0.0000,0.0165,Monagas,Venezuela
-VEN-47,ssp245,0.0000,0.0150,Miranda,Venezuela
-VEN-48,ssp245,0.0000,0.0601,Nueva Esparta,Venezuela
-VEN-49,ssp245,0.0000,0.0411,Sucre,Venezuela
-VEN-65,ssp245,0.0000,0.0129,Delta Amacuro,Venezuela
+VEN-45,ssp245,0.0000,0.0158,Guárico,Venezuela
+VEN-46,ssp245,0.0000,0.0151,Monagas,Venezuela
+VEN-47,ssp245,0.0000,0.0156,Miranda,Venezuela
+VEN-48,ssp245,0.0000,0.0605,Nueva Esparta,Venezuela
+VEN-49,ssp245,0.0000,0.0317,Sucre,Venezuela
+VEN-65,ssp245,0.0000,0.0231,Delta Amacuro,Venezuela
 VGB+00?,ssp245,0.0000,0.0428,British Virgin Islands,British Virgin Is.
 VIR-4870,ssp245,0.0000,0.0618,Saint Croix,U.S. Virgin Is.
 VNM-429,ssp245,0.0000,0.0563,Quảng Ninh,Vietnam
@@ -3243,31 +3243,31 @@ VUT-562,ssp245,0.1250,0.0474,Tafea,Vanuatu
 VUT-563,ssp245,0.0000,0.0276,Malampa,Vanuatu
 VUT-564,ssp245,0.0000,0.0852,Penama,Vanuatu
 VUT-565,ssp245,0.2500,0.0503,Shefa,Vanuatu
-WEB+00?,ssp245,0.0000,0.0598,West Bank,Palestine
+WEB+00?,ssp245,0.0000,0.0594,West Bank,Palestine
 WSM-4984,ssp245,0.0000,0.0686,Tuamasaga,Samoa
 WSM-4990,ssp245,0.0000,0.0324,Gaga'emauga,Samoa
 WSM-4992,ssp245,0.0000,0.0313,Vaisigano,Samoa
 WSM-4994,ssp245,0.0000,0.0387,Palauli,Samoa
-YEM-150,ssp245,0.0000,0.0936,Sa`dah,Yemen
-YEM-151,ssp245,0.0000,0.0920,Al Hudaydah,Yemen
+YEM-150,ssp245,0.0000,0.0911,Sa`dah,Yemen
+YEM-151,ssp245,0.0000,0.0765,Al Hudaydah,Yemen
 YEM-152,ssp245,0.0000,0.0947,Al Mahwit,Yemen
-YEM-153,ssp245,0.1250,0.0812,Dhamar,Yemen
-YEM-154,ssp245,0.0000,0.1087,Hajjah,Yemen
-YEM-155,ssp245,0.0000,0.0794,Amran,Yemen
-YEM-156,ssp245,0.1250,0.0992,Ibb,Yemen
-YEM-157,ssp245,0.0000,0.0570,Lahij,Yemen
-YEM-158,ssp245,0.1250,0.1141,Ta`izz,Yemen
-YEM-332,ssp245,0.0000,0.0374,Al Mahrah,Yemen
-YEM-333,ssp245,0.1250,0.0893,Al Bayda',Yemen
-YEM-334,ssp245,0.1250,0.1114,Al Dali',Yemen
-YEM-335,ssp245,0.0000,0.0985,Al Jawf,Yemen
-YEM-336,ssp245,0.0000,0.0632,Shabwah,Yemen
-YEM-337,ssp245,0.0000,0.1128,Ma'rib,Yemen
-YEM-3496,ssp245,0.1250,0.0774,Sana'a,Yemen
-YEM-3497,ssp245,0.0000,0.0609,Hadramawt,Yemen
+YEM-153,ssp245,0.1250,0.0825,Dhamar,Yemen
+YEM-154,ssp245,0.0000,0.0978,Hajjah,Yemen
+YEM-155,ssp245,0.0000,0.0797,Amran,Yemen
+YEM-156,ssp245,0.1250,0.1006,Ibb,Yemen
+YEM-157,ssp245,0.0000,0.0655,Lahij,Yemen
+YEM-158,ssp245,0.0000,0.1104,Ta`izz,Yemen
+YEM-332,ssp245,0.0000,0.0608,Al Mahrah,Yemen
+YEM-333,ssp245,0.1250,0.0909,Al Bayda',Yemen
+YEM-334,ssp245,0.1250,0.1072,Al Dali',Yemen
+YEM-335,ssp245,0.0000,0.1000,Al Jawf,Yemen
+YEM-336,ssp245,0.0000,0.0620,Shabwah,Yemen
+YEM-337,ssp245,0.0000,0.0927,Ma'rib,Yemen
+YEM-3496,ssp245,0.0000,0.0834,Sana'a,Yemen
+YEM-3497,ssp245,0.0000,0.0636,Hadramawt,Yemen
 YEM-3498,ssp245,0.1250,0.0916,Amanat Al Asimah,Yemen
 YEM-3510,ssp245,0.0000,0.0345,`Adan,Yemen
-YEM-3511,ssp245,0.0000,0.0350,Abyan,Yemen
+YEM-3511,ssp245,0.0000,0.0439,Abyan,Yemen
 ZAF-1188,ssp245,0.0000,0.0240,Northern Cape,South Africa
 ZAF-1189,ssp245,0.0000,0.0434,Western Cape,South Africa
 ZAF-1201,ssp245,0.0000,0.0396,North West,South Africa
@@ -3296,40 +3296,40 @@ ZWE-530,ssp245,0.0000,0.0734,Matabeleland South,Zimbabwe
 ZWE-532,ssp245,0.0000,0.0617,Masvingo,Zimbabwe
 ZWE-533,ssp245,0.0000,0.0629,Mashonaland West,Zimbabwe
 ABW-5150,ssp370,0.0000,0.0585,Aruba,Aruba
-AFG-1741,ssp370,0.0000,0.0303,Badghis,Afghanistan
-AFG-1742,ssp370,0.0000,0.0314,Hirat,Afghanistan
-AFG-1743,ssp370,0.0000,0.0332,Bamyan,Afghanistan
-AFG-1744,ssp370,0.0000,0.0494,Balkh,Afghanistan
-AFG-1745,ssp370,0.0000,0.0161,Faryab,Afghanistan
-AFG-1746,ssp370,0.0000,0.0485,Jawzjan,Afghanistan
-AFG-1747,ssp370,0.0000,0.0365,Ghor,Afghanistan
-AFG-1748,ssp370,0.0000,0.0253,Sari Pul,Afghanistan
-AFG-1749,ssp370,0.0000,0.0534,Farah,Afghanistan
-AFG-1750,ssp370,0.0000,0.0468,Hilmand,Afghanistan
-AFG-1751,ssp370,0.0000,0.0711,Nimroz,Afghanistan
-AFG-1752,ssp370,0.0000,0.0748,Uruzgan,Afghanistan
-AFG-1753,ssp370,0.0000,0.0394,Uruzgan,Afghanistan
-AFG-1754,ssp370,0.0000,0.0487,Kandahar,Afghanistan
-AFG-1755,ssp370,0.0000,0.0478,Zabul,Afghanistan
-AFG-1757,ssp370,0.0000,0.0690,Ghazni,Afghanistan
-AFG-1758,ssp370,0.0000,0.0649,Khost,Afghanistan
-AFG-1759,ssp370,0.0000,0.0666,Paktika,Afghanistan
-AFG-1760,ssp370,0.0000,0.0346,Badakhshan,Afghanistan
-AFG-1761,ssp370,0.0000,0.0377,Nuristan,Afghanistan
-AFG-1762,ssp370,0.0000,0.0589,Kunar,Afghanistan
-AFG-1763,ssp370,0.0000,0.0487,Kunduz,Afghanistan
-AFG-1764,ssp370,0.0000,0.0523,Nangarhar,Afghanistan
-AFG-1765,ssp370,0.0000,0.0542,Takhar,Afghanistan
-AFG-1766,ssp370,0.0000,0.0331,Baghlan,Afghanistan
-AFG-1767,ssp370,0.1250,0.0556,Kabul,Afghanistan
+AFG-1741,ssp370,0.0000,0.0264,Badghis,Afghanistan
+AFG-1742,ssp370,0.0000,0.0288,Hirat,Afghanistan
+AFG-1743,ssp370,0.0000,0.0401,Bamyan,Afghanistan
+AFG-1744,ssp370,0.0000,0.0459,Balkh,Afghanistan
+AFG-1745,ssp370,0.0000,0.0151,Faryab,Afghanistan
+AFG-1746,ssp370,0.0000,0.0429,Jawzjan,Afghanistan
+AFG-1747,ssp370,0.0000,0.0372,Ghor,Afghanistan
+AFG-1748,ssp370,0.0000,0.0210,Sari Pul,Afghanistan
+AFG-1749,ssp370,0.0000,0.0482,Farah,Afghanistan
+AFG-1750,ssp370,0.0000,0.0431,Hilmand,Afghanistan
+AFG-1751,ssp370,0.0000,0.0569,Nimroz,Afghanistan
+AFG-1752,ssp370,0.0000,0.0540,Uruzgan,Afghanistan
+AFG-1753,ssp370,0.0000,0.0351,Uruzgan,Afghanistan
+AFG-1754,ssp370,0.0000,0.0368,Kandahar,Afghanistan
+AFG-1755,ssp370,0.0000,0.0384,Zabul,Afghanistan
+AFG-1757,ssp370,0.0000,0.0548,Ghazni,Afghanistan
+AFG-1758,ssp370,0.0000,0.0643,Khost,Afghanistan
+AFG-1759,ssp370,0.0000,0.0591,Paktika,Afghanistan
+AFG-1760,ssp370,0.0000,0.0404,Badakhshan,Afghanistan
+AFG-1761,ssp370,0.0000,0.0423,Nuristan,Afghanistan
+AFG-1762,ssp370,0.0000,0.0553,Kunar,Afghanistan
+AFG-1763,ssp370,0.0000,0.0448,Kunduz,Afghanistan
+AFG-1764,ssp370,0.0000,0.0494,Nangarhar,Afghanistan
+AFG-1765,ssp370,0.0000,0.0356,Takhar,Afghanistan
+AFG-1766,ssp370,0.0000,0.0306,Baghlan,Afghanistan
+AFG-1767,ssp370,0.0000,0.0528,Kabul,Afghanistan
 AFG-1768,ssp370,0.0000,0.0482,Kapisa,Afghanistan
-AFG-1769,ssp370,0.0000,0.0382,Parwan,Afghanistan
-AFG-1770,ssp370,0.0000,0.0568,Laghman,Afghanistan
-AFG-1771,ssp370,0.2500,0.0480,Logar,Afghanistan
-AFG-1772,ssp370,0.0000,0.0420,Parwan,Afghanistan
-AFG-1773,ssp370,0.0000,0.0376,Samangan,Afghanistan
-AFG-1774,ssp370,0.0000,0.0457,Wardak,Afghanistan
-AFG-3413,ssp370,0.0000,0.0607,Paktya,Afghanistan
+AFG-1769,ssp370,0.0000,0.0406,Parwan,Afghanistan
+AFG-1770,ssp370,0.0000,0.0537,Laghman,Afghanistan
+AFG-1771,ssp370,0.1250,0.0510,Logar,Afghanistan
+AFG-1772,ssp370,0.0000,0.0409,Parwan,Afghanistan
+AFG-1773,ssp370,0.0000,0.0268,Samangan,Afghanistan
+AFG-1774,ssp370,0.0000,0.0417,Wardak,Afghanistan
+AFG-3413,ssp370,0.0000,0.0666,Paktya,Afghanistan
 AGO-1874,ssp370,0.0000,0.0218,Lunda Norte,Angola
 AGO-1875,ssp370,0.0000,0.0370,Lunda Sul,Angola
 AGO-1876,ssp370,0.0000,0.0597,Malanje,Angola
@@ -3405,14 +3405,14 @@ ARM-1732,ssp370,0.0000,0.0492,Syunik,Armenia
 ARM-1733,ssp370,0.1250,0.0719,Vayots Dzor,Armenia
 ATF-5916,ssp370,0.8750,0.0340,Archipel des Kerguelen,Fr. S. Antarctic Lands
 ATG-5097,ssp370,0.0000,0.0701,Saint Mary,Antigua and Barb.
-AUS-2650,ssp370,0.0000,0.0281,Northern Territory,Australia
-AUS-2651,ssp370,0.0000,0.0612,Western Australia,Australia
+AUS-2650,ssp370,0.0000,0.0315,Northern Territory,Australia
+AUS-2651,ssp370,0.0000,0.0675,Western Australia,Australia
 AUS-2653,ssp370,0.6250,0.0444,Australian Capital Territory,Australia
-AUS-2654,ssp370,0.0000,0.0507,New South Wales,Australia
-AUS-2655,ssp370,0.0000,0.0418,South Australia,Australia
-AUS-2656,ssp370,0.0000,0.0586,Victoria,Australia
-AUS-2657,ssp370,0.0000,0.0544,Queensland,Australia
-AUS-2660,ssp370,0.7500,0.0347,Tasmania,Australia
+AUS-2654,ssp370,0.0000,0.0589,New South Wales,Australia
+AUS-2655,ssp370,0.0000,0.0417,South Australia,Australia
+AUS-2656,ssp370,0.0000,0.0630,Victoria,Australia
+AUS-2657,ssp370,0.0000,0.0570,Queensland,Australia
+AUS-2660,ssp370,0.7500,0.0357,Tasmania,Australia
 AUT-2320,ssp370,0.3750,0.0327,Vorarlberg,Austria
 AUT-2322,ssp370,0.0000,0.0656,Burgenland,Austria
 AUT-2323,ssp370,0.1250,0.0565,Steiermark,Austria
@@ -3424,13 +3424,13 @@ AUT-2330,ssp370,0.0000,0.0505,Niederösterreich,Austria
 AZE-1677,ssp370,0.0000,0.0706,Daşkəsən,Azerbaijan
 AZE-1678,ssp370,0.0000,0.0779,Gədəbəy,Azerbaijan
 AZE-1681,ssp370,0.0000,0.0665,Goranboy,Azerbaijan
-AZE-1682,ssp370,0.0000,0.0614,Kəlbəcər,Azerbaijan
+AZE-1682,ssp370,0.0000,0.0640,Kəlbəcər,Azerbaijan
 AZE-1684,ssp370,0.0000,0.0354,Qazax,Azerbaijan
 AZE-1685,ssp370,0.0000,0.0498,Şəmkir,Azerbaijan
 AZE-1686,ssp370,0.0000,0.0558,Samux,Azerbaijan
-AZE-1687,ssp370,0.0000,0.0177,Tovuz,Azerbaijan
+AZE-1687,ssp370,0.0000,0.0262,Tovuz,Azerbaijan
 AZE-1688,ssp370,0.0000,0.0648,Yevlakh Rayon,Azerbaijan
-AZE-1689,ssp370,0.0000,0.0419,Bakı,Azerbaijan
+AZE-1689,ssp370,0.0000,0.0418,Bakı,Azerbaijan
 AZE-1690,ssp370,0.0000,0.0477,Abşeron,Azerbaijan
 AZE-1691,ssp370,0.0000,0.0508,Ağdam,Azerbaijan
 AZE-1692,ssp370,0.0000,0.0634,Ağdaş,Azerbaijan
@@ -3448,7 +3448,7 @@ AZE-1707,ssp370,0.0000,0.0737,Lankaran,Azerbaijan
 AZE-1708,ssp370,0.0000,0.0509,Masallı,Azerbaijan
 AZE-1710,ssp370,0.0000,0.0627,Neftçala,Azerbaijan
 AZE-1711,ssp370,0.0000,0.0346,Qobustan,Azerbaijan
-AZE-1712,ssp370,0.0000,0.0468,Siyəzən,Azerbaijan
+AZE-1712,ssp370,0.0000,0.0544,Siyəzən,Azerbaijan
 AZE-1713,ssp370,0.0000,0.0479,Saatlı,Azerbaijan
 AZE-1714,ssp370,0.0000,0.0751,Sabirabad,Azerbaijan
 AZE-1715,ssp370,0.0000,0.0742,Salyan,Azerbaijan
@@ -3483,7 +3483,7 @@ BEL-3,ssp370,0.0000,0.0856,Limburg,Belgium
 BEL-3474,ssp370,0.0000,0.0913,Brussels,Belgium
 BEL-3475,ssp370,0.1250,0.0909,Flemish Brabant,Belgium
 BEL-3476,ssp370,0.1250,0.0874,Namur,Belgium
-BEL-3477,ssp370,0.2500,0.0833,Luxembourg,Belgium
+BEL-3477,ssp370,0.1250,0.0833,Luxembourg,Belgium
 BEL-3478,ssp370,0.1250,0.0575,East Flanders,Belgium
 BEL-3479,ssp370,0.1250,0.0661,West Flanders,Belgium
 BEL-3480,ssp370,0.0000,0.0915,Antwerp,Belgium
@@ -3699,19 +3699,19 @@ CAF-812,ssp370,0.0000,0.0552,Vakaga,Central African Rep.
 CAF-866,ssp370,0.0000,0.0644,Haute-Kotto,Central African Rep.
 CAF-867,ssp370,0.0000,0.0516,Haut-Mbomou,Central African Rep.
 CAF-868,ssp370,0.0000,0.0709,Mbomou,Central African Rep.
-CAN-630,ssp370,0.0000,0.0563,Manitoba,Canada
-CAN-631,ssp370,0.3750,0.0549,Saskatchewan,Canada
-CAN-632,ssp370,0.3750,0.0498,Alberta,Canada
-CAN-633,ssp370,0.1250,0.0574,British Columbia,Canada
-CAN-634,ssp370,0.0000,0.0174,Nunavut,Canada
-CAN-635,ssp370,0.1250,0.0278,Northwest Territories,Canada
-CAN-636,ssp370,0.6250,0.0196,Yukon,Canada
-CAN-682,ssp370,0.0000,0.0205,Ontario,Canada
-CAN-683,ssp370,0.3750,0.0333,Québec,Canada
-CAN-684,ssp370,0.1250,0.0353,New Brunswick,Canada
-CAN-685,ssp370,0.5000,0.0299,Nova Scotia,Canada
-CAN-686,ssp370,0.8750,0.0292,Newfoundland and Labrador,Canada
-CAN-687,ssp370,0.2500,0.0448,Prince Edward Island,Canada
+CAN-630,ssp370,0.0000,0.0552,Manitoba,Canada
+CAN-631,ssp370,0.3750,0.0541,Saskatchewan,Canada
+CAN-632,ssp370,0.5000,0.0495,Alberta,Canada
+CAN-633,ssp370,0.1250,0.0602,British Columbia,Canada
+CAN-634,ssp370,0.0000,0.0208,Nunavut,Canada
+CAN-635,ssp370,0.3750,0.0298,Northwest Territories,Canada
+CAN-636,ssp370,0.5000,0.0229,Yukon,Canada
+CAN-682,ssp370,0.0000,0.0211,Ontario,Canada
+CAN-683,ssp370,0.3750,0.0345,Québec,Canada
+CAN-684,ssp370,0.1250,0.0355,New Brunswick,Canada
+CAN-685,ssp370,0.3750,0.0271,Nova Scotia,Canada
+CAN-686,ssp370,0.8750,0.0276,Newfoundland and Labrador,Canada
+CAN-687,ssp370,0.2500,0.0401,Prince Edward Island,Canada
 CHE-161,ssp370,0.5000,0.0403,Neuchâtel,Switzerland
 CHE-162,ssp370,1.0000,0.0165,Aargau,Switzerland
 CHE-163,ssp370,0.8750,0.0243,Lucerne,Switzerland
@@ -3741,37 +3741,37 @@ CHL-2702,ssp370,0.0000,0.0357,Bío-Bío,Chile
 CHL-2703,ssp370,0.2500,0.0347,Libertador General Bernardo O'Higgins,Chile
 CHL-2704,ssp370,0.8750,0.0255,Los Lagos,Chile
 CHL-2705,ssp370,0.0000,0.0368,Maule,Chile
-CHN-1150,ssp370,0.0000,0.0431,Gansu,China
-CHN-1151,ssp370,0.0000,0.0436,Qinghai,China
-CHN-1152,ssp370,0.0000,0.0537,Guangxi,China
-CHN-1153,ssp370,0.0000,0.0471,Guizhou,China
-CHN-1154,ssp370,0.0000,0.0362,Chongqing,China
-CHN-1155,ssp370,0.0000,0.0346,Beijing,China
-CHN-1178,ssp370,0.0000,0.0548,Fujian,China
-CHN-1179,ssp370,0.0000,0.0477,Anhui,China
-CHN-1180,ssp370,0.0000,0.0428,Guangdong,China
-CHN-1662,ssp370,0.2500,0.0405,Xizang,China
-CHN-1756,ssp370,0.0000,0.0203,Xinjiang,China
-CHN-1775,ssp370,0.0000,0.0291,Hainan,China
-CHN-1803,ssp370,0.0000,0.0506,Ningxia,China
-CHN-1804,ssp370,0.0000,0.0677,Shaanxi,China
-CHN-1805,ssp370,0.0000,0.0376,Shanxi,China
-CHN-1807,ssp370,0.0000,0.0454,Hubei,China
-CHN-1808,ssp370,0.0000,0.0636,Hunan,China
-CHN-1809,ssp370,0.0000,0.0639,Sichuan,China
-CHN-1810,ssp370,0.0000,0.0386,Yunnan,China
-CHN-1811,ssp370,0.0000,0.0256,Hebei,China
-CHN-1812,ssp370,0.0000,0.0440,Henan,China
-CHN-1813,ssp370,0.0000,0.0310,Liaoning,China
-CHN-1814,ssp370,0.0000,0.0394,Shandong,China
-CHN-1816,ssp370,0.0000,0.0339,Tianjin,China
-CHN-1817,ssp370,0.0000,0.0482,Jiangxi,China
-CHN-1818,ssp370,0.0000,0.0494,Jiangsu,China
-CHN-1819,ssp370,0.0000,0.0716,Shanghai,China
-CHN-1820,ssp370,0.0000,0.0454,Zhejiang,China
-CHN-1828,ssp370,0.0000,0.0355,Jilin,China
-CHN-1838,ssp370,0.0000,0.0222,Inner Mongol,China
-CHN-1839,ssp370,0.0000,0.0287,Heilongjiang,China
+CHN-1150,ssp370,0.0000,0.0461,Gansu,China
+CHN-1151,ssp370,0.0000,0.0399,Qinghai,China
+CHN-1152,ssp370,0.0000,0.0521,Guangxi,China
+CHN-1153,ssp370,0.0000,0.0461,Guizhou,China
+CHN-1154,ssp370,0.0000,0.0341,Chongqing,China
+CHN-1155,ssp370,0.0000,0.0333,Beijing,China
+CHN-1178,ssp370,0.0000,0.0471,Fujian,China
+CHN-1179,ssp370,0.0000,0.0472,Anhui,China
+CHN-1180,ssp370,0.0000,0.0462,Guangdong,China
+CHN-1662,ssp370,0.6250,0.0220,Xizang,China
+CHN-1756,ssp370,0.0000,0.0172,Xinjiang,China
+CHN-1775,ssp370,0.0000,0.0311,Hainan,China
+CHN-1803,ssp370,0.0000,0.0443,Ningxia,China
+CHN-1804,ssp370,0.0000,0.0656,Shaanxi,China
+CHN-1805,ssp370,0.0000,0.0375,Shanxi,China
+CHN-1807,ssp370,0.0000,0.0421,Hubei,China
+CHN-1808,ssp370,0.0000,0.0610,Hunan,China
+CHN-1809,ssp370,0.0000,0.0577,Sichuan,China
+CHN-1810,ssp370,0.0000,0.0385,Yunnan,China
+CHN-1811,ssp370,0.0000,0.0249,Hebei,China
+CHN-1812,ssp370,0.0000,0.0446,Henan,China
+CHN-1813,ssp370,0.0000,0.0315,Liaoning,China
+CHN-1814,ssp370,0.0000,0.0389,Shandong,China
+CHN-1816,ssp370,0.0000,0.0322,Tianjin,China
+CHN-1817,ssp370,0.0000,0.0465,Jiangxi,China
+CHN-1818,ssp370,0.0000,0.0495,Jiangsu,China
+CHN-1819,ssp370,0.0000,0.0673,Shanghai,China
+CHN-1820,ssp370,0.0000,0.0423,Zhejiang,China
+CHN-1828,ssp370,0.0000,0.0364,Jilin,China
+CHN-1838,ssp370,0.0000,0.0193,Inner Mongol,China
+CHN-1839,ssp370,0.0000,0.0294,Heilongjiang,China
 CIV-3431,ssp370,0.0000,0.0345,Savanes,Côte d'Ivoire
 CIV-3437,ssp370,0.0000,0.0411,Denguélé,Côte d'Ivoire
 CIV-3440,ssp370,0.0000,0.0262,Bafing,Côte d'Ivoire
@@ -3869,28 +3869,28 @@ CRI-1330,ssp370,0.0000,0.0292,Puntarenas,Costa Rica
 CRI-1331,ssp370,0.0000,0.0429,San José,Costa Rica
 CRI-1333,ssp370,0.0000,0.0251,Alajuela,Costa Rica
 CRI-1334,ssp370,0.0000,0.0193,Guanacaste,Costa Rica
-CUB-1319,ssp370,0.0000,0.0696,Cienfuegos,Cuba
-CUB-1320,ssp370,0.0000,0.0616,Isla de la Juventud,Cuba
-CUB-1321,ssp370,0.0000,0.0633,Pinar del Río,Cuba
-CUB-1322,ssp370,0.0000,0.0629,Sancti Spíritus,Cuba
-CUB-1363,ssp370,0.0000,0.0610,Ciego de Ávila,Cuba
-CUB-1364,ssp370,0.0000,0.0333,Camagüey,Cuba
-CUB-1365,ssp370,0.0000,0.0682,Guantánamo,Cuba
+CUB-1319,ssp370,0.0000,0.0725,Cienfuegos,Cuba
+CUB-1320,ssp370,0.0000,0.0509,Isla de la Juventud,Cuba
+CUB-1321,ssp370,0.0000,0.0598,Pinar del Río,Cuba
+CUB-1322,ssp370,0.0000,0.0559,Sancti Spíritus,Cuba
+CUB-1363,ssp370,0.0000,0.0505,Ciego de Ávila,Cuba
+CUB-1364,ssp370,0.0000,0.0324,Camagüey,Cuba
+CUB-1365,ssp370,0.0000,0.0618,Guantánamo,Cuba
 CUB-1366,ssp370,0.0000,0.0372,Granma,Cuba
-CUB-1367,ssp370,0.0000,0.0513,Holguín,Cuba
-CUB-1368,ssp370,0.0000,0.0321,Las Tunas,Cuba
-CUB-1369,ssp370,0.0000,0.0295,Santiago de Cuba,Cuba
+CUB-1367,ssp370,0.0000,0.0499,Holguín,Cuba
+CUB-1368,ssp370,0.0000,0.0316,Las Tunas,Cuba
+CUB-1369,ssp370,0.0000,0.0396,Santiago de Cuba,Cuba
 CUB-1428,ssp370,0.0000,0.0191,Ciudad de la Habana,Cuba
 CUB-1429,ssp370,0.0000,0.0300,Artemisa,Cuba
-CUB-1430,ssp370,0.0000,0.0343,Matanzas,Cuba
-CUB-1431,ssp370,0.0000,0.0589,Villa Clara,Cuba
-CUB-5489,ssp370,0.0000,0.0306,Mayabeque,Cuba
+CUB-1430,ssp370,0.0000,0.0364,Matanzas,Cuba
+CUB-1431,ssp370,0.0000,0.0591,Villa Clara,Cuba
+CUB-5489,ssp370,0.0000,0.0302,Mayabeque,Cuba
 CUW-5151,ssp370,0.0000,0.0641,Curaçao,Curaçao
 CYM+00?,ssp370,0.0000,0.0191,Cayman Islands,Cayman Is.
 CYN+00?,ssp370,0.0000,0.0480,Northern Cyprus,N. Cyprus
 CYP-3463,ssp370,0.0000,0.0438,Larnaca,Cyprus
 CYP-3464,ssp370,0.0000,0.0707,Nicosia,Cyprus U.N. Buffer Zone
-CYP-3465,ssp370,0.0000,0.0285,Paphos,Cyprus
+CYP-3465,ssp370,0.0000,0.0277,Paphos,Cyprus
 CYP-3489,ssp370,0.0000,0.0481,Limassol,Cyprus
 CZE-10368,ssp370,0.2500,0.0659,Ústecký,Czechia
 CZE-10369,ssp370,0.5000,0.0656,Plzeňský,Czechia
@@ -3898,7 +3898,7 @@ CZE-10370,ssp370,0.1250,0.0547,Jihomoravský,Czechia
 CZE-10371,ssp370,0.3750,0.0705,Zlínský,Czechia
 CZE-10372,ssp370,0.3750,0.0592,Olomoucký,Czechia
 CZE-10373,ssp370,0.3750,0.0636,Pardubický,Czechia
-CZE-1590,ssp370,0.3750,0.0676,Karlovarský,Czechia
+CZE-1590,ssp370,0.2500,0.0676,Karlovarský,Czechia
 CZE-1593,ssp370,0.5000,0.0440,Jihočeský,Czechia
 CZE-1594,ssp370,0.5000,0.0440,Vysočina,Czechia
 CZE-1595,ssp370,0.2500,0.0754,Prague,Czechia
@@ -3906,7 +3906,7 @@ CZE-1596,ssp370,0.3750,0.0723,Středočeský,Czechia
 CZE-1597,ssp370,0.2500,0.0585,Liberecký,Czechia
 CZE-1598,ssp370,0.2500,0.0655,Královéhradecký,Czechia
 CZE-1612,ssp370,0.2500,0.0574,Moravskoslezský,Czechia
-DEU-1572,ssp370,0.5000,0.0791,Nordrhein-Westfalen,Germany
+DEU-1572,ssp370,0.3750,0.0791,Nordrhein-Westfalen,Germany
 DEU-1573,ssp370,0.2500,0.0426,Baden-Württemberg,Germany
 DEU-1574,ssp370,0.0000,0.0512,Hessen,Germany
 DEU-1576,ssp370,0.3750,0.0636,Niedersachsen,Germany
@@ -4158,7 +4158,7 @@ FJI-2617,ssp370,0.1250,0.0465,Central,Fiji
 FJI-2618,ssp370,0.0000,0.0521,Eastern,Fiji
 FJI-2619,ssp370,0.0000,0.0317,Northern,Fiji
 FJI-2620,ssp370,0.0000,0.0301,Western,Fiji
-FLK-5152,ssp370,0.6250,0.0350,Falkland Islands,Falkland Is.
+FLK-5152,ssp370,0.5000,0.0283,Falkland Islands,Falkland Is.
 FRA-1442,ssp370,0.0000,0.0722,Martinique,France
 FRA-2000,ssp370,0.0000,0.0520,Guyane française,France
 FRA-4601,ssp370,0.0000,0.0377,La Réunion,France
@@ -4452,11 +4452,11 @@ GRC-2992,ssp370,0.0000,0.0655,Ayion Oros,Greece
 GRC-3001,ssp370,0.0000,0.0641,Anatoliki Makedonia kai Thraki,Greece
 GRC-3013,ssp370,0.0000,0.0581,Notio Aigaio,Greece
 GRD-5073,ssp370,0.0000,0.0580,Saint John,Grenada
-GRL-2739,ssp370,0.0000,0.0406,Kommuneqarfik Sermersooq,Greenland
-GRL-2740,ssp370,0.0000,0.0459,Kommune Kujalleq,Greenland
-GRL-2741,ssp370,0.0000,0.0248,Qeqqata Kommunia,Greenland
+GRL-2739,ssp370,0.0000,0.0296,Kommuneqarfik Sermersooq,Greenland
+GRL-2740,ssp370,0.0000,0.0439,Kommune Kujalleq,Greenland
+GRL-2741,ssp370,0.0000,0.0201,Qeqqata Kommunia,Greenland
 GRL-2742,ssp370,0.0000,0.0218,Nationalparken,Greenland
-GRL-2743,ssp370,0.0000,0.0350,Qaasuitsup Kommunia,Greenland
+GRL-2743,ssp370,0.0000,0.0378,Qaasuitsup Kommunia,Greenland
 GTM-1943,ssp370,0.0000,0.0508,Huehuetenango,Guatemala
 GTM-1944,ssp370,0.0000,0.0171,Petén,Guatemala
 GTM-1945,ssp370,0.0000,0.0311,Quezaltenango,Guatemala
@@ -4644,37 +4644,37 @@ IRL-730,ssp370,1.0000,0.0250,Leitrim,Ireland
 IRL-76,ssp370,1.0000,0.0227,Clare,Ireland
 IRL-78,ssp370,1.0000,0.0371,Cork,Ireland
 IRL-79,ssp370,1.0000,0.0266,Cavan,Ireland
-IRN-3209,ssp370,0.0000,0.0561,Kohgiluyeh and Buyer Ahmad,Iran
-IRN-3210,ssp370,0.0000,0.0734,Bushehr,Iran
-IRN-3211,ssp370,0.0000,0.0296,Esfahan,Iran
-IRN-3212,ssp370,0.0000,0.0392,Fars,Iran
-IRN-3213,ssp370,0.0000,0.0431,Golestan,Iran
-IRN-3214,ssp370,0.0000,0.0467,Mazandaran,Iran
-IRN-3215,ssp370,0.0000,0.0461,Semnan,Iran
-IRN-3216,ssp370,0.0000,0.0499,Tehran,Iran
-IRN-3217,ssp370,0.0000,0.0315,Yazd,Iran
-IRN-3218,ssp370,0.0000,0.0407,Chahar Mahall and Bakhtiari,Iran
-IRN-3219,ssp370,0.0000,0.0719,Khuzestan,Iran
-IRN-3220,ssp370,0.0000,0.0560,Lorestan,Iran
-IRN-3221,ssp370,0.0000,0.0605,Ilam,Iran
-IRN-3228,ssp370,0.0000,0.0782,Hormozgan,Iran
-IRN-3230,ssp370,0.0000,0.0467,Ardebil,Iran
-IRN-3231,ssp370,0.0000,0.0446,Markazi,Iran
-IRN-3232,ssp370,0.0000,0.0490,Qom,Iran
-IRN-3233,ssp370,0.0000,0.0649,Hamadan,Iran
-IRN-3234,ssp370,0.0000,0.0762,Zanjan,Iran
-IRN-3235,ssp370,0.0000,0.0521,Qazvin,Iran
-IRN-3237,ssp370,0.0000,0.0436,West Azarbaijan,Iran
-IRN-3238,ssp370,0.0000,0.0440,East Azarbaijan,Iran
-IRN-3239,ssp370,0.0000,0.0744,Kermanshah,Iran
-IRN-3240,ssp370,0.0000,0.0410,Gilan,Iran
-IRN-3241,ssp370,0.0000,0.0631,Kordestan,Iran
-IRN-3244,ssp370,0.0000,0.0507,South Khorasan,Iran
-IRN-3245,ssp370,0.0000,0.0349,Razavi Khorasan,Iran
-IRN-3246,ssp370,0.0000,0.0507,North Khorasan,Iran
-IRN-3247,ssp370,0.0000,0.0644,Sistan and Baluchestan,Iran
-IRN-3248,ssp370,0.0000,0.0572,Kerman,Iran
-IRN-5490,ssp370,0.0000,0.0413,Alborz,Iran
+IRN-3209,ssp370,0.0000,0.0546,Kohgiluyeh and Buyer Ahmad,Iran
+IRN-3210,ssp370,0.0000,0.0828,Bushehr,Iran
+IRN-3211,ssp370,0.0000,0.0269,Esfahan,Iran
+IRN-3212,ssp370,0.0000,0.0401,Fars,Iran
+IRN-3213,ssp370,0.0000,0.0482,Golestan,Iran
+IRN-3214,ssp370,0.0000,0.0494,Mazandaran,Iran
+IRN-3215,ssp370,0.0000,0.0302,Semnan,Iran
+IRN-3216,ssp370,0.0000,0.0500,Tehran,Iran
+IRN-3217,ssp370,0.0000,0.0353,Yazd,Iran
+IRN-3218,ssp370,0.0000,0.0421,Chahar Mahall and Bakhtiari,Iran
+IRN-3219,ssp370,0.0000,0.0654,Khuzestan,Iran
+IRN-3220,ssp370,0.0000,0.0588,Lorestan,Iran
+IRN-3221,ssp370,0.0000,0.0608,Ilam,Iran
+IRN-3228,ssp370,0.0000,0.0759,Hormozgan,Iran
+IRN-3230,ssp370,0.0000,0.0358,Ardebil,Iran
+IRN-3231,ssp370,0.0000,0.0456,Markazi,Iran
+IRN-3232,ssp370,0.0000,0.0311,Qom,Iran
+IRN-3233,ssp370,0.0000,0.0640,Hamadan,Iran
+IRN-3234,ssp370,0.0000,0.0710,Zanjan,Iran
+IRN-3235,ssp370,0.0000,0.0565,Qazvin,Iran
+IRN-3237,ssp370,0.0000,0.0440,West Azarbaijan,Iran
+IRN-3238,ssp370,0.0000,0.0449,East Azarbaijan,Iran
+IRN-3239,ssp370,0.0000,0.0716,Kermanshah,Iran
+IRN-3240,ssp370,0.0000,0.0415,Gilan,Iran
+IRN-3241,ssp370,0.0000,0.0632,Kordestan,Iran
+IRN-3244,ssp370,0.0000,0.0433,South Khorasan,Iran
+IRN-3245,ssp370,0.0000,0.0322,Razavi Khorasan,Iran
+IRN-3246,ssp370,0.0000,0.0470,North Khorasan,Iran
+IRN-3247,ssp370,0.0000,0.0550,Sistan and Baluchestan,Iran
+IRN-3248,ssp370,0.0000,0.0498,Kerman,Iran
+IRN-5490,ssp370,0.0000,0.0587,Alborz,Iran
 IRQ-3046,ssp370,0.0000,0.0490,Dihok,Iraq
 IRQ-3049,ssp370,0.0000,0.0392,At-Ta'mim,Iraq
 IRQ-3050,ssp370,0.0000,0.0437,Arbil,Iraq
@@ -4695,14 +4695,14 @@ IRQ-3472,ssp370,0.0000,0.0728,Babil,Iraq
 ISL-690,ssp370,0.3750,0.0313,Vestfirðir,Iceland
 ISL-695,ssp370,0.3750,0.0369,Austurland,Iceland
 ISL-697,ssp370,0.6250,0.0237,Norðurland vestra,Iceland
-ISL-702,ssp370,0.5000,0.0362,Norðurland eystra,Iceland
+ISL-702,ssp370,0.3750,0.0362,Norðurland eystra,Iceland
 ISL-704,ssp370,0.2500,0.0337,Suðurnes,Iceland
 ISL-705,ssp370,0.2500,0.0325,Suðurland,Iceland
 ISL-710,ssp370,0.2500,0.0280,Vesturland,Iceland
-ISR-3053,ssp370,0.0000,0.0511,HaDarom,Israel
+ISR-3053,ssp370,0.0000,0.0499,HaDarom,Israel
 ISR-3054,ssp370,0.0000,0.0887,Haifa,Israel
-ISR-3055,ssp370,0.0000,0.0612,HaMerkaz,Israel
-ISR-3056,ssp370,0.0000,0.0661,HaZafon,Israel
+ISR-3055,ssp370,0.0000,0.0613,HaMerkaz,Israel
+ISR-3056,ssp370,0.0000,0.0662,HaZafon,Israel
 ITA-5358,ssp370,0.0000,0.0216,Modena,Italy
 ITA-5359,ssp370,0.0000,0.0113,Reggio Emilia,Italy
 ITA-5360,ssp370,0.0000,0.0525,Parma,Italy
@@ -5029,7 +5029,7 @@ LKA-2472,ssp370,0.0000,0.0434,Kaḷutara,Sri Lanka
 LSO-1202,ssp370,0.1250,0.1003,Berea,Lesotho
 LSO-1203,ssp370,0.2500,0.0809,Maseru,Lesotho
 LSO-1204,ssp370,0.1250,0.0573,Mohale's Hoek,Lesotho
-LSO-1212,ssp370,0.5000,0.0520,Leribe,Lesotho
+LSO-1212,ssp370,0.3750,0.0520,Leribe,Lesotho
 LSO-1213,ssp370,0.0000,0.0485,Mokhotlong,Lesotho
 LSO-1214,ssp370,0.2500,0.0628,Qacha's Nek,Lesotho
 LSO-1215,ssp370,0.1250,0.0526,Thaba-Tseka,Lesotho
@@ -5042,7 +5042,7 @@ LTU-1072,ssp370,0.6250,0.0543,Šiauliai,Lithuania
 LTU-1073,ssp370,0.2500,0.0634,Taurages,Lithuania
 LTU-1074,ssp370,0.3750,0.0644,Utenos,Lithuania
 LTU-1075,ssp370,0.3750,0.0810,Vilniaus,Lithuania
-LTU-935,ssp370,0.8750,0.0353,Klaipedos,Lithuania
+LTU-935,ssp370,0.7500,0.0353,Klaipedos,Lithuania
 LTU-936,ssp370,0.6250,0.0496,Telšiai,Lithuania
 LUX-908,ssp370,0.1250,0.0876,Luxembourg,Luxembourg
 LVA-1063,ssp370,0.8750,0.0403,Balvu,Latvia
@@ -5089,22 +5089,22 @@ LVA-5798,ssp370,0.8750,0.0517,Smiltenes,Latvia
 LVA-5800,ssp370,1.0000,0.0322,Varaklanu,Latvia
 LVA-934,ssp370,0.8750,0.0282,Ventspils,Latvia
 MAC+00?,ssp370,0.0000,0.0338,Macau,Macao
-MAR-1445,ssp370,0.0000,0.0562,Tanger - Tétouan,Morocco
-MAR-1446,ssp370,0.0000,0.0564,Fès - Boulemane,Morocco
-MAR-1447,ssp370,0.0000,0.0424,Taza - Al Hoceima - Taounate,Morocco
-MAR-1448,ssp370,0.0000,0.0479,Gharb - Chrarda - Béni Hssen,Morocco
-MAR-1449,ssp370,0.0000,0.0624,Chaouia - Ouardigha,Morocco
+MAR-1445,ssp370,0.0000,0.0567,Tanger - Tétouan,Morocco
+MAR-1446,ssp370,0.0000,0.0549,Fès - Boulemane,Morocco
+MAR-1447,ssp370,0.0000,0.0416,Taza - Al Hoceima - Taounate,Morocco
+MAR-1448,ssp370,0.0000,0.0482,Gharb - Chrarda - Béni Hssen,Morocco
+MAR-1449,ssp370,0.0000,0.0627,Chaouia - Ouardigha,Morocco
 MAR-1450,ssp370,0.0000,0.0752,Grand Casablanca,Morocco
-MAR-1451,ssp370,0.0000,0.0663,Rabat - Salé - Zemmour - Zaer,Morocco
-MAR-1452,ssp370,0.0000,0.0451,Meknès - Tafilalet,Morocco
-MAR-1453,ssp370,0.0000,0.0898,Tadla - Azilal,Morocco
-MAR-1454,ssp370,0.0000,0.0638,Oriental,Morocco
-MAR-1455,ssp370,0.0000,0.0395,Souss - Massa - Draâ,Morocco
-MAR-1456,ssp370,0.0000,0.0880,Marrakech - Tensift - Al Haouz,Morocco
-MAR-1457,ssp370,0.0000,0.0504,Doukkala - Abda,Morocco
-MAR-3456,ssp370,0.0000,0.0408,Laâyoune - Boujdour - Sakia El Hamra,Morocco
-MAR-3457,ssp370,0.0000,0.0440,Guelmim - Es-Semara,Morocco
-MAR-3469,ssp370,0.0000,0.0568,Oued el Dahab,Morocco
+MAR-1451,ssp370,0.0000,0.0658,Rabat - Salé - Zemmour - Zaer,Morocco
+MAR-1452,ssp370,0.0000,0.0479,Meknès - Tafilalet,Morocco
+MAR-1453,ssp370,0.0000,0.0825,Tadla - Azilal,Morocco
+MAR-1454,ssp370,0.0000,0.0515,Oriental,Morocco
+MAR-1455,ssp370,0.0000,0.0356,Souss - Massa - Draâ,Morocco
+MAR-1456,ssp370,0.0000,0.0736,Marrakech - Tensift - Al Haouz,Morocco
+MAR-1457,ssp370,0.0000,0.0497,Doukkala - Abda,Morocco
+MAR-3456,ssp370,0.0000,0.0487,Laâyoune - Boujdour - Sakia El Hamra,Morocco
+MAR-3457,ssp370,0.0000,0.0425,Guelmim - Es-Semara,Morocco
+MAR-3469,ssp370,0.0000,0.0343,Oued el Dahab,Morocco
 MDA-1614,ssp370,0.3750,0.0833,Donduseni,Moldova
 MDA-1615,ssp370,0.3750,0.0888,Edineţ,Moldova
 MDA-1617,ssp370,0.3750,0.0857,Rîşcani,Moldova
@@ -5137,7 +5137,7 @@ MDG-5871,ssp370,0.0000,0.0447,Bongolava,Madagascar
 MDG-5872,ssp370,0.0000,0.0474,Diana,Madagascar
 MDG-5873,ssp370,0.0000,0.0652,Haute Matsiatra,Madagascar
 MDG-5874,ssp370,0.0000,0.0403,Ihorombe,Madagascar
-MDG-5875,ssp370,0.0000,0.0657,Itasy,Madagascar
+MDG-5875,ssp370,0.1250,0.0657,Itasy,Madagascar
 MDG-5876,ssp370,0.0000,0.0144,Melaky,Madagascar
 MDG-5878,ssp370,0.0000,0.0241,Menabe,Madagascar
 MDG-5879,ssp370,0.1250,0.0545,Sava,Madagascar
@@ -5198,20 +5198,20 @@ MLI-2809,ssp370,0.0000,0.0437,Mopti,Mali
 MLI-2810,ssp370,0.0000,0.0290,Ségou,Mali
 MLI-4860,ssp370,0.0000,0.0081,Koulikoro,Mali
 MLT-5925,ssp370,0.0000,0.0203,Mellieħa,Malta
-MMR-2473,ssp370,0.0000,0.0520,Kayah,Myanmar
-MMR-3266,ssp370,0.0000,0.0556,Kayin,Myanmar
-MMR-3267,ssp370,0.0000,0.0221,Mandalay,Myanmar
-MMR-3268,ssp370,0.0000,0.0562,Bago,Myanmar
-MMR-3269,ssp370,0.0000,0.0643,Yangon,Myanmar
-MMR-3270,ssp370,0.0000,0.0483,Mon,Myanmar
-MMR-3273,ssp370,0.0000,0.0272,Rakhine,Myanmar
-MMR-3274,ssp370,0.0000,0.0437,Chin,Myanmar
-MMR-3275,ssp370,0.0000,0.0488,Ayeyarwady,Myanmar
+MMR-2473,ssp370,0.0000,0.0528,Kayah,Myanmar
+MMR-3266,ssp370,0.0000,0.0459,Kayin,Myanmar
+MMR-3267,ssp370,0.0000,0.0195,Mandalay,Myanmar
+MMR-3268,ssp370,0.0000,0.0594,Bago,Myanmar
+MMR-3269,ssp370,0.0000,0.0612,Yangon,Myanmar
+MMR-3270,ssp370,0.0000,0.0476,Mon,Myanmar
+MMR-3273,ssp370,0.0000,0.0314,Rakhine,Myanmar
+MMR-3274,ssp370,0.0000,0.0311,Chin,Myanmar
+MMR-3275,ssp370,0.0000,0.0480,Ayeyarwady,Myanmar
 MMR-3276,ssp370,0.0000,0.0330,Magway,Myanmar
-MMR-3277,ssp370,0.0000,0.0551,Shan,Myanmar
-MMR-3279,ssp370,0.0000,0.0329,Tanintharyi,Myanmar
-MMR-3296,ssp370,0.0000,0.0367,Kachin,Myanmar
-MMR-3302,ssp370,0.0000,0.0298,Sagaing,Myanmar
+MMR-3277,ssp370,0.0000,0.0499,Shan,Myanmar
+MMR-3279,ssp370,0.0000,0.0367,Tanintharyi,Myanmar
+MMR-3296,ssp370,0.0000,0.0328,Kachin,Myanmar
+MMR-3302,ssp370,0.0000,0.0293,Sagaing,Myanmar
 MNE-1496,ssp370,0.0000,0.0553,Bar,Montenegro
 MNE-1497,ssp370,0.0000,0.0556,Ulcinj,Montenegro
 MNE-1506,ssp370,0.0000,0.0447,Herceg Novi,Montenegro
@@ -5430,7 +5430,7 @@ NPL-373,ssp370,0.0000,0.0351,Rapti,Nepal
 NZL-3334,ssp370,0.6250,0.0469,Manawatu-Wanganui,New Zealand
 NZL-3396,ssp370,1.0000,0.0227,Gisborne District,New Zealand
 NZL-3397,ssp370,0.0000,0.0572,Hawke's Bay,New Zealand
-NZL-3398,ssp370,0.5000,0.0703,Auckland,New Zealand
+NZL-3398,ssp370,0.6250,0.0703,Auckland,New Zealand
 NZL-3399,ssp370,0.0000,0.0458,Bay of Plenty,New Zealand
 NZL-3400,ssp370,0.2500,0.0694,Canterbury,New Zealand
 NZL-3401,ssp370,1.0000,0.0175,Marlborough District,New Zealand
@@ -5438,7 +5438,7 @@ NZL-3402,ssp370,0.8750,0.0191,Nelson City,New Zealand
 NZL-3403,ssp370,0.8750,0.0147,Tasman District,New Zealand
 NZL-3404,ssp370,0.0000,0.0530,Northland,New Zealand
 NZL-3405,ssp370,0.5000,0.0264,Taranaki,New Zealand
-NZL-3406,ssp370,0.7500,0.0207,West Coast,New Zealand
+NZL-3406,ssp370,0.6250,0.0207,West Coast,New Zealand
 NZL-3407,ssp370,1.0000,0.0272,Otago,New Zealand
 NZL-3408,ssp370,1.0000,0.0257,Southland,New Zealand
 NZL-5468,ssp370,0.2500,0.0579,Waikato,New Zealand
@@ -5458,7 +5458,7 @@ OMN-5496,ssp370,0.0000,0.1102,Ash Sharqiyah North,Oman
 OMN-5497,ssp370,0.0000,0.0920,Al Batnah South,Oman
 PAK-1108,ssp370,0.0000,0.0250,Baluchistan,Pakistan
 PAK-1109,ssp370,0.0000,0.0359,Azad Kashmir,Pakistan
-PAK-1111,ssp370,0.2500,0.0579,Northern Areas,Pakistan
+PAK-1111,ssp370,0.1250,0.0579,Northern Areas,Pakistan
 PAK-1112,ssp370,0.0000,0.0514,F.A.T.A.,Pakistan
 PAK-1113,ssp370,0.0000,0.0240,Punjab,Pakistan
 PAK-1114,ssp370,0.0000,0.0570,Sind,Pakistan
@@ -5592,7 +5592,7 @@ PNG-1239,ssp370,0.0000,0.0412,East Sepik,Papua New Guinea
 PNG-1240,ssp370,0.0000,0.0250,Madang,Papua New Guinea
 PNG-1241,ssp370,0.0000,0.0266,Sandaun,Papua New Guinea
 PNG-1242,ssp370,0.2500,0.0466,Chimbu,Papua New Guinea
-PNG-1243,ssp370,0.0000,0.0473,Eastern Highlands,Papua New Guinea
+PNG-1243,ssp370,0.1250,0.0473,Eastern Highlands,Papua New Guinea
 PNG-1244,ssp370,0.0000,0.0144,Gulf,Papua New Guinea
 PNG-1245,ssp370,0.0000,0.0266,North Solomons,Papua New Guinea
 PNG-1246,ssp370,0.0000,0.0296,Southern Highlands,Papua New Guinea
@@ -5623,16 +5623,16 @@ POL-3152,ssp370,0.7500,0.0630,Subcarpathian,Poland
 POL-3167,ssp370,0.3750,0.0416,Opole,Poland
 POL-3170,ssp370,0.3750,0.0469,Lesser Poland,Poland
 PRI-5260,ssp370,0.0000,0.0389,Puerto Rico,Puerto Rico
-PRK-3303,ssp370,0.0000,0.0438,Hwanghae-bukto,North Korea
-PRK-3304,ssp370,0.0000,0.0541,Hwanghae-namdo,North Korea
-PRK-3305,ssp370,0.0000,0.0460,P'yŏngyang,North Korea
-PRK-3307,ssp370,0.0000,0.0816,Hamgyŏng-bukto,North Korea
-PRK-3308,ssp370,0.0000,0.0465,Kangwŏn-do,North Korea
-PRK-3310,ssp370,0.0000,0.0356,Chagang-do,North Korea
-PRK-3311,ssp370,0.0000,0.0488,Hamgyŏng-namdo,North Korea
-PRK-3312,ssp370,0.0000,0.0464,P'yŏngan-bukto,North Korea
+PRK-3303,ssp370,0.0000,0.0421,Hwanghae-bukto,North Korea
+PRK-3304,ssp370,0.0000,0.0564,Hwanghae-namdo,North Korea
+PRK-3305,ssp370,0.0000,0.0461,P'yŏngyang,North Korea
+PRK-3307,ssp370,0.0000,0.0731,Hamgyŏng-bukto,North Korea
+PRK-3308,ssp370,0.0000,0.0433,Kangwŏn-do,North Korea
+PRK-3310,ssp370,0.0000,0.0366,Chagang-do,North Korea
+PRK-3311,ssp370,0.0000,0.0446,Hamgyŏng-namdo,North Korea
+PRK-3312,ssp370,0.0000,0.0395,P'yŏngan-bukto,North Korea
 PRK-3313,ssp370,0.0000,0.0397,P'yŏngan-namdo,North Korea
-PRK-3314,ssp370,0.0000,0.0480,Ryanggang,North Korea
+PRK-3314,ssp370,0.0000,0.0346,Ryanggang,North Korea
 PRK-5495,ssp370,0.1250,0.0897,Rasŏn,North Korea
 PRT-5498,ssp370,0.0000,0.0578,Setúbal,Portugal
 PRT-735,ssp370,0.0000,0.0522,Azores,Portugal
@@ -5719,96 +5719,96 @@ ROU-316,ssp370,0.1250,0.0975,Vaslui,Romania
 ROU-317,ssp370,0.2500,0.0725,Vrancea,Romania
 ROU-4844,ssp370,0.1250,0.0661,Ilfov,Romania
 ROU-4847,ssp370,0.0000,0.0734,Tulcea,Romania
-RUS-2167,ssp370,0.2500,0.0746,Tomsk,Russia
-RUS-2279,ssp370,0.0000,0.0407,Adygey,Russia
-RUS-2280,ssp370,0.0000,0.0609,Karachay-Cherkess,Russia
-RUS-2303,ssp370,0.0000,0.0449,Ingush,Russia
-RUS-2304,ssp370,0.0000,0.0493,Kabardin-Balkar,Russia
-RUS-2305,ssp370,0.0000,0.0433,North Ossetia,Russia
-RUS-2306,ssp370,0.0000,0.0405,Stavropol',Russia
-RUS-2321,ssp370,0.0000,0.0235,Chukchi Autonomous Okrug,Russia
-RUS-2324,ssp370,0.2500,0.0462,Kaliningrad,Russia
-RUS-2333,ssp370,0.2500,0.0245,Murmansk,Russia
-RUS-2334,ssp370,0.3750,0.0347,Novgorod,Russia
-RUS-2335,ssp370,0.7500,0.0447,Pskov,Russia
-RUS-2336,ssp370,0.5000,0.0363,Leningrad,Russia
+RUS-2167,ssp370,0.2500,0.0633,Tomsk,Russia
+RUS-2279,ssp370,0.0000,0.0429,Adygey,Russia
+RUS-2280,ssp370,0.0000,0.0591,Karachay-Cherkess,Russia
+RUS-2303,ssp370,0.0000,0.0478,Ingush,Russia
+RUS-2304,ssp370,0.0000,0.0575,Kabardin-Balkar,Russia
+RUS-2305,ssp370,0.0000,0.0448,North Ossetia,Russia
+RUS-2306,ssp370,0.0000,0.0425,Stavropol',Russia
+RUS-2321,ssp370,0.0000,0.0292,Chukchi Autonomous Okrug,Russia
+RUS-2324,ssp370,0.2500,0.0460,Kaliningrad,Russia
+RUS-2333,ssp370,0.2500,0.0219,Murmansk,Russia
+RUS-2334,ssp370,0.3750,0.0367,Novgorod,Russia
+RUS-2335,ssp370,0.7500,0.0430,Pskov,Russia
+RUS-2336,ssp370,0.5000,0.0379,Leningrad,Russia
 RUS-2337,ssp370,0.5000,0.0581,City of St. Petersburg,Russia
-RUS-2342,ssp370,0.6250,0.0602,Bryansk,Russia
-RUS-2343,ssp370,0.3750,0.0518,Smolensk,Russia
-RUS-2353,ssp370,0.7500,0.0358,Karelia,Russia
-RUS-2354,ssp370,0.5000,0.0612,Arkhangel'sk,Russia
-RUS-2355,ssp370,0.5000,0.0617,Ivanovo,Russia
-RUS-2356,ssp370,0.6250,0.0584,Kostroma,Russia
-RUS-2357,ssp370,0.3750,0.0707,Nizhegorod,Russia
-RUS-2358,ssp370,0.5000,0.0467,Tver',Russia
-RUS-2359,ssp370,0.6250,0.0488,Vologda,Russia
-RUS-2360,ssp370,0.7500,0.0762,Yaroslavl',Russia
-RUS-2361,ssp370,0.5000,0.0596,Kaluga,Russia
-RUS-2362,ssp370,0.6250,0.0372,Kursk,Russia
-RUS-2363,ssp370,0.5000,0.0775,Lipetsk,Russia
-RUS-2364,ssp370,0.5000,0.0663,Moskovskaya,Russia
-RUS-2365,ssp370,0.6250,0.0700,Moskva,Russia
-RUS-2366,ssp370,0.5000,0.0635,Orel,Russia
-RUS-2367,ssp370,0.0000,0.0549,Rostov,Russia
-RUS-2368,ssp370,0.7500,0.0541,Tula,Russia
-RUS-2369,ssp370,0.0000,0.0383,Volgograd,Russia
-RUS-2370,ssp370,0.5000,0.0607,Belgorod,Russia
-RUS-2371,ssp370,0.0000,0.0301,Krasnodar,Russia
-RUS-2372,ssp370,0.3750,0.0820,Mordovia,Russia
-RUS-2373,ssp370,0.3750,0.0472,Penza,Russia
-RUS-2374,ssp370,0.6250,0.0629,Ryazan',Russia
-RUS-2375,ssp370,0.3750,0.0591,Tambov,Russia
-RUS-2376,ssp370,0.1250,0.0696,Vladimir,Russia
-RUS-2377,ssp370,0.5000,0.0767,Voronezh,Russia
-RUS-2378,ssp370,0.2500,0.0793,Bashkortostan,Russia
-RUS-2379,ssp370,0.1250,0.0728,Chelyabinsk,Russia
-RUS-2380,ssp370,0.0000,0.0650,Kurgan,Russia
-RUS-2381,ssp370,0.2500,0.0401,Nenets,Russia
-RUS-2382,ssp370,0.0000,0.0418,Yamal-Nenets,Russia
-RUS-2383,ssp370,0.3750,0.0801,Komi,Russia
-RUS-2384,ssp370,0.1250,0.0666,Kirov,Russia
-RUS-2385,ssp370,0.2500,0.0855,Mariy-El,Russia
-RUS-2386,ssp370,0.1250,0.0727,Sverdlovsk,Russia
-RUS-2387,ssp370,0.2500,0.0704,Udmurt,Russia
-RUS-2388,ssp370,0.0000,0.0436,Astrakhan',Russia
-RUS-2389,ssp370,0.3750,0.0872,Chuvash,Russia
+RUS-2342,ssp370,0.5000,0.0599,Bryansk,Russia
+RUS-2343,ssp370,0.3750,0.0511,Smolensk,Russia
+RUS-2353,ssp370,0.7500,0.0387,Karelia,Russia
+RUS-2354,ssp370,0.5000,0.0632,Arkhangel'sk,Russia
+RUS-2355,ssp370,0.5000,0.0583,Ivanovo,Russia
+RUS-2356,ssp370,0.6250,0.0569,Kostroma,Russia
+RUS-2357,ssp370,0.5000,0.0710,Nizhegorod,Russia
+RUS-2358,ssp370,0.6250,0.0492,Tver',Russia
+RUS-2359,ssp370,0.6250,0.0514,Vologda,Russia
+RUS-2360,ssp370,0.7500,0.0775,Yaroslavl',Russia
+RUS-2361,ssp370,0.6250,0.0603,Kaluga,Russia
+RUS-2362,ssp370,0.5000,0.0386,Kursk,Russia
+RUS-2363,ssp370,0.6250,0.0791,Lipetsk,Russia
+RUS-2364,ssp370,0.5000,0.0673,Moskovskaya,Russia
+RUS-2365,ssp370,0.6250,0.0703,Moskva,Russia
+RUS-2366,ssp370,0.6250,0.0644,Orel,Russia
+RUS-2367,ssp370,0.0000,0.0565,Rostov,Russia
+RUS-2368,ssp370,0.7500,0.0552,Tula,Russia
+RUS-2369,ssp370,0.0000,0.0355,Volgograd,Russia
+RUS-2370,ssp370,0.5000,0.0616,Belgorod,Russia
+RUS-2371,ssp370,0.0000,0.0328,Krasnodar,Russia
+RUS-2372,ssp370,0.5000,0.0828,Mordovia,Russia
+RUS-2373,ssp370,0.3750,0.0462,Penza,Russia
+RUS-2374,ssp370,0.6250,0.0619,Ryazan',Russia
+RUS-2375,ssp370,0.3750,0.0614,Tambov,Russia
+RUS-2376,ssp370,0.1250,0.0694,Vladimir,Russia
+RUS-2377,ssp370,0.5000,0.0758,Voronezh,Russia
+RUS-2378,ssp370,0.2500,0.0887,Bashkortostan,Russia
+RUS-2379,ssp370,0.1250,0.0729,Chelyabinsk,Russia
+RUS-2380,ssp370,0.0000,0.0656,Kurgan,Russia
+RUS-2381,ssp370,0.5000,0.0360,Nenets,Russia
+RUS-2382,ssp370,0.0000,0.0448,Yamal-Nenets,Russia
+RUS-2383,ssp370,0.2500,0.0702,Komi,Russia
+RUS-2384,ssp370,0.1250,0.0720,Kirov,Russia
+RUS-2385,ssp370,0.5000,0.0847,Mariy-El,Russia
+RUS-2386,ssp370,0.1250,0.0732,Sverdlovsk,Russia
+RUS-2387,ssp370,0.2500,0.0716,Udmurt,Russia
+RUS-2388,ssp370,0.0000,0.0448,Astrakhan',Russia
+RUS-2389,ssp370,0.3750,0.0880,Chuvash,Russia
 RUS-2390,ssp370,0.0000,0.0491,Kalmyk,Russia
-RUS-2391,ssp370,0.0000,0.0425,Orenburg,Russia
-RUS-2392,ssp370,0.2500,0.0361,Samara,Russia
-RUS-2393,ssp370,0.0000,0.0473,Saratov,Russia
-RUS-2394,ssp370,0.2500,0.0601,Tatarstan,Russia
-RUS-2395,ssp370,0.5000,0.0329,Ul'yanovsk,Russia
-RUS-2396,ssp370,0.0000,0.0574,Khanty-Mansiy,Russia
-RUS-2397,ssp370,0.1250,0.0424,Omsk,Russia
-RUS-2398,ssp370,0.5000,0.0789,Tyumen',Russia
-RUS-2399,ssp370,0.0000,0.0376,Altay,Russia
-RUS-2400,ssp370,0.3750,0.0424,Gorno-Altay,Russia
-RUS-2401,ssp370,0.2500,0.0803,Kemerovo,Russia
-RUS-2402,ssp370,0.1250,0.0258,Khakass,Russia
-RUS-2403,ssp370,0.2500,0.0572,Novosibirsk,Russia
-RUS-2416,ssp370,0.0000,0.0465,Chechnya,Russia
-RUS-2417,ssp370,0.0000,0.0436,Dagestan,Russia
-RUS-2602,ssp370,0.3750,0.0527,Irkutsk,Russia
-RUS-2603,ssp370,0.5000,0.0479,Krasnoyarsk,Russia
-RUS-2605,ssp370,0.1250,0.0534,Tuva,Russia
-RUS-2606,ssp370,0.0000,0.0546,Buryat,Russia
-RUS-2609,ssp370,0.0000,0.0109,Amur,Russia
-RUS-2610,ssp370,0.0000,0.0259,Chita,Russia
-RUS-2611,ssp370,0.0000,0.0787,Primor'ye,Russia
-RUS-2612,ssp370,0.0000,0.0520,Sakha (Yakutia),Russia
-RUS-2613,ssp370,0.0000,0.0267,Yevrey,Russia
-RUS-2614,ssp370,0.1250,0.0323,Khabarovsk,Russia
-RUS-2615,ssp370,0.0000,0.0273,Maga Buryatdan,Russia
-RUS-2616,ssp370,0.3750,0.0504,Sakhalin,Russia
-RUS-283,ssp370,0.0000,0.0529,Crimea,Russia
-RUS-3200,ssp370,0.1250,0.0604,Perm',Russia
-RUS-3468,ssp370,0.0000,0.0443,Kamchatka,Russia
-RUS-5482,ssp370,0.0000,0.0360,Sevastopol,Russia
+RUS-2391,ssp370,0.0000,0.0429,Orenburg,Russia
+RUS-2392,ssp370,0.2500,0.0396,Samara,Russia
+RUS-2393,ssp370,0.0000,0.0477,Saratov,Russia
+RUS-2394,ssp370,0.1250,0.0613,Tatarstan,Russia
+RUS-2395,ssp370,0.5000,0.0352,Ul'yanovsk,Russia
+RUS-2396,ssp370,0.0000,0.0548,Khanty-Mansiy,Russia
+RUS-2397,ssp370,0.3750,0.0432,Omsk,Russia
+RUS-2398,ssp370,0.5000,0.0768,Tyumen',Russia
+RUS-2399,ssp370,0.0000,0.0365,Altay,Russia
+RUS-2400,ssp370,0.3750,0.0299,Gorno-Altay,Russia
+RUS-2401,ssp370,0.2500,0.0761,Kemerovo,Russia
+RUS-2402,ssp370,0.3750,0.0267,Khakass,Russia
+RUS-2403,ssp370,0.3750,0.0641,Novosibirsk,Russia
+RUS-2416,ssp370,0.0000,0.0436,Chechnya,Russia
+RUS-2417,ssp370,0.0000,0.0432,Dagestan,Russia
+RUS-2602,ssp370,0.3750,0.0536,Irkutsk,Russia
+RUS-2603,ssp370,0.2500,0.0508,Krasnoyarsk,Russia
+RUS-2605,ssp370,0.0000,0.0418,Tuva,Russia
+RUS-2606,ssp370,0.0000,0.0508,Buryat,Russia
+RUS-2609,ssp370,0.0000,0.0139,Amur,Russia
+RUS-2610,ssp370,0.0000,0.0255,Chita,Russia
+RUS-2611,ssp370,0.0000,0.0763,Primor'ye,Russia
+RUS-2612,ssp370,0.0000,0.0431,Sakha (Yakutia),Russia
+RUS-2613,ssp370,0.0000,0.0258,Yevrey,Russia
+RUS-2614,ssp370,0.1250,0.0333,Khabarovsk,Russia
+RUS-2615,ssp370,0.0000,0.0256,Maga Buryatdan,Russia
+RUS-2616,ssp370,0.2500,0.0450,Sakhalin,Russia
+RUS-283,ssp370,0.0000,0.0488,Crimea,Russia
+RUS-3200,ssp370,0.1250,0.0607,Perm',Russia
+RUS-3468,ssp370,0.0000,0.0444,Kamchatka,Russia
+RUS-5482,ssp370,0.0000,0.0292,Sevastopol,Russia
 RWA-3491,ssp370,0.0000,0.0558,Southern,Rwanda
 RWA-3492,ssp370,0.0000,0.0504,Western,Rwanda
 RWA-3493,ssp370,0.0000,0.0469,Eastern,Rwanda
 RWA-3494,ssp370,0.0000,0.0335,Northern,Rwanda
-SAH+00?,ssp370,0.0000,0.0385,Western Sahara,W. Sahara
+SAH+00?,ssp370,0.0000,0.0328,Western Sahara,W. Sahara
 SAU-1096,ssp370,0.0000,0.0665,Najran,Saudi Arabia
 SAU-1097,ssp370,0.0000,0.0672,Ar Riyad,Saudi Arabia
 SAU-1098,ssp370,0.0000,0.0306,Ash Sharqiyah,Saudi Arabia
@@ -5822,23 +5822,23 @@ SAU-885,ssp370,0.0000,0.0620,Al Bahah,Saudi Arabia
 SAU-886,ssp370,0.0000,0.0715,`Asir,Saudi Arabia
 SAU-887,ssp370,0.0000,0.0561,Jizan,Saudi Arabia
 SAU-888,ssp370,0.0000,0.0340,Makkah,Saudi Arabia
-SDN-148,ssp370,0.0000,0.0419,Blue Nile,Sudan
-SDN-149,ssp370,0.0000,0.0831,Red Sea,Sudan
-SDN-5856,ssp370,0.0000,0.0177,Southern Darfur,Sudan
-SDN-5857,ssp370,0.0000,0.0286,Eastern Darfur,Sudan
-SDN-5858,ssp370,0.0000,0.0453,Western Darfur,Sudan
-SDN-5859,ssp370,0.0000,0.0351,Central Darfur,Sudan
-SDN-874,ssp370,0.0000,0.0368,Khartoum,Sudan
-SDN-875,ssp370,0.0000,0.0499,Gezira,Sudan
-SDN-876,ssp370,0.0000,0.0411,Gedarif,Sudan
-SDN-877,ssp370,0.0000,0.0430,River Nile,Sudan
-SDN-878,ssp370,0.0000,0.0413,Northern,Sudan
-SDN-879,ssp370,0.0000,0.0600,White Nile,Sudan
-SDN-880,ssp370,0.0000,0.0565,Sennar,Sudan
-SDN-881,ssp370,0.0000,0.0563,North Darfur,Sudan
-SDN-882,ssp370,0.0000,0.0234,South Kordufan,Sudan
-SDN-883,ssp370,0.0000,0.0529,North Kordufan,Sudan
-SDN-884,ssp370,0.0000,0.0277,Kassala,Sudan
+SDN-148,ssp370,0.0000,0.0356,Blue Nile,Sudan
+SDN-149,ssp370,0.0000,0.0334,Red Sea,Sudan
+SDN-5856,ssp370,0.0000,0.0121,Southern Darfur,Sudan
+SDN-5857,ssp370,0.0000,0.0169,Eastern Darfur,Sudan
+SDN-5858,ssp370,0.0000,0.0623,Western Darfur,Sudan
+SDN-5859,ssp370,0.0000,0.0339,Central Darfur,Sudan
+SDN-874,ssp370,0.0000,0.0356,Khartoum,Sudan
+SDN-875,ssp370,0.0000,0.0488,Gezira,Sudan
+SDN-876,ssp370,0.0000,0.0395,Gedarif,Sudan
+SDN-877,ssp370,0.0000,0.0341,River Nile,Sudan
+SDN-878,ssp370,0.0000,0.0296,Northern,Sudan
+SDN-879,ssp370,0.0000,0.0540,White Nile,Sudan
+SDN-880,ssp370,0.0000,0.0543,Sennar,Sudan
+SDN-881,ssp370,0.0000,0.0468,North Darfur,Sudan
+SDN-882,ssp370,0.0000,0.0281,South Kordufan,Sudan
+SDN-883,ssp370,0.0000,0.0462,North Kordufan,Sudan
+SDN-884,ssp370,0.0000,0.0221,Kassala,Sudan
 SDS-147,ssp370,0.0000,0.0278,Northern Bahr el Ghazal,S. Sudan
 SDS-863,ssp370,0.0000,0.0324,Lakes,S. Sudan
 SDS-864,ssp370,0.0000,0.0368,Western Equatoria,S. Sudan
@@ -5864,7 +5864,7 @@ SEN-774,ssp370,0.0000,0.0176,Kolda,Senegal
 SEN-775,ssp370,0.0000,0.0541,Ziguinchor,Senegal
 SEN-779,ssp370,0.0000,0.0237,Tambacounda,Senegal
 SGP-4872,ssp370,0.0000,0.0417,South West,Singapore
-SGS+00?,ssp370,0.1250,0.0377,South Georgia and the South Sandwich Islands,S. Geo. and the Is.
+SGS+00?,ssp370,0.1250,0.0375,South Georgia and the South Sandwich Islands,S. Geo. and the Is.
 SLB-1260,ssp370,0.0000,0.0177,Malaita,Solomon Is.
 SLB-1261,ssp370,0.0000,0.0263,Rennell and Bellona,Solomon Is.
 SLB-1262,ssp370,0.0000,0.0578,Central,Solomon Is.
@@ -5889,20 +5889,20 @@ SLV-1353,ssp370,0.0000,0.0166,San Vicente,El Salvador
 SLV-1354,ssp370,0.0000,0.0133,Usulután,El Salvador
 SLV-1357,ssp370,0.0000,0.0435,Chalatenango,El Salvador
 SLV-1358,ssp370,0.0000,0.0376,Santa Ana,El Salvador
-SOL+00?,ssp370,0.0000,0.0417,Somaliland,Somaliland
-SOM-1,ssp370,0.0000,0.0315,Bari,Somalia
-SOM-2312,ssp370,0.0000,0.0490,Bakool,Somalia
-SOM-2313,ssp370,0.0000,0.0565,Bay,Somalia
-SOM-2314,ssp370,0.0000,0.0737,Gedo,Somalia
-SOM-2315,ssp370,0.0000,0.0420,Jubbada Dhexe,Somalia
-SOM-2316,ssp370,0.0000,0.0524,Shabeellaha Hoose,Somalia
+SOL+00?,ssp370,0.0000,0.0437,Somaliland,Somaliland
+SOM-1,ssp370,0.0000,0.0248,Bari,Somalia
+SOM-2312,ssp370,0.0000,0.0526,Bakool,Somalia
+SOM-2313,ssp370,0.0000,0.0517,Bay,Somalia
+SOM-2314,ssp370,0.0000,0.0456,Gedo,Somalia
+SOM-2315,ssp370,0.0000,0.0428,Jubbada Dhexe,Somalia
+SOM-2316,ssp370,0.0000,0.0519,Shabeellaha Hoose,Somalia
 SOM-2407,ssp370,0.0000,0.0682,Banaadir,Somalia
-SOM-2408,ssp370,0.0000,0.0594,Galguduud,Somalia
-SOM-2409,ssp370,0.0000,0.0721,Hiiraan,Somalia
-SOM-2410,ssp370,0.0000,0.0447,Shabeellaha Dhexe,Somalia
-SOM-2412,ssp370,0.0000,0.0784,Mudug,Somalia
-SOM-2413,ssp370,0.0000,0.0447,Nugaal,Somalia
-SOM-2645,ssp370,0.0000,0.0982,Jubbada Hoose,Somalia
+SOM-2408,ssp370,0.0000,0.0583,Galguduud,Somalia
+SOM-2409,ssp370,0.0000,0.0572,Hiiraan,Somalia
+SOM-2410,ssp370,0.0000,0.0648,Shabeellaha Dhexe,Somalia
+SOM-2412,ssp370,0.0000,0.0691,Mudug,Somalia
+SOM-2413,ssp370,0.0000,0.0460,Nugaal,Somalia
+SOM-2645,ssp370,0.0000,0.0531,Jubbada Hoose,Somalia
 SPM-4867,ssp370,0.5000,0.0504,Miquelon-Langlade,St. Pierre and Miquelon
 SRB-1059,ssp370,0.1250,0.0596,Južno-Backi,Serbia
 SRB-1060,ssp370,0.0000,0.0407,Južno-Banatski,Serbia
@@ -5981,18 +5981,18 @@ SWZ-534,ssp370,0.0000,0.0640,Hhohho,eSwatini
 SWZ-535,ssp370,0.0000,0.0603,Lubombo,eSwatini
 SWZ-536,ssp370,0.0000,0.0670,Manzini,eSwatini
 SWZ-537,ssp370,0.0000,0.0500,Shiselweni,eSwatini
-SYR-134,ssp370,0.0000,0.0611,Lattakia,Syria
-SYR-135,ssp370,0.0000,0.0451,Tartus,Syria
-SYR-136,ssp370,0.0000,0.0486,Ar Raqqah,Syria
-SYR-137,ssp370,0.0000,0.0449,Aleppo,Syria
-SYR-138,ssp370,0.0000,0.0343,Hamah,Syria
-SYR-139,ssp370,0.0000,0.0215,Homs (Hims),Syria
-SYR-140,ssp370,0.0000,0.0359,Idlib,Syria
-SYR-141,ssp370,0.0000,0.0459,Hasaka (Al Haksa),Syria
-SYR-142,ssp370,0.0000,0.0292,Dayr Az Zawr,Syria
-SYR-143,ssp370,0.0000,0.0314,As Suwayda',Syria
-SYR-144,ssp370,0.0000,0.0330,Rif Dimashq,Syria
-SYR-146,ssp370,0.0000,0.0496,Dar`a,Syria
+SYR-134,ssp370,0.0000,0.0630,Lattakia,Syria
+SYR-135,ssp370,0.0000,0.0420,Tartus,Syria
+SYR-136,ssp370,0.0000,0.0445,Ar Raqqah,Syria
+SYR-137,ssp370,0.0000,0.0420,Aleppo,Syria
+SYR-138,ssp370,0.0000,0.0283,Hamah,Syria
+SYR-139,ssp370,0.0000,0.0121,Homs (Hims),Syria
+SYR-140,ssp370,0.0000,0.0374,Idlib,Syria
+SYR-141,ssp370,0.0000,0.0405,Hasaka (Al Haksa),Syria
+SYR-142,ssp370,0.0000,0.0243,Dayr Az Zawr,Syria
+SYR-143,ssp370,0.0000,0.0304,As Suwayda',Syria
+SYR-144,ssp370,0.0000,0.0201,Rif Dimashq,Syria
+SYR-146,ssp370,0.0000,0.0388,Dar`a,Syria
 SYR-5261,ssp370,0.0000,0.0393,UNDOF,Syria
 TCA-5003,ssp370,0.0000,0.0416,Middle Caicos,Turks and Caicos Is.
 TCD-1464,ssp370,0.0000,0.0160,Hadjer-Lamis,Chad
@@ -6170,7 +6170,7 @@ TUR-2283,ssp370,0.0000,0.0575,K. Maras,Turkey
 TUR-2284,ssp370,0.0000,0.0654,Malatya,Turkey
 TUR-2285,ssp370,0.0000,0.0492,Mersin,Turkey
 TUR-2286,ssp370,0.1250,0.0715,Kirsehir,Turkey
-TUR-2287,ssp370,0.1250,0.0627,Kayseri,Turkey
+TUR-2287,ssp370,0.0000,0.0627,Kayseri,Turkey
 TUR-2288,ssp370,0.0000,0.0652,Nevsehir,Turkey
 TUR-2289,ssp370,0.0000,0.0610,Hatay,Turkey
 TUR-2290,ssp370,0.0000,0.0923,Amasya,Turkey
@@ -6310,7 +6310,7 @@ UGA-3128,ssp370,0.0000,0.0640,Nakapiripirit,Uganda
 UGA-3361,ssp370,0.0000,0.0796,Rakai,Uganda
 UGA-3362,ssp370,0.0000,0.0802,Masaka,Uganda
 UGA-3367,ssp370,0.0000,0.0524,Kasese,Uganda
-UGA-3369,ssp370,0.1250,0.0749,Ibanda,Uganda
+UGA-3369,ssp370,0.0000,0.0749,Ibanda,Uganda
 UGA-3370,ssp370,0.2500,0.1102,Isingiro,Uganda
 UGA-3371,ssp370,0.2500,0.0963,Mbarara,Uganda
 UGA-3372,ssp370,0.1250,0.0948,Ntungamo,Uganda
@@ -6335,36 +6335,36 @@ UGA-5608,ssp370,0.0000,0.0610,Agago,Uganda
 UGA-5609,ssp370,0.0000,0.0456,Kiryandongo,Uganda
 UGA-5611,ssp370,0.2500,0.0792,Kyegegwa,Uganda
 UGA-5615,ssp370,0.0000,0.0552,Napak,Uganda
-UGA-5616,ssp370,0.5000,0.0936,Amudat,Uganda
-UGA-5620,ssp370,0.1250,0.0757,Kalungu,Uganda
+UGA-5616,ssp370,0.3750,0.0936,Amudat,Uganda
+UGA-5620,ssp370,0.0000,0.0757,Kalungu,Uganda
 UGA-5621,ssp370,0.0000,0.0702,Rubirizi,Uganda
 UGA-5623,ssp370,0.1250,0.0878,Sheema,Uganda
 UGA-5625,ssp370,0.0000,0.0467,Nwoya,Uganda
-UKR-284,ssp370,0.0000,0.0443,Mykolayiv,Ukraine
-UKR-285,ssp370,0.6250,0.0626,Chernihiv,Ukraine
-UKR-286,ssp370,0.2500,0.0806,Rivne,Ukraine
-UKR-288,ssp370,0.1250,0.0864,Chernivtsi,Ukraine
-UKR-289,ssp370,0.5000,0.0851,Ivano-Frankivs'k,Ukraine
-UKR-290,ssp370,0.1250,0.0729,Khmel'nyts'kyy,Ukraine
-UKR-291,ssp370,0.5000,0.0797,L'viv,Ukraine
-UKR-292,ssp370,0.5000,0.0795,Ternopil',Ukraine
-UKR-293,ssp370,0.5000,0.0522,Transcarpathia,Ukraine
-UKR-318,ssp370,0.3750,0.0792,Volyn,Ukraine
-UKR-319,ssp370,0.1250,0.0916,Cherkasy,Ukraine
-UKR-320,ssp370,0.1250,0.0816,Kirovohrad,Ukraine
-UKR-321,ssp370,0.3750,0.0399,Kiev,Ukraine
-UKR-322,ssp370,0.0000,0.0694,Odessa,Ukraine
-UKR-323,ssp370,0.0000,0.0628,Vinnytsya,Ukraine
-UKR-324,ssp370,0.1250,0.0613,Zhytomyr,Ukraine
-UKR-325,ssp370,0.7500,0.0421,Sumy,Ukraine
-UKR-326,ssp370,0.2500,0.0743,Dnipropetrovs'k,Ukraine
-UKR-327,ssp370,0.0000,0.0664,Donets'k,Ukraine
-UKR-328,ssp370,0.2500,0.0663,Kharkiv,Ukraine
-UKR-329,ssp370,0.1250,0.0880,Luhans'k,Ukraine
-UKR-330,ssp370,0.5000,0.0843,Poltava,Ukraine
-UKR-331,ssp370,0.0000,0.0706,Zaporizhzhya,Ukraine
+UKR-284,ssp370,0.0000,0.0424,Mykolayiv,Ukraine
+UKR-285,ssp370,0.7500,0.0612,Chernihiv,Ukraine
+UKR-286,ssp370,0.3750,0.0808,Rivne,Ukraine
+UKR-288,ssp370,0.1250,0.0805,Chernivtsi,Ukraine
+UKR-289,ssp370,0.5000,0.0804,Ivano-Frankivs'k,Ukraine
+UKR-290,ssp370,0.0000,0.0721,Khmel'nyts'kyy,Ukraine
+UKR-291,ssp370,0.5000,0.0787,L'viv,Ukraine
+UKR-292,ssp370,0.5000,0.0779,Ternopil',Ukraine
+UKR-293,ssp370,0.6250,0.0458,Transcarpathia,Ukraine
+UKR-318,ssp370,0.3750,0.0789,Volyn,Ukraine
+UKR-319,ssp370,0.1250,0.0880,Cherkasy,Ukraine
+UKR-320,ssp370,0.1250,0.0800,Kirovohrad,Ukraine
+UKR-321,ssp370,0.3750,0.0396,Kiev,Ukraine
+UKR-322,ssp370,0.0000,0.0664,Odessa,Ukraine
+UKR-323,ssp370,0.0000,0.0620,Vinnytsya,Ukraine
+UKR-324,ssp370,0.1250,0.0599,Zhytomyr,Ukraine
+UKR-325,ssp370,0.7500,0.0418,Sumy,Ukraine
+UKR-326,ssp370,0.2500,0.0746,Dnipropetrovs'k,Ukraine
+UKR-327,ssp370,0.1250,0.0695,Donets'k,Ukraine
+UKR-328,ssp370,0.2500,0.0656,Kharkiv,Ukraine
+UKR-329,ssp370,0.1250,0.0883,Luhans'k,Ukraine
+UKR-330,ssp370,0.5000,0.0792,Poltava,Ukraine
+UKR-331,ssp370,0.0000,0.0727,Zaporizhzhya,Ukraine
 UKR-4826,ssp370,0.5000,0.0425,Kiev City,Ukraine
-UKR-4827,ssp370,0.0000,0.0538,Kherson,Ukraine
+UKR-4827,ssp370,0.0000,0.0531,Kherson,Ukraine
 URY-10,ssp370,0.1250,0.0729,Salto,Uruguay
 URY-11,ssp370,0.0000,0.0326,Soriano,Uruguay
 URY-12,ssp370,0.2500,0.0516,Cerro Largo,Uruguay
@@ -6447,30 +6447,30 @@ UZB-370,ssp370,0.0000,0.0261,Jizzakh,Uzbekistan
 UZB-371,ssp370,0.0000,0.0414,Sirdaryo,Uzbekistan
 UZB-372,ssp370,0.0000,0.0412,Tashkent,Uzbekistan
 VCT-5068,ssp370,0.0000,0.0624,Saint Patrick,St. Vin. and Gren.
-VEN-23,ssp370,0.0000,0.0404,Falcón,Venezuela
-VEN-25,ssp370,0.0000,0.0488,Apure,Venezuela
-VEN-26,ssp370,0.0000,0.0371,Barinas,Venezuela
-VEN-27,ssp370,0.0000,0.0423,Mérida,Venezuela
-VEN-28,ssp370,0.0000,0.0441,Táchira,Venezuela
-VEN-29,ssp370,0.0000,0.0282,Trujillo,Venezuela
-VEN-31,ssp370,0.0000,0.0255,Zulia,Venezuela
-VEN-32,ssp370,0.0000,0.0171,Cojedes,Venezuela
-VEN-33,ssp370,0.0000,0.0318,Carabobo,Venezuela
+VEN-23,ssp370,0.0000,0.0298,Falcón,Venezuela
+VEN-25,ssp370,0.0000,0.0376,Apure,Venezuela
+VEN-26,ssp370,0.0000,0.0361,Barinas,Venezuela
+VEN-27,ssp370,0.0000,0.0335,Mérida,Venezuela
+VEN-28,ssp370,0.0000,0.0414,Táchira,Venezuela
+VEN-29,ssp370,0.0000,0.0307,Trujillo,Venezuela
+VEN-31,ssp370,0.0000,0.0261,Zulia,Venezuela
+VEN-32,ssp370,0.0000,0.0167,Cojedes,Venezuela
+VEN-33,ssp370,0.0000,0.0327,Carabobo,Venezuela
 VEN-34,ssp370,0.0000,0.0139,Lara,Venezuela
-VEN-35,ssp370,0.0000,0.0140,Portuguesa,Venezuela
-VEN-36,ssp370,0.0000,0.0169,Yaracuy,Venezuela
-VEN-38,ssp370,0.0000,0.0706,Amazonas,Venezuela
-VEN-39,ssp370,0.0000,0.0152,Bolívar,Venezuela
-VEN-40,ssp370,0.0000,0.0087,Anzoátegui,Venezuela
-VEN-41,ssp370,0.0000,0.0189,Aragua,Venezuela
-VEN-42,ssp370,0.0000,0.0161,Vargas,Venezuela
+VEN-35,ssp370,0.0000,0.0137,Portuguesa,Venezuela
+VEN-36,ssp370,0.0000,0.0161,Yaracuy,Venezuela
+VEN-38,ssp370,0.0000,0.0784,Amazonas,Venezuela
+VEN-39,ssp370,0.0000,0.0153,Bolívar,Venezuela
+VEN-40,ssp370,0.0000,0.0093,Anzoátegui,Venezuela
+VEN-41,ssp370,0.0000,0.0205,Aragua,Venezuela
+VEN-42,ssp370,0.0000,0.0166,Vargas,Venezuela
 VEN-44,ssp370,0.0000,0.0551,Dependencias Federales,Venezuela
-VEN-45,ssp370,0.0000,0.0134,Guárico,Venezuela
-VEN-46,ssp370,0.0000,0.0161,Monagas,Venezuela
-VEN-47,ssp370,0.0000,0.0145,Miranda,Venezuela
+VEN-45,ssp370,0.0000,0.0140,Guárico,Venezuela
+VEN-46,ssp370,0.0000,0.0137,Monagas,Venezuela
+VEN-47,ssp370,0.0000,0.0150,Miranda,Venezuela
 VEN-48,ssp370,0.0000,0.0114,Nueva Esparta,Venezuela
-VEN-49,ssp370,0.0000,0.0220,Sucre,Venezuela
-VEN-65,ssp370,0.0000,0.0152,Delta Amacuro,Venezuela
+VEN-49,ssp370,0.0000,0.0218,Sucre,Venezuela
+VEN-65,ssp370,0.0000,0.0253,Delta Amacuro,Venezuela
 VGB+00?,ssp370,0.0000,0.0620,British Virgin Islands,British Virgin Is.
 VIR-4870,ssp370,0.0000,0.0700,Saint Croix,U.S. Virgin Is.
 VNM-429,ssp370,0.0000,0.0399,Quảng Ninh,Vietnam
@@ -6539,31 +6539,31 @@ VUT-562,ssp370,0.0000,0.0375,Tafea,Vanuatu
 VUT-563,ssp370,0.0000,0.0197,Malampa,Vanuatu
 VUT-564,ssp370,0.0000,0.0409,Penama,Vanuatu
 VUT-565,ssp370,0.0000,0.0270,Shefa,Vanuatu
-WEB+00?,ssp370,0.0000,0.0460,West Bank,Palestine
+WEB+00?,ssp370,0.0000,0.0487,West Bank,Palestine
 WSM-4984,ssp370,0.0000,0.0173,Tuamasaga,Samoa
 WSM-4990,ssp370,0.0000,0.0274,Gaga'emauga,Samoa
 WSM-4992,ssp370,0.0000,0.0154,Vaisigano,Samoa
 WSM-4994,ssp370,0.0000,0.0302,Palauli,Samoa
-YEM-150,ssp370,0.0000,0.0836,Sa`dah,Yemen
-YEM-151,ssp370,0.0000,0.0493,Al Hudaydah,Yemen
+YEM-150,ssp370,0.0000,0.0842,Sa`dah,Yemen
+YEM-151,ssp370,0.0000,0.0480,Al Hudaydah,Yemen
 YEM-152,ssp370,0.0000,0.1022,Al Mahwit,Yemen
-YEM-153,ssp370,0.1250,0.0818,Dhamar,Yemen
-YEM-154,ssp370,0.0000,0.0875,Hajjah,Yemen
-YEM-155,ssp370,0.0000,0.0872,Amran,Yemen
-YEM-156,ssp370,0.1250,0.0861,Ibb,Yemen
-YEM-157,ssp370,0.0000,0.0552,Lahij,Yemen
-YEM-158,ssp370,0.0000,0.0684,Ta`izz,Yemen
-YEM-332,ssp370,0.0000,0.0472,Al Mahrah,Yemen
-YEM-333,ssp370,0.0000,0.0713,Al Bayda',Yemen
-YEM-334,ssp370,0.0000,0.0750,Al Dali',Yemen
-YEM-335,ssp370,0.0000,0.0996,Al Jawf,Yemen
-YEM-336,ssp370,0.0000,0.0555,Shabwah,Yemen
-YEM-337,ssp370,0.0000,0.1135,Ma'rib,Yemen
-YEM-3496,ssp370,0.0000,0.0878,Sana'a,Yemen
-YEM-3497,ssp370,0.0000,0.0623,Hadramawt,Yemen
+YEM-153,ssp370,0.0000,0.0858,Dhamar,Yemen
+YEM-154,ssp370,0.0000,0.0878,Hajjah,Yemen
+YEM-155,ssp370,0.0000,0.0826,Amran,Yemen
+YEM-156,ssp370,0.0000,0.0766,Ibb,Yemen
+YEM-157,ssp370,0.0000,0.0577,Lahij,Yemen
+YEM-158,ssp370,0.0000,0.0657,Ta`izz,Yemen
+YEM-332,ssp370,0.0000,0.0628,Al Mahrah,Yemen
+YEM-333,ssp370,0.0000,0.0709,Al Bayda',Yemen
+YEM-334,ssp370,0.0000,0.0776,Al Dali',Yemen
+YEM-335,ssp370,0.0000,0.0983,Al Jawf,Yemen
+YEM-336,ssp370,0.0000,0.0583,Shabwah,Yemen
+YEM-337,ssp370,0.0000,0.0986,Ma'rib,Yemen
+YEM-3496,ssp370,0.0000,0.0841,Sana'a,Yemen
+YEM-3497,ssp370,0.0000,0.0643,Hadramawt,Yemen
 YEM-3498,ssp370,0.0000,0.0927,Amanat Al Asimah,Yemen
 YEM-3510,ssp370,0.0000,0.0310,`Adan,Yemen
-YEM-3511,ssp370,0.0000,0.0259,Abyan,Yemen
+YEM-3511,ssp370,0.0000,0.0376,Abyan,Yemen
 ZAF-1188,ssp370,0.0000,0.0185,Northern Cape,South Africa
 ZAF-1189,ssp370,0.0000,0.0373,Western Cape,South Africa
 ZAF-1201,ssp370,0.0000,0.0368,North West,South Africa
@@ -6592,40 +6592,40 @@ ZWE-530,ssp370,0.0000,0.0417,Matabeleland South,Zimbabwe
 ZWE-532,ssp370,0.0000,0.0414,Masvingo,Zimbabwe
 ZWE-533,ssp370,0.0000,0.0256,Mashonaland West,Zimbabwe
 ABW-5150,ssp585,0.0000,0.0469,Aruba,Aruba
-AFG-1741,ssp585,0.0000,0.0349,Badghis,Afghanistan
-AFG-1742,ssp585,0.0000,0.0538,Hirat,Afghanistan
-AFG-1743,ssp585,0.0000,0.0276,Bamyan,Afghanistan
-AFG-1744,ssp585,0.0000,0.0289,Balkh,Afghanistan
-AFG-1745,ssp585,0.0000,0.0220,Faryab,Afghanistan
-AFG-1746,ssp585,0.0000,0.0401,Jawzjan,Afghanistan
-AFG-1747,ssp585,0.0000,0.0368,Ghor,Afghanistan
-AFG-1748,ssp585,0.0000,0.0248,Sari Pul,Afghanistan
-AFG-1749,ssp585,0.0000,0.0247,Farah,Afghanistan
-AFG-1750,ssp585,0.0000,0.0453,Hilmand,Afghanistan
-AFG-1751,ssp585,0.0000,0.0473,Nimroz,Afghanistan
-AFG-1752,ssp585,0.0000,0.0422,Uruzgan,Afghanistan
-AFG-1753,ssp585,0.0000,0.0406,Uruzgan,Afghanistan
-AFG-1754,ssp585,0.0000,0.0479,Kandahar,Afghanistan
-AFG-1755,ssp585,0.0000,0.0387,Zabul,Afghanistan
-AFG-1757,ssp585,0.0000,0.0445,Ghazni,Afghanistan
-AFG-1758,ssp585,0.0000,0.0529,Khost,Afghanistan
-AFG-1759,ssp585,0.0000,0.0593,Paktika,Afghanistan
-AFG-1760,ssp585,0.0000,0.0338,Badakhshan,Afghanistan
-AFG-1761,ssp585,0.0000,0.0311,Nuristan,Afghanistan
-AFG-1762,ssp585,0.0000,0.0410,Kunar,Afghanistan
+AFG-1741,ssp585,0.0000,0.0325,Badghis,Afghanistan
+AFG-1742,ssp585,0.0000,0.0483,Hirat,Afghanistan
+AFG-1743,ssp585,0.0000,0.0249,Bamyan,Afghanistan
+AFG-1744,ssp585,0.0000,0.0233,Balkh,Afghanistan
+AFG-1745,ssp585,0.0000,0.0229,Faryab,Afghanistan
+AFG-1746,ssp585,0.0000,0.0356,Jawzjan,Afghanistan
+AFG-1747,ssp585,0.0000,0.0310,Ghor,Afghanistan
+AFG-1748,ssp585,0.0000,0.0231,Sari Pul,Afghanistan
+AFG-1749,ssp585,0.0000,0.0193,Farah,Afghanistan
+AFG-1750,ssp585,0.0000,0.0362,Hilmand,Afghanistan
+AFG-1751,ssp585,0.0000,0.0384,Nimroz,Afghanistan
+AFG-1752,ssp585,0.0000,0.0378,Uruzgan,Afghanistan
+AFG-1753,ssp585,0.0000,0.0255,Uruzgan,Afghanistan
+AFG-1754,ssp585,0.0000,0.0346,Kandahar,Afghanistan
+AFG-1755,ssp585,0.0000,0.0357,Zabul,Afghanistan
+AFG-1757,ssp585,0.0000,0.0313,Ghazni,Afghanistan
+AFG-1758,ssp585,0.0000,0.0526,Khost,Afghanistan
+AFG-1759,ssp585,0.0000,0.0554,Paktika,Afghanistan
+AFG-1760,ssp585,0.0000,0.0330,Badakhshan,Afghanistan
+AFG-1761,ssp585,0.0000,0.0305,Nuristan,Afghanistan
+AFG-1762,ssp585,0.0000,0.0368,Kunar,Afghanistan
 AFG-1763,ssp585,0.0000,0.0394,Kunduz,Afghanistan
-AFG-1764,ssp585,0.0000,0.0496,Nangarhar,Afghanistan
-AFG-1765,ssp585,0.0000,0.0274,Takhar,Afghanistan
-AFG-1766,ssp585,0.0000,0.0377,Baghlan,Afghanistan
-AFG-1767,ssp585,0.0000,0.0466,Kabul,Afghanistan
+AFG-1764,ssp585,0.0000,0.0450,Nangarhar,Afghanistan
+AFG-1765,ssp585,0.0000,0.0282,Takhar,Afghanistan
+AFG-1766,ssp585,0.0000,0.0350,Baghlan,Afghanistan
+AFG-1767,ssp585,0.0000,0.0432,Kabul,Afghanistan
 AFG-1768,ssp585,0.2500,0.0394,Kapisa,Afghanistan
-AFG-1769,ssp585,0.1250,0.0353,Parwan,Afghanistan
-AFG-1770,ssp585,0.0000,0.0506,Laghman,Afghanistan
-AFG-1771,ssp585,0.2500,0.0521,Logar,Afghanistan
-AFG-1772,ssp585,0.3750,0.0275,Parwan,Afghanistan
-AFG-1773,ssp585,0.0000,0.0356,Samangan,Afghanistan
-AFG-1774,ssp585,0.0000,0.0474,Wardak,Afghanistan
-AFG-3413,ssp585,0.1250,0.0488,Paktya,Afghanistan
+AFG-1769,ssp585,0.0000,0.0348,Parwan,Afghanistan
+AFG-1770,ssp585,0.0000,0.0477,Laghman,Afghanistan
+AFG-1771,ssp585,0.2500,0.0472,Logar,Afghanistan
+AFG-1772,ssp585,0.1250,0.0280,Parwan,Afghanistan
+AFG-1773,ssp585,0.0000,0.0309,Samangan,Afghanistan
+AFG-1774,ssp585,0.0000,0.0408,Wardak,Afghanistan
+AFG-3413,ssp585,0.1250,0.0571,Paktya,Afghanistan
 AGO-1874,ssp585,0.0000,0.0515,Lunda Norte,Angola
 AGO-1875,ssp585,0.1250,0.0777,Lunda Sul,Angola
 AGO-1876,ssp585,0.0000,0.0491,Malanje,Angola
@@ -6656,7 +6656,7 @@ ALB-1528,ssp585,0.0000,0.0608,Lezhë,Albania
 ALB-1529,ssp585,0.0000,0.0705,Tiranë,Albania
 ALD-4810,ssp585,0.6250,0.0513,Jomala,Åland
 ALD-4812,ssp585,0.6250,0.0580,Eckerö,Åland
-ALD-4819,ssp585,0.6250,0.0468,Lumparland,Åland
+ALD-4819,ssp585,0.5000,0.0468,Lumparland,Åland
 AND-4880,ssp585,0.0000,0.0522,Encamp,Andorra
 ARE-338,ssp585,0.0000,0.0908,Ras Al Khaymah,United Arab Emirates
 ARE-339,ssp585,0.0000,0.0824,Umm Al Qaywayn,United Arab Emirates
@@ -6696,19 +6696,19 @@ ARM-1670,ssp585,0.0000,0.0387,Tavush,Armenia
 ARM-1671,ssp585,0.0000,0.0385,Ararat,Armenia
 ARM-1672,ssp585,0.0000,0.0383,Gegharkunik,Armenia
 ARM-1673,ssp585,0.0000,0.0360,Kotayk,Armenia
-ARM-1674,ssp585,0.1250,0.0386,Lori,Armenia
+ARM-1674,ssp585,0.0000,0.0386,Lori,Armenia
 ARM-1732,ssp585,0.0000,0.0299,Syunik,Armenia
 ARM-1733,ssp585,0.3750,0.0516,Vayots Dzor,Armenia
-ATF-5916,ssp585,0.8750,0.0351,Archipel des Kerguelen,Fr. S. Antarctic Lands
+ATF-5916,ssp585,0.8750,0.0350,Archipel des Kerguelen,Fr. S. Antarctic Lands
 ATG-5097,ssp585,0.0000,0.0304,Saint Mary,Antigua and Barb.
-AUS-2650,ssp585,0.0000,0.0272,Northern Territory,Australia
-AUS-2651,ssp585,0.0000,0.0594,Western Australia,Australia
+AUS-2650,ssp585,0.0000,0.0239,Northern Territory,Australia
+AUS-2651,ssp585,0.0000,0.0647,Western Australia,Australia
 AUS-2653,ssp585,0.5000,0.0844,Australian Capital Territory,Australia
-AUS-2654,ssp585,0.0000,0.0386,New South Wales,Australia
-AUS-2655,ssp585,0.1250,0.0488,South Australia,Australia
-AUS-2656,ssp585,0.3750,0.0487,Victoria,Australia
-AUS-2657,ssp585,0.0000,0.0406,Queensland,Australia
-AUS-2660,ssp585,1.0000,0.0339,Tasmania,Australia
+AUS-2654,ssp585,0.0000,0.0422,New South Wales,Australia
+AUS-2655,ssp585,0.1250,0.0501,South Australia,Australia
+AUS-2656,ssp585,0.3750,0.0527,Victoria,Australia
+AUS-2657,ssp585,0.0000,0.0431,Queensland,Australia
+AUS-2660,ssp585,1.0000,0.0314,Tasmania,Australia
 AUT-2320,ssp585,0.2500,0.0426,Vorarlberg,Austria
 AUT-2322,ssp585,0.1250,0.0773,Burgenland,Austria
 AUT-2323,ssp585,0.6250,0.0631,Steiermark,Austria
@@ -6720,11 +6720,11 @@ AUT-2330,ssp585,0.1250,0.0693,Niederösterreich,Austria
 AZE-1677,ssp585,0.1250,0.0612,Daşkəsən,Azerbaijan
 AZE-1678,ssp585,0.1250,0.0550,Gədəbəy,Azerbaijan
 AZE-1681,ssp585,0.0000,0.0553,Goranboy,Azerbaijan
-AZE-1682,ssp585,0.1250,0.0572,Kəlbəcər,Azerbaijan
+AZE-1682,ssp585,0.1250,0.0555,Kəlbəcər,Azerbaijan
 AZE-1684,ssp585,0.0000,0.0236,Qazax,Azerbaijan
 AZE-1685,ssp585,0.0000,0.0408,Şəmkir,Azerbaijan
 AZE-1686,ssp585,0.0000,0.0372,Samux,Azerbaijan
-AZE-1687,ssp585,0.0000,0.0148,Tovuz,Azerbaijan
+AZE-1687,ssp585,0.0000,0.0157,Tovuz,Azerbaijan
 AZE-1688,ssp585,0.0000,0.0512,Yevlakh Rayon,Azerbaijan
 AZE-1689,ssp585,0.0000,0.0585,Bakı,Azerbaijan
 AZE-1690,ssp585,0.0000,0.0579,Abşeron,Azerbaijan
@@ -6744,7 +6744,7 @@ AZE-1707,ssp585,0.0000,0.0509,Lankaran,Azerbaijan
 AZE-1708,ssp585,0.0000,0.0455,Masallı,Azerbaijan
 AZE-1710,ssp585,0.0000,0.0472,Neftçala,Azerbaijan
 AZE-1711,ssp585,0.0000,0.0427,Qobustan,Azerbaijan
-AZE-1712,ssp585,0.0000,0.0355,Siyəzən,Azerbaijan
+AZE-1712,ssp585,0.0000,0.0378,Siyəzən,Azerbaijan
 AZE-1713,ssp585,0.0000,0.0564,Saatlı,Azerbaijan
 AZE-1714,ssp585,0.0000,0.0553,Sabirabad,Azerbaijan
 AZE-1715,ssp585,0.0000,0.0619,Salyan,Azerbaijan
@@ -6756,7 +6756,7 @@ AZE-1724,ssp585,0.0000,0.0349,Qəbələ,Azerbaijan
 AZE-1725,ssp585,0.0000,0.0237,Oğuz,Azerbaijan
 AZE-1726,ssp585,0.0000,0.0526,Qax,Azerbaijan
 AZE-1727,ssp585,0.0000,0.0477,Şəki,Azerbaijan
-AZE-1728,ssp585,0.1250,0.0314,Quba,Azerbaijan
+AZE-1728,ssp585,0.2500,0.0314,Quba,Azerbaijan
 AZE-1730,ssp585,0.0000,0.0622,Xaçmaz,Azerbaijan
 AZE-1734,ssp585,0.0000,0.0301,Xocavənd,Azerbaijan
 AZE-1735,ssp585,0.0000,0.0473,Lankaran,Azerbaijan
@@ -6995,19 +6995,19 @@ CAF-812,ssp585,0.0000,0.0422,Vakaga,Central African Rep.
 CAF-866,ssp585,0.0000,0.0658,Haute-Kotto,Central African Rep.
 CAF-867,ssp585,0.0000,0.0573,Haut-Mbomou,Central African Rep.
 CAF-868,ssp585,0.0000,0.0816,Mbomou,Central African Rep.
-CAN-630,ssp585,0.2500,0.0709,Manitoba,Canada
-CAN-631,ssp585,0.3750,0.0691,Saskatchewan,Canada
-CAN-632,ssp585,0.7500,0.0799,Alberta,Canada
-CAN-633,ssp585,0.0000,0.0416,British Columbia,Canada
-CAN-634,ssp585,0.1250,0.0172,Nunavut,Canada
-CAN-635,ssp585,0.0000,0.0553,Northwest Territories,Canada
+CAN-630,ssp585,0.2500,0.0693,Manitoba,Canada
+CAN-631,ssp585,0.3750,0.0675,Saskatchewan,Canada
+CAN-632,ssp585,0.7500,0.0806,Alberta,Canada
+CAN-633,ssp585,0.0000,0.0389,British Columbia,Canada
+CAN-634,ssp585,0.0000,0.0204,Nunavut,Canada
+CAN-635,ssp585,0.0000,0.0533,Northwest Territories,Canada
 CAN-636,ssp585,0.8750,0.0239,Yukon,Canada
-CAN-682,ssp585,0.6250,0.0303,Ontario,Canada
-CAN-683,ssp585,0.7500,0.0245,Québec,Canada
-CAN-684,ssp585,0.0000,0.0313,New Brunswick,Canada
-CAN-685,ssp585,0.0000,0.0327,Nova Scotia,Canada
+CAN-682,ssp585,0.6250,0.0304,Ontario,Canada
+CAN-683,ssp585,0.6250,0.0251,Québec,Canada
+CAN-684,ssp585,0.0000,0.0252,New Brunswick,Canada
+CAN-685,ssp585,0.0000,0.0309,Nova Scotia,Canada
 CAN-686,ssp585,1.0000,0.0195,Newfoundland and Labrador,Canada
-CAN-687,ssp585,0.0000,0.0273,Prince Edward Island,Canada
+CAN-687,ssp585,0.0000,0.0259,Prince Edward Island,Canada
 CHE-161,ssp585,0.8750,0.0375,Neuchâtel,Switzerland
 CHE-162,ssp585,1.0000,0.0324,Aargau,Switzerland
 CHE-163,ssp585,1.0000,0.0359,Lucerne,Switzerland
@@ -7037,37 +7037,37 @@ CHL-2702,ssp585,0.1250,0.0595,Bío-Bío,Chile
 CHL-2703,ssp585,0.3750,0.0241,Libertador General Bernardo O'Higgins,Chile
 CHL-2704,ssp585,0.6250,0.0422,Los Lagos,Chile
 CHL-2705,ssp585,0.2500,0.0416,Maule,Chile
-CHN-1150,ssp585,0.0000,0.0343,Gansu,China
-CHN-1151,ssp585,0.0000,0.0388,Qinghai,China
+CHN-1150,ssp585,0.0000,0.0358,Gansu,China
+CHN-1151,ssp585,0.0000,0.0473,Qinghai,China
 CHN-1152,ssp585,0.0000,0.0614,Guangxi,China
-CHN-1153,ssp585,0.0000,0.0356,Guizhou,China
-CHN-1154,ssp585,0.0000,0.0424,Chongqing,China
-CHN-1155,ssp585,0.0000,0.0405,Beijing,China
-CHN-1178,ssp585,0.0000,0.0487,Fujian,China
-CHN-1179,ssp585,0.0000,0.0288,Anhui,China
-CHN-1180,ssp585,0.0000,0.0373,Guangdong,China
-CHN-1662,ssp585,0.6250,0.0418,Xizang,China
-CHN-1756,ssp585,0.0000,0.0123,Xinjiang,China
-CHN-1775,ssp585,0.0000,0.0288,Hainan,China
-CHN-1803,ssp585,0.0000,0.0362,Ningxia,China
-CHN-1804,ssp585,0.0000,0.0497,Shaanxi,China
-CHN-1805,ssp585,0.0000,0.0319,Shanxi,China
-CHN-1807,ssp585,0.0000,0.0277,Hubei,China
-CHN-1808,ssp585,0.0000,0.0557,Hunan,China
-CHN-1809,ssp585,0.0000,0.0585,Sichuan,China
-CHN-1810,ssp585,0.0000,0.0493,Yunnan,China
-CHN-1811,ssp585,0.0000,0.0181,Hebei,China
-CHN-1812,ssp585,0.0000,0.0339,Henan,China
-CHN-1813,ssp585,0.0000,0.0312,Liaoning,China
-CHN-1814,ssp585,0.0000,0.0307,Shandong,China
-CHN-1816,ssp585,0.0000,0.0370,Tianjin,China
-CHN-1817,ssp585,0.0000,0.0307,Jiangxi,China
-CHN-1818,ssp585,0.0000,0.0301,Jiangsu,China
-CHN-1819,ssp585,0.0000,0.0319,Shanghai,China
-CHN-1820,ssp585,0.0000,0.0307,Zhejiang,China
-CHN-1828,ssp585,0.0000,0.0140,Jilin,China
-CHN-1838,ssp585,0.0000,0.0219,Inner Mongol,China
-CHN-1839,ssp585,0.0000,0.0215,Heilongjiang,China
+CHN-1153,ssp585,0.0000,0.0371,Guizhou,China
+CHN-1154,ssp585,0.0000,0.0456,Chongqing,China
+CHN-1155,ssp585,0.0000,0.0407,Beijing,China
+CHN-1178,ssp585,0.0000,0.0402,Fujian,China
+CHN-1179,ssp585,0.0000,0.0286,Anhui,China
+CHN-1180,ssp585,0.0000,0.0412,Guangdong,China
+CHN-1662,ssp585,0.8750,0.0208,Xizang,China
+CHN-1756,ssp585,0.0000,0.0143,Xinjiang,China
+CHN-1775,ssp585,0.0000,0.0304,Hainan,China
+CHN-1803,ssp585,0.0000,0.0254,Ningxia,China
+CHN-1804,ssp585,0.0000,0.0471,Shaanxi,China
+CHN-1805,ssp585,0.1250,0.0314,Shanxi,China
+CHN-1807,ssp585,0.0000,0.0274,Hubei,China
+CHN-1808,ssp585,0.0000,0.0536,Hunan,China
+CHN-1809,ssp585,0.0000,0.0515,Sichuan,China
+CHN-1810,ssp585,0.0000,0.0474,Yunnan,China
+CHN-1811,ssp585,0.0000,0.0164,Hebei,China
+CHN-1812,ssp585,0.0000,0.0322,Henan,China
+CHN-1813,ssp585,0.0000,0.0319,Liaoning,China
+CHN-1814,ssp585,0.0000,0.0306,Shandong,China
+CHN-1816,ssp585,0.0000,0.0349,Tianjin,China
+CHN-1817,ssp585,0.0000,0.0287,Jiangxi,China
+CHN-1818,ssp585,0.0000,0.0310,Jiangsu,China
+CHN-1819,ssp585,0.0000,0.0298,Shanghai,China
+CHN-1820,ssp585,0.0000,0.0274,Zhejiang,China
+CHN-1828,ssp585,0.0000,0.0158,Jilin,China
+CHN-1838,ssp585,0.0000,0.0184,Inner Mongol,China
+CHN-1839,ssp585,0.0000,0.0235,Heilongjiang,China
 CIV-3431,ssp585,0.0000,0.0281,Savanes,Côte d'Ivoire
 CIV-3437,ssp585,0.0000,0.0325,Denguélé,Côte d'Ivoire
 CIV-3440,ssp585,0.0000,0.0254,Bafing,Côte d'Ivoire
@@ -7165,28 +7165,28 @@ CRI-1330,ssp585,0.0000,0.0256,Puntarenas,Costa Rica
 CRI-1331,ssp585,0.0000,0.0355,San José,Costa Rica
 CRI-1333,ssp585,0.0000,0.0319,Alajuela,Costa Rica
 CRI-1334,ssp585,0.0000,0.0163,Guanacaste,Costa Rica
-CUB-1319,ssp585,0.0000,0.0946,Cienfuegos,Cuba
-CUB-1320,ssp585,0.0000,0.0676,Isla de la Juventud,Cuba
-CUB-1321,ssp585,0.0000,0.0641,Pinar del Río,Cuba
-CUB-1322,ssp585,0.0000,0.0644,Sancti Spíritus,Cuba
-CUB-1363,ssp585,0.0000,0.0530,Ciego de Ávila,Cuba
-CUB-1364,ssp585,0.0000,0.0511,Camagüey,Cuba
-CUB-1365,ssp585,0.0000,0.0795,Guantánamo,Cuba
-CUB-1366,ssp585,0.0000,0.0430,Granma,Cuba
-CUB-1367,ssp585,0.0000,0.0426,Holguín,Cuba
-CUB-1368,ssp585,0.0000,0.0372,Las Tunas,Cuba
-CUB-1369,ssp585,0.0000,0.0273,Santiago de Cuba,Cuba
+CUB-1319,ssp585,0.1250,0.0993,Cienfuegos,Cuba
+CUB-1320,ssp585,0.0000,0.0590,Isla de la Juventud,Cuba
+CUB-1321,ssp585,0.0000,0.0607,Pinar del Río,Cuba
+CUB-1322,ssp585,0.0000,0.0570,Sancti Spíritus,Cuba
+CUB-1363,ssp585,0.0000,0.0484,Ciego de Ávila,Cuba
+CUB-1364,ssp585,0.0000,0.0496,Camagüey,Cuba
+CUB-1365,ssp585,0.0000,0.0732,Guantánamo,Cuba
+CUB-1366,ssp585,0.0000,0.0425,Granma,Cuba
+CUB-1367,ssp585,0.0000,0.0364,Holguín,Cuba
+CUB-1368,ssp585,0.0000,0.0370,Las Tunas,Cuba
+CUB-1369,ssp585,0.0000,0.0426,Santiago de Cuba,Cuba
 CUB-1428,ssp585,0.0000,0.0571,Ciudad de la Habana,Cuba
 CUB-1429,ssp585,0.0000,0.0681,Artemisa,Cuba
-CUB-1430,ssp585,0.0000,0.0540,Matanzas,Cuba
-CUB-1431,ssp585,0.1250,0.0880,Villa Clara,Cuba
-CUB-5489,ssp585,0.0000,0.0708,Mayabeque,Cuba
+CUB-1430,ssp585,0.0000,0.0537,Matanzas,Cuba
+CUB-1431,ssp585,0.1250,0.0863,Villa Clara,Cuba
+CUB-5489,ssp585,0.0000,0.0704,Mayabeque,Cuba
 CUW-5151,ssp585,0.0000,0.0448,Curaçao,Curaçao
 CYM+00?,ssp585,0.0000,0.0373,Cayman Islands,Cayman Is.
 CYN+00?,ssp585,0.0000,0.0578,Northern Cyprus,N. Cyprus
 CYP-3463,ssp585,0.0000,0.0527,Larnaca,Cyprus
 CYP-3464,ssp585,0.0000,0.0763,Nicosia,Cyprus U.N. Buffer Zone
-CYP-3465,ssp585,0.0000,0.0293,Paphos,Cyprus
+CYP-3465,ssp585,0.0000,0.0405,Paphos,Cyprus
 CYP-3489,ssp585,0.0000,0.0424,Limassol,Cyprus
 CZE-10368,ssp585,0.0000,0.0624,Ústecký,Czechia
 CZE-10369,ssp585,0.2500,0.0750,Plzeňský,Czechia
@@ -7454,7 +7454,7 @@ FJI-2617,ssp585,0.1250,0.0435,Central,Fiji
 FJI-2618,ssp585,0.0000,0.0473,Eastern,Fiji
 FJI-2619,ssp585,0.0000,0.0417,Northern,Fiji
 FJI-2620,ssp585,0.0000,0.0281,Western,Fiji
-FLK-5152,ssp585,0.8750,0.0198,Falkland Islands,Falkland Is.
+FLK-5152,ssp585,1.0000,0.0156,Falkland Islands,Falkland Is.
 FRA-1442,ssp585,0.0000,0.0593,Martinique,France
 FRA-2000,ssp585,0.0000,0.0469,Guyane française,France
 FRA-4601,ssp585,0.0000,0.0247,La Réunion,France
@@ -7538,7 +7538,7 @@ FRA-5337,ssp585,0.0000,0.0460,Pyrénées-Orientales,France
 FRA-5338,ssp585,0.1250,0.0694,Rhône,France
 FRA-5339,ssp585,0.0000,0.0633,Saône-et-Loire,France
 FRA-5340,ssp585,0.0000,0.0593,Sarthe,France
-FRA-5341,ssp585,0.6250,0.0480,Savoie,France
+FRA-5341,ssp585,0.5000,0.0480,Savoie,France
 FRA-5342,ssp585,0.0000,0.0574,Seien-et-Marne,France
 FRA-5343,ssp585,0.1250,0.0512,Seine-Maritime,France
 FRA-5345,ssp585,0.0000,0.0710,Somme,France
@@ -7582,7 +7582,7 @@ GBR-2026,ssp585,1.0000,0.0306,Scottish Borders,United Kingdom
 GBR-2029,ssp585,1.0000,0.0298,Durham,United Kingdom
 GBR-2032,ssp585,1.0000,0.0309,Redcar and Cleveland,United Kingdom
 GBR-2034,ssp585,1.0000,0.0258,Northumberland,United Kingdom
-GBR-2035,ssp585,0.1250,0.0409,Hampshire,United Kingdom
+GBR-2035,ssp585,0.2500,0.0409,Hampshire,United Kingdom
 GBR-2039,ssp585,0.0000,0.0403,Gloucestershire,United Kingdom
 GBR-2040,ssp585,0.5000,0.0591,Buckinghamshire,United Kingdom
 GBR-2042,ssp585,0.3750,0.0569,Hertfordshire,United Kingdom
@@ -7594,7 +7594,7 @@ GBR-2051,ssp585,0.7500,0.0370,Dorset,United Kingdom
 GBR-2053,ssp585,0.3750,0.0811,Cambridgeshire,United Kingdom
 GBR-2054,ssp585,0.6250,0.0824,Leicestershire,United Kingdom
 GBR-2055,ssp585,0.7500,0.0614,Kingston upon Hull,United Kingdom
-GBR-2057,ssp585,0.6250,0.0629,North Lincolnshire,United Kingdom
+GBR-2057,ssp585,0.5000,0.0629,North Lincolnshire,United Kingdom
 GBR-2059,ssp585,0.7500,0.0468,Derbyshire,United Kingdom
 GBR-2065,ssp585,0.0000,0.0571,Croydon,United Kingdom
 GBR-2081,ssp585,0.5000,0.0717,Lincolnshire,United Kingdom
@@ -7748,11 +7748,11 @@ GRC-2992,ssp585,0.0000,0.0323,Ayion Oros,Greece
 GRC-3001,ssp585,0.0000,0.0326,Anatoliki Makedonia kai Thraki,Greece
 GRC-3013,ssp585,0.0000,0.0384,Notio Aigaio,Greece
 GRD-5073,ssp585,0.0000,0.0380,Saint John,Grenada
-GRL-2739,ssp585,0.1250,0.0440,Kommuneqarfik Sermersooq,Greenland
-GRL-2740,ssp585,0.1250,0.0388,Kommune Kujalleq,Greenland
-GRL-2741,ssp585,0.1250,0.0497,Qeqqata Kommunia,Greenland
+GRL-2739,ssp585,0.1250,0.0407,Kommuneqarfik Sermersooq,Greenland
+GRL-2740,ssp585,0.1250,0.0362,Kommune Kujalleq,Greenland
+GRL-2741,ssp585,0.1250,0.0378,Qeqqata Kommunia,Greenland
 GRL-2742,ssp585,0.0000,0.0215,Nationalparken,Greenland
-GRL-2743,ssp585,0.1250,0.0197,Qaasuitsup Kommunia,Greenland
+GRL-2743,ssp585,0.1250,0.0249,Qaasuitsup Kommunia,Greenland
 GTM-1943,ssp585,0.0000,0.0498,Huehuetenango,Guatemala
 GTM-1944,ssp585,0.0000,0.0156,Petén,Guatemala
 GTM-1945,ssp585,0.0000,0.0454,Quezaltenango,Guatemala
@@ -7940,37 +7940,37 @@ IRL-730,ssp585,1.0000,0.0240,Leitrim,Ireland
 IRL-76,ssp585,1.0000,0.0232,Clare,Ireland
 IRL-78,ssp585,1.0000,0.0307,Cork,Ireland
 IRL-79,ssp585,1.0000,0.0257,Cavan,Ireland
-IRN-3209,ssp585,0.0000,0.0701,Kohgiluyeh and Buyer Ahmad,Iran
-IRN-3210,ssp585,0.0000,0.0593,Bushehr,Iran
-IRN-3211,ssp585,0.0000,0.0360,Esfahan,Iran
-IRN-3212,ssp585,0.0000,0.0632,Fars,Iran
-IRN-3213,ssp585,0.0000,0.0347,Golestan,Iran
-IRN-3214,ssp585,0.0000,0.0276,Mazandaran,Iran
-IRN-3215,ssp585,0.0000,0.0402,Semnan,Iran
-IRN-3216,ssp585,0.0000,0.0276,Tehran,Iran
-IRN-3217,ssp585,0.0000,0.0395,Yazd,Iran
-IRN-3218,ssp585,0.1250,0.0730,Chahar Mahall and Bakhtiari,Iran
-IRN-3219,ssp585,0.0000,0.0487,Khuzestan,Iran
-IRN-3220,ssp585,0.0000,0.0312,Lorestan,Iran
-IRN-3221,ssp585,0.0000,0.0304,Ilam,Iran
-IRN-3228,ssp585,0.0000,0.0800,Hormozgan,Iran
-IRN-3230,ssp585,0.0000,0.0535,Ardebil,Iran
-IRN-3231,ssp585,0.0000,0.0478,Markazi,Iran
-IRN-3232,ssp585,0.0000,0.0538,Qom,Iran
-IRN-3233,ssp585,0.0000,0.0307,Hamadan,Iran
-IRN-3234,ssp585,0.0000,0.0372,Zanjan,Iran
-IRN-3235,ssp585,0.0000,0.0513,Qazvin,Iran
-IRN-3237,ssp585,0.0000,0.0308,West Azarbaijan,Iran
-IRN-3238,ssp585,0.0000,0.0366,East Azarbaijan,Iran
-IRN-3239,ssp585,0.0000,0.0392,Kermanshah,Iran
-IRN-3240,ssp585,0.0000,0.0205,Gilan,Iran
-IRN-3241,ssp585,0.0000,0.0318,Kordestan,Iran
-IRN-3244,ssp585,0.0000,0.0441,South Khorasan,Iran
-IRN-3245,ssp585,0.0000,0.0325,Razavi Khorasan,Iran
-IRN-3246,ssp585,0.0000,0.0289,North Khorasan,Iran
-IRN-3247,ssp585,0.0000,0.0568,Sistan and Baluchestan,Iran
-IRN-3248,ssp585,0.0000,0.0546,Kerman,Iran
-IRN-5490,ssp585,0.0000,0.0452,Alborz,Iran
+IRN-3209,ssp585,0.0000,0.0696,Kohgiluyeh and Buyer Ahmad,Iran
+IRN-3210,ssp585,0.0000,0.0554,Bushehr,Iran
+IRN-3211,ssp585,0.0000,0.0363,Esfahan,Iran
+IRN-3212,ssp585,0.0000,0.0652,Fars,Iran
+IRN-3213,ssp585,0.0000,0.0362,Golestan,Iran
+IRN-3214,ssp585,0.0000,0.0279,Mazandaran,Iran
+IRN-3215,ssp585,0.0000,0.0256,Semnan,Iran
+IRN-3216,ssp585,0.0000,0.0266,Tehran,Iran
+IRN-3217,ssp585,0.0000,0.0375,Yazd,Iran
+IRN-3218,ssp585,0.1250,0.0704,Chahar Mahall and Bakhtiari,Iran
+IRN-3219,ssp585,0.0000,0.0494,Khuzestan,Iran
+IRN-3220,ssp585,0.0000,0.0299,Lorestan,Iran
+IRN-3221,ssp585,0.0000,0.0251,Ilam,Iran
+IRN-3228,ssp585,0.0000,0.0765,Hormozgan,Iran
+IRN-3230,ssp585,0.0000,0.0451,Ardebil,Iran
+IRN-3231,ssp585,0.0000,0.0441,Markazi,Iran
+IRN-3232,ssp585,0.0000,0.0492,Qom,Iran
+IRN-3233,ssp585,0.0000,0.0300,Hamadan,Iran
+IRN-3234,ssp585,0.0000,0.0326,Zanjan,Iran
+IRN-3235,ssp585,0.0000,0.0437,Qazvin,Iran
+IRN-3237,ssp585,0.0000,0.0281,West Azarbaijan,Iran
+IRN-3238,ssp585,0.0000,0.0324,East Azarbaijan,Iran
+IRN-3239,ssp585,0.0000,0.0389,Kermanshah,Iran
+IRN-3240,ssp585,0.0000,0.0190,Gilan,Iran
+IRN-3241,ssp585,0.0000,0.0325,Kordestan,Iran
+IRN-3244,ssp585,0.0000,0.0424,South Khorasan,Iran
+IRN-3245,ssp585,0.0000,0.0312,Razavi Khorasan,Iran
+IRN-3246,ssp585,0.0000,0.0306,North Khorasan,Iran
+IRN-3247,ssp585,0.0000,0.0579,Sistan and Baluchestan,Iran
+IRN-3248,ssp585,0.0000,0.0535,Kerman,Iran
+IRN-5490,ssp585,0.0000,0.0428,Alborz,Iran
 IRQ-3046,ssp585,0.0000,0.0507,Dihok,Iraq
 IRQ-3049,ssp585,0.0000,0.0433,At-Ta'mim,Iraq
 IRQ-3050,ssp585,0.0000,0.0551,Arbil,Iraq
@@ -7995,10 +7995,10 @@ ISL-702,ssp585,0.8750,0.0237,Norðurland eystra,Iceland
 ISL-704,ssp585,0.6250,0.0183,Suðurnes,Iceland
 ISL-705,ssp585,0.7500,0.0289,Suðurland,Iceland
 ISL-710,ssp585,0.6250,0.0168,Vesturland,Iceland
-ISR-3053,ssp585,0.0000,0.0452,HaDarom,Israel
+ISR-3053,ssp585,0.0000,0.0439,HaDarom,Israel
 ISR-3054,ssp585,0.0000,0.0447,Haifa,Israel
-ISR-3055,ssp585,0.0000,0.0482,HaMerkaz,Israel
-ISR-3056,ssp585,0.0000,0.0403,HaZafon,Israel
+ISR-3055,ssp585,0.0000,0.0481,HaMerkaz,Israel
+ISR-3056,ssp585,0.0000,0.0404,HaZafon,Israel
 ITA-5358,ssp585,0.0000,0.0210,Modena,Italy
 ITA-5359,ssp585,0.0000,0.0220,Reggio Emilia,Italy
 ITA-5360,ssp585,0.0000,0.0647,Parma,Italy
@@ -8173,7 +8173,7 @@ KAZ-3201,ssp585,0.2500,0.0162,West Kazakhstan,Kazakhstan
 KAZ-3202,ssp585,0.2500,0.0416,Aqmola,Kazakhstan
 KAZ-3203,ssp585,0.2500,0.0248,Qaraghandy,Kazakhstan
 KAZ-3204,ssp585,0.2500,0.0620,North Kazakhstan,Kazakhstan
-KAZ-3205,ssp585,0.2500,0.0546,Pavlodar,Kazakhstan
+KAZ-3205,ssp585,0.3750,0.0546,Pavlodar,Kazakhstan
 KAZ-3206,ssp585,0.1250,0.0524,East Kazakhstan,Kazakhstan
 KAZ-3207,ssp585,0.1250,0.0413,Almaty,Kazakhstan
 KAZ-3236,ssp585,0.0000,0.0380,Mangghystau,Kazakhstan
@@ -8323,7 +8323,7 @@ LKA-2469,ssp585,0.0000,0.0537,Kægalla,Sri Lanka
 LKA-2470,ssp585,0.0000,0.0420,Kŏḷamba,Sri Lanka
 LKA-2472,ssp585,0.0000,0.0408,Kaḷutara,Sri Lanka
 LSO-1202,ssp585,0.2500,0.1001,Berea,Lesotho
-LSO-1203,ssp585,0.2500,0.1062,Maseru,Lesotho
+LSO-1203,ssp585,0.1250,0.1062,Maseru,Lesotho
 LSO-1204,ssp585,0.0000,0.0755,Mohale's Hoek,Lesotho
 LSO-1212,ssp585,0.6250,0.0679,Leribe,Lesotho
 LSO-1213,ssp585,0.2500,0.0661,Mokhotlong,Lesotho
@@ -8385,22 +8385,22 @@ LVA-5798,ssp585,0.5000,0.0669,Smiltenes,Latvia
 LVA-5800,ssp585,0.3750,0.0920,Varaklanu,Latvia
 LVA-934,ssp585,0.8750,0.0339,Ventspils,Latvia
 MAC+00?,ssp585,0.0000,0.0221,Macau,Macao
-MAR-1445,ssp585,0.0000,0.0628,Tanger - Tétouan,Morocco
-MAR-1446,ssp585,0.0000,0.0449,Fès - Boulemane,Morocco
-MAR-1447,ssp585,0.0000,0.0496,Taza - Al Hoceima - Taounate,Morocco
-MAR-1448,ssp585,0.0000,0.0306,Gharb - Chrarda - Béni Hssen,Morocco
-MAR-1449,ssp585,0.0000,0.0688,Chaouia - Ouardigha,Morocco
+MAR-1445,ssp585,0.0000,0.0461,Tanger - Tétouan,Morocco
+MAR-1446,ssp585,0.0000,0.0418,Fès - Boulemane,Morocco
+MAR-1447,ssp585,0.0000,0.0454,Taza - Al Hoceima - Taounate,Morocco
+MAR-1448,ssp585,0.0000,0.0253,Gharb - Chrarda - Béni Hssen,Morocco
+MAR-1449,ssp585,0.0000,0.0655,Chaouia - Ouardigha,Morocco
 MAR-1450,ssp585,0.0000,0.0712,Grand Casablanca,Morocco
-MAR-1451,ssp585,0.0000,0.0391,Rabat - Salé - Zemmour - Zaer,Morocco
-MAR-1452,ssp585,0.0000,0.0471,Meknès - Tafilalet,Morocco
-MAR-1453,ssp585,0.0000,0.0626,Tadla - Azilal,Morocco
-MAR-1454,ssp585,0.0000,0.0598,Oriental,Morocco
-MAR-1455,ssp585,0.0000,0.0624,Souss - Massa - Draâ,Morocco
-MAR-1456,ssp585,0.0000,0.0787,Marrakech - Tensift - Al Haouz,Morocco
-MAR-1457,ssp585,0.0000,0.0467,Doukkala - Abda,Morocco
-MAR-3456,ssp585,0.0000,0.0862,Laâyoune - Boujdour - Sakia El Hamra,Morocco
-MAR-3457,ssp585,0.0000,0.0530,Guelmim - Es-Semara,Morocco
-MAR-3469,ssp585,0.0000,0.0561,Oued el Dahab,Morocco
+MAR-1451,ssp585,0.0000,0.0398,Rabat - Salé - Zemmour - Zaer,Morocco
+MAR-1452,ssp585,0.0000,0.0488,Meknès - Tafilalet,Morocco
+MAR-1453,ssp585,0.0000,0.0636,Tadla - Azilal,Morocco
+MAR-1454,ssp585,0.0000,0.0488,Oriental,Morocco
+MAR-1455,ssp585,0.0000,0.0513,Souss - Massa - Draâ,Morocco
+MAR-1456,ssp585,0.0000,0.0668,Marrakech - Tensift - Al Haouz,Morocco
+MAR-1457,ssp585,0.0000,0.0420,Doukkala - Abda,Morocco
+MAR-3456,ssp585,0.0000,0.0663,Laâyoune - Boujdour - Sakia El Hamra,Morocco
+MAR-3457,ssp585,0.0000,0.0473,Guelmim - Es-Semara,Morocco
+MAR-3469,ssp585,0.0000,0.0368,Oued el Dahab,Morocco
 MDA-1614,ssp585,0.1250,0.0651,Donduseni,Moldova
 MDA-1615,ssp585,0.0000,0.0502,Edineţ,Moldova
 MDA-1617,ssp585,0.0000,0.0600,Rîşcani,Moldova
@@ -8494,20 +8494,20 @@ MLI-2809,ssp585,0.0000,0.0382,Mopti,Mali
 MLI-2810,ssp585,0.0000,0.0322,Ségou,Mali
 MLI-4860,ssp585,0.0000,0.0111,Koulikoro,Mali
 MLT-5925,ssp585,0.0000,0.0394,Mellieħa,Malta
-MMR-2473,ssp585,0.0000,0.0534,Kayah,Myanmar
-MMR-3266,ssp585,0.0000,0.0603,Kayin,Myanmar
-MMR-3267,ssp585,0.0000,0.0305,Mandalay,Myanmar
-MMR-3268,ssp585,0.0000,0.0552,Bago,Myanmar
-MMR-3269,ssp585,0.0000,0.0567,Yangon,Myanmar
-MMR-3270,ssp585,0.0000,0.0724,Mon,Myanmar
-MMR-3273,ssp585,0.0000,0.0321,Rakhine,Myanmar
-MMR-3274,ssp585,0.0000,0.0549,Chin,Myanmar
-MMR-3275,ssp585,0.0000,0.0526,Ayeyarwady,Myanmar
-MMR-3276,ssp585,0.0000,0.0275,Magway,Myanmar
-MMR-3277,ssp585,0.0000,0.0550,Shan,Myanmar
-MMR-3279,ssp585,0.0000,0.0409,Tanintharyi,Myanmar
-MMR-3296,ssp585,0.0000,0.0459,Kachin,Myanmar
-MMR-3302,ssp585,0.0000,0.0385,Sagaing,Myanmar
+MMR-2473,ssp585,0.0000,0.0554,Kayah,Myanmar
+MMR-3266,ssp585,0.0000,0.0594,Kayin,Myanmar
+MMR-3267,ssp585,0.0000,0.0292,Mandalay,Myanmar
+MMR-3268,ssp585,0.0000,0.0563,Bago,Myanmar
+MMR-3269,ssp585,0.0000,0.0562,Yangon,Myanmar
+MMR-3270,ssp585,0.0000,0.0671,Mon,Myanmar
+MMR-3273,ssp585,0.0000,0.0368,Rakhine,Myanmar
+MMR-3274,ssp585,0.0000,0.0388,Chin,Myanmar
+MMR-3275,ssp585,0.0000,0.0502,Ayeyarwady,Myanmar
+MMR-3276,ssp585,0.0000,0.0279,Magway,Myanmar
+MMR-3277,ssp585,0.0000,0.0522,Shan,Myanmar
+MMR-3279,ssp585,0.0000,0.0424,Tanintharyi,Myanmar
+MMR-3296,ssp585,0.0000,0.0375,Kachin,Myanmar
+MMR-3302,ssp585,0.0000,0.0324,Sagaing,Myanmar
 MNE-1496,ssp585,0.0000,0.0350,Bar,Montenegro
 MNE-1497,ssp585,0.0000,0.0461,Ulcinj,Montenegro
 MNE-1506,ssp585,0.0000,0.0460,Herceg Novi,Montenegro
@@ -8701,7 +8701,7 @@ NOR-913,ssp585,0.8750,0.0375,Hordaland,Norway
 NOR-914,ssp585,1.0000,0.0252,Rogaland,Norway
 NOR-915,ssp585,0.7500,0.0432,Sogn og Fjordane,Norway
 NOR-916,ssp585,1.0000,0.0231,Vest-Agder,Norway
-NOR-917,ssp585,0.2500,0.0832,Akershus,Norway
+NOR-917,ssp585,0.1250,0.0832,Akershus,Norway
 NOR-918,ssp585,0.3750,0.0780,Buskerud,Norway
 NOR-919,ssp585,0.5000,0.0692,Hedmark,Norway
 NOR-920,ssp585,0.7500,0.0576,Oppland,Norway
@@ -8919,16 +8919,16 @@ POL-3152,ssp585,0.6250,0.0754,Subcarpathian,Poland
 POL-3167,ssp585,0.3750,0.0811,Opole,Poland
 POL-3170,ssp585,0.2500,0.0485,Lesser Poland,Poland
 PRI-5260,ssp585,0.1250,0.0527,Puerto Rico,Puerto Rico
-PRK-3303,ssp585,0.0000,0.0447,Hwanghae-bukto,North Korea
-PRK-3304,ssp585,0.0000,0.0589,Hwanghae-namdo,North Korea
-PRK-3305,ssp585,0.0000,0.0523,P'yŏngyang,North Korea
-PRK-3307,ssp585,0.0000,0.0633,Hamgyŏng-bukto,North Korea
-PRK-3308,ssp585,0.0000,0.0469,Kangwŏn-do,North Korea
-PRK-3310,ssp585,0.0000,0.0346,Chagang-do,North Korea
-PRK-3311,ssp585,0.0000,0.0463,Hamgyŏng-namdo,North Korea
-PRK-3312,ssp585,0.0000,0.0332,P'yŏngan-bukto,North Korea
-PRK-3313,ssp585,0.0000,0.0493,P'yŏngan-namdo,North Korea
-PRK-3314,ssp585,0.0000,0.0388,Ryanggang,North Korea
+PRK-3303,ssp585,0.0000,0.0455,Hwanghae-bukto,North Korea
+PRK-3304,ssp585,0.0000,0.0587,Hwanghae-namdo,North Korea
+PRK-3305,ssp585,0.0000,0.0526,P'yŏngyang,North Korea
+PRK-3307,ssp585,0.0000,0.0622,Hamgyŏng-bukto,North Korea
+PRK-3308,ssp585,0.0000,0.0444,Kangwŏn-do,North Korea
+PRK-3310,ssp585,0.0000,0.0322,Chagang-do,North Korea
+PRK-3311,ssp585,0.0000,0.0435,Hamgyŏng-namdo,North Korea
+PRK-3312,ssp585,0.0000,0.0290,P'yŏngan-bukto,North Korea
+PRK-3313,ssp585,0.0000,0.0479,P'yŏngan-namdo,North Korea
+PRK-3314,ssp585,0.0000,0.0359,Ryanggang,North Korea
 PRK-5495,ssp585,0.2500,0.0620,Rasŏn,North Korea
 PRT-5498,ssp585,0.0000,0.0439,Setúbal,Portugal
 PRT-735,ssp585,0.1250,0.0791,Azores,Portugal
@@ -9015,96 +9015,96 @@ ROU-316,ssp585,0.0000,0.0458,Vaslui,Romania
 ROU-317,ssp585,0.0000,0.0365,Vrancea,Romania
 ROU-4844,ssp585,0.1250,0.0846,Ilfov,Romania
 ROU-4847,ssp585,0.0000,0.0415,Tulcea,Romania
-RUS-2167,ssp585,0.2500,0.0672,Tomsk,Russia
-RUS-2279,ssp585,0.0000,0.0103,Adygey,Russia
-RUS-2280,ssp585,0.0000,0.0698,Karachay-Cherkess,Russia
-RUS-2303,ssp585,0.0000,0.0478,Ingush,Russia
-RUS-2304,ssp585,0.0000,0.0567,Kabardin-Balkar,Russia
-RUS-2305,ssp585,0.0000,0.0488,North Ossetia,Russia
-RUS-2306,ssp585,0.0000,0.0642,Stavropol',Russia
-RUS-2321,ssp585,0.1250,0.0259,Chukchi Autonomous Okrug,Russia
-RUS-2324,ssp585,0.1250,0.0508,Kaliningrad,Russia
-RUS-2333,ssp585,0.3750,0.0483,Murmansk,Russia
-RUS-2334,ssp585,0.5000,0.0448,Novgorod,Russia
-RUS-2335,ssp585,0.5000,0.0820,Pskov,Russia
-RUS-2336,ssp585,0.0000,0.0492,Leningrad,Russia
+RUS-2167,ssp585,0.2500,0.0581,Tomsk,Russia
+RUS-2279,ssp585,0.0000,0.0122,Adygey,Russia
+RUS-2280,ssp585,0.0000,0.0661,Karachay-Cherkess,Russia
+RUS-2303,ssp585,0.0000,0.0374,Ingush,Russia
+RUS-2304,ssp585,0.0000,0.0579,Kabardin-Balkar,Russia
+RUS-2305,ssp585,0.0000,0.0501,North Ossetia,Russia
+RUS-2306,ssp585,0.0000,0.0651,Stavropol',Russia
+RUS-2321,ssp585,0.1250,0.0257,Chukchi Autonomous Okrug,Russia
+RUS-2324,ssp585,0.1250,0.0511,Kaliningrad,Russia
+RUS-2333,ssp585,0.3750,0.0442,Murmansk,Russia
+RUS-2334,ssp585,0.5000,0.0466,Novgorod,Russia
+RUS-2335,ssp585,0.5000,0.0803,Pskov,Russia
+RUS-2336,ssp585,0.0000,0.0572,Leningrad,Russia
 RUS-2337,ssp585,0.3750,0.0761,City of St. Petersburg,Russia
-RUS-2342,ssp585,0.3750,0.0730,Bryansk,Russia
-RUS-2343,ssp585,0.3750,0.0790,Smolensk,Russia
-RUS-2353,ssp585,0.8750,0.0336,Karelia,Russia
-RUS-2354,ssp585,0.3750,0.0410,Arkhangel'sk,Russia
-RUS-2355,ssp585,0.5000,0.0819,Ivanovo,Russia
-RUS-2356,ssp585,0.6250,0.0722,Kostroma,Russia
-RUS-2357,ssp585,0.2500,0.0621,Nizhegorod,Russia
-RUS-2358,ssp585,0.3750,0.0705,Tver',Russia
-RUS-2359,ssp585,0.5000,0.0636,Vologda,Russia
-RUS-2360,ssp585,0.3750,0.0651,Yaroslavl',Russia
-RUS-2361,ssp585,0.3750,0.0879,Kaluga,Russia
-RUS-2362,ssp585,0.0000,0.0771,Kursk,Russia
-RUS-2363,ssp585,0.1250,0.0848,Lipetsk,Russia
-RUS-2364,ssp585,0.2500,0.0779,Moskovskaya,Russia
-RUS-2365,ssp585,0.2500,0.0867,Moskva,Russia
-RUS-2366,ssp585,0.1250,0.0666,Orel,Russia
-RUS-2367,ssp585,0.0000,0.0692,Rostov,Russia
-RUS-2368,ssp585,0.1250,0.0816,Tula,Russia
-RUS-2369,ssp585,0.1250,0.0598,Volgograd,Russia
-RUS-2370,ssp585,0.1250,0.0792,Belgorod,Russia
+RUS-2342,ssp585,0.2500,0.0733,Bryansk,Russia
+RUS-2343,ssp585,0.2500,0.0783,Smolensk,Russia
+RUS-2353,ssp585,0.8750,0.0328,Karelia,Russia
+RUS-2354,ssp585,0.5000,0.0457,Arkhangel'sk,Russia
+RUS-2355,ssp585,0.5000,0.0803,Ivanovo,Russia
+RUS-2356,ssp585,0.6250,0.0758,Kostroma,Russia
+RUS-2357,ssp585,0.3750,0.0634,Nizhegorod,Russia
+RUS-2358,ssp585,0.3750,0.0698,Tver',Russia
+RUS-2359,ssp585,0.5000,0.0645,Vologda,Russia
+RUS-2360,ssp585,0.5000,0.0634,Yaroslavl',Russia
+RUS-2361,ssp585,0.3750,0.0850,Kaluga,Russia
+RUS-2362,ssp585,0.0000,0.0789,Kursk,Russia
+RUS-2363,ssp585,0.1250,0.0856,Lipetsk,Russia
+RUS-2364,ssp585,0.2500,0.0799,Moskovskaya,Russia
+RUS-2365,ssp585,0.2500,0.0871,Moskva,Russia
+RUS-2366,ssp585,0.1250,0.0672,Orel,Russia
+RUS-2367,ssp585,0.0000,0.0716,Rostov,Russia
+RUS-2368,ssp585,0.1250,0.0813,Tula,Russia
+RUS-2369,ssp585,0.1250,0.0613,Volgograd,Russia
+RUS-2370,ssp585,0.1250,0.0769,Belgorod,Russia
 RUS-2371,ssp585,0.0000,0.0260,Krasnodar,Russia
-RUS-2372,ssp585,0.0000,0.0685,Mordovia,Russia
-RUS-2373,ssp585,0.1250,0.0702,Penza,Russia
-RUS-2374,ssp585,0.3750,0.0831,Ryazan',Russia
-RUS-2375,ssp585,0.2500,0.0815,Tambov,Russia
-RUS-2376,ssp585,0.1250,0.0800,Vladimir,Russia
-RUS-2377,ssp585,0.3750,0.0839,Voronezh,Russia
-RUS-2378,ssp585,0.3750,0.0717,Bashkortostan,Russia
-RUS-2379,ssp585,0.5000,0.0647,Chelyabinsk,Russia
-RUS-2380,ssp585,0.3750,0.0481,Kurgan,Russia
-RUS-2381,ssp585,0.2500,0.0525,Nenets,Russia
-RUS-2382,ssp585,0.1250,0.0429,Yamal-Nenets,Russia
-RUS-2383,ssp585,0.2500,0.0722,Komi,Russia
-RUS-2384,ssp585,0.0000,0.0509,Kirov,Russia
-RUS-2385,ssp585,0.2500,0.0846,Mariy-El,Russia
-RUS-2386,ssp585,0.3750,0.0669,Sverdlovsk,Russia
-RUS-2387,ssp585,0.2500,0.0852,Udmurt,Russia
-RUS-2388,ssp585,0.0000,0.0671,Astrakhan',Russia
-RUS-2389,ssp585,0.3750,0.0634,Chuvash,Russia
-RUS-2390,ssp585,0.0000,0.0696,Kalmyk,Russia
-RUS-2391,ssp585,0.6250,0.0368,Orenburg,Russia
-RUS-2392,ssp585,0.3750,0.0407,Samara,Russia
-RUS-2393,ssp585,0.1250,0.0468,Saratov,Russia
-RUS-2394,ssp585,0.3750,0.0683,Tatarstan,Russia
-RUS-2395,ssp585,0.3750,0.0483,Ul'yanovsk,Russia
-RUS-2396,ssp585,0.3750,0.0434,Khanty-Mansiy,Russia
-RUS-2397,ssp585,0.3750,0.0281,Omsk,Russia
-RUS-2398,ssp585,0.3750,0.0522,Tyumen',Russia
-RUS-2399,ssp585,0.3750,0.0452,Altay,Russia
-RUS-2400,ssp585,0.5000,0.0639,Gorno-Altay,Russia
-RUS-2401,ssp585,0.3750,0.0708,Kemerovo,Russia
-RUS-2402,ssp585,0.5000,0.0528,Khakass,Russia
-RUS-2403,ssp585,0.3750,0.0547,Novosibirsk,Russia
-RUS-2416,ssp585,0.0000,0.0430,Chechnya,Russia
-RUS-2417,ssp585,0.0000,0.0349,Dagestan,Russia
-RUS-2602,ssp585,0.5000,0.0448,Irkutsk,Russia
-RUS-2603,ssp585,0.5000,0.0639,Krasnoyarsk,Russia
-RUS-2605,ssp585,0.1250,0.0434,Tuva,Russia
-RUS-2606,ssp585,0.0000,0.0701,Buryat,Russia
-RUS-2609,ssp585,0.3750,0.0276,Amur,Russia
-RUS-2610,ssp585,0.2500,0.0533,Chita,Russia
-RUS-2611,ssp585,0.0000,0.0400,Primor'ye,Russia
-RUS-2612,ssp585,0.0000,0.0521,Sakha (Yakutia),Russia
-RUS-2613,ssp585,0.2500,0.0373,Yevrey,Russia
-RUS-2614,ssp585,0.2500,0.0437,Khabarovsk,Russia
-RUS-2615,ssp585,0.1250,0.0145,Maga Buryatdan,Russia
-RUS-2616,ssp585,0.5000,0.0390,Sakhalin,Russia
-RUS-283,ssp585,0.0000,0.0476,Crimea,Russia
-RUS-3200,ssp585,0.1250,0.0550,Perm',Russia
-RUS-3468,ssp585,0.2500,0.0335,Kamchatka,Russia
-RUS-5482,ssp585,0.0000,0.0353,Sevastopol,Russia
+RUS-2372,ssp585,0.0000,0.0697,Mordovia,Russia
+RUS-2373,ssp585,0.1250,0.0698,Penza,Russia
+RUS-2374,ssp585,0.3750,0.0828,Ryazan',Russia
+RUS-2375,ssp585,0.2500,0.0811,Tambov,Russia
+RUS-2376,ssp585,0.1250,0.0776,Vladimir,Russia
+RUS-2377,ssp585,0.2500,0.0836,Voronezh,Russia
+RUS-2378,ssp585,0.3750,0.0817,Bashkortostan,Russia
+RUS-2379,ssp585,0.5000,0.0657,Chelyabinsk,Russia
+RUS-2380,ssp585,0.3750,0.0466,Kurgan,Russia
+RUS-2381,ssp585,0.5000,0.0457,Nenets,Russia
+RUS-2382,ssp585,0.1250,0.0433,Yamal-Nenets,Russia
+RUS-2383,ssp585,0.2500,0.0639,Komi,Russia
+RUS-2384,ssp585,0.0000,0.0521,Kirov,Russia
+RUS-2385,ssp585,0.2500,0.0818,Mariy-El,Russia
+RUS-2386,ssp585,0.3750,0.0674,Sverdlovsk,Russia
+RUS-2387,ssp585,0.2500,0.0850,Udmurt,Russia
+RUS-2388,ssp585,0.0000,0.0702,Astrakhan',Russia
+RUS-2389,ssp585,0.3750,0.0636,Chuvash,Russia
+RUS-2390,ssp585,0.0000,0.0659,Kalmyk,Russia
+RUS-2391,ssp585,0.6250,0.0382,Orenburg,Russia
+RUS-2392,ssp585,0.3750,0.0414,Samara,Russia
+RUS-2393,ssp585,0.1250,0.0477,Saratov,Russia
+RUS-2394,ssp585,0.3750,0.0680,Tatarstan,Russia
+RUS-2395,ssp585,0.3750,0.0486,Ul'yanovsk,Russia
+RUS-2396,ssp585,0.3750,0.0382,Khanty-Mansiy,Russia
+RUS-2397,ssp585,0.5000,0.0249,Omsk,Russia
+RUS-2398,ssp585,0.3750,0.0540,Tyumen',Russia
+RUS-2399,ssp585,0.3750,0.0472,Altay,Russia
+RUS-2400,ssp585,0.5000,0.0517,Gorno-Altay,Russia
+RUS-2401,ssp585,0.3750,0.0671,Kemerovo,Russia
+RUS-2402,ssp585,0.5000,0.0495,Khakass,Russia
+RUS-2403,ssp585,0.3750,0.0539,Novosibirsk,Russia
+RUS-2416,ssp585,0.0000,0.0406,Chechnya,Russia
+RUS-2417,ssp585,0.0000,0.0287,Dagestan,Russia
+RUS-2602,ssp585,0.5000,0.0433,Irkutsk,Russia
+RUS-2603,ssp585,0.5000,0.0655,Krasnoyarsk,Russia
+RUS-2605,ssp585,0.1250,0.0365,Tuva,Russia
+RUS-2606,ssp585,0.0000,0.0664,Buryat,Russia
+RUS-2609,ssp585,0.1250,0.0271,Amur,Russia
+RUS-2610,ssp585,0.0000,0.0513,Chita,Russia
+RUS-2611,ssp585,0.0000,0.0411,Primor'ye,Russia
+RUS-2612,ssp585,0.0000,0.0402,Sakha (Yakutia),Russia
+RUS-2613,ssp585,0.3750,0.0374,Yevrey,Russia
+RUS-2614,ssp585,0.2500,0.0432,Khabarovsk,Russia
+RUS-2615,ssp585,0.1250,0.0166,Maga Buryatdan,Russia
+RUS-2616,ssp585,0.5000,0.0366,Sakhalin,Russia
+RUS-283,ssp585,0.0000,0.0448,Crimea,Russia
+RUS-3200,ssp585,0.0000,0.0521,Perm',Russia
+RUS-3468,ssp585,0.3750,0.0344,Kamchatka,Russia
+RUS-5482,ssp585,0.0000,0.0285,Sevastopol,Russia
 RWA-3491,ssp585,0.0000,0.0522,Southern,Rwanda
 RWA-3492,ssp585,0.0000,0.0555,Western,Rwanda
 RWA-3493,ssp585,0.0000,0.0503,Eastern,Rwanda
 RWA-3494,ssp585,0.0000,0.0468,Northern,Rwanda
-SAH+00?,ssp585,0.0000,0.0307,Western Sahara,W. Sahara
+SAH+00?,ssp585,0.0000,0.0453,Western Sahara,W. Sahara
 SAU-1096,ssp585,0.0000,0.0572,Najran,Saudi Arabia
 SAU-1097,ssp585,0.0000,0.0871,Ar Riyad,Saudi Arabia
 SAU-1098,ssp585,0.0000,0.0569,Ash Sharqiyah,Saudi Arabia
@@ -9118,23 +9118,23 @@ SAU-885,ssp585,0.0000,0.0710,Al Bahah,Saudi Arabia
 SAU-886,ssp585,0.0000,0.0483,`Asir,Saudi Arabia
 SAU-887,ssp585,0.0000,0.0169,Jizan,Saudi Arabia
 SAU-888,ssp585,0.0000,0.0450,Makkah,Saudi Arabia
-SDN-148,ssp585,0.0000,0.0469,Blue Nile,Sudan
-SDN-149,ssp585,0.0000,0.0745,Red Sea,Sudan
-SDN-5856,ssp585,0.0000,0.0191,Southern Darfur,Sudan
-SDN-5857,ssp585,0.0000,0.0298,Eastern Darfur,Sudan
-SDN-5858,ssp585,0.0000,0.0509,Western Darfur,Sudan
-SDN-5859,ssp585,0.0000,0.0195,Central Darfur,Sudan
-SDN-874,ssp585,0.0000,0.0444,Khartoum,Sudan
-SDN-875,ssp585,0.0000,0.0553,Gezira,Sudan
-SDN-876,ssp585,0.0000,0.0604,Gedarif,Sudan
-SDN-877,ssp585,0.0000,0.0595,River Nile,Sudan
-SDN-878,ssp585,0.0000,0.0332,Northern,Sudan
-SDN-879,ssp585,0.0000,0.0414,White Nile,Sudan
-SDN-880,ssp585,0.0000,0.0449,Sennar,Sudan
-SDN-881,ssp585,0.0000,0.0561,North Darfur,Sudan
-SDN-882,ssp585,0.0000,0.0196,South Kordufan,Sudan
-SDN-883,ssp585,0.0000,0.0427,North Kordufan,Sudan
-SDN-884,ssp585,0.0000,0.0635,Kassala,Sudan
+SDN-148,ssp585,0.0000,0.0311,Blue Nile,Sudan
+SDN-149,ssp585,0.0000,0.0374,Red Sea,Sudan
+SDN-5856,ssp585,0.0000,0.0041,Southern Darfur,Sudan
+SDN-5857,ssp585,0.0000,0.0207,Eastern Darfur,Sudan
+SDN-5858,ssp585,0.0000,0.0605,Western Darfur,Sudan
+SDN-5859,ssp585,0.0000,0.0222,Central Darfur,Sudan
+SDN-874,ssp585,0.0000,0.0456,Khartoum,Sudan
+SDN-875,ssp585,0.0000,0.0547,Gezira,Sudan
+SDN-876,ssp585,0.0000,0.0524,Gedarif,Sudan
+SDN-877,ssp585,0.0000,0.0454,River Nile,Sudan
+SDN-878,ssp585,0.0000,0.0280,Northern,Sudan
+SDN-879,ssp585,0.0000,0.0373,White Nile,Sudan
+SDN-880,ssp585,0.0000,0.0402,Sennar,Sudan
+SDN-881,ssp585,0.0000,0.0434,North Darfur,Sudan
+SDN-882,ssp585,0.0000,0.0223,South Kordufan,Sudan
+SDN-883,ssp585,0.0000,0.0353,North Kordufan,Sudan
+SDN-884,ssp585,0.0000,0.0643,Kassala,Sudan
 SDS-147,ssp585,0.0000,0.0437,Northern Bahr el Ghazal,S. Sudan
 SDS-863,ssp585,0.0000,0.0324,Lakes,S. Sudan
 SDS-864,ssp585,0.0000,0.0419,Western Equatoria,S. Sudan
@@ -9160,7 +9160,7 @@ SEN-774,ssp585,0.0000,0.0169,Kolda,Senegal
 SEN-775,ssp585,0.0000,0.0447,Ziguinchor,Senegal
 SEN-779,ssp585,0.0000,0.0155,Tambacounda,Senegal
 SGP-4872,ssp585,0.0000,0.0422,South West,Singapore
-SGS+00?,ssp585,0.3750,0.0154,South Georgia and the South Sandwich Islands,S. Geo. and the Is.
+SGS+00?,ssp585,0.3750,0.0151,South Georgia and the South Sandwich Islands,S. Geo. and the Is.
 SLB-1260,ssp585,0.0000,0.0176,Malaita,Solomon Is.
 SLB-1261,ssp585,0.3750,0.0192,Rennell and Bellona,Solomon Is.
 SLB-1262,ssp585,0.0000,0.0441,Central,Solomon Is.
@@ -9185,20 +9185,20 @@ SLV-1353,ssp585,0.0000,0.0218,San Vicente,El Salvador
 SLV-1354,ssp585,0.0000,0.0187,Usulután,El Salvador
 SLV-1357,ssp585,0.0000,0.0566,Chalatenango,El Salvador
 SLV-1358,ssp585,0.0000,0.0560,Santa Ana,El Salvador
-SOL+00?,ssp585,0.0000,0.0457,Somaliland,Somaliland
-SOM-1,ssp585,0.0000,0.0283,Bari,Somalia
-SOM-2312,ssp585,0.0000,0.0593,Bakool,Somalia
-SOM-2313,ssp585,0.0000,0.0694,Bay,Somalia
-SOM-2314,ssp585,0.0000,0.0894,Gedo,Somalia
-SOM-2315,ssp585,0.0000,0.0339,Jubbada Dhexe,Somalia
-SOM-2316,ssp585,0.0000,0.0395,Shabeellaha Hoose,Somalia
+SOL+00?,ssp585,0.0000,0.0290,Somaliland,Somaliland
+SOM-1,ssp585,0.0000,0.0328,Bari,Somalia
+SOM-2312,ssp585,0.0000,0.0627,Bakool,Somalia
+SOM-2313,ssp585,0.0000,0.0665,Bay,Somalia
+SOM-2314,ssp585,0.0000,0.0569,Gedo,Somalia
+SOM-2315,ssp585,0.0000,0.0419,Jubbada Dhexe,Somalia
+SOM-2316,ssp585,0.0000,0.0355,Shabeellaha Hoose,Somalia
 SOM-2407,ssp585,0.0000,0.0622,Banaadir,Somalia
-SOM-2408,ssp585,0.0000,0.0526,Galguduud,Somalia
-SOM-2409,ssp585,0.0000,0.0705,Hiiraan,Somalia
-SOM-2410,ssp585,0.0000,0.0473,Shabeellaha Dhexe,Somalia
-SOM-2412,ssp585,0.0000,0.0660,Mudug,Somalia
-SOM-2413,ssp585,0.0000,0.0432,Nugaal,Somalia
-SOM-2645,ssp585,0.0000,0.0907,Jubbada Hoose,Somalia
+SOM-2408,ssp585,0.0000,0.0512,Galguduud,Somalia
+SOM-2409,ssp585,0.0000,0.0627,Hiiraan,Somalia
+SOM-2410,ssp585,0.0000,0.0476,Shabeellaha Dhexe,Somalia
+SOM-2412,ssp585,0.0000,0.0372,Mudug,Somalia
+SOM-2413,ssp585,0.0000,0.0339,Nugaal,Somalia
+SOM-2645,ssp585,0.0000,0.0547,Jubbada Hoose,Somalia
 SPM-4867,ssp585,0.7500,0.0314,Miquelon-Langlade,St. Pierre and Miquelon
 SRB-1059,ssp585,0.0000,0.0165,Južno-Backi,Serbia
 SRB-1060,ssp585,0.0000,0.0302,Južno-Banatski,Serbia
@@ -9277,18 +9277,18 @@ SWZ-534,ssp585,0.0000,0.0728,Hhohho,eSwatini
 SWZ-535,ssp585,0.0000,0.0395,Lubombo,eSwatini
 SWZ-536,ssp585,0.0000,0.0634,Manzini,eSwatini
 SWZ-537,ssp585,0.1250,0.0614,Shiselweni,eSwatini
-SYR-134,ssp585,0.0000,0.0729,Lattakia,Syria
+SYR-134,ssp585,0.0000,0.0691,Lattakia,Syria
 SYR-135,ssp585,0.0000,0.0637,Tartus,Syria
-SYR-136,ssp585,0.0000,0.0199,Ar Raqqah,Syria
-SYR-137,ssp585,0.0000,0.0175,Aleppo,Syria
-SYR-138,ssp585,0.0000,0.0281,Hamah,Syria
-SYR-139,ssp585,0.0000,0.0244,Homs (Hims),Syria
-SYR-140,ssp585,0.0000,0.0360,Idlib,Syria
-SYR-141,ssp585,0.0000,0.0338,Hasaka (Al Haksa),Syria
-SYR-142,ssp585,0.0000,0.0555,Dayr Az Zawr,Syria
-SYR-143,ssp585,0.0000,0.0271,As Suwayda',Syria
-SYR-144,ssp585,0.0000,0.0330,Rif Dimashq,Syria
-SYR-146,ssp585,0.0000,0.0347,Dar`a,Syria
+SYR-136,ssp585,0.0000,0.0238,Ar Raqqah,Syria
+SYR-137,ssp585,0.0000,0.0219,Aleppo,Syria
+SYR-138,ssp585,0.0000,0.0223,Hamah,Syria
+SYR-139,ssp585,0.0000,0.0248,Homs (Hims),Syria
+SYR-140,ssp585,0.0000,0.0368,Idlib,Syria
+SYR-141,ssp585,0.0000,0.0352,Hasaka (Al Haksa),Syria
+SYR-142,ssp585,0.0000,0.0517,Dayr Az Zawr,Syria
+SYR-143,ssp585,0.0000,0.0244,As Suwayda',Syria
+SYR-144,ssp585,0.0000,0.0249,Rif Dimashq,Syria
+SYR-146,ssp585,0.0000,0.0364,Dar`a,Syria
 SYR-5261,ssp585,0.0000,0.0374,UNDOF,Syria
 TCA-5003,ssp585,0.0000,0.0273,Middle Caicos,Turks and Caicos Is.
 TCD-1464,ssp585,0.0000,0.0286,Hadjer-Lamis,Chad
@@ -9478,7 +9478,7 @@ TUR-2295,ssp585,0.0000,0.0690,Sivas,Turkey
 TUR-2296,ssp585,0.0000,0.0310,Samsun,Turkey
 TUR-2297,ssp585,0.0000,0.0687,Tokat,Turkey
 TUR-2298,ssp585,0.0000,0.0470,Artvin,Turkey
-TUR-2299,ssp585,0.0000,0.0546,Erzurum,Turkey
+TUR-2299,ssp585,0.1250,0.0546,Erzurum,Turkey
 TUR-2300,ssp585,0.1250,0.0780,Erzincan,Turkey
 TUR-2301,ssp585,0.0000,0.0494,Rize,Turkey
 TUR-2302,ssp585,0.0000,0.0300,Trabzon,Turkey
@@ -9636,31 +9636,31 @@ UGA-5620,ssp585,0.0000,0.0507,Kalungu,Uganda
 UGA-5621,ssp585,0.1250,0.0716,Rubirizi,Uganda
 UGA-5623,ssp585,0.0000,0.0648,Sheema,Uganda
 UGA-5625,ssp585,0.0000,0.0665,Nwoya,Uganda
-UKR-284,ssp585,0.0000,0.0671,Mykolayiv,Ukraine
-UKR-285,ssp585,0.2500,0.0608,Chernihiv,Ukraine
-UKR-286,ssp585,0.5000,0.0822,Rivne,Ukraine
-UKR-288,ssp585,0.1250,0.0613,Chernivtsi,Ukraine
-UKR-289,ssp585,0.6250,0.0638,Ivano-Frankivs'k,Ukraine
-UKR-290,ssp585,0.1250,0.0607,Khmel'nyts'kyy,Ukraine
-UKR-291,ssp585,0.6250,0.0727,L'viv,Ukraine
-UKR-292,ssp585,0.3750,0.0680,Ternopil',Ukraine
-UKR-293,ssp585,0.2500,0.0624,Transcarpathia,Ukraine
-UKR-318,ssp585,0.5000,0.0845,Volyn,Ukraine
-UKR-319,ssp585,0.3750,0.0792,Cherkasy,Ukraine
-UKR-320,ssp585,0.1250,0.0615,Kirovohrad,Ukraine
-UKR-321,ssp585,0.1250,0.0640,Kiev,Ukraine
-UKR-322,ssp585,0.0000,0.0590,Odessa,Ukraine
-UKR-323,ssp585,0.0000,0.0577,Vinnytsya,Ukraine
-UKR-324,ssp585,0.0000,0.0476,Zhytomyr,Ukraine
-UKR-325,ssp585,0.3750,0.0738,Sumy,Ukraine
-UKR-326,ssp585,0.0000,0.0689,Dnipropetrovs'k,Ukraine
-UKR-327,ssp585,0.1250,0.0845,Donets'k,Ukraine
-UKR-328,ssp585,0.1250,0.0718,Kharkiv,Ukraine
-UKR-329,ssp585,0.2500,0.1015,Luhans'k,Ukraine
-UKR-330,ssp585,0.1250,0.0699,Poltava,Ukraine
-UKR-331,ssp585,0.0000,0.0823,Zaporizhzhya,Ukraine
+UKR-284,ssp585,0.1250,0.0691,Mykolayiv,Ukraine
+UKR-285,ssp585,0.2500,0.0613,Chernihiv,Ukraine
+UKR-286,ssp585,0.5000,0.0820,Rivne,Ukraine
+UKR-288,ssp585,0.1250,0.0556,Chernivtsi,Ukraine
+UKR-289,ssp585,0.6250,0.0611,Ivano-Frankivs'k,Ukraine
+UKR-290,ssp585,0.1250,0.0630,Khmel'nyts'kyy,Ukraine
+UKR-291,ssp585,0.6250,0.0717,L'viv,Ukraine
+UKR-292,ssp585,0.5000,0.0668,Ternopil',Ukraine
+UKR-293,ssp585,0.2500,0.0546,Transcarpathia,Ukraine
+UKR-318,ssp585,0.5000,0.0851,Volyn,Ukraine
+UKR-319,ssp585,0.3750,0.0776,Cherkasy,Ukraine
+UKR-320,ssp585,0.1250,0.0627,Kirovohrad,Ukraine
+UKR-321,ssp585,0.2500,0.0657,Kiev,Ukraine
+UKR-322,ssp585,0.0000,0.0613,Odessa,Ukraine
+UKR-323,ssp585,0.1250,0.0565,Vinnytsya,Ukraine
+UKR-324,ssp585,0.1250,0.0460,Zhytomyr,Ukraine
+UKR-325,ssp585,0.3750,0.0724,Sumy,Ukraine
+UKR-326,ssp585,0.0000,0.0700,Dnipropetrovs'k,Ukraine
+UKR-327,ssp585,0.1250,0.0881,Donets'k,Ukraine
+UKR-328,ssp585,0.1250,0.0708,Kharkiv,Ukraine
+UKR-329,ssp585,0.2500,0.1010,Luhans'k,Ukraine
+UKR-330,ssp585,0.1250,0.0736,Poltava,Ukraine
+UKR-331,ssp585,0.0000,0.0828,Zaporizhzhya,Ukraine
 UKR-4826,ssp585,0.5000,0.0746,Kiev City,Ukraine
-UKR-4827,ssp585,0.0000,0.0635,Kherson,Ukraine
+UKR-4827,ssp585,0.0000,0.0646,Kherson,Ukraine
 URY-10,ssp585,0.1250,0.0553,Salto,Uruguay
 URY-11,ssp585,0.2500,0.0662,Soriano,Uruguay
 URY-12,ssp585,0.2500,0.0514,Cerro Largo,Uruguay
@@ -9682,7 +9682,7 @@ URY-9,ssp585,0.0000,0.0608,Río Negro,Uruguay
 USA-3513,ssp585,0.0000,0.0331,Massachusetts,United States of America
 USA-3514,ssp585,0.0000,0.0328,Minnesota,United States of America
 USA-3515,ssp585,0.3750,0.0522,Montana,United States of America
-USA-3516,ssp585,0.3750,0.0725,North Dakota,United States of America
+USA-3516,ssp585,0.2500,0.0725,North Dakota,United States of America
 USA-3517,ssp585,0.1250,0.0654,Hawaii,United States of America
 USA-3518,ssp585,0.2500,0.0298,Idaho,United States of America
 USA-3519,ssp585,0.0000,0.0454,Washington,United States of America
@@ -9743,30 +9743,30 @@ UZB-370,ssp585,0.0000,0.0344,Jizzakh,Uzbekistan
 UZB-371,ssp585,0.0000,0.0443,Sirdaryo,Uzbekistan
 UZB-372,ssp585,0.0000,0.0305,Tashkent,Uzbekistan
 VCT-5068,ssp585,0.0000,0.0441,Saint Patrick,St. Vin. and Gren.
-VEN-23,ssp585,0.0000,0.0361,Falcón,Venezuela
-VEN-25,ssp585,0.0000,0.0319,Apure,Venezuela
-VEN-26,ssp585,0.0000,0.0155,Barinas,Venezuela
-VEN-27,ssp585,0.0000,0.0240,Mérida,Venezuela
-VEN-28,ssp585,0.0000,0.0511,Táchira,Venezuela
-VEN-29,ssp585,0.0000,0.0196,Trujillo,Venezuela
-VEN-31,ssp585,0.0000,0.0272,Zulia,Venezuela
-VEN-32,ssp585,0.0000,0.0118,Cojedes,Venezuela
-VEN-33,ssp585,0.0000,0.0220,Carabobo,Venezuela
-VEN-34,ssp585,0.0000,0.0124,Lara,Venezuela
-VEN-35,ssp585,0.0000,0.0105,Portuguesa,Venezuela
-VEN-36,ssp585,0.0000,0.0125,Yaracuy,Venezuela
-VEN-38,ssp585,0.0000,0.0484,Amazonas,Venezuela
-VEN-39,ssp585,0.0000,0.0219,Bolívar,Venezuela
-VEN-40,ssp585,0.0000,0.0101,Anzoátegui,Venezuela
-VEN-41,ssp585,0.0000,0.0152,Aragua,Venezuela
-VEN-42,ssp585,0.0000,0.0317,Vargas,Venezuela
+VEN-23,ssp585,0.0000,0.0304,Falcón,Venezuela
+VEN-25,ssp585,0.0000,0.0226,Apure,Venezuela
+VEN-26,ssp585,0.0000,0.0162,Barinas,Venezuela
+VEN-27,ssp585,0.0000,0.0214,Mérida,Venezuela
+VEN-28,ssp585,0.0000,0.0477,Táchira,Venezuela
+VEN-29,ssp585,0.0000,0.0190,Trujillo,Venezuela
+VEN-31,ssp585,0.0000,0.0286,Zulia,Venezuela
+VEN-32,ssp585,0.0000,0.0112,Cojedes,Venezuela
+VEN-33,ssp585,0.0000,0.0193,Carabobo,Venezuela
+VEN-34,ssp585,0.0000,0.0128,Lara,Venezuela
+VEN-35,ssp585,0.0000,0.0110,Portuguesa,Venezuela
+VEN-36,ssp585,0.0000,0.0136,Yaracuy,Venezuela
+VEN-38,ssp585,0.0000,0.0478,Amazonas,Venezuela
+VEN-39,ssp585,0.0000,0.0237,Bolívar,Venezuela
+VEN-40,ssp585,0.0000,0.0100,Anzoátegui,Venezuela
+VEN-41,ssp585,0.0000,0.0162,Aragua,Venezuela
+VEN-42,ssp585,0.0000,0.0310,Vargas,Venezuela
 VEN-44,ssp585,0.0000,0.0518,Dependencias Federales,Venezuela
-VEN-45,ssp585,0.0000,0.0136,Guárico,Venezuela
-VEN-46,ssp585,0.0000,0.0166,Monagas,Venezuela
-VEN-47,ssp585,0.0000,0.0173,Miranda,Venezuela
+VEN-45,ssp585,0.0000,0.0130,Guárico,Venezuela
+VEN-46,ssp585,0.0000,0.0160,Monagas,Venezuela
+VEN-47,ssp585,0.0000,0.0178,Miranda,Venezuela
 VEN-48,ssp585,0.0000,0.0090,Nueva Esparta,Venezuela
-VEN-49,ssp585,0.0000,0.0180,Sucre,Venezuela
-VEN-65,ssp585,0.0000,0.0208,Delta Amacuro,Venezuela
+VEN-49,ssp585,0.0000,0.0218,Sucre,Venezuela
+VEN-65,ssp585,0.0000,0.0320,Delta Amacuro,Venezuela
 VGB+00?,ssp585,0.1250,0.0874,British Virgin Islands,British Virgin Is.
 VIR-4870,ssp585,0.0000,0.0696,Saint Croix,U.S. Virgin Is.
 VNM-429,ssp585,0.0000,0.0346,Quảng Ninh,Vietnam
@@ -9835,31 +9835,31 @@ VUT-562,ssp585,0.0000,0.0525,Tafea,Vanuatu
 VUT-563,ssp585,0.1250,0.0209,Malampa,Vanuatu
 VUT-564,ssp585,0.0000,0.0591,Penama,Vanuatu
 VUT-565,ssp585,0.1250,0.0446,Shefa,Vanuatu
-WEB+00?,ssp585,0.0000,0.0355,West Bank,Palestine
+WEB+00?,ssp585,0.0000,0.0383,West Bank,Palestine
 WSM-4984,ssp585,0.0000,0.0137,Tuamasaga,Samoa
 WSM-4990,ssp585,0.0000,0.0321,Gaga'emauga,Samoa
 WSM-4992,ssp585,0.0000,0.0231,Vaisigano,Samoa
 WSM-4994,ssp585,0.0000,0.0329,Palauli,Samoa
-YEM-150,ssp585,0.0000,0.0538,Sa`dah,Yemen
-YEM-151,ssp585,0.0000,0.0372,Al Hudaydah,Yemen
+YEM-150,ssp585,0.0000,0.0571,Sa`dah,Yemen
+YEM-151,ssp585,0.0000,0.0379,Al Hudaydah,Yemen
 YEM-152,ssp585,0.0000,0.0897,Al Mahwit,Yemen
-YEM-153,ssp585,0.2500,0.0920,Dhamar,Yemen
-YEM-154,ssp585,0.0000,0.0735,Hajjah,Yemen
-YEM-155,ssp585,0.1250,0.0867,Amran,Yemen
-YEM-156,ssp585,0.1250,0.0819,Ibb,Yemen
-YEM-157,ssp585,0.0000,0.0299,Lahij,Yemen
-YEM-158,ssp585,0.0000,0.0641,Ta`izz,Yemen
-YEM-332,ssp585,0.0000,0.0333,Al Mahrah,Yemen
-YEM-333,ssp585,0.0000,0.0940,Al Bayda',Yemen
-YEM-334,ssp585,0.0000,0.0666,Al Dali',Yemen
-YEM-335,ssp585,0.0000,0.0687,Al Jawf,Yemen
-YEM-336,ssp585,0.0000,0.0426,Shabwah,Yemen
-YEM-337,ssp585,0.0000,0.1121,Ma'rib,Yemen
-YEM-3496,ssp585,0.1250,0.1029,Sana'a,Yemen
-YEM-3497,ssp585,0.0000,0.0456,Hadramawt,Yemen
+YEM-153,ssp585,0.0000,0.0927,Dhamar,Yemen
+YEM-154,ssp585,0.0000,0.0744,Hajjah,Yemen
+YEM-155,ssp585,0.1250,0.0808,Amran,Yemen
+YEM-156,ssp585,0.1250,0.0796,Ibb,Yemen
+YEM-157,ssp585,0.0000,0.0372,Lahij,Yemen
+YEM-158,ssp585,0.0000,0.0614,Ta`izz,Yemen
+YEM-332,ssp585,0.0000,0.0504,Al Mahrah,Yemen
+YEM-333,ssp585,0.0000,0.0888,Al Bayda',Yemen
+YEM-334,ssp585,0.0000,0.0718,Al Dali',Yemen
+YEM-335,ssp585,0.0000,0.0656,Al Jawf,Yemen
+YEM-336,ssp585,0.0000,0.0434,Shabwah,Yemen
+YEM-337,ssp585,0.0000,0.0816,Ma'rib,Yemen
+YEM-3496,ssp585,0.0000,0.0907,Sana'a,Yemen
+YEM-3497,ssp585,0.0000,0.0443,Hadramawt,Yemen
 YEM-3498,ssp585,0.1250,0.0958,Amanat Al Asimah,Yemen
 YEM-3510,ssp585,0.0000,0.0314,`Adan,Yemen
-YEM-3511,ssp585,0.0000,0.0202,Abyan,Yemen
+YEM-3511,ssp585,0.0000,0.0228,Abyan,Yemen
 ZAF-1188,ssp585,0.0000,0.0313,Northern Cape,South Africa
 ZAF-1189,ssp585,0.0000,0.0624,Western Cape,South Africa
 ZAF-1201,ssp585,0.0000,0.0497,North West,South Africa
@@ -9868,7 +9868,7 @@ ZAF-1208,ssp585,0.0000,0.0735,Gauteng,South Africa
 ZAF-1209,ssp585,0.0000,0.0562,Mpumalanga,South Africa
 ZAF-1210,ssp585,0.0000,0.0500,Limpopo,South Africa
 ZAF-1216,ssp585,0.0000,0.0529,KwaZulu-Natal,South Africa
-ZAF-1926,ssp585,0.0000,0.0482,Eastern Cape,South Africa
+ZAF-1926,ssp585,0.1250,0.0482,Eastern Cape,South Africa
 ZMB-514,ssp585,0.0000,0.0380,Luapula,Zambia
 ZMB-515,ssp585,0.0000,0.0210,Northern,Zambia
 ZMB-516,ssp585,0.0000,0.0425,Central,Zambia

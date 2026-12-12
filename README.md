@@ -80,7 +80,7 @@ flowchart LR
   DEM[Copernicus DEM<br/>+ AR6 regional SLR + GTSM] --> TAB
   ISI[ISIMIP3b crops, fire,<br/>SSP population] --> TAB
   GAEZ[FAO GAEZ v4] --> TAB
-  POP[HRSL + WorldCover] --> TAB
+  POP[HRSL + ISIMIP3b 2020] --> TAB
   NE[Natural Earth] --> GRID[H3 r4 grid<br/>habitability mask] --> TAB
   DELTA --> TAB[15 indicators<br/>today · 2050 × 3 SSPs]
   TAB --> SCORE[pooled percentiles<br/>→ Haven · Change · Combined]
@@ -101,8 +101,8 @@ flowchart LR
 3. **Other hazards.** Water stress (Aqueduct 4.0, CMIP6-based), coastal exposure (bathtub model
    on the 90 m Copernicus DEM with IPCC AR6 regional relative sea-level rise plus the GTSM
    100-year storm tide), crop yield (GAEZ v4 baseline × ISIMIP3b yield change, 3 crop models ×
-   5 GCMs), burned area (ISIMIP3b fire models), population today (Meta HRSL with an ESA
-   WorldCover fallback) and in 2050 (ISIMIP3b SSP gridded population). SSP2-4.5 is bridged from
+   5 GCMs), burned area (ISIMIP3b fire models), population today (Meta HRSL, with the
+   ISIMIP3b 2020 grid where HRSL has gaps) and in 2050 (ISIMIP3b SSP gridded population). SSP2-4.5 is bridged from
    SSP1-2.6 and SSP3-7.0 by global warming level where a source lacks it.
 4. **Scores.** Indicators become pooled percentile ranks across today *and* 2050, so both
    periods share one scale. Theme weights give the **Haven** score; **Change** = 2050 − today;
@@ -189,6 +189,6 @@ licences of their inputs. The most restrictive are CC BY-SA 4.0 (NEX-GDDP-CMIP6)
 3.0 IGO (GAEZ v4). Please cite NASA NEX-GDDP-CMIP6 (Thrasher et al. 2022), WRI Aqueduct 4.0 (Kuzma et al.
 2023), ISIMIP3b (Jägermeyr et al. 2021 and the per-dataset DOIs), IPCC AR6 sea-level projections
 (Garner et al.), GTSM storm-tide indicators (Muis et al. 2020, C3S), FAO/IIASA GAEZ v4, Copernicus DEM (© DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018,
-provided under COPERNICUS by the European Union and ESA), Meta/CIESIN HRSL, ESA WorldCover,
+provided under COPERNICUS by the European Union and ESA), Meta/CIESIN HRSL, geoBoundaries (Runfola et al. 2020), Niva et al. (2023) net migration,
 ERA5 (Copernicus Climate Change Service) and Natural Earth. See
 [docs/data-sources.md](docs/data-sources.md).

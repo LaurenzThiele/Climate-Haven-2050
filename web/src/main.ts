@@ -2,19 +2,34 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import "./style.css";
 
 import { H3HexagonLayer } from "@deck.gl/geo-layers";
-import { ScatterplotLayer } from "@deck.gl/layers";
+import { GeoJsonLayer, ScatterplotLayer } from "@deck.gl/layers";
 import { MapboxOverlay } from "@deck.gl/mapbox";
 import { cellToLatLng } from "h3-js";
 import maplibregl from "maplibre-gl";
 
 import { type RampName, type Theme, RAMPS, cssGradient, interpolate, rampColors } from "./colors";
-import { type Dataset, loadDataset } from "./data";
-import { escapeHtml, indicatorValue, pct, population, score100, signed } from "./format";
+import { type Dataset, type RegionLevelName, loadDataset } from "./data";
+import { escapeHtml, indicatorValue, migrationText, pct, population, score100, signed } from "./format";
 import { type RankKind, type RankRow, rank } from "./rankings";
+import {
+  type SearchEntry,
+  aggregate,
+  buildSearchIndex,
+  search as searchIndex,
+  unitCells,
+  unitMean,
+  unitPopulation,
+} from "./regions";
 import { Scorer, type Scores } from "./score";
 
-type View = "haven" | "change" | "confidence";
+type View = "haven" | "change" | "confidence" | "migration";
 type Period = "today" | "2050";
+type Units = "cells" | "regions";
+
+interface RegionSel {
+  level: RegionLevelName;
+  id: number;
+}
 
 interface State {
   view: View;
@@ -24,7 +39,9 @@ interface State {
   weights: Record<string, number>;
   adaptive: number;
   rank: RankKind;
+  units: Units;
   selected: number | null;
+  region: RegionSel | null;
   theme: Theme;
 }
 
@@ -47,6 +64,8 @@ const VIEW_HINTS: Record<View, string> = {
     "How the Haven score moves from today to 2041–2060. Red = less liveable, blue = more liveable.",
   confidence:
     "Share of the 8 climate models that agree on the direction of the change in Haven score.",
+  migration:
+    "Observed net migration 2000–2019 (people moving in minus moving out, per 1,000 residents per year; Niva et al. 2023). Not a projection.",
 };
 
 const $ = <T extends HTMLElement>(sel: string): T => {
@@ -65,7 +84,17 @@ function readHash(ds: Dataset): Partial<State> {
   const p = new URLSearchParams(location.hash.slice(1));
   const out: Partial<State> = {};
   const v = p.get("view");
-  if (v === "haven" || v === "change" || v === "confidence") out.view = v;
+  if (v === "haven" || v === "change" || v === "confidence" || v === "migration") out.view = v;
+  const u = p.get("u");
+  if (u === "cells" || u === "regions") out.units = u;
+  const r = p.get("r");
+  if (r) {
+    const [lv, id] = r.split(":");
+    const i = Number(id);
+    if ((lv === "adm1" || lv === "adm2") && Number.isInteger(i) && i >= 0 && i < ds.levels[lv].ptr.length - 1) {
+      out.region = { level: lv, id: i };
+    }
+  }
   const t = p.get("t");
   if (t === "today" || t === "2050") out.period = t;
   const s = p.get("s");
@@ -83,7 +112,9 @@ function readHash(ds: Dataset): Partial<State> {
 function writeHash(st: State, ds: Dataset): void {
   const p = new URLSearchParams({ view: st.view, t: st.period, s: st.scenario });
   if (st.preset !== "custom") p.set("p", st.preset);
-  if (st.selected !== null) p.set("cell", ds.cells[st.selected]);
+  if (st.units !== "cells") p.set("u", st.units);
+  if (st.region) p.set("r", `${st.region.level}:${st.region.id}`);
+  else if (st.selected !== null) p.set("cell", ds.cells[st.selected]);
   history.replaceState(null, "", `#${p.toString()}`);
 }
 
@@ -108,7 +139,9 @@ async function main(): Promise<void> {
     weights: { ...m.presets[m.default_preset].weights },
     adaptive: 0,
     rank: "places",
+    units: "cells",
     selected: null,
+    region: null,
     theme: initialTheme(),
     ...readHash(ds),
   };
@@ -155,11 +188,10 @@ async function main(): Promise<void> {
   const indices: number[] = Array.from({ length: n }, (_, i) => i);
   const tooltip = $("#tooltip");
 
-  function valueFor(c: number): number {
-    if (st.view === "change") return scores.change[c];
-    if (st.view === "confidence") return ds.scen[st.scenario].unit("change_agree")[c];
-    return st.period === "today" ? scores.havenToday[c] : scores.haven[c];
-  }
+  const adm1 = ds.levels.adm1;
+  const nAdm1 = adm1.ptr.length - 1;
+  const regionColors = new Uint8Array(nAdm1 * 4);
+  let regionValues: Float32Array = new Float32Array(nAdm1);
 
   let agreeCache: { s: string; v: Float32Array } | null = null;
   function agreement(): Float32Array {
@@ -169,53 +201,90 @@ async function main(): Promise<void> {
     return agreeCache.v;
   }
 
+  const pop2050 = (): Float32Array => ds.scen[st.scenario].raw("population_2050") as Float32Array;
+
+  /** Cell values of the current view and the population that weights them in regions. */
+  function viewValues(): { values: Float32Array; pop: Float32Array } {
+    if (st.view === "migration") return { values: ds.migration, pop: ds.population };
+    if (st.view === "change") return { values: scores.change, pop: pop2050() };
+    if (st.view === "confidence") return { values: agreement(), pop: pop2050() };
+    return st.period === "today"
+      ? { values: scores.havenToday, pop: ds.population }
+      : { values: scores.haven, pop: pop2050() };
+  }
+
+  function valueFor(c: number): number {
+    return viewValues().values[c];
+  }
+
+  function rampFor(view: View): RampName {
+    if (view === "haven") return "haven";
+    if (view === "change") return "diverging";
+    if (view === "migration") return "migration";
+    return "confidence";
+  }
+
+  function paint(values: Float32Array, out: Uint8Array, stops: readonly string[], ramp: RampName): void {
+    const [lo, hi] = legendDomain;
+    for (let i = 0; i < values.length; i++) {
+      const v = values[i];
+      const o = i * 4;
+      if (!(v === v)) {
+        out[o] = out[o + 1] = out[o + 2] = 128;
+        out[o + 3] = 60;
+        continue;
+      }
+      let t = (v - lo) / (hi - lo);
+      if (ramp === "migration") {
+        // Symmetric log scale: most places sit near zero, a few receive or lose very many people.
+        const k = Math.max(Math.abs(lo), Math.abs(hi));
+        t = 0.5 + (0.5 * Math.sign(v) * Math.log1p(Math.abs(v))) / Math.log1p(k);
+      }
+      const [r, g, b] = interpolate(stops, t);
+      out[o] = r;
+      out[o + 1] = g;
+      out[o + 2] = b;
+      out[o + 3] = 235;
+    }
+  }
+
   function recolor(): void {
-    let ramp: RampName;
-    let values: Float32Array;
+    const ramp = rampFor(st.view);
+    const { values, pop } = viewValues();
     if (st.view === "haven") {
-      ramp = "haven";
-      values = st.period === "today" ? scores.havenToday : scores.haven;
       // Shared domain for today and 2050 so the toggle shows real change.
       const [lo, hi] = quantile([scores.havenToday, scores.haven], [0.01, 0.99]);
       legendDomain = [lo, hi];
-    } else if (st.view === "change") {
-      ramp = "diverging";
-      values = scores.change;
-      const [lo, hi] = quantile([scores.change], [0.02, 0.98]);
+    } else if (st.view === "change" || st.view === "migration") {
+      const [lo, hi] = quantile([values], [0.02, 0.98]);
       const r = Math.max(Math.abs(lo), Math.abs(hi), 1e-6);
       legendDomain = [-r, r];
     } else {
-      ramp = "confidence";
-      values = agreement();
       legendDomain = [0.5, 1];
     }
     const stops = rampColors(st.theme, ramp);
-    const [lo, hi] = legendDomain;
-    for (let c = 0; c < n; c++) {
-      const v = values[c];
-      const o = c * 4;
-      if (!(v === v)) {
-        colors[o] = colors[o + 1] = colors[o + 2] = 128;
-        colors[o + 3] = 60;
-        continue;
-      }
-      const [r, g, b] = interpolate(stops, (v - lo) / (hi - lo));
-      colors[o] = r;
-      colors[o + 1] = g;
-      colors[o + 2] = b;
-      colors[o + 3] = 235;
-    }
+    paint(values, colors, stops, ramp);
+    regionValues = aggregate(adm1, values, pop);
+    paint(regionValues, regionColors, stops, ramp);
     colorVersion++;
     renderLegend(ramp);
     renderLayers();
   }
 
+  function selectedCells(): number[] {
+    if (st.region) return unitCells(ds.levels[st.region.level], st.region.id);
+    return [];
+  }
+
   function renderLayers(): void {
-    const sel = st.selected;
+    const sel = st.region ? null : st.selected;
     const analog = sel !== null ? ds.scen[st.scenario].raw("analog")[sel] : -1;
     const highlight = [sel, analog].filter((x): x is number => x !== null && x >= 0);
-    overlay.setProps({
-      layers: [
+    const ink: [number, number, number] = st.theme === "dark" ? [255, 255, 255] : [25, 25, 25];
+    const members = selectedCells();
+    const layers: unknown[] = [];
+    if (st.units === "cells") {
+      layers.push(
         new H3HexagonLayer<number>({
           // Interleaved with MapLibre: drawn beneath the country borders.
           ...({ beforeId: "borders" } as object),
@@ -229,43 +298,85 @@ async function main(): Promise<void> {
           pickable: true,
           coverage: 1,
           updateTriggers: { getFillColor: colorVersion },
-          onHover: ({ index, x, y }) => showTooltip(index >= 0 ? index : undefined, x, y),
+          onHover: ({ index, x, y }) => showTooltip(index >= 0 ? { cell: index } : undefined, x, y),
           onClick: ({ index }) => {
             if (index >= 0) select(index, false);
           },
         }),
+      );
+    } else {
+      layers.push(
+        new GeoJsonLayer({
+          ...({ beforeId: "borders" } as object),
+          id: "adm1",
+          data: ds.adm1Geo,
+          filled: true,
+          stroked: true,
+          getFillColor: (f: GeoJSON.Feature) => {
+            const r = (f.properties as { r: number }).r;
+            return [regionColors[r * 4], regionColors[r * 4 + 1], regionColors[r * 4 + 2], regionColors[r * 4 + 3]];
+          },
+          getLineColor: st.theme === "dark" ? [20, 20, 20, 160] : [255, 255, 255, 170],
+          lineWidthUnits: "pixels",
+          getLineWidth: 0.5,
+          pickable: true,
+          updateTriggers: { getFillColor: colorVersion, getLineColor: st.theme },
+          onHover: ({ object, x, y }) =>
+            showTooltip(object ? { region: (object as GeoJSON.Feature).properties?.r as number } : undefined, x, y),
+          onClick: ({ object }) => {
+            if (object) selectRegion({ level: "adm1", id: (object as GeoJSON.Feature).properties?.r as number }, false);
+          },
+        }),
+      );
+    }
+    if (members.length) {
+      layers.push(
         new H3HexagonLayer<number>({
-          id: "highlight",
-          data: highlight,
+          id: "region-cells",
+          data: members,
           getHexagon: (i: number) => ds.cells[i],
           filled: false,
           stroked: true,
           extruded: false,
-          getLineColor: (i: number) => (i === sel ? (st.theme === "dark" ? [255, 255, 255] : [25, 25, 25]) : [244, 114, 48]),
+          getLineColor: ink,
           lineWidthUnits: "pixels",
-          getLineWidth: 2.5,
-          updateTriggers: { getLineColor: [sel, st.theme] },
+          getLineWidth: 1.5,
+          updateTriggers: { getLineColor: st.theme },
         }),
-        // Fixed-size rings so the selection (and its analogue, orange) is visible at any zoom.
-        new ScatterplotLayer<number>({
-          id: "highlight-ring",
-          data: highlight,
-          getPosition: (i: number) => {
-            const [lat, lng] = cellToLatLng(ds.cells[i]);
-            return [lng, lat];
-          },
-          filled: false,
-          stroked: true,
-          radiusUnits: "pixels",
-          getRadius: 9,
-          lineWidthUnits: "pixels",
-          getLineWidth: 2.5,
-          getLineColor: (i: number) =>
-            i === sel ? (st.theme === "dark" ? [255, 255, 255] : [25, 25, 25]) : [244, 114, 48],
-          updateTriggers: { getLineColor: [sel, st.theme] },
-        }),
-      ],
-    });
+      );
+    }
+    layers.push(
+      new H3HexagonLayer<number>({
+        id: "highlight",
+        data: highlight,
+        getHexagon: (i: number) => ds.cells[i],
+        filled: false,
+        stroked: true,
+        extruded: false,
+        getLineColor: (i: number) => (i === sel ? ink : [244, 114, 48]),
+        lineWidthUnits: "pixels",
+        getLineWidth: 2.5,
+        updateTriggers: { getLineColor: [sel, st.theme] },
+      }),
+      // Fixed-size rings so the selection (and its analogue, orange) is visible at any zoom.
+      new ScatterplotLayer<number>({
+        id: "highlight-ring",
+        data: highlight,
+        getPosition: (i: number) => {
+          const [lat, lng] = cellToLatLng(ds.cells[i]);
+          return [lng, lat];
+        },
+        filled: false,
+        stroked: true,
+        radiusUnits: "pixels",
+        getRadius: 9,
+        lineWidthUnits: "pixels",
+        getLineWidth: 2.5,
+        getLineColor: (i: number) => (i === sel ? ink : [244, 114, 48]),
+        updateTriggers: { getLineColor: [sel, st.theme] },
+      }),
+    );
+    overlay.setProps({ layers: layers as never });
   }
 
   function cellName(c: number): string {
@@ -274,19 +385,36 @@ async function main(): Promise<void> {
     return place.startsWith("—") ? ds.lookup.regions[ds.region[c]].split(" · ")[0] : `Near ${place}`;
   }
 
-  function showTooltip(c: number | undefined, x: number, y: number): void {
-    if (c === undefined || c === null) {
+  function regionLabel(r: RegionSel): { name: string; sub: string } {
+    const l = ds.levels[r.level];
+    const country = ds.lookup.region_countries[l.country[r.id]] ?? "";
+    let sub = country;
+    if (r.level === "adm2") {
+      const p = ds.adm2Parent[r.id];
+      if (p >= 0) sub = `${ds.levels.adm1.names[p]} · ${country}`;
+    }
+    return { name: l.names[r.id], sub };
+  }
+
+  function valueLabel(v: number): string {
+    if (st.view === "change") return `Change ${signed(v * 100, 0)} points`;
+    if (st.view === "confidence") return `${pct(v)} of models agree`;
+    if (st.view === "migration") return `Net migration ${migrationText(v)}`;
+    return `Haven ${score100(v)} / 100`;
+  }
+
+  function showTooltip(t: { cell?: number; region?: number } | undefined, x: number, y: number): void {
+    if (!t) {
       tooltip.hidden = true;
       return;
     }
-    const v = valueFor(c);
-    const label =
-      st.view === "change"
-        ? `Change ${signed(v * 100, 0)} points`
-        : st.view === "confidence"
-          ? `${pct(v)} of models agree`
-          : `Haven ${score100(v)} / 100`;
-    tooltip.innerHTML = `<strong>${escapeHtml(cellName(c))}</strong><br>${escapeHtml(ds.lookup.countries[ds.country[c]])}<br>${label}`;
+    if (t.region !== undefined) {
+      const { name, sub } = regionLabel({ level: "adm1", id: t.region });
+      tooltip.innerHTML = `<strong>${escapeHtml(name)}</strong><br>${escapeHtml(sub)}<br>${valueLabel(regionValues[t.region])}`;
+    } else if (t.cell !== undefined) {
+      const c = t.cell;
+      tooltip.innerHTML = `<strong>${escapeHtml(cellName(c))}</strong><br>${escapeHtml(ds.lookup.countries[ds.country[c]])}<br>${valueLabel(valueFor(c))}`;
+    }
     tooltip.style.left = `${x + 14}px`;
     tooltip.style.top = `${y + 14}px`;
     tooltip.hidden = false;
@@ -309,16 +437,26 @@ async function main(): Promise<void> {
       left = `${signed(lo * 100, 0)} worse`;
       mid = "0";
       right = `${signed(hi * 100, 0)} better`;
+    } else if (ramp === "migration") {
+      title = "Net migration 2000–2019, per 1,000 residents per year";
+      left = `${signed(lo, 0)} people leave`;
+      mid = "0";
+      right = `${signed(hi, 0)} people arrive`;
     } else {
       title = `Model agreement on the direction of change, ${scenLabel()}`;
       left = "50 % (models split)";
       right = "100 % (all agree)";
     }
+    const unitNote =
+      st.units === "regions"
+        ? `<p class="hint">Regions: population-weighted mean of their hexagons (geoBoundaries first-level units).</p>`
+        : "";
     $("#legend").innerHTML = `
       <h2 class="label">${escapeHtml(title)}</h2>
       <div class="ramp" style="background:${cssGradient(stops)}"></div>
       <div class="ramp-labels"><span>${left}</span>${mid ? `<span>${mid}</span>` : ""}<span>${right}</span></div>
-      <p class="hint"><span class="swatch nodata"></span> Grey: no score (uninhabitable mask or missing data).</p>`;
+      ${ramp === "migration" ? `<p class="hint">Colour scale is logarithmic. Values are 20-year averages (Niva et al. 2023).</p>` : ""}
+      <p class="hint"><span class="swatch nodata"></span> Grey: no score (uninhabitable mask or missing data).</p>${unitNote}`;
   }
 
   const scenLabel = (): string => m.scenarios.find((s) => s.id === st.scenario)?.label ?? st.scenario;
@@ -366,6 +504,7 @@ async function main(): Promise<void> {
       if (out) out.textContent = `${Math.round(((st.weights[t] ?? 0) / total) * 100)} %`;
     });
     $("#period-section").classList.toggle("disabled", st.view !== "haven");
+    $("#scenario-section").classList.toggle("disabled", st.view === "migration");
     $("#view-hint").textContent = VIEW_HINTS[st.view];
     const sm = m.scenarios.find((s) => s.id === st.scenario);
     $("#scenario-hint").textContent = sm?.description ?? "";
@@ -377,7 +516,8 @@ async function main(): Promise<void> {
     scores = scorer.score(st.scenario, st.weights, st.adaptive);
     recolor();
     renderRankings();
-    if (st.selected !== null) renderDetails(st.selected);
+    if (st.region) renderRegionDetails(st.region);
+    else if (st.selected !== null) renderDetails(st.selected);
     writeHash(st, ds);
   }
 
@@ -385,7 +525,7 @@ async function main(): Promise<void> {
     seg.addEventListener("click", (e) => {
       const b = (e.target as HTMLElement).closest("button");
       if (!b || !b.dataset.value) return;
-      const key = seg.dataset.key as "view" | "period" | "scenario" | "rank";
+      const key = seg.dataset.key as "view" | "period" | "scenario" | "rank" | "units";
       if (key === "rank") {
         st.rank = b.dataset.value as RankKind;
         syncControls();
@@ -481,7 +621,10 @@ async function main(): Promise<void> {
   const rankTable = $("#rank-table");
   const activateRow = (e: Event): void => {
     const tr = (e.target as HTMLElement).closest<HTMLElement>("tr[data-row]");
-    if (tr) select(rows[Number(tr.dataset.row)].cell, true);
+    if (!tr) return;
+    const row = rows[Number(tr.dataset.row)];
+    if (row.region !== undefined) selectRegion({ level: "adm1", id: row.region }, true);
+    else select(row.cell, true);
   };
   rankTable.addEventListener("click", activateRow);
   rankTable.addEventListener("keydown", (e) => {
@@ -491,6 +634,7 @@ async function main(): Promise<void> {
   // ---------- details ----------
   function select(c: number, fly: boolean): void {
     st.selected = c;
+    st.region = null;
     renderDetails(c);
     renderLayers();
     showTab("details");
@@ -565,20 +709,134 @@ async function main(): Promise<void> {
     });
   }
 
-  // ---------- search ----------
-  const byPlace = new Map<string, number>();
-  for (let c = 0; c < n; c++) {
-    const name = ds.lookup.places[ds.place[c]].replace(/, $/, "");
-    if (name.startsWith("—")) continue;
-    const prev = byPlace.get(name);
-    if (prev === undefined || ds.population[c] > ds.population[prev]) byPlace.set(name, c);
+  function selectRegion(r: RegionSel, fly: boolean): void {
+    st.region = r;
+    st.selected = null;
+    renderRegionDetails(r);
+    renderLayers();
+    showTab("details");
+    writeHash(st, ds);
+    if (fly) {
+      const cells = unitCells(ds.levels[r.level], r.id);
+      if (!cells.length) return;
+      let w = 180;
+      let e = -180;
+      let so = 90;
+      let n = -90;
+      for (const c of cells) {
+        const [lat, lng] = cellToLatLng(ds.cells[c]);
+        w = Math.min(w, lng);
+        e = Math.max(e, lng);
+        so = Math.min(so, lat);
+        n = Math.max(n, lat);
+      }
+      map.fitBounds(
+        [
+          [w - 0.6, so - 0.6],
+          [e + 0.6, n + 0.6],
+        ],
+        { padding: 80, maxZoom: 6 },
+      );
+    }
   }
-  const placeNames = [...byPlace.keys()].sort((a, b) => ds.population[byPlace.get(b) as number] - ds.population[byPlace.get(a) as number]);
-  $("#place-list").innerHTML = placeNames.slice(0, 3000).map((p) => `<option value="${escapeHtml(p)}"></option>`).join("");
+
+  function renderRegionDetails(r: RegionSel): void {
+    const l = ds.levels[r.level];
+    const u = r.id;
+    const sb = ds.scen[st.scenario];
+    const p50 = pop2050();
+    const { name, sub } = regionLabel(r);
+    const mean = (v: Float32Array, pop: Float32Array): number => unitMean(l, u, v, pop);
+    const cells = unitCells(l, u);
+    const today = mean(scores.havenToday, ds.population);
+    const fut = mean(scores.haven, p50);
+    const indRows = m.indicators
+      .map((ind) => {
+        const [lo0, hi0] = ind.range;
+        const t = mean(ds.base.decode(`${ind.id}.value`, lo0, hi0), ds.population);
+        const f = mean(sb.decode(`${ind.id}.value`, lo0, hi0), p50);
+        return `<tr><th scope="row" title="${escapeHtml(ind.description)}">${escapeHtml(ind.name)}${ind.in_score ? "" : ' <span class="sub">(context only)</span>'}</th>
+          <td class="num">${indicatorValue(ind, t)}</td><td class="num">${indicatorValue(ind, f)}</td></tr>`;
+      })
+      .join("");
+    const mig = mean(ds.migration, ds.population);
+    const parent = r.level === "adm2" ? ds.adm2Parent[u] : -1;
+    $("#details").innerHTML = `
+      <h2 class="place">${escapeHtml(name)}</h2>
+      <p class="sub">${r.level === "adm1" ? "Region" : "District"} · ${escapeHtml(sub)} · ${population(unitPopulation(l, u, ds.population))} people today, ${population(unitPopulation(l, u, p50))} in 2050 (${escapeHtml(scenLabel())})</p>
+      <div class="tiles">
+        <div class="tile"><span class="k">Haven today</span><span class="v">${score100(today)}</span></div>
+        <div class="tile"><span class="k">Haven 2050</span><span class="v">${score100(fut)}</span></div>
+        <div class="tile"><span class="k">Change</span><span class="v">${signed(mean(scores.change, p50) * 100, 0)}</span></div>
+        <div class="tile"><span class="k">Confidence</span><span class="v">${pct(mean(agreement(), p50))}</span></div>
+      </div>
+      <p class="hint">Combined score ${score100(mean(scores.combined, p50))}. Population-weighted mean of the ${cells.length} hexagon${cells.length === 1 ? "" : "s"} it overlaps (outlined on the map); the climate data resolve about 25 km, so neighbouring small districts share values.</p>
+      <h3 class="label">Migration 2000–2019</h3>
+      <p>Net migration <strong>${migrationText(mig)}</strong> (people moving in minus moving out, per 1,000 residents; Niva et al. 2023).</p>
+      ${parent >= 0 ? `<button class="btn" id="to-parent" type="button">Show ${escapeHtml(ds.levels.adm1.names[parent])}</button>` : ""}
+      <h3 class="label">Indicators (${escapeHtml(scenLabel())}, population-weighted)</h3>
+      <div class="table-wrap"><table class="ind">
+        <thead><tr><th scope="col">Indicator</th><th scope="col" class="num">${m.baseline_period}</th><th scope="col" class="num">${m.future_period}<span class="sub">model median</span></th></tr></thead>
+        <tbody>${indRows}</tbody></table></div>`;
+    document.getElementById("to-parent")?.addEventListener("click", () => selectRegion({ level: "adm1", id: parent }, true));
+  }
+
+  // ---------- search ----------
+  const index = buildSearchIndex(ds);
   const search = $<HTMLInputElement>("#search");
-  search.addEventListener("change", () => {
-    const c = byPlace.get(search.value);
-    if (c !== undefined) select(c, true);
+  const list = $<HTMLUListElement>("#search-results");
+  let hits: SearchEntry[] = [];
+  let active = -1;
+  const KIND_LABEL: Record<SearchEntry["kind"], string> = { place: "Place", adm1: "Region", adm2: "District" };
+  function renderHits(): void {
+    list.innerHTML = hits
+      .map(
+        (h, i) => `<li role="option" id="hit-${i}" data-i="${i}" aria-selected="${i === active}">
+          <span class="pl">${escapeHtml(h.label)}</span><span class="sub">${KIND_LABEL[h.kind]} · ${escapeHtml(h.sub)}</span></li>`,
+      )
+      .join("");
+    list.hidden = hits.length === 0;
+    search.setAttribute("aria-expanded", String(hits.length > 0));
+    if (active >= 0) search.setAttribute("aria-activedescendant", `hit-${active}`);
+    else search.removeAttribute("aria-activedescendant");
+  }
+  function choose(h: SearchEntry): void {
+    hits = [];
+    active = -1;
+    renderHits();
+    search.value = h.label;
+    if (h.kind === "place") select(h.id, true);
+    else selectRegion({ level: h.kind, id: h.id }, true);
+  }
+  search.addEventListener("input", () => {
+    hits = searchIndex(index, search.value);
+    active = -1;
+    renderHits();
+  });
+  search.addEventListener("keydown", (e) => {
+    if (!hits.length) return;
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      active = (active + (e.key === "ArrowDown" ? 1 : -1) + hits.length) % hits.length;
+      renderHits();
+    } else if (e.key === "Enter") {
+      e.preventDefault();
+      choose(hits[Math.max(active, 0)]);
+    } else if (e.key === "Escape") {
+      hits = [];
+      renderHits();
+    }
+  });
+  list.addEventListener("mousedown", (e) => {
+    const li = (e.target as HTMLElement).closest<HTMLElement>("li[data-i]");
+    if (li) {
+      e.preventDefault();
+      choose(hits[Number(li.dataset.i)]);
+    }
+  });
+  search.addEventListener("blur", () => {
+    hits = [];
+    renderHits();
   });
 
   // ---------- go ----------
@@ -586,7 +844,8 @@ async function main(): Promise<void> {
   map.on("load", () => {
     recolor();
     renderRankings();
-    if (st.selected !== null) select(st.selected, true);
+    if (st.region) selectRegion(st.region, true);
+    else if (st.selected !== null) select(st.selected, true);
     $("#loading").hidden = true;
   });
 }

@@ -28,7 +28,25 @@ DIVERGING = [
     "#0e3d7e",
 ]
 
+# Brown (people leave) ↔ grey ↔ teal (people arrive): direction without a better/worse reading.
+MIGRATION = [
+    "#6b350a",
+    "#9a5214",
+    "#c07a2c",
+    "#dba566",
+    "#efefef",
+    "#6dbfae",
+    "#2a9d8f",
+    "#137a70",
+    "#0b4f49",
+]
+
 
 def cmap(name: str) -> LinearSegmentedColormap:
-    stops = {"haven": HAVEN, "confidence": CONFIDENCE, "diverging": DIVERGING}[name]
+    stops = {
+        "haven": HAVEN,
+        "confidence": CONFIDENCE,
+        "diverging": DIVERGING,
+        "migration": MIGRATION,
+    }[name]
     return LinearSegmentedColormap.from_list(f"haven_{name}", stops)

@@ -101,6 +101,38 @@ sources:
     resolution: country, annual
     files:
       country_index: https://gain.nd.edu/assets/647440/ndgain_countryindex_2026.zip
+  geoboundaries:
+    name: geoBoundaries CGAZ (Comprehensive Global Administrative Zones) ADM1 and ADM2
+    provider: William & Mary geoLab (GitHub repository wmgeolab/geoBoundaries, git-LFS media host)
+    url: https://www.geoboundaries.org/
+    licence: >-
+      Per country, all open with attribution: mostly ODbL 1.0, CC BY 3.0 IGO / 4.0 and public
+      domain; a few CC BY-SA. Per-boundary licences are listed in geoBoundariesOpen-meta.csv.
+      geoBoundaries' own derivative work is CC BY 4.0.
+    citation: >-
+      Runfola, D. et al. (2020). geoBoundaries: A global database of political administrative boundaries. PLoS ONE 15(4):
+      e0231866. https://doi.org/10.1371/journal.pone.0231866
+    resolution: 3,224 first-level and 49,349 second-level units (CGAZ, disputed areas harmonised)
+    files:
+      adm1: https://media.githubusercontent.com/media/wmgeolab/geoBoundaries/main/releaseData/CGAZ/geoBoundariesCGAZ_ADM1.geojson
+      adm2: https://media.githubusercontent.com/media/wmgeolab/geoBoundaries/main/releaseData/CGAZ/geoBoundariesCGAZ_ADM2.geojson
+      meta: https://raw.githubusercontent.com/wmgeolab/geoBoundaries/main/releaseData/geoBoundariesOpen-meta.csv
+  niva_migration:
+    name: Global net migration 2000–2019 (admin-2 polygons, annual rates)
+    provider: Niva et al., Aalto University (Zenodo record 7997134)
+    url: https://doi.org/10.5281/zenodo.7997134
+    licence: CC BY 4.0
+    citation: >-
+      Niva, V., Horton, A., Virkki, V., Heino, M., Kallio, M., Kinnunen, P.,
+      Abel, G. J., Muttarak, R., Taka, M., Varis, O., Kummu, M. (2023). World's human migration
+      patterns in 2000–2019 unveiled by high-resolution data. Nature Human Behaviour 7, 2023–2037.
+      https://doi.org/10.1038/s41562-023-01689-4
+    resolution: >-
+      42,621 admin-2 units (admin-1 or national where no finer data); net migration per 1,000
+      people per year. Only the attribute values are used; the polygons are GADM-derived and are
+      not redistributed.
+    files:
+      adm2: https://zenodo.org/records/7997134/files/polyg_adm2_dataNetMgr.gpkg
   copernicus_dem:
     name: Copernicus DEM GLO-90 (COG)
     provider: ESA / Airbus, AWS Open Data Registry
@@ -134,16 +166,6 @@ sources:
     base_url: https://dataforgood-fb-data.s3.amazonaws.com/hrsl-cogs/hrsl_general
     files:
       vrt: https://dataforgood-fb-data.s3.amazonaws.com/hrsl-cogs/hrsl_general/hrsl_general-latest.vrt
-  esa_worldcover:
-    name: ESA WorldCover 10 m 2021 v200 (built-up class, for dasymetric population fallback)
-    provider: European Space Agency, AWS Open Data Registry
-    url: https://registry.opendata.aws/esa-worldcover-vito/
-    licence: CC BY 4.0
-    citation: >-
-      Zanaga, D., Van De Kerchove, R., Daems, D. et al. (2022). ESA WorldCover 10 m 2021 v200.
-      https://doi.org/10.5281/zenodo.7254221
-    resolution: 10 m; read at the 32× COG overview (~320 m)
-    base_url: https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map
   era5_cds:
     name: ERA5 at 0.25° — post-processed daily statistics (Tmax, Tmin) and monthly means (T2m, precipitation); validation only
     provider: ECMWF Copernicus Climate Change Service, Climate Data Store (datasets derived-era5-single-levels-daily-statistics and reanalysis-era5-single-levels-monthly-means)

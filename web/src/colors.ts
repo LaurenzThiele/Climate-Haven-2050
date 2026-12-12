@@ -1,7 +1,8 @@
 /**
  * Colour ramps. Sequential = one hue light→dark (stepped separately for the dark theme);
  * diverging = red (worse) ↔ grey midpoint ↔ blue (better), arms matched in OKLCH lightness.
- * Ramps were checked with the dataviz palette validator (monotone lightness, single hue).
+ * Ramps were checked with the dataviz palette validator (monotone lightness, single hue; each
+ * migration arm also clears 2:1 at its light end).
  */
 export type RGB = [number, number, number];
 
@@ -21,6 +22,11 @@ export const RAMPS = {
       "#721c1d", "#9d2b2c", "#de5955", "#f4b0aa", "#efefef",
       "#9dc8f7", "#338ced", "#1757ac", "#0e3d7e",
     ],
+    // Migration: brown (people leave) ↔ grey ↔ teal (people arrive); no better/worse reading.
+    migration: [
+      "#6b350a", "#9a5214", "#c07a2c", "#dba566", "#efefef",
+      "#6dbfae", "#2a9d8f", "#137a70", "#0b4f49",
+    ],
     land: "#e4e4e4",
     border: "#ffffff",
     background: "#f9f9f9",
@@ -33,6 +39,10 @@ export const RAMPS = {
       "#f4b0aa", "#ea8780", "#de5955", "#9d2b2c", "#383838",
       "#1757ac", "#338ced", "#6aabf1", "#9dc8f7",
     ],
+    migration: [
+      "#dba566", "#c07a2c", "#9a5214", "#6b350a", "#383838",
+      "#0b4f49", "#137a70", "#2a9d8f", "#6dbfae",
+    ],
     land: "#2a2a2a",
     border: "#191919",
     background: "#0b0b0b",
@@ -40,7 +50,7 @@ export const RAMPS = {
 } as const;
 
 export type Theme = keyof typeof RAMPS;
-export type RampName = "haven" | "confidence" | "diverging";
+export type RampName = "haven" | "confidence" | "diverging" | "migration";
 
 export function rampColors(theme: Theme, name: RampName): readonly string[] {
   return RAMPS[theme][name];

@@ -5,7 +5,7 @@ RUN := $(UV) run
 WORKERS ?= 3
 
 .PHONY: help setup lint format typecheck test coverage all grid nex baseline future indicators \
-        score uncertainty analogs export docs web web-dev web-build screenshots clean
+        regions score uncertainty analogs export docs web web-dev web-build screenshots clean
 
 help:  ## Show this help
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN{FS=":.*?## "}{printf "  %-14s %s\n",$$1,$$2}'
@@ -46,7 +46,10 @@ future: baseline  ## Ensemble deltas -> data/processed/h3_r4_future.parquet
 indicators: future  ## docs/data-sources.md from the source + indicator registries
 	$(RUN) haven indicators
 
-score: indicators  ## Scoring model + rankings
+regions: future  ## geoBoundaries ADM1/ADM2 regions + net migration 2000–2019 on the grid
+	$(RUN) haven regions
+
+score: indicators regions  ## Scoring model + rankings
 	$(RUN) haven score
 
 uncertainty: score  ## Model + weight uncertainty, validation
@@ -58,8 +61,9 @@ analogs: score  ## Climate analogues
 export: score uncertainty analogs  ## Web assets
 	$(RUN) haven export
 
-docs: export  ## Figures, data-sources page, notebook
+docs: export  ## Figures, data-sources page, notebook, migration analysis
 	$(RUN) haven docs
+	$(RUN) haven migration
 
 web-build: ## Build the static web app (web/dist)
 	cd web && npm ci && npm run build

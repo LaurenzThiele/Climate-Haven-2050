@@ -35,7 +35,9 @@ from numpy.typing import NDArray
 
 from haven.analogs.match import ANALOGS_PATH
 from haven.config import load_climate, load_indicators
+from haven.export.regions_web import export_regions, majority_unit, region_names
 from haven.paths import WEB_DATA_DIR, WEB_REF_DIR
+from haven.regions import MIGRATION_CELLS_PATH, load_regions
 from haven.score.model import load_scoring
 from haven.score.pipeline import SCORES_PATH
 from haven.sources.registry import load_sources, natural_earth
@@ -72,14 +74,20 @@ def dequantise(
 
 
 class BinWriter:
-    """Accumulates typed arrays into one binary file and records their byte offsets."""
+    """Accumulates typed arrays into one binary file and records their byte offsets.
+
+    Multi-byte fields are stored byte-shuffled (all first bytes, then all second bytes, …), which
+    roughly halves what gzip has to store for slowly varying codes. ``delta=True`` additionally
+    stores successive differences (wrapping) of an unsigned field, for sorted index lists. Both
+    are recorded in the field's ``enc`` list and undone by the browser on first access.
+    """
 
     def __init__(self) -> None:
         self.parts: list[bytes] = []
         self.fields: dict[str, dict[str, Any]] = {}
         self.offset = 0
 
-    def add(self, name: str, arr: NDArray[Any], **meta: Any) -> None:
+    def add(self, name: str, arr: NDArray[Any], *, delta: bool = False, **meta: Any) -> None:
         a = np.ascontiguousarray(arr)
         pad = (-self.offset) % 4  # keep every array 4-byte aligned for typed-array views
         if pad:
@@ -92,13 +100,51 @@ class BinWriter:
             np.dtype("int32"): "i32",
             np.dtype("float32"): "f32",
         }[a.dtype]
+        le = a.astype(a.dtype.newbyteorder("<"))
+        enc: list[str] = []
+        if delta:
+            if dtype not in ("u16", "u32"):
+                raise ValueError(f"delta encoding needs an unsigned field, got {dtype}")
+            le = np.diff(le, prepend=le.dtype.type(0))  # unsigned: wraps modulo 2^bits
+            enc.append("delta")
+        raw = le.tobytes()
+        if a.itemsize > 1 and a.size:
+            raw = np.frombuffer(raw, np.uint8).reshape(-1, a.itemsize).T.tobytes()
+            enc.append("shuffle")
+        if enc:
+            meta = {"enc": enc, **meta}
         self.fields[name] = {"offset": self.offset, "length": int(a.size), "dtype": dtype, **meta}
-        self.parts.append(a.astype(a.dtype.newbyteorder("<")).tobytes())
-        self.offset += a.nbytes
+        self.parts.append(raw)
+        self.offset += len(raw)
 
     def write(self, path: Path) -> int:
         path.write_bytes(b"".join(self.parts))
         return self.offset
+
+
+def ref_code(value16: NDArray[np.uint16]) -> NDArray[np.int64]:
+    """8-bit code nearest to a 16-bit code on the same range (integer maths, as in the browser)."""
+    return (value16.astype(np.int64) * 254 + 32767) // 65534
+
+
+def offset_codes(
+    codes8: NDArray[np.uint8], value16: NDArray[np.uint16], sign: int
+) -> NDArray[np.uint8] | None:
+    """Store an 8-bit low/high code as its (wrapping) offset from the central value's code.
+
+    The bounds sit close to the central estimate, so offsets are mostly small numbers that compress
+    far better than absolute codes. Lossless: returns ``None`` (store absolute codes) unless the
+    bound is missing exactly where the central value is.
+    """
+    if not np.array_equal(codes8 == U8_NAN, value16 == U16_NAN):
+        return None
+    r = ref_code(value16)
+    stored = ((codes8.astype(np.int64) - r) * sign) % 256
+    back = (r + sign * stored) % 256
+    back[value16 == U16_NAN] = U8_NAN
+    if not np.array_equal(back, codes8):
+        raise AssertionError("offset encoding is not lossless")
+    return stored.astype(np.uint8)
 
 
 def _norm_u8(v: NDArray[np.floating]) -> NDArray[np.uint8]:
@@ -177,9 +223,19 @@ def run_export(out_dir: Path = WEB_DATA_DIR, ref_dir: Path = WEB_REF_DIR) -> dic
     (out_dir / "cells.bin").write_bytes(pairs.astype("<u4").tobytes())
     sizes["cells.bin"] = pairs.nbytes
     countries, c_idx = _lookup(base["country"])
-    regions, r_idx = _lookup(
-        base["region"].astype(str) + " · " + base["country"].fillna("").astype(str)
-    )
+    regs = load_regions()
+    cnames: dict[str, str] = {
+        str(k): str(v)
+        for k, v in base.dropna(subset=["iso3"]).groupby("iso3")["country"].first().items()
+    }
+    regions = [*region_names(regs, cnames).tolist(), "—"]
+    major = majority_unit(regs["adm1"].share)
+    r_idx = np.where(major >= 0, major, len(regions) - 1).astype(np.uint16)
+    mig = pd.read_parquet(MIGRATION_CELLS_PATH)
+    if not (mig["h3"].to_numpy() == base["h3"].to_numpy()).all():
+        raise ValueError("migration table is not aligned; rerun `haven regions`")
+    mig_v = mig["net_migration"].to_numpy(np.float64)
+    mig_range = (float(np.nanmin(mig_v)), float(np.nanmax(mig_v)))
     places, p_idx = _lookup(
         base["place"].astype(str) + ", " + base["place_country"].fillna("").astype(str)
     )
@@ -189,10 +245,15 @@ def run_export(out_dir: Path = WEB_DATA_DIR, ref_dir: Path = WEB_REF_DIR) -> dic
     ctx.add("region", r_idx)
     ctx.add("place", p_idx)
     ctx.add("adaptive", _norm_u8(scores["adaptive_capacity"].to_numpy()))
+    ctx.add("migration", quantise(mig_v, *mig_range, 16))
     sizes["context.bin"] = ctx.write(out_dir / "context.bin")
+    region_fields, region_lookup, sizes["regions.bin"], sizes["adm1.geojson"] = export_regions(
+        out_dir, regs, cnames
+    )
     (out_dir / "lookup.json").write_text(
         json.dumps(
-            {"countries": countries, "regions": regions, "places": places}, ensure_ascii=False
+            {"countries": countries, "regions": regions, "places": places, **region_lookup},
+            ensure_ascii=False,
         )
     )
     sizes["lookup.json"] = (out_dir / "lookup.json").stat().st_size
@@ -225,9 +286,15 @@ def run_export(out_dir: Path = WEB_DATA_DIR, ref_dir: Path = WEB_REF_DIR) -> dic
         sw = BinWriter()
         for ind in reg.indicators:
             lo, hi = ranges[ind.id]
-            sw.add(f"{ind.id}.value", quantise(fut[f"{ind.id}__{s}__p50"].to_numpy(), lo, hi, 16))
-            sw.add(f"{ind.id}.lo", quantise(fut[f"{ind.id}__{s}__lo"].to_numpy(), lo, hi, 8))
-            sw.add(f"{ind.id}.hi", quantise(fut[f"{ind.id}__{s}__hi"].to_numpy(), lo, hi, 8))
+            value = quantise(fut[f"{ind.id}__{s}__p50"].to_numpy(), lo, hi, 16)
+            sw.add(f"{ind.id}.value", value)
+            for k, sign in (("lo", -1), ("hi", 1)):
+                codes = quantise(fut[f"{ind.id}__{s}__{k}"].to_numpy(), lo, hi, 8)
+                off = offset_codes(codes, value, sign)
+                if off is None:
+                    sw.add(f"{ind.id}.{k}", codes)
+                else:
+                    sw.add(f"{ind.id}.{k}", off, ref={"field": f"{ind.id}.value", "sign": sign})
             sw.add(f"{ind.id}.agree", _norm_u8(fut[f"{ind.id}__{s}__agree"].to_numpy()))
             if ind.in_score:
                 sw.add(f"{ind.id}.norm", _norm_u16(scores[f"n__{ind.id}__{s}"].to_numpy()))
@@ -262,6 +329,8 @@ def run_export(out_dir: Path = WEB_DATA_DIR, ref_dir: Path = WEB_REF_DIR) -> dic
         "lookup": "lookup.json",
         "base": "base.bin",
         "countries": "countries.geojson",
+        "regions": "regions.bin",
+        "adm1": "adm1.geojson",
         **{s: f"{s}.bin" for s in scenarios},
     }
     raw_sizes = dict(sizes)
@@ -307,7 +376,17 @@ def run_export(out_dir: Path = WEB_DATA_DIR, ref_dir: Path = WEB_REF_DIR) -> dic
         "blend": cfg.blend.model_dump(),
         "rankings": cfg.rankings.model_dump(),
         "files": files,
-        "fields": {"context": ctx.fields, "base": base_fields, **scen_fields},
+        "fields": {
+            "context": ctx.fields,
+            "base": base_fields,
+            "regions": region_fields,
+            **scen_fields,
+        },
+        "migration": {
+            "range": mig_range,
+            "units": "net migrants per 1,000 people per year, 2000–2019",
+            "source": src["niva_migration"].name,
+        },
         "sizes": sizes,
         "raw_sizes": raw_sizes,
         "attribution": [{"name": v.name, "licence": v.licence, "url": v.url} for v in src.values()],

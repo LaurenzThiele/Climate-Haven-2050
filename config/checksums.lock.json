@@ -2,6 +2,8 @@
  "https://copernicus-dem-90m.s3.amazonaws.com/tileList.txt": "e5a5efe088e70506bc1007d22006bdcb09b0ec03177b62f9652363c13f49ed97",
  "https://dataforgood-fb-data.s3.amazonaws.com/hrsl-cogs/hrsl_general/hrsl_general-latest.vrt": "8b14b44ae50e2fcd0ebb99782c563e221e0fcef66e1dac6fe31b13745afd076e",
  "https://files.wri.org/aqueduct/aqueduct-4-0-water-risk-data.zip": "bd3ed2bce88d6ff1b89191632ad134a2436e1e1d49599382f23a04d513624fc3",
+ "https://media.githubusercontent.com/media/wmgeolab/geoBoundaries/main/releaseData/CGAZ/geoBoundariesCGAZ_ADM1.geojson": "d1a7905b9eeb6cdd61f391d811a07e36a74335bcd3cb72024c135d3d6e64b7bf",
+ "https://media.githubusercontent.com/media/wmgeolab/geoBoundaries/main/releaseData/CGAZ/geoBoundariesCGAZ_ADM2.geojson": "0bc1bc5dfc94101ac4a216084f1537dba10ce626e59d9c81fb82c1df004880f4",
  "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/10m_cultural/ne_10m_admin_0_countries.cpg": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824",
  "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/10m_cultural/ne_10m_admin_0_countries.dbf": "c5dbd3dd5fd7e2ef49051fc88562c03819e8ea63a382642df6eadd1243bf4b49",
  "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/10m_cultural/ne_10m_admin_0_countries.prj": "a02a27b1d1982c8516d83398e85a3c8b1aef1713c13ef4d84d7bde17430c07c4",
@@ -97,5 +99,6 @@
  "https://s3.eu-west-1.amazonaws.com/data.gaezdev.aws.fao.org/res05/NorESM1-M/rcp8p5/2050sH/suHr_soy.tif": "8a6001ac31675d944073a7282abb5ac9aae942667c5f476c95d0aaab21ecf75a",
  "https://s3.eu-west-1.amazonaws.com/data.gaezdev.aws.fao.org/res05/NorESM1-M/rcp8p5/2050sH/suHr_srg.tif": "5144959e84b6dadfd01a006648677b8491c1155daeed8e5c5405a04f63039438",
  "https://s3.eu-west-1.amazonaws.com/data.gaezdev.aws.fao.org/res05/NorESM1-M/rcp8p5/2050sH/suHr_whe.tif": "846a1c1bab073d724dd64ca676897d0db81fb4a42bfc0200199e224c5e9a497d",
- "https://wri-public-data.s3.amazonaws.com/resourcewatch/wat_006_projected_water_stress.zip": "f9dca21703ba8e9919381de029e2c5c3a5110b0c5a54f6becded19ad1a90d76b"
+ "https://wri-public-data.s3.amazonaws.com/resourcewatch/wat_006_projected_water_stress.zip": "f9dca21703ba8e9919381de029e2c5c3a5110b0c5a54f6becded19ad1a90d76b",
+ "https://zenodo.org/records/7997134/files/polyg_adm2_dataNetMgr.gpkg": "f4ba09668619e85955d5c35a29bc64251eeea7bc38536276a5cdebaa41ab2fab"
 }

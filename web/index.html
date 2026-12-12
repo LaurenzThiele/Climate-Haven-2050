@@ -24,8 +24,14 @@
             <button role="radio" data-value="haven">Haven score</button>
             <button role="radio" data-value="change">Change</button>
             <button role="radio" data-value="confidence">Confidence</button>
+            <button role="radio" data-value="migration">Migration</button>
           </div>
           <p class="hint" id="view-hint"></p>
+          <h2 class="label" id="lbl-units">Map units</h2>
+          <div class="seg" role="radiogroup" aria-labelledby="lbl-units" data-key="units">
+            <button role="radio" data-value="cells">Hexagons</button>
+            <button role="radio" data-value="regions">Regions</button>
+          </div>
         </section>
 
         <section id="period-section">
@@ -36,7 +42,7 @@
           </div>
         </section>
 
-        <section>
+        <section id="scenario-section">
           <h2 class="label" id="lbl-scen">Emissions scenario</h2>
           <div class="seg" role="radiogroup" aria-labelledby="lbl-scen" data-key="scenario" id="scenario-seg"></div>
           <p class="hint" id="scenario-hint"></p>
@@ -68,8 +74,8 @@
       <main id="map-wrap">
         <div id="map" role="application" aria-label="World map of H3 cells"></div>
         <div id="search-box">
-          <input id="search" type="search" placeholder="Find a place…" list="place-list" aria-label="Find a place" autocomplete="off" />
-          <datalist id="place-list"></datalist>
+          <input id="search" type="search" placeholder="Find a place, region or district…" aria-label="Find a place, region or district" autocomplete="off" role="combobox" aria-controls="search-results" aria-expanded="false" aria-autocomplete="list" />
+          <ul id="search-results" role="listbox" aria-label="Search results" hidden></ul>
         </div>
         <div id="tooltip" role="tooltip" hidden></div>
         <div id="loading">Loading climate data…</div>
@@ -91,7 +97,7 @@
           <div class="table-wrap"><table id="rank-table"></table></div>
         </section>
         <section id="tab-details" role="tabpanel" hidden>
-          <div id="details"><p class="hint">Click any cell on the map, or a row in the rankings, to see its numbers.</p></div>
+          <div id="details"><p class="hint">Click any cell or region on the map, a row in the rankings, or search for a place or district to see its numbers.</p></div>
         </section>
       </aside>
     </div>
