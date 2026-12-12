@@ -24,7 +24,6 @@ import {
   describe,
   distanceText,
   haversine,
-  housingSection,
   migrationByCountry,
   migrationSection,
   numbersSection,
@@ -41,7 +40,7 @@ import { type RankKind, type RankRow, rank } from "./rankings";
 import { type SearchEntry, aggregate, buildSearchIndex, search as searchIndex, unitCells } from "./regions";
 import { Scorer, type Scores } from "./score";
 
-type View = "haven" | "change" | "confidence" | "migration" | "housing";
+type View = "haven" | "change" | "confidence" | "migration";
 type Period = "today" | "2050";
 type Mode = "landing" | "explore" | "answer";
 
@@ -76,7 +75,6 @@ const VIEW_TITLES: Record<View, string> = {
   change: "Where does it get worse?",
   confidence: "How sure are the models?",
   migration: "Where did people move?",
-  housing: "Where did house prices rise?",
 };
 
 const VIEW_HINTS: Record<View, string> = {
@@ -84,7 +82,6 @@ const VIEW_HINTS: Record<View, string> = {
   change: "How each region's Haven score moves from 1995–2014 to 2041–2060.",
   confidence: "Share of the eight climate models that agree on the direction of the change.",
   migration: "Observed net migration 2000–2019 (Niva et al. 2023). Not a projection.",
-  housing: "Nominal house-price growth 2015–2024 against the country's average, where open local data exist.",
 };
 
 // Example places on the landing page (searched by name; skipped if absent).
@@ -107,7 +104,7 @@ function readHash(ds: Dataset): Partial<State> {
   const p = new URLSearchParams(location.hash.slice(1));
   const out: Partial<State> = {};
   const v = p.get("view");
-  if (v === "haven" || v === "change" || v === "confidence" || v === "migration" || v === "housing") out.view = v;
+  if (v === "haven" || v === "change" || v === "confidence" || v === "migration") out.view = v;
   const t = p.get("t");
   if (t === "today" || t === "2050") out.period = t;
   const s = p.get("s");
@@ -259,7 +256,6 @@ async function main(): Promise<void> {
   /** Cell values of the current view and the population that weights them in regions. */
   function viewValues(): { values: Float32Array; pop: Float32Array } {
     if (st.view === "migration") return { values: ds.migration, pop: ds.population };
-    if (st.view === "housing") return { values: ds.housing.relGrowth, pop: ds.population };
     if (st.view === "change") return { values: scores.change, pop: pop2050() };
     if (st.view === "confidence") return { values: agreement(), pop: pop2050() };
     return st.period === "today"
@@ -405,11 +401,10 @@ async function main(): Promise<void> {
   }
 
   function valueLabel(v: number): string {
-    if (!(v === v)) return st.view === "housing" ? "No open local price data" : "No data";
+    if (!(v === v)) return "No data";
     if (st.view === "change") return `Change ${signed(v * 100, 0)} points to 2050`;
     if (st.view === "confidence") return `${pct(v)} of models agree`;
     if (st.view === "migration") return `Net migration ${migrationText(v)}`;
-    if (st.view === "housing") return `${signed(v, 1)} pp a year vs the country`;
     return `Haven ${score100(v)} / 100 (${st.period === "today" ? "today" : "2050"})`;
   }
 
@@ -449,13 +444,6 @@ async function main(): Promise<void> {
       mid = "0";
       right = `${signed(hi, 0)} arrived`;
       note = "Logarithmic colour scale";
-    } else if (ramp === "housing") {
-      const f = m.findings?.housing;
-      title = "House prices 2015–2024 vs the country average, pp a year";
-      left = `${signed(lo, 1)} slower`;
-      mid = "average";
-      right = `${signed(hi, 1)} faster`;
-      note = `Open local data for ${f?.countries ?? "some"} countries (${(f?.population_bn ?? 0).toFixed(1)} bn people). Within a country, growth tracked where people moved (ρ = ${rho(f?.migration_rho)}), not how the climate will change (ρ = ${rho(f?.change_rho[st.scenario])})`;
     } else {
       title = `Model agreement on the direction of change, ${scenLabel()}`;
       left = "50 % split";
@@ -465,7 +453,7 @@ async function main(): Promise<void> {
       <p class="t">${escapeHtml(title)}</p>
       <div class="ramp" style="background:${cssGradient(stops)}"></div>
       <div class="ramp-labels"><span>${left}</span>${mid ? `<span>${mid}</span>` : ""}<span>${right}</span></div>
-      <p class="hint"><span class="swatch nodata"></span>${st.view === "housing" ? "No open local price data" : "No data"}${note ? `. ${escapeHtml(note)}.` : ""}</p>`;
+      <p class="hint"><span class="swatch nodata"></span>No data${note ? `. ${escapeHtml(note)}.` : ""}</p>`;
   }
 
   // ---------- controls ----------
@@ -519,7 +507,7 @@ async function main(): Promise<void> {
     $("#ex-title").textContent = VIEW_TITLES[st.view];
     $("#view-hint").textContent = VIEW_HINTS[st.view];
     $("#theme-toggle").textContent = st.theme === "dark" ? "Light map" : "Dark map";
-    const navKey = st.mode === "explore" ? (st.view === "migration" || st.view === "housing" ? st.view : "change") : "landing";
+    const navKey = st.mode === "explore" ? (st.view === "migration" ? st.view : "change") : "landing";
     document.querySelectorAll<HTMLAnchorElement>(".topbar nav a[data-go]").forEach((a) => {
       const k = a.dataset.view ?? a.dataset.go;
       if (k === navKey) a.setAttribute("aria-current", "page");
@@ -753,12 +741,11 @@ async function main(): Promise<void> {
           ${m.scenarios.map((s) => `<button role="radio" data-scen="${s.id}" aria-checked="${s.id === st.scenario}" title="${escapeHtml(s.description ?? "")}">${escapeHtml(SCEN_WORDS[s.id] ?? s.label)}</button>`).join("")}
         </div>
         <p class="scen-note">${escapeHtml(scenLabel())}: ${escapeHtml(m.scenarios.find((s) => s.id === st.scenario)?.description ?? "")}.</p>
-        <nav class="jump" aria-label="On this page"><a href="#a-changes">What changes</a><a href="#a-analogue">Climate twin</a><a href="#a-migration">Migration</a><a href="#a-housing">House prices</a></nav>
+        <nav class="jump" aria-label="On this page"><a href="#a-changes">What changes</a><a href="#a-analogue">Climate twin</a><a href="#a-migration">Migration</a></nav>
       </header>
       ${changesSection(c, t, sh, d.title)}
       ${analogueSection(c, t, d.title)}
       ${migrationSection(c, t, d.title, f?.migration ? { change: f.migration.change_rho[st.scenario], density: f.migration.density_rho } : null)}
-      ${housingSection(c, t, d.title, f?.housing ? { change: f.housing.change_rho[st.scenario], migration: f.housing.migration_rho, countries: f.housing.countries } : null)}
       ${numbersSection(c, t)}
       <p class="answer-foot">${t.kind === "region" ? "Regional values are population-weighted means of the ~25 km climate grid. " : ""}Scores use the “${escapeHtml(st.preset === "custom" ? "custom" : m.presets[st.preset].label)}” weighting. <a href="about.html">How it works</a>.</p>`;
   }
@@ -900,6 +887,19 @@ async function main(): Promise<void> {
   });
 
   // ---------- landing: live findings and example tickets ----------
+  /** Landing headline: net migration 2000–2019 into the places facing the steepest decline. */
+  function migrationFinding(): string {
+    const mf = m.findings?.migration;
+    if (!mf) return "";
+    const link = `<a href="#m=explore&amp;view=migration" data-go2="migration">See the map</a>`;
+    const f5 = mf.fifths_net_m?.[st.scenario];
+    if (f5 && f5.length === 5) {
+      const worst = f5[0] + f5[1];
+      return `<div><b>${Math.round(worst)} M</b>net migrants 2000–2019 settled where the climate declines most (the worst two-fifths of the world's people), against ${Math.round(f5[4])} M in the fifth where it changes least. ${link}</div>`;
+    }
+    return `<div><b>ρ ≈ ${rho(mf.change_rho[st.scenario])}</b>between where people moved 2000–2019 and how their climate will change. ${link}</div>`;
+  }
+
   function renderLanding(): void {
     const p50 = pop2050();
     let worse = 0;
@@ -911,11 +911,9 @@ async function main(): Promise<void> {
       all += p;
       if (d * 100 <= -1) worse += p;
     }
-    const f = m.findings;
     $("#findings").innerHTML = `
       <div><b>${Math.round((100 * worse) / all)} %</b>of people in 2050 live where the climate gets less liveable (${escapeHtml(scenLabel())})</div>
-      ${f?.migration ? `<div><b>ρ ≈ ${rho(f.migration.change_rho[st.scenario])}</b>between where people moved 2000–2019 and how their climate will change. <a href="#m=explore&amp;view=migration" data-go2="migration">See the map</a></div>` : ""}
-      ${f?.housing ? `<div><b>ρ ≈ ${rho(f.housing.change_rho[st.scenario])}</b>between local house-price growth 2015–2024 and climate change, in ${f.housing.countries} countries. Prices followed people (ρ = ${rho(f.housing.migration_rho)}). <a href="#m=explore&amp;view=housing" data-go2="housing">See the map</a></div>` : ""}`;
+      ${migrationFinding()}`;
     const seen = new Set<string>();
     const tickets: string[] = [];
     for (const name of TICKETS) {

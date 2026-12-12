@@ -91,40 +91,11 @@ export interface Manifest {
   fields: Record<string, Record<string, FieldSpec>>;
   sizes: Record<string, number>;
   migration: { range: [number, number]; units: string; source: string };
-  housing: HousingMeta;
-  /** Headline statistics of the migration and housing analyses (absent when not run). */
+  /** Headline statistics of the migration analysis (absent when not run). */
   findings?: {
-    migration?: { world_rate: number; density_rho: number; change_rho: Record<string, number> };
-    housing?: { countries: number; population_bn: number; migration_rho: number; change_rho: Record<string, number> };
+    migration?: { world_rate: number; density_rho: number; change_rho: Record<string, number>; fifths_net_m?: Record<string, number[]> };
   };
   attribution: { name: string; licence: string; url: string }[];
-}
-
-export interface HousingUnitMeta {
-  source: string;
-  iso3: string;
-  y0: number;
-  y1: number;
-  level_unit: string;
-}
-
-export interface HousingMeta {
-  ranges: Record<"growth" | "rel_growth" | "rel_level", [number, number]>;
-  /** Source units; a cell's `housingUnit` is an index into this list plus one (0 = no data). */
-  units: HousingUnitMeta[];
-  sources: Record<string, { name: string; licence: string; url: string }>;
-}
-
-export interface Housing {
-  /** Nominal house-price growth, % per year. */
-  growth: Float32Array;
-  /** Growth minus the national mean of the same source, percentage points per year. */
-  relGrowth: Float32Array;
-  /** Price level relative to the national mean (1 = national mean). */
-  relLevel: Float32Array;
-  /** Price level in the source's own unit (see HousingUnitMeta.level_unit). */
-  level: Float32Array;
-  unit: Uint8Array;
 }
 
 export type Typed = Uint8Array | Uint16Array | Uint32Array | Int32Array | Float32Array;
@@ -241,7 +212,6 @@ export interface Dataset {
   countries: GeoJSON.FeatureCollection;
   /** Net migration 2000–2019 per cell (per 1,000 people per year). */
   migration: Float32Array;
-  housing: Housing;
   levels: Record<RegionLevelName, RegionLevel>;
   /** ADM1 parent of each ADM2 unit (-1 unknown). */
   adm2Parent: Int32Array;
@@ -309,13 +279,6 @@ export async function loadDataset(baseUrl: string, fetcher: Fetcher = fetch): Pr
     scen,
     countries,
     migration: ctx.decode("migration", ...manifest.migration.range),
-    housing: {
-      growth: ctx.decode("housing.growth", ...manifest.housing.ranges.growth),
-      relGrowth: ctx.decode("housing.rel_growth", ...manifest.housing.ranges.rel_growth),
-      relLevel: ctx.decode("housing.rel_level", ...manifest.housing.ranges.rel_level),
-      level: ctx.raw("housing.level") as Float32Array,
-      unit: ctx.raw("housing.unit") as Uint8Array,
-    },
     levels: { adm1: level("adm1"), adm2: level("adm2") },
     adm2Parent: rb.raw("adm2.adm1") as Int32Array,
     adm1Geo,

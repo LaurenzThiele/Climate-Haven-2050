@@ -51,6 +51,15 @@ a validation against ERA5 reanalysis.
   **340 km** (SSP3-7.0) or **500 km** (SSP5-8.5), usually towards the equator. Truly novel
   climates are still rare by mid-century: under 0.1 % of land (SSP2-4.5) and 1.1 % (SSP5-8.5),
   the latter half in the tropics.
+- **People are moving towards the climates that decline most.** Over 2000–2019, about 150 M net
+  migrants settled in the two-fifths of the world's population facing the steepest decline in
+  Haven score (SSP2-4.5), against 39 M in the fifth that changes least. Within countries, where
+  people moved does not track how their climate will change (ρ = +0.01); it tracks cities and jobs
+  ([docs/migration.md](docs/migration.md)).
+- **House prices do not price in the 2050 climate either.** In 24 countries with official local
+  data (1.7 bn people), price growth 2015–2024 relative to the country followed migration
+  (ρ = +0.37), not projected climate change (ρ = −0.05). This is documented in
+  [docs/housing.md](docs/housing.md) and not shown in the app.
 - **Validated.** The bias-adjusted model baseline matches ERA5 at large scale (mean temperature
   r = 0.99, frost days 0.98, hot days 0.92, precipitation 0.91; 1.5° WeatherBench2 check, the
   0.25° CDS rerun is pending). Aqueduct water stress and ISIMIP3b runoff change agree in sign for
@@ -63,8 +72,8 @@ a validation against ERA5 reanalysis.
 
 | | |
 |---|---|
-| **Your place** | Search a town, region or district (or share your location) and get a straight answer: the Haven score today and in 2050, why it moves, its climate twin, observed migration and local house prices where open data exist |
-| **Five map views** | *Haven score*, *Change*, *Confidence*, *Migration* (2000–2019) and *Housing* (price growth 2015–2024 vs the country, official local data for 24 countries and 1.7 bn people), all on administrative regions |
+| **Your place** | Search a town, region or district (or share your location) and get a straight answer: the Haven score today and in 2050, why it moves, its climate twin, and observed migration |
+| **Four map views** | *Haven score*, *Change*, *Confidence* and *Migration* (2000–2019), all on administrative regions |
 | **Scenarios** | SSP2-4.5 (intermediate, near current policies), SSP3-7.0 (regional rivalry, high emissions) and SSP5-8.5 (high-end stress test) |
 | **Your priorities** | Presets *Balanced*, *Escape the heat*, *Water security* and *Coastal safety*, or your own theme weights. All scores are recomputed in the browser |
 | **Rankings** | Places (≥ 50,000 people), regions and countries (population-weighted), and the largest declines |
@@ -72,7 +81,7 @@ a validation against ERA5 reanalysis.
 
 ![Landing page: will your place stay liveable in 2050?](docs/figures/app/landing.png)
 
-![The answer for one place: verdict, what changes, climate twin, migration and house prices](docs/figures/app/answer-place.png)
+![The answer for one place: verdict, what changes, climate twin and migration](docs/figures/app/answer-place.png)
 
 ## How it works
 

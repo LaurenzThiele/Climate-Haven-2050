@@ -36,6 +36,7 @@ from numpy.typing import NDArray
 from haven.analogs.match import ANALOGS_PATH
 from haven.config import load_climate, load_indicators
 from haven.export.regions_web import export_regions, majority_unit, region_names
+from haven.housing import HOUSING_SOURCES
 from haven.paths import PROCESSED_DIR, WEB_DATA_DIR, WEB_REF_DIR
 from haven.regions import MIGRATION_CELLS_PATH, load_regions
 from haven.score.model import load_scoring
@@ -123,7 +124,7 @@ class BinWriter:
 
 
 def _findings(scenarios: list[str]) -> dict[str, Any]:
-    """Headline statistics from the migration and housing analyses (empty when not run)."""
+    """Headline statistics from the migration analysis (empty when not run)."""
     out: dict[str, Any] = {}
     mig_path = PROCESSED_DIR / "migration_summary.json"
     if mig_path.exists():
@@ -136,47 +137,14 @@ def _findings(scenarios: list[str]) -> dict[str, Any]:
                 for s in scenarios
                 if s in mig["scenarios"]
             },
-        }
-    hou_path = PROCESSED_DIR / "housing_summary.json"
-    if hou_path.exists():
-        hou = json.loads(hou_path.read_text())
-        out["housing"] = {
-            "countries": hou["countries"],
-            "population_bn": hou["population_bn"],
-            "migration_rho": hou["growth_vs"]["net_migration"],
-            "change_rho": {
-                s: hou["scenarios"][s]["growth_vs_change"]
+            # Net people gained (millions) by fifth of projected change, steepest decline first.
+            "fifths_net_m": {
+                s: [f["net_persons_m"] for f in mig["scenarios"][s]["fifths_change"]]
                 for s in scenarios
-                if s in hou["scenarios"]
+                if s in mig["scenarios"]
             },
         }
     return out
-
-
-def _housing_fields(ctx: BinWriter, base: pd.DataFrame, src: dict[str, Any]) -> dict[str, Any]:
-    """House-price growth (absolute and relative to the country) and relative level per cell."""
-    from haven.housing import HOUSING_CELLS_PATH, HOUSING_META_PATH
-
-    hs = pd.read_parquet(HOUSING_CELLS_PATH)
-    if not (hs["h3"].to_numpy() == base["h3"].to_numpy()).all():
-        raise ValueError("housing table is not aligned; rerun `haven housing`")
-    meta = json.loads(HOUSING_META_PATH.read_text())
-    ranges = {}
-    for col in ("growth", "rel_growth", "rel_level"):
-        v = hs[col].to_numpy(np.float64)
-        r = (float(np.nanmin(v)), float(np.nanmax(v)))
-        ranges[col] = r
-        ctx.add(f"housing.{col}", quantise(v, *r, 16))
-    ctx.add("housing.level", hs["level"].to_numpy(np.float32))
-    ctx.add("housing.unit", (hs["unit"].to_numpy() + 1).astype(np.uint8))  # 0 = no data
-    return {
-        "ranges": ranges,
-        "units": meta,
-        "sources": {
-            k: {"name": src[k].name, "licence": src[k].licence, "url": src[k].url}
-            for k in sorted({m["source"] for m in meta})
-        },
-    }
 
 
 def ref_code(value16: NDArray[np.uint16]) -> NDArray[np.int64]:
@@ -303,7 +271,6 @@ def run_export(out_dir: Path = WEB_DATA_DIR, ref_dir: Path = WEB_REF_DIR) -> dic
     ctx.add("place", p_idx)
     ctx.add("adaptive", _norm_u8(scores["adaptive_capacity"].to_numpy()))
     ctx.add("migration", quantise(mig_v, *mig_range, 16))
-    housing_meta = _housing_fields(ctx, base, load_sources())
     sizes["context.bin"] = ctx.write(out_dir / "context.bin")
     region_fields, region_lookup, sizes["regions.bin"], sizes["adm1.geojson"] = export_regions(
         out_dir, regs, cnames
@@ -445,11 +412,14 @@ def run_export(out_dir: Path = WEB_DATA_DIR, ref_dir: Path = WEB_REF_DIR) -> dic
             "units": "net migrants per 1,000 people per year, 2000–2019",
             "source": src["niva_migration"].name,
         },
-        "housing": housing_meta,
         "findings": _findings(scenarios),
         "sizes": sizes,
         "raw_sizes": raw_sizes,
-        "attribution": [{"name": v.name, "licence": v.licence, "url": v.url} for v in src.values()],
+        "attribution": [
+            {"name": v.name, "licence": v.licence, "url": v.url}
+            for k, v in src.items()
+            if k not in HOUSING_SOURCES  # analysed in docs/housing.md, not shown in the app
+        ],
     }
     (out_dir / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1))
     sizes["manifest.json"] = (out_dir / "manifest.json").stat().st_size

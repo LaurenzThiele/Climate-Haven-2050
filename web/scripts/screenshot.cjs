@@ -47,11 +47,11 @@ const title = (page) => page.evaluate(() => document.querySelector(".verdict h1"
   await open(page);
   await page.screenshot({ path: path.join(out, "landing.png") });
 
-  // Answer for a searched place, top and the migration and housing sections.
+  // Answer for a searched place, top and the changes and migration sections.
   await find(page, "#search-hero input", "Phoenix");
   if (!(await title(page)).startsWith("Phoenix")) errors.push(`search did not open Phoenix (got "${await title(page)}")`);
   await page.screenshot({ path: path.join(out, "answer-place.png") });
-  for (const id of ["a-changes", "a-migration", "a-housing"]) {
+  for (const id of ["a-changes", "a-migration"]) {
     await page.evaluate((id) => document.getElementById(id)?.scrollIntoView(), id);
     await page.waitForTimeout(300);
     await page.screenshot({ path: path.join(out, `answer-${id.slice(2)}.png`) });
@@ -67,7 +67,7 @@ const title = (page) => page.evaluate(() => document.querySelector(".verdict h1"
   ctx = await browser.newContext(desk);
   page = await ctx.newPage();
   track(page, "explore");
-  for (const view of ["change", "haven", "confidence", "migration", "housing"]) {
+  for (const view of ["change", "haven", "confidence", "migration"]) {
     await open(page, `m=explore&view=${view}&t=2050&s=ssp245&p=balanced`);
     await page.screenshot({ path: path.join(out, `explore-${view}.png`) });
   }

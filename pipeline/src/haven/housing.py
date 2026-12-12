@@ -880,6 +880,15 @@ SOURCES: list[Callable[[], Units | list[Units]]] = [
     mlit_japan,
     oecd_regions,
 ]
+# Registry keys of the price sources (kept out of the app's attribution: housing is a docs-only
+# analysis, see docs/housing.md).
+HOUSING_SOURCES = frozenset(
+    {
+        "rwi_geo_redx", "uk_hpi", "fhfa_hpi", "scb_fastpris", "ssb_06035", "gus_bdl",
+        "cbs_83625", "dvf_communes", "cso_hpa02", "tw_moi_plvr", "cn_nbs70", "dane_ipvn",
+        "mlit_land_price", "oecd_rhpi",
+    }
+)  # fmt: skip
 
 
 # ---------------------------------------------------------------------------------------------

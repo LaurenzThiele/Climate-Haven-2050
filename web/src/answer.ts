@@ -1,6 +1,6 @@
 /**
  * The answer page for one place or region: a verdict, what changes, its climate analogue,
- * observed migration and local house prices. Pure HTML builders over the dataset; main.ts owns
+ * and observed migration. Pure HTML builders over the dataset; main.ts owns
  * state and events.
  */
 import { cellToLatLng } from "h3-js";
@@ -412,85 +412,6 @@ export function migrationSection(ctx: AnswerCtx, t: Target, name: string, rho: {
 }
 
 const signedRho = (r: number): string => (fin(r) ? `${r >= 0 ? "+" : "−"}${Math.abs(r).toFixed(2)}` : "–");
-
-const LEVEL_FMT: Record<string, (v: number) => string> = {
-  "€/m² (asking, hedonic)": (v) => `€${Math.round(v).toLocaleString("en")} per m² (asking price, houses)`,
-  "£ average price (mix-adjusted)": (v) => `£${Math.round(v / 1000).toLocaleString("en")}k average home`,
-  "SEK average purchase price": (v) => `${(v / 1e6).toFixed(1)} M SEK average house`,
-  "¥/m² residential land": (v) => `¥${Math.round(v).toLocaleString("en")} per m² of residential land`,
-  "NOK/m² detached houses (mean)": (v) => `${Math.round(v).toLocaleString("en")} NOK per m² (detached houses)`,
-  "PLN/m² flats (median)": (v) => `${Math.round(v).toLocaleString("en")} PLN per m² (flats, median)`,
-  "€ average price per dwelling": (v) => `€${Math.round(v / 1000).toLocaleString("en")}k average home`,
-  "€/m² (median of sales)": (v) => `€${Math.round(v).toLocaleString("en")} per m² (median sale)`,
-  "€ median price per dwelling": (v) => `€${Math.round(v / 1000).toLocaleString("en")}k median home`,
-  "NT$/m² residential (median)": (v) => `NT$${Math.round(v).toLocaleString("en")} per m² (median sale)`,
-};
-
-export function housingSection(
-  ctx: AnswerCtx,
-  t: Target,
-  name: string,
-  rho: { change: number; migration: number; countries: number } | null,
-): string {
-  const { ds } = ctx;
-  const h = ds.housing;
-  const meta = ds.manifest.housing;
-  const c = targetCell(ctx, t);
-  // Coverage: share of the target's people in cells with a growth value.
-  let covered = 1;
-  if (t.kind === "region") {
-    const l = ds.levels[t.level];
-    let a = 0;
-    let b = 0;
-    for (let k = l.ptr[t.id]; k < l.ptr[t.id + 1]; k++) {
-      const p = (l.share[k] / 65534) * (ds.population[l.cell[k]] || 0);
-      b += p;
-      if (fin(h.growth[l.cell[k]])) a += p;
-    }
-    covered = b > 0 ? a / b : 0;
-  }
-  const u = c >= 0 ? h.unit[c] - 1 : -1;
-  const g = targetValue(ctx, t, h.growth, ds.population);
-  const intro = rho
-    ? `<p class="note">In the ${rho.countries} countries with local data, prices have not risen faster where the climate will change less (within-country ρ = ${signedRho(rho.change)}); they follow where people move (ρ = ${signedRho(rho.migration)}).</p>`
-    : "";
-  if (u < 0 || !fin(g) || covered < 0.5) {
-    const countries = rho?.countries ?? new Set(meta.units.map((m) => m.iso3)).size;
-    return `<section class="chap housing none" id="a-housing">
-      <p class="kicker">House prices</p>
-      <h2>No open local price data here yet</h2>
-      <p class="lede">Local house-price series are open for ${countries} countries so far (most of Europe's large economies, North America, Japan, Korea, Australia, Mexico, Türkiye). Where a country only publishes a national index, it says nothing about this place.</p>
-      ${intro}
-    </section>`;
-  }
-  const um = meta.units[u];
-  const src = meta.sources[um.source];
-  const rel = targetValue(ctx, t, h.relGrowth, ds.population);
-  const national = g - rel;
-  const lvl = targetValue(ctx, t, h.level, ds.population);
-  const relLvl = targetValue(ctx, t, h.relLevel, ds.population);
-  const country = countryOf(ds, c);
-  const faster = rel >= 0.15 ? "faster than" : rel <= -0.15 ? "slower than" : "in line with";
-  const cum = (Math.exp((g / 100) * (um.y1 - um.y0)) - 1) * 100;
-  const levelLine =
-    fin(lvl) && LEVEL_FMT[um.level_unit]
-      ? `<div class="hstat"><b>${fin(relLvl) ? `${relLvl.toFixed(2)}×` : "–"}</b><span>the ${escapeHtml(country)} average price level · ${escapeHtml(LEVEL_FMT[um.level_unit](lvl))}</span></div>`
-      : "";
-  return `<section class="chap housing" id="a-housing">
-    <p class="kicker">House prices</p>
-    <h2>Prices rose ${faster} the rest of ${escapeHtml(country)}</h2>
-    <div class="hgrid">
-      <div class="hbig"><span class="n">${g >= 0 ? "+" : "−"}${Math.abs(g).toFixed(1)}</span><span class="u">% a year, ${um.y0}–${um.y1}</span>
-        <span class="sub">${cum >= 0 ? "+" : "−"}${Math.abs(cum).toFixed(0)} % in total, nominal</span></div>
-      <div class="hstats">
-        <div class="hstat"><b>${rel >= 0 ? "+" : "−"}${Math.abs(rel).toFixed(1)} pp</b><span>a year vs the ${escapeHtml(country)} average (${national >= 0 ? "+" : "−"}${Math.abs(national).toFixed(1)} %)</span></div>
-        ${levelLine}
-      </div>
-    </div>
-    ${intro}
-    <p class="src">${escapeHtml(name)}${t.kind === "region" ? ", population-weighted" : ""}. Source: <a href="${escapeHtml(src.url)}" rel="noopener">${escapeHtml(src.name)}</a>.</p>
-  </section>`;
-}
 
 /** Full indicator table (collapsed by default). */
 export function numbersSection(ctx: AnswerCtx, t: Target): string {

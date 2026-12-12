@@ -80,3 +80,14 @@ panels (scraped, rights unclear), Finland's StatFin (CC BY 4.0, but only at the 
 level as the OECD series already used) and Luxembourg (46 communes, apartments only). Blocked
 by bot protection: Stats SA, Statbel, NZ tenancy; INE Portugal returned 403. The NBS's own terms
 of use could not be read from the build environment; only derived growth rates are published.
+
+## D46 — House prices are a docs-only analysis (2026-12-12)
+
+The housing result is a null finding: within countries, price growth follows migration, not
+projected climate change. It is kept as a short write-up (docs/housing.md, README key findings)
+and the pipeline stays runnable (`haven housing`). It is removed from the app: no Housing map
+view, no place-page section, no landing finding, no per-cell price fields in the export. The
+housing sources are also left out of the app's attribution list. That also keeps the
+non-commercial RWI data and the sources whose terms could not be verified (OECD, NBS) out of
+the published app. The landing page now leads with the stronger migration result: about 150 M
+net migrants 2000–2019 settled where the climate declines most (SSP2-4.5).
