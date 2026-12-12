@@ -15,6 +15,7 @@ import {
   type SearchEntry,
   aggregate,
   buildSearchIndex,
+  mainCell,
   search as searchIndex,
   unitCells,
   unitMean,
@@ -112,7 +113,7 @@ function readHash(ds: Dataset): Partial<State> {
 function writeHash(st: State, ds: Dataset): void {
   const p = new URLSearchParams({ view: st.view, t: st.period, s: st.scenario });
   if (st.preset !== "custom") p.set("p", st.preset);
-  if (st.units !== "cells") p.set("u", st.units);
+  if (st.units !== "regions") p.set("u", st.units);
   if (st.region) p.set("r", `${st.region.level}:${st.region.id}`);
   else if (st.selected !== null) p.set("cell", ds.cells[st.selected]);
   history.replaceState(null, "", `#${p.toString()}`);
@@ -138,8 +139,8 @@ async function main(): Promise<void> {
     preset: m.default_preset,
     weights: { ...m.presets[m.default_preset].weights },
     adaptive: 0,
-    rank: "places",
-    units: "cells",
+    rank: "regions",
+    units: "regions",
     selected: null,
     region: null,
     theme: initialTheme(),
@@ -329,7 +330,49 @@ async function main(): Promise<void> {
         }),
       );
     }
-    if (members.length) {
+    if (st.region && st.units === "regions") {
+      // Region mode: outline the ADM1 unit itself (the parent region for a district) and mark a
+      // district, whose outline is not shipped, at the cell holding most of its people.
+      const r = st.region;
+      const adm1 = r.level === "adm1" ? r.id : ds.adm2Parent[r.id];
+      const outline = (ds.adm1Geo.features as GeoJSON.Feature[]).filter((f) => (f.properties as { r: number }).r === adm1);
+      layers.push(
+        new GeoJsonLayer({
+          id: "adm1-selected",
+          data: outline,
+          filled: false,
+          stroked: true,
+          getLineColor: ink,
+          lineWidthUnits: "pixels",
+          getLineWidth: 2.5,
+          updateTriggers: { getLineColor: st.theme },
+        }),
+      );
+      if (r.level === "adm2") {
+        const c = mainCell(ds.levels.adm2, r.id, ds.population);
+        if (c >= 0) {
+          layers.push(
+            new ScatterplotLayer<number>({
+              id: "adm2-marker",
+              data: [c],
+              getPosition: (i: number) => {
+                const [lat, lng] = cellToLatLng(ds.cells[i]);
+                return [lng, lat];
+              },
+              filled: true,
+              stroked: true,
+              radiusUnits: "pixels",
+              getRadius: 7,
+              getFillColor: st.theme === "dark" ? [25, 25, 25] : [255, 255, 255],
+              lineWidthUnits: "pixels",
+              getLineWidth: 3,
+              getLineColor: ink,
+              updateTriggers: { getLineColor: st.theme, getFillColor: st.theme },
+            }),
+          );
+        }
+      }
+    } else if (members.length) {
       layers.push(
         new H3HexagonLayer<number>({
           id: "region-cells",
@@ -770,7 +813,7 @@ async function main(): Promise<void> {
         <div class="tile"><span class="k">Change</span><span class="v">${signed(mean(scores.change, p50) * 100, 0)}</span></div>
         <div class="tile"><span class="k">Confidence</span><span class="v">${pct(mean(agreement(), p50))}</span></div>
       </div>
-      <p class="hint">Combined score ${score100(mean(scores.combined, p50))}. Population-weighted mean of the ${cells.length} hexagon${cells.length === 1 ? "" : "s"} it overlaps (outlined on the map); the climate data resolve about 25 km, so neighbouring small districts share values.</p>
+      <p class="hint">Combined score ${score100(mean(scores.combined, p50))}. Population-weighted mean of the ${cells.length} grid cell${cells.length === 1 ? "" : "s"} it overlaps${st.units === "cells" ? " (outlined on the map)" : ""}; the climate data resolve about 25 km, so neighbouring small districts share values.</p>
       <h3 class="label">Migration 2000–2019</h3>
       <p>Net migration <strong>${migrationText(mig)}</strong> (people moving in minus moving out, per 1,000 residents; Niva et al. 2023).</p>
       ${parent >= 0 ? `<button class="btn" id="to-parent" type="button">Show ${escapeHtml(ds.levels.adm1.names[parent])}</button>` : ""}
