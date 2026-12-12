@@ -36,7 +36,7 @@ from numpy.typing import NDArray
 from haven.analogs.match import ANALOGS_PATH
 from haven.config import load_climate, load_indicators
 from haven.export.regions_web import export_regions, majority_unit, region_names
-from haven.paths import WEB_DATA_DIR, WEB_REF_DIR
+from haven.paths import PROCESSED_DIR, WEB_DATA_DIR, WEB_REF_DIR
 from haven.regions import MIGRATION_CELLS_PATH, load_regions
 from haven.score.model import load_scoring
 from haven.score.pipeline import SCORES_PATH
@@ -120,6 +120,37 @@ class BinWriter:
     def write(self, path: Path) -> int:
         path.write_bytes(b"".join(self.parts))
         return self.offset
+
+
+def _findings(scenarios: list[str]) -> dict[str, Any]:
+    """Headline statistics from the migration and housing analyses (empty when not run)."""
+    out: dict[str, Any] = {}
+    mig_path = PROCESSED_DIR / "migration_summary.json"
+    if mig_path.exists():
+        mig = json.loads(mig_path.read_text())
+        out["migration"] = {
+            "world_rate": mig["global_mean_rate"],
+            "density_rho": mig["density"]["rho_within_country"],
+            "change_rho": {
+                s: mig["scenarios"][s]["change"]["rho_within_country"]
+                for s in scenarios
+                if s in mig["scenarios"]
+            },
+        }
+    hou_path = PROCESSED_DIR / "housing_summary.json"
+    if hou_path.exists():
+        hou = json.loads(hou_path.read_text())
+        out["housing"] = {
+            "countries": hou["countries"],
+            "population_bn": hou["population_bn"],
+            "migration_rho": hou["growth_vs"]["net_migration"],
+            "change_rho": {
+                s: hou["scenarios"][s]["growth_vs_change"]
+                for s in scenarios
+                if s in hou["scenarios"]
+            },
+        }
+    return out
 
 
 def _housing_fields(ctx: BinWriter, base: pd.DataFrame, src: dict[str, Any]) -> dict[str, Any]:
@@ -415,6 +446,7 @@ def run_export(out_dir: Path = WEB_DATA_DIR, ref_dir: Path = WEB_REF_DIR) -> dic
             "source": src["niva_migration"].name,
         },
         "housing": housing_meta,
+        "findings": _findings(scenarios),
         "sizes": sizes,
         "raw_sizes": raw_sizes,
         "attribution": [{"name": v.name, "licence": v.licence, "url": v.url} for v in src.values()],

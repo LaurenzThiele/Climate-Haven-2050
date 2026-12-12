@@ -64,7 +64,8 @@ def cell_table() -> pd.DataFrame:
     df = pd.DataFrame(
         {
             "h3": base["h3"].to_numpy(),
-            "iso3": base["iso3"].fillna("").to_numpy(),
+            # The source's country: within-country statistics compare like with like.
+            "iso3": hs["iso3"].fillna("").to_numpy(),
             "population": np.nan_to_num(base["population"].to_numpy(dtype=np.float64)),
             "haven_today": sc[f"{p}__haven_today"].to_numpy(),
             "net_migration": mig["net_migration"].to_numpy(),

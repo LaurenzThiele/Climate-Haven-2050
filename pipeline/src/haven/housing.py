@@ -464,12 +464,16 @@ def to_cells(u: Units, base: pd.DataFrame, niva_cache: dict[str, object]) -> pd.
 
 
 def _relative(df: pd.DataFrame, base: pd.DataFrame) -> pd.DataFrame:
-    """Growth and level relative to the national population-weighted mean of the same source."""
+    """Growth and level relative to the national population-weighted mean of the same source.
+
+    "National" is the source's country (``df["iso3"]``), not the grid country of the cell, so
+    a border cell filled from a neighbour's data is compared with that neighbour.
+    """
     pop = np.nan_to_num(base["population"].to_numpy(dtype=np.float64)) + 1e-9
     df = df.copy()
     df["rel_growth"] = np.nan
     df["rel_level"] = np.nan
-    key = base["iso3"].fillna("").astype(str) + "|" + df["source"].fillna("")
+    key = df["iso3"].fillna("").astype(str) + "|" + df["source"].fillna("")
     for k, grp in df.groupby(key).groups.items():
         if str(k).endswith("|"):
             continue
@@ -492,6 +496,7 @@ def build_housing(base: pd.DataFrame) -> pd.DataFrame:
             "growth": np.nan,
             "level": np.nan,
             "source": None,
+            "iso3": None,
             "unit": -1,
         }
     )
@@ -512,6 +517,7 @@ def build_housing(base: pd.DataFrame) -> pd.DataFrame:
         )
         cells.loc[free, ["growth", "level"]] = c.loc[free, ["growth", "level"]].to_numpy()
         cells.loc[free, "source"] = u.source
+        cells.loc[free, "iso3"] = u.iso3
         cells.loc[free, "unit"] = k
         g = c["growth"].to_numpy()
         fin = free & np.isfinite(g)

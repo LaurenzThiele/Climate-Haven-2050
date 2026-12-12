@@ -27,4 +27,4 @@ upgrades (decisions D28–D39). v1.0 (two scenarios) is on `main`.
 3. Housing prices: done for 21 countries (1.1 bn people; `haven housing`, docs/housing.md).
    Blocked: France DVF and Portugal INE (hosts reset connections), Census ACS (API key in
    URL), Zillow (licence unreadable). OECD licence to be confirmed by hand.
-4. Design direction C (landing question, answer page with migration and housing): in progress.
+4. Design direction C built into the app: landing question with live findings, answer page (verdict, what changes, climate twin, migration, house prices), explore map with Migration and Housing views. Hexagons are gone from the UI (they remain the computation grid). Done.

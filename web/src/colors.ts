@@ -27,9 +27,14 @@ export const RAMPS = {
       "#6b350a", "#9a5214", "#c07a2c", "#dba566", "#efefef",
       "#6dbfae", "#2a9d8f", "#137a70", "#0b4f49",
     ],
-    land: "#e4e4e4",
-    border: "#ffffff",
-    background: "#f9f9f9",
+    // House-price growth relative to the country: pink (slower) ↔ grey ↔ green (faster).
+    housing: [
+      "#8e0152", "#c51b7d", "#de77ae", "#f1b6da", "#efefef",
+      "#b8e186", "#7fbc41", "#4d9221", "#276419",
+    ],
+    land: "#d3d9cb",
+    border: "#f8faf5",
+    background: "#e3e7dc",
   },
   dark: {
     // Dark theme: low values recede into the surface, high values are brightest.
@@ -43,14 +48,19 @@ export const RAMPS = {
       "#dba566", "#c07a2c", "#9a5214", "#6b350a", "#383838",
       "#0b4f49", "#137a70", "#2a9d8f", "#6dbfae",
     ],
-    land: "#2a2a2a",
-    border: "#191919",
-    background: "#0b0b0b",
+    housing: [
+      "#f1b6da", "#de77ae", "#c51b7d", "#8e0152", "#383838",
+      "#276419", "#4d9221", "#7fbc41", "#b8e186",
+    ],
+    // Moss night: the map sits in the same dark green as the hero bands.
+    land: "#1f2b24",
+    border: "#0f1a14",
+    background: "#0f1a14",
   },
 } as const;
 
 export type Theme = keyof typeof RAMPS;
-export type RampName = "haven" | "confidence" | "diverging" | "migration";
+export type RampName = "haven" | "confidence" | "diverging" | "migration" | "housing";
 
 export function rampColors(theme: Theme, name: RampName): readonly string[] {
   return RAMPS[theme][name];

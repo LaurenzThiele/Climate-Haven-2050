@@ -13,7 +13,7 @@
 | [Japan official land price (Chika Koji), National Land Numerical Information L01, 2026](https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-L01-2026.html) | about 25,600 survey points with their price history 1983–2026 (yen per m² of land) | Ministry of Land, Infrastructure, Transport and Tourism | CC BY 4.0 for data from 2019 on (listing page: "2019年（平成31年）以降：オープンデータ（CC_BY_4.0）"); terms https://nlftp.mlit.go.jp/ksj/other/agreement_01.html. Source - 国土数値情報（地価公示データ）, MLIT. |
 | [OECD National and regional house price indices (RHPI), annual, large (TL2) and small (TL3) regions](https://sdmx.oecd.org/public/rest/dataflow/OECD.SDD.TPS/DSD_RHPI@DF_RHPI_ALL/latest) | TL2/TL3 regions of about 25 countries; nominal index 2015 = 100 | OECD Statistics and Data Directorate, SDMX dataflow OECD.SDD.TPS,DSD_RHPI@DF_RHPI_ALL | NOT VERIFIED. The OECD terms page (https://www.oecd.org/en/about/terms-conditions.html) could not be read from the build environment (HTTP 403); the dataflow carries no licence annotation. Confirm the OECD terms before publishing derived values. |
 
-12,393 H3 cells in 26 countries, home to 1.15 bn people, have a local growth rate; 1,094 also have a price level (Germany, the UK, Sweden, Japan).
+12,404 H3 cells in 20 countries, home to 1.15 bn people, have a local growth rate; 1,100 also have a price level (Germany, the UK, Sweden, Japan).
 
 ## Method
 
@@ -25,7 +25,7 @@
 
 | Relative price growth vs | ρ within country |
 |---|---:|
-| Haven today | -0.12 |
+| Haven today | -0.13 |
 | Haven change (SSP2-4.5) | -0.06 |
 | Haven 2050 (SSP2-4.5) | -0.12 |
 | Haven change (SSP3-7.0) | -0.07 |
@@ -35,17 +35,17 @@
 | Net migration 2000–2019 | +0.32 |
 | People per cell (log) | +0.04 |
 
-Price **levels** (Germany, UK, Sweden, Japan) vs Haven today: -0.18; vs Haven change (SSP2-4.5): -0.41; vs people per cell: +0.74.
+Price **levels** (Germany, UK, Sweden, Japan) vs Haven today: -0.18; vs Haven change (SSP2-4.5): -0.41; vs people per cell: +0.73.
 
 ### By projected change within each country (SSP2-4.5)
 
 | Fifth | Haven change (points) | Price growth vs country (pp/yr) | People (M) |
 |---|---:|---:|---:|
-| 1 (steepest decline) | -3.3 | +0.20 | 234 |
-| 2 | -2.4 | +0.05 | 229 |
-| 3 | -1.9 | -0.12 | 225 |
-| 4 | -1.4 | +0.00 | 233 |
-| 5 (mildest change) | -0.6 | -0.14 | 225 |
+| 1 (steepest decline) | -3.2 | +0.24 | 225 |
+| 2 | -2.5 | +0.01 | 236 |
+| 3 | -1.9 | -0.12 | 226 |
+| 4 | -1.3 | +0.00 | 233 |
+| 5 (mildest change) | -0.6 | -0.14 | 227 |
 
 ![House prices by fifth of projected change](figures/housing_by_change_ssp245.png)
 
@@ -53,26 +53,26 @@ Price **levels** (Germany, UK, Sweden, Japan) vs Haven today: -0.18; vs Haven ch
 
 | Country | Main source | Cells | People (M) | Growth (%/yr, nominal) | ρ with Haven change | ρ with net migration |
 |---|---|---:|---:|---:|---:|---:|
-| USA | fhfa_hpi | 3850 | 323 | +6.8 | -0.06 | +0.51 |
-| MEX | oecd_rhpi | 1023 | 127 | +7.8 | -0.19 | +0.22 |
+| USA | fhfa_hpi | 3842 | 321 | +6.8 | -0.06 | +0.51 |
+| MEX | oecd_rhpi | 1037 | 129 | +7.8 | -0.17 | +0.22 |
 | JPN | mlit_land_price | 301 | 125 | +0.5 | -0.36 | +0.53 |
-| DEU | rwi_geo_redx | 129 | 66 | +6.5 | -0.17 | +0.11 |
-| GBR | uk_hpi | 202 | 66 | +3.9 | +0.51 | -0.09 |
-| FRA | oecd_rhpi | 350 | 63 | +2.6 | +0.45 | +0.48 |
-| TUR | oecd_rhpi | 228 | 61 | +31.9 | -0.23 | +0.05 |
-| ITA | oecd_rhpi | 200 | 59 | +1.1 | +0.39 | +0.14 |
+| DEU | rwi_geo_redx | 136 | 69 | +6.6 | -0.16 | +0.09 |
+| GBR | uk_hpi | 203 | 66 | +3.9 | +0.51 | -0.09 |
+| FRA | oecd_rhpi | 352 | 64 | +2.6 | +0.42 | +0.52 |
+| TUR | oecd_rhpi | 229 | 62 | +31.9 | -0.23 | +0.05 |
+| ITA | oecd_rhpi | 202 | 60 | +1.1 | +0.41 | +0.15 |
 | KOR | oecd_rhpi | 99 | 51 | +1.1 | +0.20 | +0.17 |
-| ESP | oecd_rhpi | 312 | 44 | +4.9 | -0.22 | +0.27 |
-| CAN | oecd_rhpi | 2157 | 38 | +3.2 | -0.10 | -0.12 |
-| POL | oecd_rhpi | 193 | 37 | +8.1 | -0.33 | -0.10 |
+| ESP | oecd_rhpi | 316 | 45 | +4.9 | -0.22 | +0.28 |
+| CAN | oecd_rhpi | 2155 | 38 | +3.2 | -0.10 | -0.12 |
+| POL | oecd_rhpi | 195 | 37 | +8.1 | -0.32 | -0.10 |
 | AUS | oecd_rhpi | 2533 | 25 | +4.8 | +0.13 | +0.34 |
-| NLD | oecd_rhpi | 28 | 17 | +7.6 | +0.48 | +0.39 |
-| SWE | scb_fastpris | 371 | 10 | +4.3 | -0.30 | -0.61 |
-| HUN | oecd_rhpi | 51 | 10 | +13.9 | -0.29 | +0.01 |
-| CHE | oecd_rhpi | 21 | 7 | +3.7 | +0.15 | -0.24 |
+| NLD | oecd_rhpi | 24 | 15 | +7.6 | +0.49 | +0.54 |
+| HUN | oecd_rhpi | 52 | 10 | +13.9 | -0.29 | +0.01 |
+| SWE | scb_fastpris | 374 | 10 | +4.3 | -0.30 | -0.61 |
+| CHE | oecd_rhpi | 22 | 7 | +3.8 | +0.20 | -0.35 |
 | DNK | oecd_rhpi | 48 | 6 | +3.8 | -0.06 | +0.58 |
 | IRL | oecd_rhpi | 50 | 5 | +7.0 | -0.21 | +0.10 |
-| FIN | oecd_rhpi | 223 | 4 | -0.7 | -0.57 | +0.82 |
+| FIN | oecd_rhpi | 234 | 4 | -0.7 | -0.57 | +0.83 |
 
 ## Limitations
 

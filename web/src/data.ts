@@ -92,6 +92,11 @@ export interface Manifest {
   sizes: Record<string, number>;
   migration: { range: [number, number]; units: string; source: string };
   housing: HousingMeta;
+  /** Headline statistics of the migration and housing analyses (absent when not run). */
+  findings?: {
+    migration?: { world_rate: number; density_rho: number; change_rho: Record<string, number> };
+    housing?: { countries: number; population_bn: number; migration_rho: number; change_rho: Record<string, number> };
+  };
   attribution: { name: string; licence: string; url: string }[];
 }
 
