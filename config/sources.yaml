@@ -1,0 +1,104 @@
+# Registry of every external dataset. `files` are fetched by haven.sources.registry.fetch_source().
+# Licences were checked against the provider's documentation at build time (2026-12).
+sources:
+  nex_gddp_cmip6:
+    name: NASA NEX-GDDP-CMIP6 v2.0
+    provider: NASA Earth Exchange (NEX), AWS Open Data Registry
+    url: https://registry.opendata.aws/nex-gddp-cmip6/
+    licence: CC BY-SA 4.0 (most models) / CC BY 4.0 (per-file `cmip6_license` attribute)
+    citation: >-
+      Thrasher, B., Wang, W., Michaelis, A. et al. (2022). NASA Global Daily Downscaled Projections,
+      CMIP6. Scientific Data 9, 262. https://doi.org/10.1038/s41597-022-01393-4
+    resolution: 0.25° daily, land only, 60°S–90°N
+  natural_earth:
+    name: Natural Earth 1:10m physical and cultural vectors (v5.1)
+    provider: Natural Earth (GitHub mirror nvkelso/natural-earth-vector, maintained by the project)
+    url: https://github.com/nvkelso/natural-earth-vector
+    licence: Public domain
+    citation: Made with Natural Earth. Free vector and raster map data @ naturalearthdata.com.
+    resolution: 1:10 million
+    files:
+      land: 10m_physical/ne_10m_land
+      glaciated: 10m_physical/ne_10m_glaciated_areas
+      lakes: 10m_physical/ne_10m_lakes
+      countries: 10m_cultural/ne_10m_admin_0_countries
+      admin1: 10m_cultural/ne_10m_admin_1_states_provinces
+      places: 10m_cultural/ne_10m_populated_places
+      countries_110m: 110m_cultural/ne_110m_admin_0_countries
+      countries_50m: 50m_cultural/ne_50m_admin_0_countries
+    base_url: https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2
+  aqueduct_projections:
+    name: WRI Aqueduct Water Stress Projections (baseline, 2020/2030/2040; SSP2-RCP4.5, SSP2-RCP8.5)
+    provider: World Resources Institute (official Resource Watch bucket, dataset wat.006)
+    url: https://www.wri.org/data/aqueduct-projected-water-stress-country-rankings
+    licence: CC BY 4.0
+    citation: >-
+      Luck, M., Landis, M., Gassert, F. (2015). Aqueduct Water Stress Projections: Decadal
+      Projections of Water Supply and Demand Using CMIP5 GCMs. Technical Note. World Resources
+      Institute. https://www.wri.org/research/aqueduct-water-stress-projections-decadal-projections-water-supply-and-demand-using-cmip5
+    resolution: Aqueduct hydrological catchments (15,006 basins)
+    files:
+      projections: https://wri-public-data.s3.amazonaws.com/resourcewatch/wat_006_projected_water_stress.zip
+  copernicus_dem:
+    name: Copernicus DEM GLO-90 (COG)
+    provider: ESA / Airbus, AWS Open Data Registry
+    url: https://registry.opendata.aws/copernicus-dem/
+    licence: >-
+      Copernicus DEM licence (free, worldwide, for any lawful use with attribution):
+      © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS
+      by the European Union and ESA; all rights reserved.
+    citation: European Space Agency (2024). Copernicus Global Digital Elevation Model. https://doi.org/10.5270/ESA-c5d3d65
+    resolution: 3 arc-seconds (~90 m)
+    base_url: https://copernicus-dem-90m.s3.amazonaws.com
+  gaez_v4:
+    name: FAO/IIASA GAEZ v4 crop suitability index (theme 4, res05)
+    provider: FAO (official GAEZ v4 data bucket on AWS)
+    url: https://gaez.fao.org/
+    licence: CC BY-NC-SA 3.0 IGO (non-commercial)
+    citation: FAO & IIASA (2021). Global Agro-Ecological Zones version 4 (GAEZ v4). https://gaez.fao.org/
+    resolution: 5 arc-minutes (~9 km)
+    base_url: https://s3.eu-west-1.amazonaws.com/data.gaezdev.aws.fao.org/res05
+  hrsl_population:
+    name: Meta / CIESIN High Resolution Settlement Layer (HRSL) general population v1.5
+    provider: Meta Data for Good, AWS Open Data Registry
+    url: https://registry.opendata.aws/dataforgood-fb-hrsl/
+    licence: CC BY 4.0
+    citation: >-
+      Facebook Connectivity Lab and Center for International Earth Science Information Network
+      (CIESIN), Columbia University (2016–2023). High Resolution Settlement Layer (HRSL).
+      Source imagery © 2016 DigitalGlobe.
+    resolution: 1 arc-second (~30 m); read at the 32× COG overview (~1 km), whose pixel sums
+      preserve the full-resolution totals
+    base_url: https://dataforgood-fb-data.s3.amazonaws.com/hrsl-cogs/hrsl_general
+    files:
+      vrt: https://dataforgood-fb-data.s3.amazonaws.com/hrsl-cogs/hrsl_general/hrsl_general-latest.vrt
+  esa_worldcover:
+    name: ESA WorldCover 10 m 2021 v200 (built-up class, for dasymetric population fallback)
+    provider: European Space Agency, AWS Open Data Registry
+    url: https://registry.opendata.aws/esa-worldcover-vito/
+    licence: CC BY 4.0
+    citation: >-
+      Zanaga, D., Van De Kerchove, R., Daems, D. et al. (2022). ESA WorldCover 10 m 2021 v200.
+      https://doi.org/10.5281/zenodo.7254221
+    resolution: 10 m; read at the 32× COG overview (~320 m)
+    base_url: https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map
+  era5_weatherbench2:
+    name: ERA5 daily aggregates (WeatherBench 2, 1.5°) — validation only
+    provider: ECMWF Copernicus Climate Change Service; regridded and published by Google Research (WeatherBench 2) on Google Cloud Storage
+    url: https://weatherbench2.readthedocs.io/en/latest/data-guide.html
+    licence: Copernicus licence for ERA5 (free use with attribution); WeatherBench 2 derived data CC BY 4.0
+    citation: >-
+      Hersbach, H. et al. (2020). The ERA5 global reanalysis. Q. J. R. Meteorol. Soc. 146, 1999–2049;
+      Rasp, S. et al. (2024). WeatherBench 2. J. Adv. Model. Earth Syst. 16, e2023MS004019.
+    resolution: 1.5° daily (240 × 121, conservative regridding)
+    base_url: gs://weatherbench2/datasets/era5_daily/1959-2023_01_10-1h-240x121_equiangular_with_poles_conservative.zarr
+  ipcc_ar6_slr:
+    name: IPCC AR6 WG1 global mean sea-level projections (Table 9.9 / SPM)
+    provider: IPCC AR6 Working Group I, Chapter 9 (Fox-Kemper et al. 2021)
+    url: https://www.ipcc.ch/report/ar6/wg1/chapter/chapter-9/
+    licence: IPCC terms of use (reuse with citation)
+    citation: >-
+      Fox-Kemper, B. et al. (2021). Ocean, Cryosphere and Sea Level Change. In: Climate Change 2021:
+      The Physical Science Basis. Cambridge University Press, 1211–1362.
+      https://doi.org/10.1017/9781009157896.011
+    resolution: global mean (no regional or vertical land motion component)

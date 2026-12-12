@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Methodology &amp; data · Climate Haven 2050</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M16 2l12 7v14l-12 7-12-7V9z' fill='%232370cd'/></svg>" />
+  </head>
+  <body class="doc">
+    <article>
+      <p><a href="index.html">← Back to the map</a></p>
+      <h1>Methodology &amp; data</h1>
+      <p class="lede">
+        Climate Haven 2050 asks where on Earth the climate is likely to be most stable and liveable
+        around 2050, and how sure we can be. It combines 13 open indicators for today (1995–2014)
+        and for 2041–2060 under two emissions scenarios, on a global grid of 76,000 hexagons of
+        about 1,770 km² each (H3 resolution 4).
+      </p>
+
+      <nav class="toc" aria-label="Contents">
+        <a href="#findings">Findings</a> · <a href="#scores">Scores</a> · <a href="#climate">Climate data</a> ·
+        <a href="#indicators">Indicators</a> · <a href="#uncertainty">Uncertainty</a> ·
+        <a href="#analogues">Analogues</a> · <a href="#limits">Limitations</a> · <a href="#sources">Sources &amp; licences</a>
+      </nav>
+
+      <section id="findings">
+        <h2>Key findings</h2>
+        <div id="findings-body"></div>
+      </section>
+
+      <section id="scores">
+        <h2>The three views</h2>
+        <dl>
+          <dt>Haven score (0–100)</dt>
+          <dd>
+            A weighted mean of indicator scores. Each indicator is first turned into "goodness"
+            (fewer hot days is better, distance from 13 °C mean temperature is worse, and so on), then
+            into a <strong>pooled percentile rank</strong>: today's and 2050's values are ranked
+            together, so a 2050 score of 60 means "better than 60 % of all inhabited cells, today
+            and in 2050 combined". That keeps today and 2050 on one scale, so the scores can be
+            compared directly. Theme weights come from the chosen preset or your sliders; within a
+            theme the indicators share its weight equally.
+          </dd>
+          <dt>Change</dt>
+          <dd>Haven 2050 minus Haven today, in score points. Red means the place becomes less liveable.</dd>
+          <dt>Confidence</dt>
+          <dd>
+            The share of the eight climate models whose own Haven change points the same way as the
+            ensemble median. 100 % means every model agrees on the direction; 50 % means they are split.
+          </dd>
+          <dt>Combined score (rankings)</dt>
+          <dd>
+            70 % Haven 2050 + 30 % the percentile rank of Change. It rewards places that will be good in 2050
+            and are not deteriorating fast. An optional adaptive-capacity modifier (a GDP-per-capita proxy)
+            is off by default.
+          </dd>
+        </dl>
+      </section>
+
+      <section id="climate">
+        <h2>Climate data and the ensemble</h2>
+        <p>
+          Daily climate comes from <strong>NASA NEX-GDDP-CMIP6</strong> (0.25°, bias-adjusted and
+          statistically downscaled). Eight models were chosen to span the CMIP6 range while avoiding the
+          "hot models" whose climate sensitivity (ECS &gt; 5 °C) is outside the IPCC AR6 assessed
+          range: INM-CM5-0, NorESM2-MM, MIROC6, GFDL-ESM4, MPI-ESM1-2-HR, MRI-ESM2-0, EC-Earth3 and
+          ACCESS-CM2. Indices are computed from daily data for every second year of each 20-year period
+          (10 years per period and model), then averaged and aggregated to hexagons with exact
+          area weights.
+        </p>
+        <p>
+          <strong>Delta method.</strong> Each model's 2041–2060 value is compared with its <em>own</em>
+          historical run, so model biases cancel. The 2050 value shown is today's ensemble-median
+          baseline plus the median change across models; the range is the 10th–90th percentile of model
+          changes.
+        </p>
+        <p>
+          <strong>Scenarios.</strong> SSP2-4.5 is an intermediate pathway close to current policies.
+          SSP5-8.5 is a high-end stress test, not an expected outcome. By 2050 the two have not yet
+          diverged strongly; most of the difference comes after mid-century.
+        </p>
+      </section>
+
+      <section id="indicators">
+        <h2>Indicators</h2>
+        <div class="table-wrap"><table id="ind-table"></table></div>
+        <p class="hint">
+          Places are scored only if they pass a habitability mask: at least 10 % land, at most 50 % ice,
+          mean elevation under 4,000 m and north of 60° S.
+        </p>
+      </section>
+
+      <section id="uncertainty">
+        <h2>How sure can we be?</h2>
+        <ul>
+          <li><strong>Model spread:</strong> every indicator carries a 10th–90th percentile range and a model-agreement share.</li>
+          <li><strong>Rank stability:</strong> for every cell, how many of the 8 individual models place it in the global top 10 %.</li>
+          <li><strong>Weight sensitivity:</strong> 1,000 random weightings drawn around each preset (Dirichlet, concentration 20) show how much the top places depend on subjective weights.</li>
+          <li><strong>Validation:</strong> the bias-adjusted model baseline is compared with ERA5 reanalysis (WeatherBench2, 1.5°) for hot days, frost days, mean temperature and precipitation.</li>
+          <li><strong>Redundancy:</strong> Spearman correlations between indicators are reported, so double-counting is visible.</li>
+        </ul>
+      </section>
+
+      <section id="analogues">
+        <h2>Climate analogues</h2>
+        <p>
+          For each cell, the 2050 climate (annual, warmest- and coldest-month temperature, log annual
+          precipitation and precipitation seasonality, standardised) is matched to the most similar
+          present-day climate among inhabited cells with at least 10,000 people. If even the best match
+          is further away than 99 % of present-day nearest-neighbour distances, the cell is flagged as a
+          <strong>novel climate</strong>.
+        </p>
+      </section>
+
+      <section id="limits">
+        <h2>Limitations</h2>
+        <ul>
+          <li>Global climate models are coarse; 0.25° downscaling does not resolve mountains, coasts or cities (no urban heat island).</li>
+          <li>Tropical cyclones and storm surges are not represented explicitly; coastal exposure is a bathtub model with global-mean sea-level rise and a uniform 2 m extreme-water allowance, without subsidence.</li>
+          <li>Water stress uses WRI Aqueduct's 2015 projections, whose scenario pairs (SSP2-RCP4.5, SSP2-RCP8.5) are mapped to SSP2-4.5 and SSP5-8.5.</li>
+          <li>Crop suitability comes from GAEZ v4, driven by CMIP5 models under RCP4.5/8.5.</li>
+          <li>Hexagons do not respect borders; values near coasts and frontiers mix neighbouring conditions.</li>
+          <li>The score is about <em>climate and environment only</em>. Politics, economy, health care, conflict, migration and culture all matter more for where people can actually live, and none are included.</li>
+          <li>Weights are subjective. The presets and the weight-sensitivity analysis show how much results depend on them.</li>
+          <li>Several inputs carry non-commercial or share-alike licences (below), which apply to derived data.</li>
+        </ul>
+      </section>
+
+      <section id="sources">
+        <h2>Sources &amp; licences</h2>
+        <div class="table-wrap"><table id="src-table"></table></div>
+        <p>
+          Code: MIT. Full methodology, decisions log and pipeline:
+          <a href="https://github.com/laurenzthiele/climate-haven-2050">github.com/laurenzthiele/climate-haven-2050</a>.
+        </p>
+      </section>
+    </article>
+    <script type="module" src="/src/about.ts"></script>
+  </body>
+</html>

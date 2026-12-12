@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Climate Haven 2050: where will life be most liveable?</title>
+    <meta
+      name="description"
+      content="An open-data map of where on Earth life is likely to be most climatically stable and liveable around 2050, and how sure we can be."
+    />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M16 2l12 7v14l-12 7-12-7V9z' fill='%232370cd'/></svg>" />
+  </head>
+  <body>
+    <div id="app">
+      <aside id="controls" class="panel" aria-label="Map controls">
+        <header class="brand">
+          <h1>Climate Haven 2050</h1>
+          <p class="lede">Where on Earth will life be most stable and liveable around 2050, and how sure can we be?</p>
+        </header>
+
+        <section>
+          <h2 class="label" id="lbl-view">Map shows</h2>
+          <div class="seg" role="radiogroup" aria-labelledby="lbl-view" data-key="view">
+            <button role="radio" data-value="haven">Haven score</button>
+            <button role="radio" data-value="change">Change</button>
+            <button role="radio" data-value="confidence">Confidence</button>
+          </div>
+          <p class="hint" id="view-hint"></p>
+        </section>
+
+        <section id="period-section">
+          <h2 class="label" id="lbl-period">Period</h2>
+          <div class="seg" role="radiogroup" aria-labelledby="lbl-period" data-key="period">
+            <button role="radio" data-value="today">Today <small>1995–2014</small></button>
+            <button role="radio" data-value="2050">2050 <small>2041–2060</small></button>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="label" id="lbl-scen">Emissions scenario</h2>
+          <div class="seg" role="radiogroup" aria-labelledby="lbl-scen" data-key="scenario" id="scenario-seg"></div>
+          <p class="hint" id="scenario-hint"></p>
+        </section>
+
+        <section>
+          <h2 class="label" id="lbl-preset">What matters to you</h2>
+          <div class="presets" role="radiogroup" aria-labelledby="lbl-preset" id="presets"></div>
+          <details id="weights">
+            <summary>Adjust theme weights</summary>
+            <div id="sliders"></div>
+            <label class="slider adaptive">
+              <span class="name">Adaptive capacity <small>(GDP-per-capita proxy, off by default)</small></span>
+              <input type="range" min="0" max="1" step="0.05" value="0" id="adaptive" />
+              <output id="adaptive-out">off</output>
+            </label>
+          </details>
+        </section>
+
+        <section id="legend" aria-live="polite"></section>
+
+        <footer class="links">
+          <a href="about.html">Methodology &amp; data</a>
+          <a href="https://github.com/laurenzthiele/climate-haven-2050" rel="noopener">Source code</a>
+          <button id="theme-toggle" class="linklike" type="button" aria-label="Toggle dark mode">Dark mode</button>
+        </footer>
+      </aside>
+
+      <main id="map-wrap">
+        <div id="map" role="application" aria-label="World map of H3 cells"></div>
+        <div id="search-box">
+          <input id="search" type="search" placeholder="Find a place…" list="place-list" aria-label="Find a place" autocomplete="off" />
+          <datalist id="place-list"></datalist>
+        </div>
+        <div id="tooltip" role="tooltip" hidden></div>
+        <div id="loading">Loading climate data…</div>
+      </main>
+
+      <aside id="side" class="panel" aria-label="Rankings and details">
+        <nav class="tabs" role="tablist">
+          <button role="tab" data-tab="rankings" aria-selected="true">Rankings</button>
+          <button role="tab" data-tab="details" aria-selected="false">Selected place</button>
+        </nav>
+        <section id="tab-rankings" role="tabpanel">
+          <div class="seg small" role="radiogroup" aria-label="Ranking type" data-key="rank">
+            <button role="radio" data-value="places">Places</button>
+            <button role="radio" data-value="regions">Regions</button>
+            <button role="radio" data-value="countries">Countries</button>
+            <button role="radio" data-value="declines">Largest declines</button>
+          </div>
+          <p class="hint" id="rank-hint"></p>
+          <div class="table-wrap"><table id="rank-table"></table></div>
+        </section>
+        <section id="tab-details" role="tabpanel" hidden>
+          <div id="details"><p class="hint">Click any cell on the map, or a row in the rankings, to see its numbers.</p></div>
+        </section>
+      </aside>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

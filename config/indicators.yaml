@@ -1,0 +1,217 @@
+# Indicator registry. Each entry fully describes one indicator; the pipeline reads this file and
+# needs no code changes to add a NEX-GDDP-based indicator (any key produced by
+# haven.indicators.daily_indices.annual_indices can be used as `variable`).
+#
+# method:      nex_ensemble | aqueduct | coastal | gaez
+# direction:   higher_is_better | lower_is_better
+# optimum:     if set, the score uses |value - optimum| (lower is better)
+# bounds:      physical [lower, upper] used to clip absolute future values
+indicators:
+  - id: hot_days
+    name: Hot days (Tmax > 35 °C)
+    theme: heat
+    units: days/yr
+    direction: lower_is_better
+    method: nex_ensemble
+    variable: tx_gt35
+    aggregation: annual count, mean over sampled years, area-weighted to H3
+    baseline_period: 1995-2014
+    bounds: [0, 366]
+    source: nex_gddp_cmip6
+    licence: CC BY-SA 4.0
+    citation: Thrasher et al. (2022)
+    description: Days per year when the daily maximum temperature exceeds 35 °C.
+
+  - id: humid_heat_days
+    name: Dangerous humid-heat days (wet-bulb ≥ 28 °C)
+    theme: heat
+    units: days/yr
+    direction: lower_is_better
+    method: nex_ensemble
+    variable: tw_ge28
+    aggregation: annual count of days with peak wet-bulb (Stull 2011, Tmax with RH at Tmax) ≥ 28 °C
+    baseline_period: 1995-2014
+    bounds: [0, 366]
+    source: nex_gddp_cmip6
+    licence: CC BY-SA 4.0
+    citation: Thrasher et al. (2022); Stull (2011)
+    description: >-
+      Days when heat and humidity combine to limit the body's ability to cool by sweating;
+      sustained activity becomes dangerous above roughly 28 °C wet-bulb.
+
+  - id: tropical_nights
+    name: Tropical nights (Tmin > 20 °C)
+    theme: heat
+    units: nights/yr
+    direction: lower_is_better
+    method: nex_ensemble
+    variable: tn_gt20
+    aggregation: annual count, mean over sampled years
+    baseline_period: 1995-2014
+    bounds: [0, 366]
+    source: nex_gddp_cmip6
+    licence: CC BY-SA 4.0
+    citation: Thrasher et al. (2022)
+    description: Nights that stay above 20 °C, preventing recovery from daytime heat.
+
+  - id: mean_temp
+    name: Annual mean temperature
+    theme: comfort
+    units: °C
+    direction: lower_is_better
+    optimum: 13.0
+    method: nex_ensemble
+    variable: tmean
+    aggregation: mean of (Tmax+Tmin)/2
+    baseline_period: 1995-2014
+    source: nex_gddp_cmip6
+    licence: CC BY-SA 4.0
+    citation: Thrasher et al. (2022); optimum from the human climate niche (Xu et al. 2020, PNAS 117:11350)
+    description: >-
+      Scored as distance from 13 °C, the mean annual temperature around which human population
+      has historically concentrated (the "human climate niche").
+
+  - id: seasonal_range
+    name: Seasonal temperature range
+    theme: comfort
+    units: °C
+    direction: lower_is_better
+    method: nex_ensemble
+    variable: seasonal_range
+    aggregation: warmest minus coldest monthly mean temperature
+    baseline_period: 1995-2014
+    bounds: [0, 80]
+    source: nex_gddp_cmip6
+    licence: CC BY-SA 4.0
+    citation: Thrasher et al. (2022)
+    description: Difference between the warmest and coldest month; a measure of continentality.
+
+  - id: frost_days
+    name: Frost days (Tmin < 0 °C)
+    theme: cold
+    units: days/yr
+    direction: lower_is_better
+    method: nex_ensemble
+    variable: tn_lt0
+    aggregation: annual count, mean over sampled years
+    baseline_period: 1995-2014
+    bounds: [0, 366]
+    source: nex_gddp_cmip6
+    licence: CC BY-SA 4.0
+    citation: Thrasher et al. (2022)
+    description: >-
+      Days with sub-zero minimum temperature. Fewer frost days is scored as better (lower heating
+      needs, longer growing season), so declining frost is a genuine improvement in cold climates;
+      this is the one indicator where warming improves the score.
+
+  - id: water_stress
+    name: Baseline water stress
+    theme: water
+    units: score 0–5
+    direction: lower_is_better
+    method: aqueduct
+    variable: ws40
+    aggregation: area-weighted mean of the Aqueduct 0–5 score over sub-basins
+    baseline_period: 2010 (Aqueduct baseline); future = 2040
+    bounds: [0, 5]
+    source: aqueduct_projections
+    licence: CC BY 4.0
+    citation: Luck et al. (2015)
+    description: >-
+      Ratio of water withdrawals to renewable supply, scored 0–5 (1 = 10 %, 4 = 80 %);
+      arid, low-use basins score 5. Future values are for 2040, the latest Aqueduct horizon.
+
+  - id: dry_spells
+    name: Longest dry spell (CDD)
+    theme: water
+    units: days
+    direction: lower_is_better
+    method: nex_ensemble
+    variable: cdd
+    aggregation: annual maximum run of days with precipitation < 1 mm, mean over sampled years
+    baseline_period: 1995-2014
+    bounds: [0, 366]
+    source: nex_gddp_cmip6
+    licence: CC BY-SA 4.0
+    citation: Thrasher et al. (2022)
+    description: The longest run of consecutive dry days in a year (ETCCDI CDD).
+
+  - id: annual_precip
+    name: Annual precipitation
+    theme: water
+    units: mm/yr
+    direction: higher_is_better
+    method: nex_ensemble
+    variable: prcptot
+    aggregation: annual total
+    baseline_period: 1995-2014
+    bounds: [0, 20000]
+    in_score: false
+    source: nex_gddp_cmip6
+    licence: CC BY-SA 4.0
+    citation: Thrasher et al. (2022)
+    description: Context only (not scored); water availability is captured by water stress and dry spells.
+
+  - id: heavy_rain
+    name: Heaviest 5-day rainfall (Rx5day)
+    theme: extremes
+    units: mm
+    direction: lower_is_better
+    method: nex_ensemble
+    variable: rx5day
+    aggregation: annual maximum 5-day total, mean over sampled years
+    baseline_period: 1995-2014
+    bounds: [0, 5000]
+    source: nex_gddp_cmip6
+    licence: CC BY-SA 4.0
+    citation: Thrasher et al. (2022)
+    description: Largest 5-day precipitation total of the year, a proxy for flood-producing rainfall.
+
+  - id: coastal_exposure
+    name: Coastal flood exposure
+    theme: coast
+    units: share of land
+    direction: lower_is_better
+    method: coastal
+    variable: share_below_esl
+    aggregation: share of cell land ≤ 2 m extreme water allowance + sea-level rise (Copernicus DEM, 90 m)
+    baseline_period: 1995-2014 sea level
+    bounds: [0, 1]
+    source: copernicus_dem
+    licence: Copernicus DEM licence
+    citation: ESA Copernicus DEM; Fox-Kemper et al. (2021) AR6 Table 9.9
+    description: >-
+      Share of the cell's land lying at or below a 2 m extreme coastal water level, raised by
+      IPCC AR6 global-mean sea-level rise to 2050 (bathtub model, no flood defences).
+
+  - id: fire_weather
+    name: Hot-dry days (fire-weather proxy)
+    theme: fire
+    units: days/yr
+    direction: lower_is_better
+    method: nex_ensemble
+    variable: hotdry
+    aggregation: annual count of days with Tmax ≥ 30 °C and daily-mean RH ≤ 30 %
+    baseline_period: 1995-2014
+    bounds: [0, 366]
+    source: nex_gddp_cmip6
+    licence: CC BY-SA 4.0
+    citation: Thrasher et al. (2022)
+    description: >-
+      Days that are both hot and dry, a simple proxy for fire-favourable weather (no wind or fuel
+      information; not a substitute for the Canadian Fire Weather Index).
+
+  - id: crop_suitability
+    name: Staple-crop suitability
+    theme: food
+    units: index 0–10,000
+    direction: higher_is_better
+    method: gaez
+    variable: suHr_max
+    aggregation: best rain-fed high-input suitability of wheat, maize, wetland rice, soybean, sorghum
+    baseline_period: 1981-2010; future = 2041-2070
+    bounds: [0, 10000]
+    source: gaez_v4
+    licence: CC BY-NC-SA 3.0 IGO
+    citation: FAO & IIASA (2021)
+    description: How well the land can grow at least one major staple crop under rain-fed conditions.
