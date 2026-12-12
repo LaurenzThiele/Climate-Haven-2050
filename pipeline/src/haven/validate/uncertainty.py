@@ -82,11 +82,16 @@ def per_model_combined(
 def dirichlet_weights(
     cfg: ScoringConfig, themes: list[str], rng: np.random.Generator
 ) -> list[dict[str, float]]:
-    """Theme-weight draws centred on the default preset."""
+    """Theme-weight draws centred on the default preset.
+
+    Themes the preset switches off (weight 0, e.g. population pressure) stay at 0: a Dirichlet
+    needs positive concentrations, and "off" is a modelling choice, not an uncertain weight.
+    """
     centre = cfg.presets[cfg.default_preset].weights
-    alpha = np.array([centre[t] for t in themes]) * cfg.uncertainty.dirichlet_concentration
+    on = [t for t in themes if centre.get(t, 0.0) > 0]
+    alpha = np.array([centre[t] for t in on]) * cfg.uncertainty.dirichlet_concentration
     draws = rng.dirichlet(alpha, size=cfg.uncertainty.n_weight_samples)
-    return [dict(zip(themes, d, strict=True)) for d in draws]
+    return [{t: float(dict(zip(on, d, strict=True)).get(t, 0.0)) for t in themes} for d in draws]
 
 
 def run_uncertainty() -> pd.DataFrame:

@@ -97,7 +97,7 @@ class IndicatorSpec(BaseModel):
     source: str
     licence: str
     citation: str
-    method: Literal["nex_ensemble", "aqueduct", "coastal", "gaez"]
+    method: Literal["nex_ensemble", "aqueduct", "coastal", "gaez", "isimip_fire", "ssp_population"]
     variable: str
     aggregation: str
     baseline_period: str

@@ -24,6 +24,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
+from typing import Literal
 
 import numpy as np
 import yaml
@@ -56,6 +57,7 @@ class AdaptiveCapacity(BaseModel):
     """Optional adaptive-capacity modifier."""
 
     strength: float = 0.0
+    source: Literal["gdp_per_capita", "ndgain_readiness"] = "gdp_per_capita"
 
 
 class RankingConfig(BaseModel):

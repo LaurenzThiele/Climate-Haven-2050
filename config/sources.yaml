@@ -63,6 +63,44 @@ sources:
       Data Store. https://doi.org/10.24381/cds.6edf04e0 (model: Muis, S. et al. 2020, Frontiers
       in Marine Science 7:263, https://doi.org/10.3389/fmars.2020.00263)
     resolution: ~43,000 coastal output stations
+  isimip3b:
+    name: ISIMIP3b impact-model output (GGCMI phase 3 crop yields; fire-enabled vegetation models, burned area)
+    provider: Inter-Sectoral Impact Model Intercomparison Project, data.isimip.org (files read with HTTP range requests)
+    url: https://data.isimip.org
+    licence: CC0 1.0 (per-file rights in the ISIMIP repository; ISIMIP terms of use ask for citation of the data providers)
+    citation: >-
+      ISIMIP3b simulation data: agriculture sector (Jägermeyr, J. et al. 2021, Nature Food 2,
+      873–885, https://doi.org/10.1038/s43016-021-00400-y; models LPJmL, EPIC-IIASA, PEPIC) and
+      fire/biomes sectors (models LPJmL5.7.10-fire, VISIT, BuRNN1.1), forced by GFDL-ESM4,
+      IPSL-CM6A-LR, MPI-ESM1-2-HR, MRI-ESM2-0 and UKESM1-0-LL. Per-dataset DOIs are listed in
+      data/raw/isimip/index.json via the file URLs at https://data.isimip.org.
+    resolution: 0.5° global, annual (crops, growing season) and monthly (burned area)
+  ssp_population:
+    name: ISIMIP3b gridded population for SSP2, SSP3 and SSP5 (15 arc-minutes, 2015–2100)
+    provider: ISIMIP (files.isimip.org), InputData/socioeconomic/pop; read with HTTP range requests
+    url: https://data.isimip.org/search/simulation_round/ISIMIP3b/product/InputData/category/socioeconomic/subcategory/pop/
+    licence: CC0 1.0 (ISIMIP repository rights statement)
+    citation: >-
+      ISIMIP3b gridded population for SSP2/SSP3/SSP5: Gao, J. (2017/2020) Global 1-km downscaled
+      population base year and projection grids based on the SSPs, NCAR/CISL
+      (https://doi.org/10.5065/D60Z721H) and NASA SEDAC (https://doi.org/10.7927/q7z9-9r69),
+      rescaled by ISIMIP to the ISIMIP3b national SSP population totals.
+    resolution: 15′ (0.25°) annual
+    files:
+      ssp2: https://files.isimip.org/ISIMIP3b/SecondaryInputData/socioeconomic/pop/ssp245soc-noadapt/population_ssp2_15arcmin_annual_2015_2100.nc
+      ssp3: https://files.isimip.org/ISIMIP3b/InputData/socioeconomic/pop/ssp370soc-noadapt/population_ssp3_15arcmin_annual_2015_2100.nc
+      ssp5: https://files.isimip.org/ISIMIP3b/InputData/socioeconomic/pop/ssp585soc-noadapt/population_ssp5_15arcmin_annual_2015_2100.nc
+  ndgain:
+    name: ND-GAIN Country Index (readiness component), 2026 release
+    provider: University of Notre Dame Global Adaptation Initiative (gain.nd.edu). The site blocks automated downloads; place the zip at data/raw/ndgain/ manually.
+    url: https://gain.nd.edu/our-work/country-index/download-data/
+    licence: Free to use with citation (ND-GAIN suggested citation; no open-data licence stated)
+    citation: >-
+      Notre Dame Global Adaptation Initiative (ND-GAIN) Country Index (2026). University of Notre
+      Dame. https://gain.nd.edu/our-work/country-index/
+    resolution: country, annual
+    files:
+      country_index: https://gain.nd.edu/assets/647440/ndgain_countryindex_2026.zip
   copernicus_dem:
     name: Copernicus DEM GLO-90 (COG)
     provider: ESA / Airbus, AWS Open Data Registry
@@ -106,23 +144,14 @@ sources:
       https://doi.org/10.5281/zenodo.7254221
     resolution: 10 m; read at the 32× COG overview (~320 m)
     base_url: https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map
-  era5_weatherbench2:
-    name: ERA5 daily aggregates (WeatherBench 2, 1.5°) — validation only
-    provider: ECMWF Copernicus Climate Change Service; regridded and published by Google Research (WeatherBench 2) on Google Cloud Storage
-    url: https://weatherbench2.readthedocs.io/en/latest/data-guide.html
-    licence: Copernicus licence for ERA5 (free use with attribution); WeatherBench 2 derived data CC BY 4.0
+  era5_cds:
+    name: ERA5 at 0.25° — post-processed daily statistics (Tmax, Tmin) and monthly means (T2m, precipitation); validation only
+    provider: ECMWF Copernicus Climate Change Service, Climate Data Store (datasets derived-era5-single-levels-daily-statistics and reanalysis-era5-single-levels-monthly-means)
+    url: https://cds.climate.copernicus.eu/datasets/derived-era5-single-levels-daily-statistics
+    licence: CC BY 4.0
     citation: >-
-      Hersbach, H. et al. (2020). The ERA5 global reanalysis. Q. J. R. Meteorol. Soc. 146, 1999–2049;
-      Rasp, S. et al. (2024). WeatherBench 2. J. Adv. Model. Earth Syst. 16, e2023MS004019.
-    resolution: 1.5° daily (240 × 121, conservative regridding)
-    base_url: gs://weatherbench2/datasets/era5_daily/1959-2023_01_10-1h-240x121_equiangular_with_poles_conservative.zarr
-  ipcc_ar6_slr:
-    name: IPCC AR6 WG1 global mean sea-level projections (Table 9.9 / SPM)
-    provider: IPCC AR6 Working Group I, Chapter 9 (Fox-Kemper et al. 2021)
-    url: https://www.ipcc.ch/report/ar6/wg1/chapter/chapter-9/
-    licence: IPCC terms of use (reuse with citation)
-    citation: >-
-      Fox-Kemper, B. et al. (2021). Ocean, Cryosphere and Sea Level Change. In: Climate Change 2021:
-      The Physical Science Basis. Cambridge University Press, 1211–1362.
-      https://doi.org/10.1017/9781009157896.011
-    resolution: global mean (no regional or vertical land motion component)
+      Hersbach, H. et al. (2020). The ERA5 global reanalysis. Q. J. R. Meteorol. Soc. 146,
+      1999–2049; C3S (2024) ERA5 post-processed daily statistics on single levels from 1940 to
+      present, https://doi.org/10.24381/cds.4991cf48; Hersbach, H. et al. (2019) ERA5 monthly
+      averaged data on single levels from 1940 to present, https://doi.org/10.24381/cds.f17050d7
+    resolution: 0.25° (1440 × 721), daily statistics from hourly data (UTC days)
