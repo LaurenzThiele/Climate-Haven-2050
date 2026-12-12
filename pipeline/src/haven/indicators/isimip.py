@@ -18,7 +18,9 @@ level (:mod:`haven.scenarios`).
   ``MIN_YIELD`` t/ha (dry matter). The ratio scales the GAEZ baseline suitability.
 * **Burned area**: total burned area (% of the grid cell per year) with fixed 2015 human
   influence (``2015soc``) in historical and future runs, so the change reflects climate (and CO2)
-  only, from LPJmL5.7.10-fire, VISIT and BuRNN1.1.
+  only, from LPJmL5.7.10-fire, VISIT and BuRNN1.1. Absolute levels differ by up to 10x between
+  models, so the baseline comes from BuRNN1.1 (trained on satellite burned area) and every
+  member contributes its relative change (see ``TableBuilder.add_isimip_fire``).
 """
 
 from __future__ import annotations
@@ -51,6 +53,8 @@ FUT = (2041, 2060)
 CROP_MODELS = ("lpjml", "epic-iiasa", "pepic")
 CROPS = ("mai", "ri1", "soy", "swh", "wwh")
 FIRE_MODELS = ("lpjml5-7-10-fire", "visit", "burnn1-1")
+# Observation-trained fire model whose historical runs set the burned-area baseline.
+BASELINE_FIRE_MODEL = "burnn1-1"
 WATER_MODELS = ("h08", "watergap2-2e", "miroc-integ-land")
 MIN_YIELD = 0.5  # t/ha dry matter: below this a crop is not considered grown rain-fed
 RATIO_CLIP = (0.0, 2.0)

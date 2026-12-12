@@ -121,9 +121,11 @@ and the population projections publish a single projection per scenario.
 2041–2060 slices. Crops: per member, the 2050 ratio is Σ future / Σ historical rain-fed yield over
 maize, rice, soybean and spring/winter wheat where the historical yield is at least 0.5 t/ha
 (sums aggregated to H3 before dividing; ratio clipped to 0–2), with transient CO2 and 2015
-management. Burned area: annual burned share of the cell; the baseline is the simulated
-1995–2014 ensemble median (not satellite observations), and human ignitions and land use are
-fixed at 2015 so the change is climate- and CO2-driven.
+management. Burned area: annual burned share of the cell. The process models differ by up to
+10× in absolute burned area, so the baseline is the 1995–2014 ensemble of BuRNN1.1, a model
+trained on satellite burned area, and each of the 15 members contributes its own relative change
+(2050 = baseline × F/H, clipped 0–5). Human ignitions and land use are fixed at 2015, so the
+change is climate- and CO2-driven.
 
 **Coastal details.** Each coastal-zone cell takes the 100-year total water level (tide + surge)
 of its nearest GTSM station and the 2050 sea-level change of its nearest AR6 1° grid point, both

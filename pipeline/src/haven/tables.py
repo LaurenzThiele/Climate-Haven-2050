@@ -35,6 +35,8 @@ MODELS_PATH: Path = PROCESSED_DIR / "h3_r4_future_models.parquet"
 CLIMATE_PATH: Path = PROCESSED_DIR / "h3_r4_climate.parquet"
 ANALOG_VARS = [f"tmean_m{m:02d}" for m in range(1, 13)] + [f"pr_m{m:02d}" for m in range(1, 13)]
 # Changes smaller than this (in indicator units) count as "no change" for sign agreement.
+# Burned share (%/yr) below which a fire member's relative change counts as "no change".
+MIN_BURNED = 0.1
 AGREE_TOL = {"days/yr": 0.5, "nights/yr": 0.5, "days": 0.5, "°C": 0.05, "mm": 1.0, "mm/yr": 5.0}
 
 
@@ -154,19 +156,31 @@ class TableBuilder:
 
     # --- ISIMIP3b fire ----------------------------------------------------------------------
     def add_isimip_fire(self, include_future: bool = True) -> None:
-        """Burned area: 3 fire models × 5 GCMs, same-member delta method."""
-        from haven.indicators.isimip import burned_area
+        """Burned area: BuRNN baseline scaled by each member's own relative change (15 members).
+
+        The fire models disagree on absolute burned area by up to an order of magnitude, so the
+        baseline is the ensemble of BuRNN1.1, which is trained on satellite (GFED) burned area,
+        and the 2050 change is multiplicative: A_m = B * F_m / H_m, ratio clipped to [0, 5].
+        """
+        from haven.indicators.isimip import BASELINE_FIRE_MODEL, burned_area
 
         ind = next(i for i in self.reg.indicators if i.method == "isimip_fire")
         data = burned_area()
         members = sorted(k.split("__", 1)[1] for k in data if k.startswith("historical__"))
-        h = np.vstack([data[f"historical__{m}"] for m in members])
+        ref = [m for m in members if m.startswith(f"{BASELINE_FIRE_MODEL}__")]
         lo, hi = _bounds(ind)
-        self.base[f"{ind.id}__base"] = np.clip(np.nanmedian(h, axis=0), lo, hi)
+        base = np.clip(np.nanmedian([data[f"historical__{m}"] for m in ref], axis=0), lo, hi)
+        self.base[f"{ind.id}__base"] = base
         if include_future:
             for s in self.scenarios:
-                f = np.vstack([data[f"{s}__{m}"] for m in members])
-                r = ensemble_stats(h, f, lower=lo, upper=hi, tolerance=0.1)
+                fut = []
+                for m in members:
+                    h, f = data[f"historical__{m}"], data[f"{s}__{m}"]
+                    with np.errstate(divide="ignore", invalid="ignore"):
+                        ratio = np.where(h > MIN_BURNED, f / h, 1.0)
+                    fut.append(base * np.clip(np.nan_to_num(ratio, nan=1.0), 0.0, 5.0))
+                hist = np.tile(base, (len(members), 1))
+                r = ensemble_stats(hist, np.vstack(fut), lower=lo, upper=hi, tolerance=0.1)
                 _put(self.fut, ind.id, s, r)
 
     # --- SSP population ---------------------------------------------------------------------

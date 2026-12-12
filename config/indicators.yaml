@@ -211,7 +211,7 @@ indicators:
     method: isimip_fire
     variable: burntarea-total
     aggregation: annual burned share of the cell, mean over 1995–2014 / 2041–2060, area-weighted to H3
-    baseline_period: 1995-2014 (ensemble of 15 simulations)
+    baseline_period: 1995-2014 (BuRNN1.1, 5 GCMs); 2050 = baseline × relative change of 15 members
     bounds: [0, 100]
     source: isimip3b
     licence: CC0 1.0
@@ -219,8 +219,9 @@ indicators:
     description: >-
       Share of land burned each year, simulated by three fire-enabled vegetation models driven by
       five bias-adjusted CMIP6 GCMs with human ignitions and land use fixed at 2015 levels, so the
-      change reflects climate and CO2 only. The baseline is the simulated 1995–2014 ensemble
-      median, not satellite observations.
+      change reflects climate and CO2 only. The baseline is BuRNN1.1, a model trained on
+      satellite burned area (the process models differ up to 10× in absolute levels); the 2050
+      value applies each member's own relative change to it.
 
   - id: crop_suitability
     name: Staple-crop suitability
