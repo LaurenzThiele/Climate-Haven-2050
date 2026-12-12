@@ -692,7 +692,7 @@
    },
    "adm1.cell": {
     "offset": 12900,
-    "length": 105607,
+    "length": 104526,
     "dtype": "u32",
     "enc": [
      "delta",
@@ -700,15 +700,15 @@
     ]
    },
    "adm1.share": {
-    "offset": 435328,
-    "length": 105607,
+    "offset": 431004,
+    "length": 104526,
     "dtype": "u16",
     "enc": [
      "shuffle"
     ]
    },
    "adm2.ptr": {
-    "offset": 646544,
+    "offset": 640056,
     "length": 49350,
     "dtype": "u32",
     "enc": [
@@ -716,8 +716,8 @@
     ]
    },
    "adm2.cell": {
-    "offset": 843944,
-    "length": 221429,
+    "offset": 837456,
+    "length": 217690,
     "dtype": "u32",
     "enc": [
      "delta",
@@ -725,15 +725,15 @@
     ]
    },
    "adm2.share": {
-    "offset": 1729660,
-    "length": 221429,
+    "offset": 1708216,
+    "length": 217690,
     "dtype": "u16",
     "enc": [
      "shuffle"
     ]
    },
    "adm1.country": {
-    "offset": 2172520,
+    "offset": 2143596,
     "length": 3224,
     "dtype": "u16",
     "enc": [
@@ -741,7 +741,7 @@
     ]
    },
    "adm2.country": {
-    "offset": 2178968,
+    "offset": 2150044,
     "length": 49349,
     "dtype": "u16",
     "enc": [
@@ -749,7 +749,7 @@
     ]
    },
    "adm2.adm1": {
-    "offset": 2277668,
+    "offset": 2248744,
     "length": 49349,
     "dtype": "i32",
     "enc": [
@@ -2620,18 +2620,18 @@
  },
  "migration": {
   "range": [
-   -168.43076127773804,
-   219.19283036601223
+   -169.14576198964713,
+   244.93372882666227
   ],
   "units": "net migrants per 1,000 people per year, 2000–2019",
   "source": "Global net migration 2000–2019 (admin-2 polygons, annual rates)"
  },
  "sizes": {
   "cells.bin.gz": 104920,
-  "context.bin.gz": 467969,
-  "regions.bin.gz": 883839,
+  "context.bin.gz": 466845,
+  "regions.bin.gz": 864847,
   "adm1.geojson.gz": 890768,
-  "lookup.json.gz": 345355,
+  "lookup.json.gz": 345366,
   "base.bin.gz": 2988475,
   "ssp245.bin.gz": 4227256,
   "ssp370.bin.gz": 4242375,
@@ -2641,9 +2641,9 @@
  "raw_sizes": {
   "cells.bin": 609488,
   "context.bin": 990420,
-  "regions.bin": 2475064,
+  "regions.bin": 2446140,
   "adm1.geojson": 4511200,
-  "lookup.json": 1037956,
+  "lookup.json": 1037976,
   "base.bin": 4418788,
   "ssp245.bin": 8837674,
   "ssp370.bin": 8837674,

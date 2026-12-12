@@ -97,9 +97,7 @@ def hrsl_h3(workers: int = 16) -> pd.DataFrame:
     return out
 
 
-def _cog_grid_sums(
-    url: str, grid: RegularGrid
-) -> tuple[NDArray[np.int64], NDArray[np.float64]]:
+def _cog_grid_sums(url: str, grid: RegularGrid) -> tuple[NDArray[np.int64], NDArray[np.float64]]:
     """HRSL overview pixels of one COG summed onto ``grid`` (flat, north-up), by pixel centre."""
     with rasterio.Env(**GDAL_ENV), rasterio.open(f"/vsicurl/{url}") as ds:
         if OVERVIEW_FACTOR not in ds.overviews(1):

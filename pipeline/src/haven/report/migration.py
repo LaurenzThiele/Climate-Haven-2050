@@ -189,9 +189,7 @@ def compute(df: pd.DataFrame) -> dict[str, Any]:
         top = d.assign(net_persons=d["net_migration"] / 1000 * MIGRATION_YEARS * d["population"])
         cut = np.quantile(top[f"change_{s}"], 0.2)
         listable = (top[f"change_{s}"] <= cut) & (top["area_km2"] >= MIN_LISTED_AREA_KM2)
-        recv = top[listable & (top["net_persons"] > 0)].nlargest(
-            12, "net_persons"
-        )
+        recv = top[listable & (top["net_persons"] > 0)].nlargest(12, "net_persons")
         out["scenarios"][s] = {
             "label": labels[s],
             "change": assoc(d[f"change_{s}"].to_numpy()),
@@ -357,21 +355,21 @@ def render(f: dict[str, Any]) -> str:
         f"### By projected change ({a['label']})",
         "",
         "| Fifth of world population | Haven change (points) | Net migration (‰/yr) | "
-        "Net persons 2000–2019 (M) | Arrivals in receiving units (M) | People in receiving units |",
-        "|---|---:|---:|---:|---:|---:|",
+        "vs world mean (‰/yr) | People in receiving units |",
+        "|---|---:|---:|---:|---:|",
     ]
     tag = {1: " (steepest decline)", FIFTHS: " (mildest change)"}
     for r in a["fifths_change"]:
         lines.append(
             f"| {r['fifth']}{tag.get(r['fifth'], '')} "
             f"| {r[f'change_{sids[0]}'] * 100:+.1f} | {r['net_migration_rate']:+.2f} | "
-            f"{r['net_persons_m']:+.1f} | {r['arrivals_m']:.0f} | "
+            f"{r['net_migration_rate'] - f['global_mean_rate']:+.2f} | "
             f"{100 * r['share_people_in_receiving_units']:.0f} % |"
         )
     lines += [
         "",
-        "Persons are approximate: rate × 20 years × today's population, which overstates "
-        "fast-growing units.",
+        "Person totals per fifth are not shown: the global residual above is as large as their "
+        "differences. Rates relative to the world mean are robust to it.",
         "",
         f"![Net migration by fifth of projected change](figures/migration_by_change_{sids[0]}.png)",
         "",
