@@ -164,6 +164,7 @@ def compute(df: pd.DataFrame) -> dict[str, Any]:
         "n_units": len(d),
         "population_bn": float(w.sum() / 1e9),
         "global_mean_rate": float(np.average(mig, weights=w)),
+        "global_net_persons_m": float((mig / 1000 * MIGRATION_YEARS * w).sum() / 1e6),
         "scenarios": {},
     }
 
@@ -320,7 +321,10 @@ def render(f: dict[str, Any]) -> str:
         "* **Climate:** each unit gets the population-weighted mean Haven score of the H3 cells it "
         "overlaps (cells split by the share of their people living in the unit).",
         f"* **Check:** the population-weighted global mean rate is {f['global_mean_rate']:+.2f} "
-        "per 1,000 a year, close to zero as it should be when moves in and out balance.",
+        f"per 1,000 a year, or {f['global_net_persons_m']:+.0f} M net persons over 20 years. "
+        "Worldwide, moves in and out balance, so this residual measures how far our unit "
+        "populations (HRSL / ISIMIP on the 5′ grid) depart from those behind the migration "
+        "rates; read the person counts below with that margin in mind.",
         "* **Statistics:** population-weighted Spearman correlations; *within country* compares "
         "units with others in the same country (country fixed effect on the rank scale); "
         "*+ density* also removes a linear effect of log population density, the usual "

@@ -28,6 +28,7 @@ from numpy.typing import NDArray
 from rasterio.features import rasterize
 
 from haven.grid.build import load_grid
+from haven.grid.weights import RegularGrid
 from haven.indicators.dem import GDAL_ENV
 from haven.paths import INTERIM_DIR, RAW_DIR
 from haven.sources.http import fetch
@@ -36,6 +37,7 @@ from haven.sources.registry import load_sources
 log = logging.getLogger(__name__)
 
 POP_PATH: Path = INTERIM_DIR / "population" / "population_h3.parquet"
+HRSL_GRID_DIR: Path = INTERIM_DIR / "population"
 HRSL_PATH: Path = INTERIM_DIR / "population" / "hrsl_h3.parquet"
 OVERVIEW_FACTOR = 32
 COVERAGE_MIN = 0.5
@@ -93,6 +95,45 @@ def hrsl_h3(workers: int = 16) -> pd.DataFrame:
     out.to_parquet(HRSL_PATH, index=False)
     log.info("HRSL population total %.2f billion", total.sum() / 1e9)
     return out
+
+
+def _cog_grid_sums(
+    url: str, grid: RegularGrid
+) -> tuple[NDArray[np.int64], NDArray[np.float64]]:
+    """HRSL overview pixels of one COG summed onto ``grid`` (flat, north-up), by pixel centre."""
+    with rasterio.Env(**GDAL_ENV), rasterio.open(f"/vsicurl/{url}") as ds:
+        if OVERVIEW_FACTOR not in ds.overviews(1):
+            raise RuntimeError(f"{url} lacks a {OVERVIEW_FACTOR}x overview")
+        shape = (ds.height // OVERVIEW_FACTOR, ds.width // OVERVIEW_FACTOR)
+        arr = ds.read(1, out_shape=shape).astype(np.float64)
+        t = ds.transform * ds.transform.scale(ds.width / shape[1], ds.height / shape[0])
+    rows, cols = np.nonzero(np.isfinite(arr) & (arr > 0))
+    lon = t.c + (cols + 0.5) * t.a
+    lat = t.f + (rows + 0.5) * t.e
+    gc = np.clip(((lon - grid.west) / grid.dx).astype(np.int64), 0, grid.nx - 1)
+    gr = np.clip(((grid.north - lat) / grid.dy).astype(np.int64), 0, grid.ny - 1)
+    flat = gr * grid.nx + gc
+    uniq, inv = np.unique(flat, return_inverse=True)
+    return uniq, np.bincount(inv, weights=arr[rows, cols])
+
+
+def hrsl_grid(grid: RegularGrid, name: str, workers: int = 16) -> NDArray[np.float64]:
+    """HRSL people per pixel of a regular lat/lon grid (flat, north-up), cached as ``.npy``."""
+    path = HRSL_GRID_DIR / f"hrsl_{name}.npy"
+    if path.exists():
+        return np.asarray(np.load(path), dtype=np.float64)
+    os.environ.update(GDAL_ENV)
+    total = np.zeros(grid.nx * grid.ny)
+    urls = cog_urls()
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        for k, (idx, sums) in enumerate(pool.map(lambda u: _cog_grid_sums(u, grid), urls), 1):
+            np.add.at(total, idx, sums)
+            if k % 50 == 0:
+                log.info("HRSL COGs on %s: %d/%d", name, k, len(urls))
+    path.parent.mkdir(parents=True, exist_ok=True)
+    np.save(path, total.astype(np.float32))
+    log.info("HRSL on %s: %.2f billion people", name, total.sum() / 1e9)
+    return total
 
 
 def isimip_population_2020(cells: gpd.GeoDataFrame) -> NDArray[np.float64]:

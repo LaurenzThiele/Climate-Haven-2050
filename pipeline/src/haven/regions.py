@@ -6,8 +6,9 @@ mean of the cells it overlaps. Cell-region overlaps are measured in people, on a
 raster:
 
 * region membership is rasterised at 5′ (pixel centre inside the polygon);
-* people per 5′ pixel come from the ISIMIP3b 2020 population grid (15′, spread evenly over its
-  nine 5′ pixels);
+* people per 5′ pixel come from HRSL (its ~1 km overview summed to 5′) where the cell
+  population uses HRSL, and from the ISIMIP3b 2020 grid (15′, spread evenly over its nine 5′
+  pixels) in the HRSL gap countries;
 * ``overlap[c, r]`` = people in pixels shared by cell ``c`` and region ``r``. A small area term
   keeps unpopulated regions defined. Units too small to own a pixel centre fall back to the
   cell that contains their representative point.
@@ -83,11 +84,26 @@ class Regions:
 
 
 def pixel_population() -> NDArray[np.float64]:
-    """People per 5′ pixel (flattened, north-up) from the ISIMIP3b 2020 grid."""
+    """People per 5′ pixel (flattened, north-up), on the same sources as the cell population.
+
+    HRSL (summed from its ~1 km overview) where the cell population uses HRSL; elsewhere the
+    ISIMIP3b 2020 grid (15′, spread evenly over its nine 5′ pixels). A pixel counts as a gap
+    pixel when most of its land area lies in cells whose population comes from ISIMIP.
+    """
+    from haven.indicators.population import hrsl_grid, population_h3
     from haven.indicators.ssp_population import YEARS, ssp_fields
 
     p15 = np.nan_to_num(ssp_fields("ssp245")[YEARS[0]].astype(np.float64))
-    return (np.repeat(np.repeat(p15, 3, axis=0), 3, axis=1) / 9.0).ravel()
+    isimip = (np.repeat(np.repeat(p15, 3, axis=0), 3, axis=1) / 9.0).ravel()
+    hrsl = hrsl_grid(GRID_5MIN, "5min")
+    cells = load_grid(habitable_only=False)
+    src = population_h3().set_index("h3")["pop_source"].reindex(cells["h3"])
+    gap = (src == "isimip_2020").to_numpy(dtype=np.float64)
+    w = cached_weights("grid_5min", GRID_5MIN, cells)  # land cells × pixels (km²)
+    land = np.asarray(w.sum(axis=0)).ravel()
+    gap_area = np.asarray(w.T @ gap).ravel()
+    in_gap = gap_area > 0.5 * land
+    return np.where(in_gap, isimip, hrsl)
 
 
 def _overlap(units: gpd.GeoDataFrame, cache: str, base_h3: NDArray[np.object_]) -> sp.csr_matrix:

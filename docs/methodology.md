@@ -220,8 +220,9 @@ neighbouring hexagon (Williams & Jackson 2007).
 **Regions** are an aggregation layer, not a new grid (D40): the climate inputs resolve about
 25 km and three quarters of admin-2 units are smaller than one cell. Each geoBoundaries ADM1 or
 ADM2 unit takes the population-weighted mean of the cells it overlaps, each cell split by the
-share of its people living in the unit. Shares are measured on a 5′ raster (ISIMIP3b 2020
-people per pixel, pixel centres rasterised by unit); units too small to own a pixel attach to the
+share of its people living in the unit. Shares are measured on a 5′ raster (people per pixel
+from HRSL, summed from its ~1 km overview, or from the ISIMIP3b 2020 grid in the HRSL gap
+countries; pixel centres rasterised by unit); units too small to own a pixel attach to the
 cell containing their representative point. The web app ships ADM1 outlines for the map and the
 cell lists of every ADM1 and ADM2 unit, and recomputes region values in the browser.
 
