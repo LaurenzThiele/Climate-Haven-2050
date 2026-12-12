@@ -445,6 +445,43 @@
     "enc": [
      "shuffle"
     ]
+   },
+   "housing.growth": {
+    "offset": 990420,
+    "length": 76186,
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
+   },
+   "housing.rel_growth": {
+    "offset": 1142792,
+    "length": 76186,
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
+   },
+   "housing.rel_level": {
+    "offset": 1295164,
+    "length": 76186,
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
+   },
+   "housing.level": {
+    "offset": 1447536,
+    "length": 76186,
+    "dtype": "f32",
+    "enc": [
+     "shuffle"
+    ]
+   },
+   "housing.unit": {
+    "offset": 1752280,
+    "length": 76186,
+    "dtype": "u8"
    }
   },
   "base": {
@@ -2626,9 +2663,199 @@
   "units": "net migrants per 1,000 people per year, 2000–2019",
   "source": "Global net migration 2000–2019 (admin-2 polygons, annual rates)"
  },
+ "housing": {
+  "ranges": {
+   "growth": [
+    -5.803651636364993,
+    34.52239019504523
+   ],
+   "rel_growth": [
+    -12.334325144048512,
+    10.187726234309462
+   ],
+   "rel_level": [
+    0.01486731233655299,
+    3.811678651502909
+   ]
+  },
+  "units": [
+   {
+    "source": "rwi_geo_redx",
+    "iso3": "DEU",
+    "y0": 2015,
+    "y1": 2024,
+    "level_unit": "€/m² (asking, hedonic)"
+   },
+   {
+    "source": "uk_hpi",
+    "iso3": "GBR",
+    "y0": 2015,
+    "y1": 2024,
+    "level_unit": "£ average price (mix-adjusted)"
+   },
+   {
+    "source": "fhfa_hpi",
+    "iso3": "USA",
+    "y0": 2015,
+    "y1": 2024,
+    "level_unit": "index"
+   },
+   {
+    "source": "scb_fastpris",
+    "iso3": "SWE",
+    "y0": 2015,
+    "y1": 2024,
+    "level_unit": "SEK average purchase price"
+   },
+   {
+    "source": "mlit_land_price",
+    "iso3": "JPN",
+    "y0": 2015,
+    "y1": 2024,
+    "level_unit": "¥/m² residential land"
+   },
+   {
+    "source": "oecd_rhpi",
+    "iso3": "AUS",
+    "y0": 2015,
+    "y1": 2021,
+    "level_unit": "index"
+   },
+   {
+    "source": "oecd_rhpi",
+    "iso3": "CAN",
+    "y0": 2015,
+    "y1": 2024,
+    "level_unit": "index"
+   },
+   {
+    "source": "oecd_rhpi",
+    "iso3": "CHE",
+    "y0": 2015,
+    "y1": 2024,
+    "level_unit": "index"
+   },
+   {
+    "source": "oecd_rhpi",
+    "iso3": "DNK",
+    "y0": 2015,
+    "y1": 2024,
+    "level_unit": "index"
+   },
+   {
+    "source": "oecd_rhpi",
+    "iso3": "ESP",
+    "y0": 2015,
+    "y1": 2024,
+    "level_unit": "index"
+   },
+   {
+    "source": "oecd_rhpi",
+    "iso3": "FIN",
+    "y0": 2015,
+    "y1": 2024,
+    "level_unit": "index"
+   },
+   {
+    "source": "oecd_rhpi",
+    "iso3": "FRA",
+    "y0": 2015,
+    "y1": 2024,
+    "level_unit": "index"
+   },
+   {
+    "source": "oecd_rhpi",
+    "iso3": "HUN",
+    "y0": 2015,
+    "y1": 2024,
+    "level_unit": "index"
+   },
+   {
+    "source": "oecd_rhpi",
+    "iso3": "IRL",
+    "y0": 2015,
+    "y1": 2024,
+    "level_unit": "index"
+   },
+   {
+    "source": "oecd_rhpi",
+    "iso3": "ITA",
+    "y0": 2015,
+    "y1": 2024,
+    "level_unit": "index"
+   },
+   {
+    "source": "oecd_rhpi",
+    "iso3": "KOR",
+    "y0": 2015,
+    "y1": 2024,
+    "level_unit": "index"
+   },
+   {
+    "source": "oecd_rhpi",
+    "iso3": "MEX",
+    "y0": 2015,
+    "y1": 2024,
+    "level_unit": "index"
+   },
+   {
+    "source": "oecd_rhpi",
+    "iso3": "NLD",
+    "y0": 2015,
+    "y1": 2024,
+    "level_unit": "index"
+   },
+   {
+    "source": "oecd_rhpi",
+    "iso3": "POL",
+    "y0": 2015,
+    "y1": 2024,
+    "level_unit": "index"
+   },
+   {
+    "source": "oecd_rhpi",
+    "iso3": "TUR",
+    "y0": 2015,
+    "y1": 2024,
+    "level_unit": "index"
+   }
+  ],
+  "sources": {
+   "fhfa_hpi": {
+    "name": "FHFA House Price Index, all-transactions, annual, counties and states (developmental indexes)",
+    "licence": "U.S. federal government work. FHFA website notice (fhfa.gov/about/fhfa-policies/website-privacy-policy, section 10): \"Generally, information and materials produced by Federal agencies, including FHFA, are in the public domain and may be copied and distributed without permission\".",
+    "url": "https://www.fhfa.gov/data/hpi/datasets"
+   },
+   "mlit_land_price": {
+    "name": "Japan official land price (Chika Koji), National Land Numerical Information L01, 2026",
+    "licence": "CC BY 4.0 for data from 2019 on (listing page: \"2019年（平成31年）以降：オープンデータ（CC_BY_4.0）\"); terms https://nlftp.mlit.go.jp/ksj/other/agreement_01.html. Source - 国土数値情報（地価公示データ）, MLIT.",
+    "url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-L01-2026.html"
+   },
+   "oecd_rhpi": {
+    "name": "OECD National and regional house price indices (RHPI), annual, large (TL2) and small (TL3) regions",
+    "licence": "NOT VERIFIED. The OECD terms page (https://www.oecd.org/en/about/terms-conditions.html) could not be read from the build environment (HTTP 403); the dataflow carries no licence annotation. Confirm the OECD terms before publishing derived values.",
+    "url": "https://sdmx.oecd.org/public/rest/dataflow/OECD.SDD.TPS/DSD_RHPI@DF_RHPI_ALL/latest"
+   },
+   "rwi_geo_redx": {
+    "name": "RWI-GEO-REDX Regional Real Estate Price Indices for Germany, Public Use File v17 (2008–11/2025)",
+    "licence": "RWI-GEO-REDX PUF Terms of Use (Zenodo record `rights`): cite the sources; non-commercial use only; any distribution of the dataset by users is prohibited. The raw files are therefore never committed or published; only derived H3-cell and region aggregates are.",
+    "url": "https://doi.org/10.7807/immo:redx:puf:v17"
+   },
+   "scb_fastpris": {
+    "name": "Statistics Sweden, real estate prices, one- and two-dwelling buildings by region (BO0501B)",
+    "licence": "CC0 (SCB PxWebApi configuration, https://api.scb.se/ov0104/v2beta/api/v2/config). Source - Statistics Sweden.",
+    "url": "https://api.scb.se/OV0104/v1/doris/en/ssd/BO/BO0501/BO0501B/FastprisSHRegionAr"
+   },
+   "uk_hpi": {
+    "name": "UK House Price Index, full file (September 2026 release)",
+    "licence": "Open Government Licence v3.0 (gov.uk page: \"All content is available under the Open Government Licence v3.0, except where otherwise stated\"). Attribution: Contains HM Land Registry data © Crown copyright and database right 2026.",
+    "url": "https://www.gov.uk/government/statistical-data-sets/uk-house-price-index-data-downloads-september-2026"
+   }
+  }
+ },
  "sizes": {
   "cells.bin.gz": 104920,
-  "context.bin.gz": 466845,
+  "context.bin.gz": 514492,
   "regions.bin.gz": 864847,
   "adm1.geojson.gz": 890768,
   "lookup.json.gz": 345366,
@@ -2640,7 +2867,7 @@
  },
  "raw_sizes": {
   "cells.bin": 609488,
-  "context.bin": 990420,
+  "context.bin": 1828466,
   "regions.bin": 2446140,
   "adm1.geojson": 4511200,
   "lookup.json": 1037976,
@@ -2720,6 +2947,36 @@
    "name": "ERA5 at 0.25° — post-processed daily statistics (Tmax, Tmin) and monthly means (T2m, precipitation); validation only",
    "licence": "CC BY 4.0",
    "url": "https://cds.climate.copernicus.eu/datasets/derived-era5-single-levels-daily-statistics"
+  },
+  {
+   "name": "RWI-GEO-REDX Regional Real Estate Price Indices for Germany, Public Use File v17 (2008–11/2025)",
+   "licence": "RWI-GEO-REDX PUF Terms of Use (Zenodo record `rights`): cite the sources; non-commercial use only; any distribution of the dataset by users is prohibited. The raw files are therefore never committed or published; only derived H3-cell and region aggregates are.",
+   "url": "https://doi.org/10.7807/immo:redx:puf:v17"
+  },
+  {
+   "name": "FHFA House Price Index, all-transactions, annual, counties and states (developmental indexes)",
+   "licence": "U.S. federal government work. FHFA website notice (fhfa.gov/about/fhfa-policies/website-privacy-policy, section 10): \"Generally, information and materials produced by Federal agencies, including FHFA, are in the public domain and may be copied and distributed without permission\".",
+   "url": "https://www.fhfa.gov/data/hpi/datasets"
+  },
+  {
+   "name": "UK House Price Index, full file (September 2026 release)",
+   "licence": "Open Government Licence v3.0 (gov.uk page: \"All content is available under the Open Government Licence v3.0, except where otherwise stated\"). Attribution: Contains HM Land Registry data © Crown copyright and database right 2026.",
+   "url": "https://www.gov.uk/government/statistical-data-sets/uk-house-price-index-data-downloads-september-2026"
+  },
+  {
+   "name": "Statistics Sweden, real estate prices, one- and two-dwelling buildings by region (BO0501B)",
+   "licence": "CC0 (SCB PxWebApi configuration, https://api.scb.se/ov0104/v2beta/api/v2/config). Source - Statistics Sweden.",
+   "url": "https://api.scb.se/OV0104/v1/doris/en/ssd/BO/BO0501/BO0501B/FastprisSHRegionAr"
+  },
+  {
+   "name": "Japan official land price (Chika Koji), National Land Numerical Information L01, 2026",
+   "licence": "CC BY 4.0 for data from 2019 on (listing page: \"2019年（平成31年）以降：オープンデータ（CC_BY_4.0）\"); terms https://nlftp.mlit.go.jp/ksj/other/agreement_01.html. Source - 国土数値情報（地価公示データ）, MLIT.",
+   "url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-L01-2026.html"
+  },
+  {
+   "name": "OECD National and regional house price indices (RHPI), annual, large (TL2) and small (TL3) regions",
+   "licence": "NOT VERIFIED. The OECD terms page (https://www.oecd.org/en/about/terms-conditions.html) could not be read from the build environment (HTTP 403); the dataflow carries no licence annotation. Confirm the OECD terms before publishing derived values.",
+   "url": "https://sdmx.oecd.org/public/rest/dataflow/OECD.SDD.TPS/DSD_RHPI@DF_RHPI_ALL/latest"
   }
  ]
 }

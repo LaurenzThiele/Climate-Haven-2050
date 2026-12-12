@@ -177,3 +177,77 @@ sources:
       present, https://doi.org/10.24381/cds.4991cf48; Hersbach, H. et al. (2019) ERA5 monthly
       averaged data on single levels from 1940 to present, https://doi.org/10.24381/cds.f17050d7
     resolution: 0.25° (1440 × 721), daily statistics from hourly data (UTC days)
+  rwi_geo_redx:
+    name: RWI-GEO-REDX Regional Real Estate Price Indices for Germany, Public Use File v17 (2008–11/2025)
+    provider: RWI – Leibniz Institute for Economic Research, FDZ Ruhr (Zenodo record 22654875; data from ImmobilienScout24)
+    url: https://doi.org/10.7807/immo:redx:puf:v17
+    licence: >-
+      RWI-GEO-REDX PUF Terms of Use (Zenodo record `rights`): cite the sources; non-commercial use
+      only; any distribution of the dataset by users is prohibited. The raw files are therefore
+      never committed or published; only derived H3-cell and region aggregates are.
+    citation: >-
+      RWI (2025). RWI-GEO-REDX: Regional Real Estate Price Index for Germany, 2008-11/2025.
+      Version 17. RWI – Leibniz Institute for Economic Research. Dataset.
+      http://doi.org/10.7807/immo:redx:puf:v17
+    resolution: 1 km INSPIRE grid (EPSG:3035), municipalities, districts; yearly hedonic asking-price indices (€/m²)
+    files:
+      puf_v17: https://zenodo.org/api/records/22654875/files/RWI-GEO-REDX_PUF_v17.zip/content
+  fhfa_hpi:
+    name: FHFA House Price Index, all-transactions, annual, counties and states (developmental indexes)
+    provider: U.S. Federal Housing Finance Agency (https://www.fhfa.gov/data/hpi/datasets)
+    url: https://www.fhfa.gov/data/hpi/datasets
+    licence: >-
+      U.S. federal government work. FHFA website notice (fhfa.gov/about/fhfa-policies/website-privacy-policy,
+      section 10): "Generally, information and materials produced by Federal agencies, including FHFA,
+      are in the public domain and may be copied and distributed without permission".
+    citation: >-
+      Bogin, A., Doerner, W. and Larson, W. (2019). Local House Price Dynamics: New Indices and
+      Stylized Facts. Real Estate Economics 47(2), 365–398. Data: FHFA HPI, annual county indexes.
+    resolution: 2,795 counties and 51 states, 1975–2025 (nominal, not seasonally adjusted)
+    files:
+      county: https://www.fhfa.gov/hpi/download/annual/hpi_at_county.xlsx
+      state: https://www.fhfa.gov/hpi/download/annual/hpi_at_state.xlsx
+  uk_hpi:
+    name: UK House Price Index, full file (September 2026 release)
+    provider: HM Land Registry with ONS, Registers of Scotland and Land & Property Services NI
+    url: https://www.gov.uk/government/statistical-data-sets/uk-house-price-index-data-downloads-september-2026
+    licence: >-
+      Open Government Licence v3.0 (gov.uk page: "All content is available under the Open
+      Government Licence v3.0, except where otherwise stated"). Attribution: Contains HM Land
+      Registry data © Crown copyright and database right 2026.
+    citation: HM Land Registry (2026). UK House Price Index, September 2026. https://www.gov.uk/government/collections/uk-house-price-index-reports
+    resolution: local authorities and English counties, monthly mix-adjusted average price, 1995–2026
+    files:
+      full_2026_09: https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/UK-HPI-full-file-2026-09.csv
+  scb_fastpris:
+    name: Statistics Sweden, real estate prices, one- and two-dwelling buildings by region (BO0501B)
+    provider: Statistics Sweden (SCB), PxWeb API table FastprisSHRegionAr
+    url: https://api.scb.se/OV0104/v1/doris/en/ssd/BO/BO0501/BO0501B/FastprisSHRegionAr
+    licence: CC0 (SCB PxWebApi configuration, https://api.scb.se/ov0104/v2beta/api/v2/config). Source - Statistics Sweden.
+    citation: Statistics Sweden (2026). Sold one- and two-dwelling buildings by region, type of real estate, observations and year. Table BO0501B.
+    resolution: 290 kommuner, annual average purchase price, 1981–2025
+    files:
+      kommun_2000_2025: https://api.scb.se/OV0104/v1/doris/en/ssd/BO/BO0501/BO0501B/FastprisSHRegionAr
+  mlit_land_price:
+    name: Japan official land price (Chika Koji), National Land Numerical Information L01, 2026
+    provider: Ministry of Land, Infrastructure, Transport and Tourism (MLIT), nlftp.mlit.go.jp
+    url: https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-L01-2026.html
+    licence: >-
+      CC BY 4.0 for data from 2019 on (listing page: "2019年（平成31年）以降：オープンデータ（CC_BY_4.0）");
+      terms https://nlftp.mlit.go.jp/ksj/other/agreement_01.html. Source - 国土数値情報（地価公示データ）, MLIT.
+    citation: 国土交通省 (2026). 国土数値情報 地価公示データ (L01), 令和8年. https://nlftp.mlit.go.jp/ksj/
+    resolution: about 25,600 survey points with their price history 1983–2026 (yen per m² of land)
+    files:
+      l01_2026: https://nlftp.mlit.go.jp/ksj/gml/data/L01/L01-26//L01-26_GML.zip
+  oecd_rhpi:
+    name: OECD National and regional house price indices (RHPI), annual, large (TL2) and small (TL3) regions
+    provider: OECD Statistics and Data Directorate, SDMX dataflow OECD.SDD.TPS,DSD_RHPI@DF_RHPI_ALL
+    url: https://sdmx.oecd.org/public/rest/dataflow/OECD.SDD.TPS/DSD_RHPI@DF_RHPI_ALL/latest
+    licence: >-
+      NOT VERIFIED. The OECD terms page (https://www.oecd.org/en/about/terms-conditions.html) could
+      not be read from the build environment (HTTP 403); the dataflow carries no licence annotation.
+      Confirm the OECD terms before publishing derived values.
+    citation: OECD (2026). National and regional house price indices. OECD Data Explorer, dataflow DSD_RHPI@DF_RHPI_ALL.
+    resolution: TL2/TL3 regions of about 25 countries; nominal index 2015 = 100
+    files:
+      all: https://sdmx.oecd.org/public/rest/data/OECD.SDD.TPS,DSD_RHPI@DF_RHPI_ALL,/all?format=csvfilewithlabels

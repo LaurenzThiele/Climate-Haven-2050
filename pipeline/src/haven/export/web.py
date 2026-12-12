@@ -122,6 +122,32 @@ class BinWriter:
         return self.offset
 
 
+def _housing_fields(ctx: BinWriter, base: pd.DataFrame, src: dict[str, Any]) -> dict[str, Any]:
+    """House-price growth (absolute and relative to the country) and relative level per cell."""
+    from haven.housing import HOUSING_CELLS_PATH, HOUSING_META_PATH
+
+    hs = pd.read_parquet(HOUSING_CELLS_PATH)
+    if not (hs["h3"].to_numpy() == base["h3"].to_numpy()).all():
+        raise ValueError("housing table is not aligned; rerun `haven housing`")
+    meta = json.loads(HOUSING_META_PATH.read_text())
+    ranges = {}
+    for col in ("growth", "rel_growth", "rel_level"):
+        v = hs[col].to_numpy(np.float64)
+        r = (float(np.nanmin(v)), float(np.nanmax(v)))
+        ranges[col] = r
+        ctx.add(f"housing.{col}", quantise(v, *r, 16))
+    ctx.add("housing.level", hs["level"].to_numpy(np.float32))
+    ctx.add("housing.unit", (hs["unit"].to_numpy() + 1).astype(np.uint8))  # 0 = no data
+    return {
+        "ranges": ranges,
+        "units": meta,
+        "sources": {
+            k: {"name": src[k].name, "licence": src[k].licence, "url": src[k].url}
+            for k in sorted({m["source"] for m in meta})
+        },
+    }
+
+
 def ref_code(value16: NDArray[np.uint16]) -> NDArray[np.int64]:
     """8-bit code nearest to a 16-bit code on the same range (integer maths, as in the browser)."""
     return (value16.astype(np.int64) * 254 + 32767) // 65534
@@ -246,6 +272,7 @@ def run_export(out_dir: Path = WEB_DATA_DIR, ref_dir: Path = WEB_REF_DIR) -> dic
     ctx.add("place", p_idx)
     ctx.add("adaptive", _norm_u8(scores["adaptive_capacity"].to_numpy()))
     ctx.add("migration", quantise(mig_v, *mig_range, 16))
+    housing_meta = _housing_fields(ctx, base, load_sources())
     sizes["context.bin"] = ctx.write(out_dir / "context.bin")
     region_fields, region_lookup, sizes["regions.bin"], sizes["adm1.geojson"] = export_regions(
         out_dir, regs, cnames
@@ -387,6 +414,7 @@ def run_export(out_dir: Path = WEB_DATA_DIR, ref_dir: Path = WEB_REF_DIR) -> dic
             "units": "net migrants per 1,000 people per year, 2000–2019",
             "source": src["niva_migration"].name,
         },
+        "housing": housing_meta,
         "sizes": sizes,
         "raw_sizes": raw_sizes,
         "attribution": [{"name": v.name, "licence": v.licence, "url": v.url} for v in src.values()],

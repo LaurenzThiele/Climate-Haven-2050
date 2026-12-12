@@ -23,5 +23,8 @@ upgrades (decisions D28–D39). v1.0 (two scenarios) is on `main`.
 ## Remaining steps
 1. When the CDS queue delivers (`era5_climatology`, log in data/interim/logs/era5.log), run
    `uv run haven uncertainty && haven docs`, update README "Validated" bullet, commit to the PR.
-2. Next idea (not started, waiting for the go-ahead): migration analysis (observed net
-   migration vs Haven change), then housing prices.
+2. Migration analysis and regions layer: done (branch `claude/migration-1797050632`).
+3. Housing prices: done for 21 countries (1.1 bn people; `haven housing`, docs/housing.md).
+   Blocked: France DVF and Portugal INE (hosts reset connections), Census ACS (API key in
+   URL), Zillow (licence unreadable). OECD licence to be confirmed by hand.
+4. Design direction C (landing question, answer page with migration and housing): in progress.
