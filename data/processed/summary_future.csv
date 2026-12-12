@@ -5,6 +5,11 @@ hot_days__ssp245__lo,days/yr,0,0,0,14.29,215.9,316.1
 hot_days__ssp245__hi,days/yr,0,0,0,30.17,244,339.6
 hot_days__ssp245__delta,days/yr,0,-0.5042,0,10.8,45.96,138.9
 hot_days__ssp245__agree,days/yr,0,0.25,0.625,1,1,1
+hot_days__ssp370__p50,days/yr,0,0,0,23.28,232.5,329
+hot_days__ssp370__lo,days/yr,0,0,0,16.07,219.3,326.5
+hot_days__ssp370__hi,days/yr,0,0,0,33.34,249.3,342
+hot_days__ssp370__delta,days/yr,0,-0.2764,0,12.56,57.51,156.3
+hot_days__ssp370__agree,days/yr,0,0.125,0.625,1,1,1
 hot_days__ssp585__p50,days/yr,0,0,0,28.02,238.6,334.2
 hot_days__ssp585__lo,days/yr,0,0,0,17.75,221.2,327.1
 hot_days__ssp585__hi,days/yr,0,0,0,38.99,254.7,348.7
@@ -16,6 +21,11 @@ humid_heat_days__ssp245__lo,days/yr,0,0,0,0,155.3,353.6
 humid_heat_days__ssp245__hi,days/yr,0,0,0,0.3783,219.5,366
 humid_heat_days__ssp245__delta,days/yr,0,-0.4148,0,0.03053,99.18,256.3
 humid_heat_days__ssp245__agree,days/yr,0,0.25,0.625,1,1,1
+humid_heat_days__ssp370__p50,days/yr,0,0,0,0.06896,199.9,362.1
+humid_heat_days__ssp370__lo,days/yr,0,0,0,0,170.4,356.3
+humid_heat_days__ssp370__hi,days/yr,0,0,0,0.5464,233,366
+humid_heat_days__ssp370__delta,days/yr,0,-0.2549,0,0.0613,115,269.3
+humid_heat_days__ssp370__agree,days/yr,0,0.375,0.625,1,1,1
 humid_heat_days__ssp585__p50,days/yr,0,0,0,0.1413,218.5,363.1
 humid_heat_days__ssp585__lo,days/yr,0,0,0,0,181.1,357.6
 humid_heat_days__ssp585__hi,days/yr,0,0,0,0.8249,250,366
@@ -27,6 +37,11 @@ tropical_nights__ssp245__lo,nights/yr,0,0,0,65.51,358,365
 tropical_nights__ssp245__hi,nights/yr,0,0,0,87.65,365,366
 tropical_nights__ssp245__delta,nights/yr,0,-0.1944,0,16.74,57.96,191.8
 tropical_nights__ssp245__agree,nights/yr,0,0.25,0.625,1,1,1
+tropical_nights__ssp370__p50,nights/yr,0,0,0,81.03,362.1,365
+tropical_nights__ssp370__lo,nights/yr,0,0,0,71.68,358.1,365
+tropical_nights__ssp370__hi,nights/yr,0,0,0,92.54,365.1,366
+tropical_nights__ssp370__delta,nights/yr,0,-0.1452,0,19.34,67.31,223.5
+tropical_nights__ssp370__agree,nights/yr,0,0.375,0.625,1,1,1
 tropical_nights__ssp585__p50,nights/yr,0,0,0,86.44,362.4,365
 tropical_nights__ssp585__lo,nights/yr,0,0,0,75.82,358.7,365
 tropical_nights__ssp585__hi,nights/yr,0,0,0.0007382,98.63,365.4,366
@@ -38,6 +53,11 @@ mean_temp__ssp245__lo,°C,0,-21.22,-7.728,19.53,29.37,32.15
 mean_temp__ssp245__hi,°C,0,-19.27,-5.829,20.34,30.3,33.17
 mean_temp__ssp245__delta,°C,0,-0.0009965,0.9033,1.515,2.58,5.396
 mean_temp__ssp245__agree,°C,0,0.25,1,1,1,1
+mean_temp__ssp370__p50,°C,0,-20.06,-6.513,20.09,30,32.95
+mean_temp__ssp370__lo,°C,0,-21.13,-7.532,19.74,29.61,32.49
+mean_temp__ssp370__hi,°C,0,-19.26,-5.664,20.51,30.62,33.58
+mean_temp__ssp370__delta,°C,0,0.5716,1.079,1.747,2.965,7.103
+mean_temp__ssp370__agree,°C,0,0.875,1,1,1,1
 mean_temp__ssp585__p50,°C,0,-19.76,-6.421,20.35,30.3,33.51
 mean_temp__ssp585__lo,°C,0,-20.41,-7.019,19.92,29.74,32.53
 mean_temp__ssp585__hi,°C,0,-17.86,-5.134,20.81,30.88,33.74
@@ -49,6 +69,11 @@ seasonal_range__ssp245__lo,°C,0,0.6127,2.159,17.36,42.65,59.77
 seasonal_range__ssp245__hi,°C,0,0.8337,2.916,18.71,45.37,61.83
 seasonal_range__ssp245__delta,°C,0,-7.588,-2.035,0.1233,1.004,2.207
 seasonal_range__ssp245__agree,°C,0,0,0.125,0.75,1,1
+seasonal_range__ssp370__p50,°C,0,0.6986,2.494,18.1,43.83,60.66
+seasonal_range__ssp370__lo,°C,0,0.5767,2.167,17.49,42.49,59.04
+seasonal_range__ssp370__hi,°C,0,0.7959,3.002,18.79,45.04,61.12
+seasonal_range__ssp370__delta,°C,0,-8.44,-2.494,0.1145,1.133,2.213
+seasonal_range__ssp370__agree,°C,0,0,0.25,0.75,1,1
 seasonal_range__ssp585__p50,°C,0,0.7448,2.653,18.16,43.94,61.27
 seasonal_range__ssp585__lo,°C,0,0.64,2.258,17.38,42.65,59.52
 seasonal_range__ssp585__hi,°C,0,0.8301,3.169,19.01,45.12,61.93
@@ -60,26 +85,40 @@ frost_days__ssp245__lo,days/yr,0,0,0,2.081,246.1,353.8
 frost_days__ssp245__hi,days/yr,0,0,0,6.053,262.2,365
 frost_days__ssp245__delta,days/yr,0,-80.16,-20.77,-2.982,0,0.1018
 frost_days__ssp245__agree,days/yr,0,0.25,0.75,1,1,1
+frost_days__ssp370__p50,days/yr,0,0,0,3.651,254.1,362.9
+frost_days__ssp370__lo,days/yr,0,0,0,1.55,244.6,351.6
+frost_days__ssp370__hi,days/yr,0,0,0,5.729,260.3,364.9
+frost_days__ssp370__delta,days/yr,0,-106.1,-26.54,-3.513,0,0.2441
+frost_days__ssp370__agree,days/yr,0,0.125,0.75,1,1,1
 frost_days__ssp585__p50,days/yr,0,0,0,3.375,251.1,362.4
 frost_days__ssp585__lo,days/yr,0,0,0,1.299,241.2,347.5
 frost_days__ssp585__hi,days/yr,0,0,0,5.263,257.6,364.9
 frost_days__ssp585__delta,days/yr,0,-99.52,-29.23,-3.797,0,0.3514
 frost_days__ssp585__agree,days/yr,0,0.125,0.75,1,1,1
-water_stress__base,score 0–5,0.72,0,0,0.1658,5,5
-water_stress__ssp245__p50,score 0–5,0.72,0,0,0.4569,5,5
-water_stress__ssp245__lo,score 0–5,0.72,0,0,0.4569,5,5
-water_stress__ssp245__hi,score 0–5,0.72,0,0,0.4569,5,5
-water_stress__ssp245__delta,score 0–5,0.72,-2.563,-0.002003,0,0.786,4.188
-water_stress__ssp585__p50,score 0–5,0.72,0,0,0.4455,5,5
-water_stress__ssp585__lo,score 0–5,0.72,0,0,0.4455,5,5
-water_stress__ssp585__hi,score 0–5,0.72,0,0,0.4455,5,5
-water_stress__ssp585__delta,score 0–5,0.72,-2.561,-0.007179,0,0.8457,4.363
+water_stress__base,score 0–5,0.54,0,0,0.6123,5,5
+water_stress__ssp245__p50,score 0–5,0.54,0,0,0.9023,5,5
+water_stress__ssp245__lo,score 0–5,0.54,0,0,0.9023,5,5
+water_stress__ssp245__hi,score 0–5,0.54,0,0,0.9023,5,5
+water_stress__ssp245__delta,score 0–5,0.54,-5,-0.2271,0,0.7104,5
+water_stress__ssp370__p50,score 0–5,0.54,0,0,0.9098,5,5
+water_stress__ssp370__lo,score 0–5,0.54,0,0,0.9098,5,5
+water_stress__ssp370__hi,score 0–5,0.54,0,0,0.9098,5,5
+water_stress__ssp370__delta,score 0–5,0.54,-5,-0.2116,0,0.7744,5
+water_stress__ssp585__p50,score 0–5,0.54,0,0,0.8525,5,5
+water_stress__ssp585__lo,score 0–5,0.54,0,0,0.8525,5,5
+water_stress__ssp585__hi,score 0–5,0.54,0,0,0.8525,5,5
+water_stress__ssp585__delta,score 0–5,0.54,-5,-0.2306,0,0.7385,5
 dry_spells__base,days,0,5.213,13.4,42.55,208.7,365
 dry_spells__ssp245__p50,days,0,5.423,13.46,42.75,209.1,365
 dry_spells__ssp245__lo,days,0,3.664,11.28,36.01,193.7,365
 dry_spells__ssp245__hi,days,0,6.465,16.04,50.05,225.5,366
 dry_spells__ssp245__delta,days,0,-38.62,-7.267,0.2917,9.997,40.03
 dry_spells__ssp245__agree,days,0,0,0.125,0.625,0.875,1
+dry_spells__ssp370__p50,days,0,5.135,13.84,43.14,208.8,365
+dry_spells__ssp370__lo,days,0,3.694,11.68,36.28,192.7,365
+dry_spells__ssp370__hi,days,0,6.027,16.33,50.34,225.8,366
+dry_spells__ssp370__delta,days,0,-34.14,-8.202,0.3542,10.29,38.39
+dry_spells__ssp370__agree,days,0,0,0.125,0.625,0.875,1
 dry_spells__ssp585__p50,days,0,5.586,13.83,43.04,208.7,365
 dry_spells__ssp585__lo,days,0,4.104,11.61,36.2,191.4,365
 dry_spells__ssp585__hi,days,0,7.071,16.75,51.39,225.5,366
@@ -91,6 +130,11 @@ annual_precip__ssp245__lo,mm/yr,0,0,39.64,551.4,2164,7249
 annual_precip__ssp245__hi,mm/yr,0,0,76.13,667,2547,8209
 annual_precip__ssp245__delta,mm/yr,0,-309.2,-65.57,18.61,102.4,680.5
 annual_precip__ssp245__agree,mm/yr,0,0,0.125,0.75,1,1
+annual_precip__ssp370__p50,mm/yr,0,0,54.81,606.6,2320,7552
+annual_precip__ssp370__lo,mm/yr,0,0,42.19,549.6,2127,7031
+annual_precip__ssp370__hi,mm/yr,0,0,78.53,668.6,2536,8358
+annual_precip__ssp370__delta,mm/yr,0,-372.9,-84.3,16.66,96.14,612.6
+annual_precip__ssp370__agree,mm/yr,0,0,0.125,0.75,1,1
 annual_precip__ssp585__p50,mm/yr,0,0,56.35,615.4,2310,7499
 annual_precip__ssp585__lo,mm/yr,0,0,39.41,553.9,2118,7281
 annual_precip__ssp585__hi,mm/yr,0,0,80.7,680.3,2535,7989
@@ -102,21 +146,31 @@ heavy_rain__ssp245__lo,mm,0,0,12.32,55.11,131.3,398
 heavy_rain__ssp245__hi,mm,0,0,21.83,75.35,169,538.8
 heavy_rain__ssp245__delta,mm,0,-36,-2.554,3.395,13.84,58.38
 heavy_rain__ssp245__agree,mm,0,0,0.125,0.625,1,1
+heavy_rain__ssp370__p50,mm,0,0,17.19,65.2,149,543.8
+heavy_rain__ssp370__lo,mm,0,0,12.84,55.4,131,465
+heavy_rain__ssp370__hi,mm,0,0,22,75.37,170.6,609.4
+heavy_rain__ssp370__delta,mm,0,-29.02,-2.529,3.506,14.59,102.8
+heavy_rain__ssp370__agree,mm,0,0,0.125,0.625,1,1
 heavy_rain__ssp585__p50,mm,0,0,17.32,66.64,151.4,495.7
 heavy_rain__ssp585__lo,mm,0,0,12.06,56.24,132.2,391
 heavy_rain__ssp585__hi,mm,0,0,22.22,77.09,174.7,598.6
 heavy_rain__ssp585__delta,mm,0,-36.22,-1.901,4.29,17.66,75.25
 heavy_rain__ssp585__agree,mm,0,0,0.25,0.75,1,1
-coastal_exposure__base,share of land,0.01,0,0,0,0.01589,1
-coastal_exposure__ssp245__p50,share of land,0.01,0,0,0,0.01919,1
-coastal_exposure__ssp245__lo,share of land,0.01,0,0,0,0.01881,1
-coastal_exposure__ssp245__hi,share of land,0.01,0,0,0,0.02011,1
-coastal_exposure__ssp245__delta,share of land,0.01,0,0,0,0.002311,0.2297
+coastal_exposure__base,share of land,0.1,0,0,0,0.01605,1
+coastal_exposure__ssp245__p50,share of land,0.1,0,0,0,0.0191,1
+coastal_exposure__ssp245__lo,share of land,0.1,0,0,0,0.01746,1
+coastal_exposure__ssp245__hi,share of land,0.1,0,0,0,0.02135,1
+coastal_exposure__ssp245__delta,share of land,0.1,-0.09338,0,0,0.002227,0.2499
 coastal_exposure__ssp245__agree,share of land,0,1,1,1,1,1
-coastal_exposure__ssp585__p50,share of land,0.01,0,0,0,0.01969,1
-coastal_exposure__ssp585__lo,share of land,0.01,0,0,0,0.01919,1
-coastal_exposure__ssp585__hi,share of land,0.01,0,0,0,0.02049,1
-coastal_exposure__ssp585__delta,share of land,0.01,0,0,0,0.00268,0.2512
+coastal_exposure__ssp370__p50,share of land,0.1,0,0,0,0.01931,1
+coastal_exposure__ssp370__lo,share of land,0.1,0,0,0,0.01751,1
+coastal_exposure__ssp370__hi,share of land,0.1,0,0,0,0.02148,1
+coastal_exposure__ssp370__delta,share of land,0.1,-0.09691,0,0,0.002289,0.259
+coastal_exposure__ssp370__agree,share of land,0,1,1,1,1,1
+coastal_exposure__ssp585__p50,share of land,0.1,0,0,0,0.01965,1
+coastal_exposure__ssp585__lo,share of land,0.1,0,0,0,0.01777,1
+coastal_exposure__ssp585__hi,share of land,0.1,0,0,0,0.02184,1
+coastal_exposure__ssp585__delta,share of land,0.1,-0.0972,0,0,0.002514,0.2786
 coastal_exposure__ssp585__agree,share of land,0,1,1,1,1,1
 fire_weather__base,days/yr,0,0,0,0,199.5,314.5
 fire_weather__ssp245__p50,days/yr,0,0,0,0,211.1,319.6
@@ -124,19 +178,58 @@ fire_weather__ssp245__lo,days/yr,0,0,0,0,204,311.7
 fire_weather__ssp245__hi,days/yr,0,0,0,0.07803,217.2,325.4
 fire_weather__ssp245__delta,days/yr,0,-15.44,-0.4892,0,17.38,39.08
 fire_weather__ssp245__agree,days/yr,0,0,0.5,1,1,1
+fire_weather__ssp370__p50,days/yr,0,0,0,0,211,320.3
+fire_weather__ssp370__lo,days/yr,0,0,0,0,204.1,310
+fire_weather__ssp370__hi,days/yr,0,0,0,0.07959,218.5,329.2
+fire_weather__ssp370__delta,days/yr,0,-16.73,-1.856,0,18.12,50
+fire_weather__ssp370__agree,days/yr,0,0,0.5,1,1,1
 fire_weather__ssp585__p50,days/yr,0,0,0,0,214.3,320.7
 fire_weather__ssp585__lo,days/yr,0,0,0,0,207.4,304.4
 fire_weather__ssp585__hi,days/yr,0,0,0,0.1011,222.4,327.5
 fire_weather__ssp585__delta,days/yr,0,-20.89,-0.5183,0,20.63,51.93
 fire_weather__ssp585__agree,days/yr,0,0,0.5,1,1,1
+burned_area__base,% of area/yr,1.39,0.000477,0.003202,0.998,26.26,100
+burned_area__ssp245__p50,% of area/yr,1.39,0.000477,0.003202,1.134,28.54,100
+burned_area__ssp245__lo,% of area/yr,1.39,0,0.003184,0.871,23.11,97.28
+burned_area__ssp245__hi,% of area/yr,1.39,0.000477,0.003244,1.835,43.75,100
+burned_area__ssp245__delta,% of area/yr,1.39,-7.892,-0.073,0.01855,2.394,29.91
+burned_area__ssp245__agree,% of area/yr,1.39,0.06667,0.3333,0.7333,1,1
+burned_area__ssp370__p50,% of area/yr,1.39,0.000477,0.003202,1.136,28.64,100
+burned_area__ssp370__lo,% of area/yr,1.39,0,0.003177,0.8541,22.7,97.11
+burned_area__ssp370__hi,% of area/yr,1.39,0.000477,0.003242,1.895,45.08,100
+burned_area__ssp370__delta,% of area/yr,1.39,-8.599,-0.09921,0.01501,2.449,33.32
+burned_area__ssp370__agree,% of area/yr,1.39,0.06667,0.3333,0.6667,1,1
+burned_area__ssp585__p50,% of area/yr,1.39,0.000477,0.003202,1.182,29.28,100
+burned_area__ssp585__lo,% of area/yr,1.39,0,0.003173,0.8616,22.46,95.5
+burned_area__ssp585__hi,% of area/yr,1.39,0.000477,0.003242,2.061,48,100
+burned_area__ssp585__delta,% of area/yr,1.39,-16.05,-0.1333,0.02337,2.917,44.4
+burned_area__ssp585__agree,% of area/yr,1.39,0.06667,0.3333,0.6667,1,1
 crop_suitability__base,"index 0–10,000",0.02,0,0,3400,9810,1e+04
-crop_suitability__ssp245__p50,"index 0–10,000",0.02,0,0,4175,1e+04,1e+04
-crop_suitability__ssp245__lo,"index 0–10,000",0.02,0,0,3603,9906,1e+04
-crop_suitability__ssp245__hi,"index 0–10,000",0.02,0,0,4747,1e+04,1e+04
-crop_suitability__ssp245__delta,"index 0–10,000",0.02,-4184,-74.78,0,2222,9377
-crop_suitability__ssp245__agree,"index 0–10,000",0.02,0.2,0.6,1,1,1
-crop_suitability__ssp585__p50,"index 0–10,000",0.02,0,0,4212,1e+04,1e+04
-crop_suitability__ssp585__lo,"index 0–10,000",0.02,0,0,3550,9916,1e+04
-crop_suitability__ssp585__hi,"index 0–10,000",0.02,0,0,4825,1e+04,1e+04
-crop_suitability__ssp585__delta,"index 0–10,000",0.02,-4445,-127.4,0,2362,9869
-crop_suitability__ssp585__agree,"index 0–10,000",0.02,0.2,0.6,1,1,1
+crop_suitability__ssp245__p50,"index 0–10,000",0.02,0,0,3699,1e+04,1e+04
+crop_suitability__ssp245__lo,"index 0–10,000",0.02,0,0,3300,9253,1e+04
+crop_suitability__ssp245__hi,"index 0–10,000",0.02,0,0,4105,1e+04,1e+04
+crop_suitability__ssp245__delta,"index 0–10,000",0.02,-2398,-252.4,0,905.3,2581
+crop_suitability__ssp245__agree,"index 0–10,000",0.02,0.06667,0.3333,0.9333,1,1
+crop_suitability__ssp370__p50,"index 0–10,000",0.02,0,0,3708,1e+04,1e+04
+crop_suitability__ssp370__lo,"index 0–10,000",0.02,0,0,3265,9184,1e+04
+crop_suitability__ssp370__hi,"index 0–10,000",0.02,0,0,4146,1e+04,1e+04
+crop_suitability__ssp370__delta,"index 0–10,000",0.02,-2763,-297.2,0,962.7,2962
+crop_suitability__ssp370__agree,"index 0–10,000",0.02,0.06667,0.3333,0.8667,1,1
+crop_suitability__ssp585__p50,"index 0–10,000",0.02,0,0,3732,1e+04,1e+04
+crop_suitability__ssp585__lo,"index 0–10,000",0.02,0,0,3256,9145,1e+04
+crop_suitability__ssp585__hi,"index 0–10,000",0.02,0,0,4218,1e+04,1e+04
+crop_suitability__ssp585__delta,"index 0–10,000",0.02,-2856,-355.6,0,1063,3171
+crop_suitability__ssp585__agree,"index 0–10,000",0.02,0.06667,0.5333,0.9333,1,1
+pop_density__base,people/km²,0,0,0,1.701,315.2,2.262e+04
+pop_density__ssp245__p50,people/km²,0,0,0,1.92,384.1,2.937e+04
+pop_density__ssp245__lo,people/km²,0,0,0,1.92,384.1,2.937e+04
+pop_density__ssp245__hi,people/km²,0,0,0,1.92,384.1,2.937e+04
+pop_density__ssp245__delta,people/km²,0,-671.3,-9.414,0.00424,69.75,1.26e+04
+pop_density__ssp370__p50,people/km²,0,0,0,2.073,426.4,3.158e+04
+pop_density__ssp370__lo,people/km²,0,0,0,2.073,426.4,3.158e+04
+pop_density__ssp370__hi,people/km²,0,0,0,2.073,426.4,3.158e+04
+pop_density__ssp370__delta,people/km²,0,-1010,-6.542,0.007191,106.1,1.481e+04
+pop_density__ssp585__p50,people/km²,0,0,0,1.789,348.6,2.939e+04
+pop_density__ssp585__lo,people/km²,0,0,0,1.789,348.6,2.939e+04
+pop_density__ssp585__hi,people/km²,0,0,0,1.789,348.6,2.939e+04
+pop_density__ssp585__delta,people/km²,0,-948.1,-11.03,0,38.8,6763

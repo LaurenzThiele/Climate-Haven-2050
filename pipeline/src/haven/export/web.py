@@ -35,7 +35,7 @@ from numpy.typing import NDArray
 
 from haven.analogs.match import ANALOGS_PATH
 from haven.config import load_climate, load_indicators
-from haven.paths import WEB_DATA_DIR
+from haven.paths import WEB_DATA_DIR, WEB_REF_DIR
 from haven.score.model import load_scoring
 from haven.score.pipeline import SCORES_PATH
 from haven.sources.registry import load_sources, natural_earth
@@ -133,9 +133,25 @@ def gzip_file(path: Path) -> Path:
     return out
 
 
-def run_export(out_dir: Path = WEB_DATA_DIR) -> dict[str, int]:
-    """Write all web assets and return their sizes in bytes."""
+def round_mantissa(v: NDArray[np.floating], bits: int = 10) -> NDArray[np.float32]:
+    """Float32 values with all but the top ``bits`` mantissa bits zeroed (relative error < 2^-bits).
+
+    The result still decodes as ordinary Float32 but compresses far better.
+    """
+    a = np.ascontiguousarray(v, dtype=np.float32).copy()
+    u = a.view(np.uint32)
+    u &= np.uint32((0xFFFFFFFF << (23 - bits)) & 0xFFFFFFFF)
+    return a
+
+
+def run_export(out_dir: Path = WEB_DATA_DIR, ref_dir: Path = WEB_REF_DIR) -> dict[str, int]:
+    """Write all web assets and return their sizes in bytes.
+
+    The Python reference scores that the web parity test checks against go to ``ref_dir``
+    (a test fixture), not to the served data, so visitors do not download them.
+    """
     out_dir.mkdir(parents=True, exist_ok=True)
+    ref_dir.mkdir(parents=True, exist_ok=True)
     for stale in [*out_dir.glob("*.bin"), *out_dir.glob("*.gz"), *out_dir.glob("*.geojson")]:
         stale.unlink()
     reg = load_indicators()
@@ -203,6 +219,7 @@ def run_export(out_dir: Path = WEB_DATA_DIR) -> dict[str, int]:
     base_fields = bw.fields
 
     scen_fields: dict[str, Any] = {}
+    ref_fields: dict[str, Any] = {}
     row_of = {c: i for i, c in enumerate(base["h3"])}
     for s in scenarios:
         sw = BinWriter()
@@ -214,7 +231,7 @@ def run_export(out_dir: Path = WEB_DATA_DIR) -> dict[str, int]:
             sw.add(f"{ind.id}.agree", _norm_u8(fut[f"{ind.id}__{s}__agree"].to_numpy()))
             if ind.in_score:
                 sw.add(f"{ind.id}.norm", _norm_u16(scores[f"n__{ind.id}__{s}"].to_numpy()))
-        sw.add("population_2050", base[f"population_2050_{s}"].fillna(0).to_numpy(np.float32))
+        sw.add("population_2050", round_mantissa(base[f"population_2050_{s}"].fillna(0).to_numpy()))
         sw.add("model_top10", _norm_u8(unc[f"model_top10_share__{s}"].to_numpy()))
         sw.add("weight_top10", _norm_u8(unc[f"weight_top10_share__{s}"].to_numpy()))
         sw.add("change_agree", _norm_u8(unc[f"model_change_agree__{s}"].to_numpy()))
@@ -225,13 +242,18 @@ def run_export(out_dir: Path = WEB_DATA_DIR) -> dict[str, int]:
         sw.add("analog", analog_rows)
         sw.add("analog_dist", quantise(ana[f"analog_dist__{s}"].to_numpy(), 0.0, 5.0, 8))
         sw.add("analog_novel", ana[f"analog_novel__{s}"].to_numpy().astype(np.uint8))
-        for p in cfg.presets:
-            sw.add(f"ref.{p}.combined", _norm_u16(scores[f"{p}__combined_{s}"].to_numpy()))
-        sw.add(
-            "ref.haven_today", _norm_u16(scores[f"{cfg.default_preset}__haven_today"].to_numpy())
-        )
         sizes[f"{s}.bin"] = sw.write(out_dir / f"{s}.bin")
         scen_fields[s] = sw.fields
+        rw = BinWriter()
+        for p in cfg.presets:
+            rw.add(f"ref.{p}.combined", _norm_u16(scores[f"{p}__combined_{s}"].to_numpy()))
+        rw.add(
+            "ref.haven_today", _norm_u16(scores[f"{cfg.default_preset}__haven_today"].to_numpy())
+        )
+        rw.write(ref_dir / f"ref_{s}.bin")
+        gzip_file(ref_dir / f"ref_{s}.bin")
+        ref_fields[s] = rw.fields
+    (ref_dir / "ref_manifest.json").write_text(json.dumps({"fields": ref_fields}, indent=1))
 
     sizes["countries.geojson"] = export_basemap(out_dir)
     files = {
