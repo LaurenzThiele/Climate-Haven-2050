@@ -51,6 +51,9 @@ INK = "#191919"
 MUTED = "#666666"
 HAIR = "#e7e7e7"
 FIFTHS = 5
+# Smallest unit listed by name: about a dozen 5′ pixels, so the population grids resolve it
+# (smaller suburban units can inherit a whole city's people from HRSL hot spots).
+MIN_LISTED_AREA_KM2 = 1000.0
 
 
 def wrank(v: NDArray[np.floating], w: NDArray[np.floating]) -> NDArray[np.float64]:
@@ -185,7 +188,8 @@ def compute(df: pd.DataFrame) -> dict[str, Any]:
         fifths = _fifths(d, f"change_{s}")
         top = d.assign(net_persons=d["net_migration"] / 1000 * MIGRATION_YEARS * d["population"])
         cut = np.quantile(top[f"change_{s}"], 0.2)
-        recv = top[(top[f"change_{s}"] <= cut) & (top["net_persons"] > 0)].nlargest(
+        listable = (top[f"change_{s}"] <= cut) & (top["area_km2"] >= MIN_LISTED_AREA_KM2)
+        recv = top[listable & (top["net_persons"] > 0)].nlargest(
             12, "net_persons"
         )
         out["scenarios"][s] = {
@@ -372,6 +376,10 @@ def render(f: dict[str, Any]) -> str:
         f"![Net migration by fifth of projected change](figures/migration_by_change_{sids[0]}.png)",
         "",
         f"### Largest destinations among the fastest-declining fifth ({a['label']})",
+        "",
+        f"Units of at least {MIN_LISTED_AREA_KM2:,.0f} km² only: smaller units (often fast-growing "
+        "suburbs) can be assigned far too many people by the ~1 km population grids, which "
+        "would inflate their person counts.",
         "",
         "| Unit | Country | Net migration (‰/yr) | ≈ Net persons 2000–2019 (M) | Haven change |",
         "|---|---|---:|---:|---:|",

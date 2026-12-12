@@ -15,6 +15,8 @@ const scale = Number(process.argv[4] ?? 2);
     { name: "desktop-haven-2050", hash: "view=haven&t=2050&s=ssp245&p=balanced", ctx: { viewport: { width: 1440, height: 900 }, deviceScaleFactor: scale } },
     { name: "desktop-change", hash: "view=change&t=2050&s=ssp585&p=balanced", ctx: { viewport: { width: 1440, height: 900 }, deviceScaleFactor: scale } },
     { name: "desktop-confidence", hash: "view=confidence&t=2050&s=ssp245&p=balanced", ctx: { viewport: { width: 1440, height: 900 }, deviceScaleFactor: scale } },
+    { name: "desktop-regions", hash: "view=haven&t=2050&s=ssp245&p=balanced&u=regions", ctx: { viewport: { width: 1440, height: 900 }, deviceScaleFactor: scale } },
+    { name: "desktop-migration", hash: "view=migration&t=today&s=ssp245&p=balanced", ctx: { viewport: { width: 1440, height: 900 }, deviceScaleFactor: scale } },
     { name: "desktop-dark", hash: "view=haven&t=today&s=ssp245&p=escape_heat", ctx: { viewport: { width: 1440, height: 900 }, deviceScaleFactor: scale, colorScheme: "dark" } },
     { name: "mobile", hash: "view=haven&t=2050&s=ssp245&p=balanced", ctx: { ...devices["iPhone 13"] } },
   ];
@@ -33,6 +35,15 @@ const scale = Number(process.argv[4] ?? 2);
       await page.waitForTimeout(1500);
       const picked = await page.evaluate(() => document.querySelector("#details .place")?.textContent);
       if (!picked) errors.push("clicking the map did not select a cell");
+    }
+    if (s.name === "desktop-regions") {
+      // Search an admin-2 unit and open its details (regression check for region search).
+      await page.fill("#search", "Connacht");
+      await page.waitForSelector("#search-results li", { timeout: 5000 });
+      await page.keyboard.press("Enter");
+      await page.waitForTimeout(2000);
+      const title = await page.evaluate(() => document.querySelector("#details .place")?.textContent ?? "");
+      if (!title.includes("Connacht")) errors.push(`region search did not open Connacht (got "${title}")`);
     }
     await page.screenshot({ path: path.join(out, `${s.name}.png`) });
     await ctx.close();
