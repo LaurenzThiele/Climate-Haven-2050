@@ -81,12 +81,14 @@ def score() -> None:
 
 @app.command("uncertainty")
 def uncertainty() -> None:
-    """Model and weight rank stability, indicator correlations, ERA5 validation."""
+    """Rank stability, indicator correlations, ERA5 validation, Aqueduct-vs-ISIMIP evaluation."""
     from haven.validate.era5 import run_validation
     from haven.validate.uncertainty import run_uncertainty
+    from haven.validate.water_isimip import run_water_evaluation
 
     run_uncertainty()
     run_validation()
+    run_water_evaluation()
 
 
 @app.command("analogs")

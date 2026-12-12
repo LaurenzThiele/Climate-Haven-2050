@@ -51,6 +51,7 @@ FUT = (2041, 2060)
 CROP_MODELS = ("lpjml", "epic-iiasa", "pepic")
 CROPS = ("mai", "ri1", "soy", "swh", "wwh")
 FIRE_MODELS = ("lpjml5-7-10-fire", "visit", "burnn1-1")
+WATER_MODELS = ("h08", "watergap2-2e", "miroc-integ-land")
 MIN_YIELD = 0.5  # t/ha dry matter: below this a crop is not considered grown rain-fed
 RATIO_CLIP = (0.0, 2.0)
 FILL = 1e19
@@ -216,4 +217,39 @@ def burned_area(workers: int = 6) -> dict[str, NDArray[np.float64]]:
         for s, v in _with_ssp245(fields).items():
             out[f"{s}__{m}__{g}"] = v
     log.info("ISIMIP3b burned area: %d members", len(results))
+    return out
+
+
+def runoff_ratios(scenario: str = "ssp370", workers: int = 6) -> dict[str, NDArray[np.float64]]:
+    """Per-member 2050 / 1995–2014 ratio of total runoff (qtot) on the H3 grid (evaluation only).
+
+    Three global hydrological models × five GCMs with fixed 2015 water use (``2015soc``).
+    """
+    jobs = [(m, g) for m in WATER_MODELS for g in GCMS]
+
+    def run(job: tuple[str, str]) -> tuple[NDArray[np.float32], NDArray[np.float32]]:
+        m, g = job
+        specs = {
+            "variable": "qtot",
+            "soc_scenario": "2015soc",
+            "time_step": "monthly",
+            "sector": "water_global",
+        }
+        h = annual_mean(
+            find_file(model=m, climate_forcing=g, climate_scenario="historical", **specs),
+            "qtot",
+            HIST,
+        )
+        f = annual_mean(
+            find_file(model=m, climate_forcing=g, climate_scenario=scenario, **specs), "qtot", FUT
+        )
+        return h, f
+
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        results = dict(zip(jobs, pool.map(run, jobs), strict=True))
+    out = {}
+    for (m, g), (h, f) in results.items():
+        hh, ff = _to_h3(h), _to_h3(f)
+        with np.errstate(divide="ignore", invalid="ignore"):
+            out[f"{m}__{g}"] = np.where(hh > 0, ff / hh, np.nan)
     return out
