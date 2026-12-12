@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Climate Haven 2050: mood boards</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Public+Sans:wght@400;500;600&family=Instrument+Sans:wdth,wght@75..100,400..700&family=IBM+Plex+Sans:wght@400;500;600&family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  /* Board chrome: neutral and plain so it doesn't compete with the directions. */
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 system-ui, sans-serif; color: #222; background: #fafafa; }
+  .board-head, .board-foot { max-width: 1240px; margin: 0 auto; padding: 48px 24px; }
+  .board-head h1 { font-size: 28px; margin: 0 0 8px; }
+  .board-head p { margin: 0 0 4px; color: #555; max-width: 70ch; }
+  .chips { margin-top: 12px; color: #555; }
+  .band { padding: 64px 24px 72px; }
+  .wrap { max-width: 1240px; margin: 0 auto; }
+  .tag { font-size: 13px; opacity: .75; margin: 0 0 8px; }
+  .dname { margin: 0 0 8px; }
+  .idea { font-size: 18px; max-width: 62ch; margin: 0 0 8px; }
+  .kw { font-size: 14px; opacity: .8; margin: 0 0 32px; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-bottom: 40px; }
+  .strip { display: flex; min-height: 132px; border-radius: 6px; overflow: hidden; margin-bottom: 40px; box-shadow: 0 0 0 1px rgba(127,127,127,.45); }
+  .strip div:last-child { min-width: 210px; }
+  .strip div { padding: 12px; font-size: 12px; line-height: 1.35; display: flex; flex-direction: column; justify-content: flex-end; }
+  .strip b { font-size: 13px; }
+  .specimen .big { line-height: .95; margin: 0 0 16px; }
+  .specimen p { max-width: 58ch; margin: 0 0 8px; }
+  .fontname { font: 12px/1.4 system-ui, sans-serif; opacity: .7; margin: 0 0 24px; }
+  .frames { display: grid; grid-template-columns: 1fr 300px; gap: 24px; align-items: start; margin-bottom: 40px; }
+  .frame-label { font: 12px system-ui, sans-serif; opacity: .7; margin: 0 0 6px; }
+  .desk { aspect-ratio: 16 / 10; position: relative; overflow: hidden; border-radius: 6px; box-shadow: 0 0 0 1px rgba(0,0,0,.12); }
+  .phone { aspect-ratio: 390 / 780; position: relative; overflow: hidden; border-radius: 18px; box-shadow: 0 0 0 1px rgba(0,0,0,.12); }
+  .notes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; font-size: 14px; }
+  .notes h4 { margin: 0 0 4px; font-size: 14px; }
+  .notes p { margin: 0; }
+  table.cmp { border-collapse: collapse; width: 100%; font-size: 14px; }
+  table.cmp th, table.cmp td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid #e3e3e3; }
+  table.cmp th[scope="row"] { width: 140px; color: #555; font-weight: 500; }
+  @media (max-width: 860px) {
+    .row, .frames, .notes { grid-template-columns: 1fr; }
+    .frames > div:first-child { overflow-x: auto; padding-bottom: 8px; }
+    .desk { min-width: 920px; }
+    .phone { max-width: 320px; }
+    .strip { height: auto; flex-wrap: wrap; } .strip div { min-height: 96px; flex-basis: 50% !important; }
+  }
+
+  /* ---------- A: Survey plate ---------- */
+  .A { --room: #ECEEEA; --ink: #16241D; --muted: #5B6660; --hair: #C9CEC8; --raised: #F7F8F5; --signal: #B0186A;
+       background: var(--room); color: var(--ink); font-family: "Public Sans", sans-serif; }
+  .A .dname, .A .big { font-family: "Archivo", sans-serif; font-stretch: 125%; font-weight: 800; letter-spacing: -0.02em; }
+  .A .dname { font-size: 40px; }
+  .A .big { font-size: 64px; }
+  .A .desk { background: var(--room); }
+  .A .plate { position: absolute; inset: 4% 3.5% 19% 3.5%; border: 1px solid var(--ink); overflow: hidden; }
+  .A .plate img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.95); }
+  .A .ticks { position: absolute; inset: 4% 3.5% 19% 3.5%; pointer-events: none;
+     background:
+       repeating-linear-gradient(to right, var(--ink) 0 1px, transparent 1px 12.5%) top / 100% 6px no-repeat,
+       repeating-linear-gradient(to right, var(--ink) 0 1px, transparent 1px 12.5%) bottom / 100% 6px no-repeat,
+       repeating-linear-gradient(to bottom, var(--ink) 0 1px, transparent 1px 16.66%) left / 6px 100% no-repeat,
+       repeating-linear-gradient(to bottom, var(--ink) 0 1px, transparent 1px 16.66%) right / 6px 100% no-repeat; }
+  .A .lat { position: absolute; left: .6%; font: 600 9px "Public Sans"; color: var(--muted); }
+  .A .plate-title { position: absolute; left: 3.5%; right: 3.5%; bottom: 3%; display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+  .A .plate-title h2 { margin: 0; font: 800 clamp(20px, 3.4vw, 44px)/0.95 "Archivo"; font-stretch: 125%; letter-spacing: -0.025em; }
+  .A .plate-title p { margin: 0; font-size: 12px; color: var(--muted); max-width: 30ch; text-align: right; }
+  .A .key { position: absolute; left: 5%; bottom: 22%; width: 31%; background: var(--raised); border: 1px solid var(--ink); padding: 10px 12px; font-size: 11px; }
+  .A .key .tabs { display: flex; gap: 12px; margin-bottom: 8px; font-weight: 600; }
+  .A .key .tabs span[aria-current] { box-shadow: inset 0 -2px 0 var(--signal); }
+  .A .ramp { height: 8px; background: linear-gradient(to right, #e3effd, #9dc8f7, #338ced, #1757ac, #0e3d7e); margin: 4px 0 2px; }
+  .A .key .ends { display: flex; justify-content: space-between; color: var(--muted); }
+  .A .search { position: absolute; left: 5%; top: 7%; width: 34%; background: var(--raised); border: 1px solid var(--ink); padding: 8px 10px; font-size: 12px; color: var(--muted); }
+  .A .gaz { position: absolute; right: 5%; top: 7%; width: 24%; background: var(--raised); border: 1px solid var(--ink); padding: 10px 12px; font-size: 11px; }
+  .A .gaz h3 { margin: 0 0 6px; font: 700 12px "Public Sans"; }
+  .A .gaz ol { margin: 0; padding: 0; list-style: none; }
+  .A .gaz li { display: flex; justify-content: space-between; padding: 3px 0; border-top: 1px solid var(--hair); font-variant-numeric: tabular-nums; }
+  .A .pin { position: absolute; left: 41.5%; top: 26%; width: 10px; height: 10px; border: 2px solid var(--signal); border-radius: 50%; }
+  .A .sec { background: var(--raised); border: 1px solid var(--ink); padding: 20px 24px; }
+  .A .sec h3 { margin: 0 0 4px; font: 800 26px "Archivo"; font-stretch: 125%; }
+  .A .sec .meta { color: var(--muted); font-size: 13px; margin: 0 0 16px; }
+  .A .sec dl { display: grid; grid-template-columns: repeat(4, auto); gap: 4px 24px; margin: 0; }
+  .A .sec dt { font-size: 12px; color: var(--muted); }
+  .A .sec dd { margin: 0 0 8px; font: 700 22px "Archivo"; font-stretch: 100%; font-variant-numeric: tabular-nums; }
+  .A .phone { background: var(--room); }
+  .A .phone .pm { position: absolute; inset: 3% 4% 44% 4%; border: 1px solid var(--ink); overflow: hidden; }
+  .A .phone .pm img { width: 170%; margin-left: -18%; }
+  .A .phone .pt { position: absolute; left: 4%; right: 4%; top: 58%; }
+  .A .phone .pt h2 { margin: 0 0 8px; font: 800 30px/0.95 "Archivo"; font-stretch: 125%; letter-spacing: -0.02em; }
+  .A .phone .pt p { margin: 0 0 12px; font-size: 13px; color: var(--muted); }
+  .A .phone .pt .tabs { display: flex; gap: 14px; font-size: 13px; font-weight: 600; border-top: 1px solid var(--ink); padding-top: 10px; }
+  .A .phone .pt .tabs span[aria-current] { box-shadow: inset 0 -2px 0 var(--signal); }
+
+  /* ---------- B: Night readout ---------- */
+  .B { --room: #0F171D; --surf: #17222A; --raised: #1F2C35; --ink: #E4EAEE; --muted: #8C9AA4; --hair: #2A3842; --signal: #C3B1F5;
+       background: var(--room); color: var(--ink); font-family: "IBM Plex Sans", sans-serif; }
+  .B .dname, .B .big { font-family: "Instrument Sans", sans-serif; font-stretch: 75%; font-weight: 700; letter-spacing: -0.01em; }
+  .B .dname { font-size: 44px; }
+  .B .big { font-size: 72px; }
+  .B .desk { background: var(--room); }
+  .B .desk > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .92; }
+  .B .rail { position: absolute; left: 0; top: 0; bottom: 0; width: 23%; background: var(--surf); padding: 16px 14px; font-size: 11px; display: flex; flex-direction: column; gap: 14px; }
+  .B .rail h2 { margin: 0; font: 700 22px/1 "Instrument Sans"; font-stretch: 75%; }
+  .B .rail .q { color: var(--muted); margin: 0; }
+  .B .views { display: grid; gap: 2px; }
+  .B .views span { padding: 6px 8px; border-radius: 4px; color: var(--muted); }
+  .B .views span[aria-current] { background: var(--raised); color: var(--ink); box-shadow: inset 2px 0 0 var(--signal); }
+  .B .rail .scen { display: flex; gap: 2px; }
+  .B .rail .scen span { flex: 1; text-align: center; padding: 5px 0; border-radius: 4px; background: var(--raised); color: var(--muted); }
+  .B .rail .scen span[aria-current] { color: var(--ink); background: #2A3A45; }
+  .B .readout { position: absolute; right: 3%; bottom: 5%; width: 36%; background: color-mix(in srgb, var(--surf) 94%, transparent); border-radius: 8px; padding: 14px 16px; box-shadow: 0 8px 24px rgba(0,0,0,.35); }
+  .B .readout .name { font-size: 12px; color: var(--muted); margin: 0 0 2px; }
+  .B .readout .val { font: 700 46px/1 "Instrument Sans"; font-stretch: 75%; font-variant-numeric: tabular-nums; margin: 0; }
+  .B .readout .val small { font-size: 22px; color: var(--muted); font-weight: 500; }
+  .B .band-bar { position: relative; height: 18px; margin: 10px 0 4px; }
+  .B .band-bar .axis { position: absolute; left: 0; right: 0; top: 8px; height: 2px; background: var(--hair); }
+  .B .band-bar .rng { position: absolute; left: 62%; width: 14%; top: 4px; height: 10px; border-radius: 5px; background: #2A4A6E; }
+  .B .band-bar .dot { position: absolute; top: 2px; width: 14px; height: 14px; border-radius: 50%; }
+  .B .band-bar .t0 { left: 64%; border: 2px solid var(--muted); }
+  .B .band-bar .t1 { left: 66%; background: #9dc8f7; }
+  .B .readout .cap { font-size: 11px; color: var(--muted); margin: 0; }
+  .B .ring { position: absolute; left: 43.5%; top: 25%; width: 14px; height: 14px; border: 2px solid var(--signal); border-radius: 50%; }
+  .B .search { position: absolute; left: 26%; top: 3.5%; width: 30%; background: var(--surf); border-radius: 6px; padding: 7px 10px; font-size: 12px; color: var(--muted); }
+  .B .sec { background: var(--surf); border-radius: 10px; padding: 20px 24px; }
+  .B .sec h3 { margin: 0 0 12px; font: 700 26px "Instrument Sans"; font-stretch: 75%; }
+  .B .sec .r { display: grid; grid-template-columns: 180px 1fr 120px; gap: 12px; align-items: center; padding: 6px 0; border-top: 1px solid var(--hair); font-size: 13px; }
+  .B .sec .r .bar { position: relative; height: 12px; }
+  .B .sec .r .bar i { position: absolute; top: 5px; height: 2px; background: var(--hair); left: 0; right: 0; }
+  .B .sec .r .bar b { position: absolute; top: 1px; height: 10px; border-radius: 5px; background: #2A4A6E; }
+  .B .sec .r .bar em { position: absolute; top: 0; width: 12px; height: 12px; border-radius: 50%; background: #9dc8f7; }
+  .B .sec .r .n { text-align: right; font-variant-numeric: tabular-nums; }
+  .B .phone { background: var(--room); }
+  .B .phone > img { position: absolute; inset: 0 0 40% 0; width: 100%; height: 60%; object-fit: cover; object-position: 38% 50%; }
+  .B .phone .sheet { position: absolute; left: 0; right: 0; bottom: 0; height: 44%; background: var(--surf); border-radius: 16px 16px 0 0; padding: 14px 16px; }
+  .B .phone .grab { width: 36px; height: 4px; border-radius: 2px; background: var(--hair); margin: 0 auto 12px; }
+  .B .phone .sheet .val { font: 700 40px/1 "Instrument Sans"; font-stretch: 75%; margin: 4px 0; }
+  .B .phone .sheet .val small { font-size: 18px; color: var(--muted); }
+  .B .phone .views { display: flex; gap: 4px; margin-top: 12px; font-size: 12px; }
+  .B .phone .views span { flex: 1; text-align: center; padding: 6px 0; }
+
+  /* ---------- C: A place to stay ---------- */
+  .C { --room: #E4E8DC; --raised: #F4F6EF; --ink: #243020; --muted: #5A6354; --hair: #C7CDBD; --signal: #6A3FA0;
+       background: var(--room); color: var(--ink); font-family: "Figtree", sans-serif; }
+  .C .dname, .C .big { font-family: "Bricolage Grotesque", sans-serif; font-weight: 700; letter-spacing: -0.03em; font-variation-settings: "opsz" 96; }
+  .C .dname { font-size: 42px; }
+  .C .big { font-size: 68px; }
+  .C .desk { background: var(--room); }
+  .C .hero-copy { position: absolute; left: 6%; top: 9%; width: 56%; }
+  .C .hero-copy h2 { margin: 0 0 14px; font: 700 clamp(22px, 3.6vw, 48px)/0.98 "Bricolage Grotesque"; letter-spacing: -0.03em; font-variation-settings: "opsz" 96; }
+  .C .hero-copy p { margin: 0 0 16px; font-size: 13px; color: var(--muted); max-width: 46ch; }
+  .C .ask { display: flex; gap: 8px; }
+  .C .ask span { flex: 1; background: var(--raised); border-radius: 8px; padding: 10px 12px; font-size: 13px; color: var(--muted); box-shadow: inset 0 0 0 1px var(--hair); }
+  .C .ask b { background: var(--signal); color: #fff; border-radius: 8px; padding: 10px 14px; font-size: 13px; font-weight: 600; }
+  .C .facts { position: absolute; right: 5%; top: 9%; width: 28%; font-size: 12px; }
+  .C .facts p { margin: 0 0 10px; padding-top: 8px; border-top: 1px solid var(--hair); }
+  .C .facts strong { display: block; font: 700 26px/1 "Bricolage Grotesque"; font-variant-numeric: tabular-nums; }
+  .C .rise { position: absolute; left: 6%; right: 6%; bottom: -10%; height: 48%; border-radius: 12px 12px 0 0; overflow: hidden; box-shadow: 0 -2px 0 var(--raised); }
+  .C .rise img { width: 100%; height: auto; margin-top: -6%; }
+  .C .sec { background: var(--raised); border-radius: 14px; padding: 24px 28px; }
+  .C .sec .lead { font: 600 24px/1.2 "Bricolage Grotesque"; margin: 0 0 8px; max-width: 30ch; color: var(--ink); }
+  .C .sec .lead em { font-style: normal; color: var(--signal); }
+  .C .sec p { margin: 0 0 16px; color: var(--muted); font-size: 14px; max-width: 60ch; }
+  .C .sec .pair { display: flex; gap: 40px; font-variant-numeric: tabular-nums; }
+  .C .sec .pair div { font-size: 12px; color: var(--muted); }
+  .C .sec .pair b { display: block; font: 700 34px/1 "Bricolage Grotesque"; color: var(--ink); }
+  .C .phone { background: var(--room); }
+  .C .phone .pc { position: absolute; left: 6%; right: 6%; top: 6%; }
+  .C .phone h2 { margin: 0 0 10px; font: 700 31px/1 "Bricolage Grotesque"; letter-spacing: -0.03em; }
+  .C .phone p { margin: 0 0 14px; font-size: 13px; color: var(--muted); }
+  .C .phone .ask { flex-direction: column; }
+  .C .phone .ask b { text-align: center; }
+  .C .phone .rise { left: 0; right: 0; bottom: -6%; height: 40%; }
+  .C .phone .rise img { width: 200%; margin-left: -40%; }
+</style>
+</head>
+<body>
+
+<header class="board-head">
+  <h1>Climate Haven 2050: three directions</h1>
+  <p>Mood boards for the map app and the about page. Each direction starts from a different idea about the project. The data ramps (Haven blue, change red↔blue, confidence orange, migration brown↔teal) stay as they are in every direction. The chrome is designed around them, so no accent uses those hues.</p>
+  <p>The map images are real crops of the current app. All copy and numbers come from the project.</p>
+  <p class="chips">Character from the brief: measured · planetary · plain-spoken · honest about doubt · calm rather than alarmist · careful like a survey · open</p>
+</header>
+
+<!-- ================= A ================= -->
+<section class="band A" aria-labelledby="a-name">
+  <div class="wrap">
+    <p class="tag">Direction A</p>
+    <h2 class="dname" id="a-name">Survey plate</h2>
+    <p class="idea">The app is a plate from a modern world atlas. The map sits in a ruled frame with graticule ticks, the controls work like its key, and the title runs along the bottom edge the way a plate is captioned.</p>
+    <p class="kw">Keywords: atlas plate, ruled frame, key, gazetteer, printed overprint, quiet authority</p>
+
+    <div class="strip" role="img" aria-label="Palette A">
+      <div style="flex: 60; background: #ECEEEA; color: #16241D;"><b>Plate paper #ECEEEA</b>Room, 60 %. A cool, slightly green paper (not cream), so the blue Haven ramp reads clean.</div>
+      <div style="flex: 30; background: #16241D; color: #ECEEEA;"><b>Survey ink #16241D</b>Voice, 30 %. Frame lines, headings, key borders. Near-black with the green of printed contour ink.</div>
+      <div style="flex: 10; background: #B0186A; color: #fff;"><b>Overprint magenta #B0186A</b>Signal, 10 %. Cartographic charts print added information in magenta. Used for the active view and the selected place only. 5.6:1 on paper.</div>
+    </div>
+
+    <div class="row specimen">
+      <div>
+        <p class="big">Where life stays liveable</p>
+        <p class="fontname">Archivo, expanded width 125 %, weight 800 (display)</p>
+      </div>
+      <div>
+        <p>Climate Haven 2050 scores the climate liveability of every inhabited hexagon on Earth (76,186 cells of about 1,770 km²) for today and for 2041–2060 under three emissions scenarios.</p>
+        <p>For 76 % of people, at least 7 of the 8 models agree on the direction of their Haven change.</p>
+        <p class="fontname">Public Sans 400 / 600 (text, tabular figures in tables)</p>
+      </div>
+    </div>
+
+    <div class="frames">
+      <div>
+        <p class="frame-label">First screen, 1440 px</p>
+        <div class="desk">
+          <div class="plate"><img src="screens/map-light.jpg" alt="Haven score 2050 map, SSP2-4.5" /></div>
+          <div class="ticks" aria-hidden="true"></div>
+          <span class="lat" style="top: 18%">60°N</span><span class="lat" style="top: 40%">0°</span><span class="lat" style="top: 62%">60°S</span>
+          <div class="search">Find a town, region or district</div>
+          <div class="gaz">
+            <h3>Gazetteer, Balanced, 2050</h3>
+            <ol>
+              <li><span>Cayambe, Ecuador</span><span>83</span></li>
+              <li><span>Ros Comain, Ireland</span><span>80</span></li>
+              <li><span>Omagh, United Kingdom</span><span>80</span></li>
+              <li><span>Cuenca, Ecuador</span><span>80</span></li>
+              <li><span>Joensuu, Finland</span><span>79</span></li>
+            </ol>
+          </div>
+          <div class="key">
+            <div class="tabs"><span aria-current="true">Haven score</span><span>Change</span><span>Confidence</span><span>Migration</span></div>
+            <div>2041–2060 · SSP2-4.5</div>
+            <div class="ramp"></div>
+            <div class="ends"><span>32 less liveable</span><span>69 more liveable</span></div>
+          </div>
+                    <div class="plate-title">
+            <h2>Where life stays liveable, 2050</h2>
+            <p>Plate 1 of 4. Haven score, 0–100, Balanced weighting. 8 CMIP6 models.</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <p class="frame-label">390 px</p>
+        <div class="phone">
+          <div class="pm"><img src="screens/map-light.jpg" alt="" /></div>
+          <div class="pt">
+            <h2>Where life stays liveable, 2050</h2>
+            <p>Haven score for every inhabited hexagon, SSP2-4.5.</p>
+            <div class="tabs"><span aria-current="true">Haven</span><span>Change</span><span>Confidence</span><span>Migration</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="frame-label">Secondary section: a place, as a gazetteer entry</p>
+    <div class="sec">
+      <h3>Connacht</h3>
+      <p class="meta">Region of Ireland. 232 k people today, 254 k in 2050 (SSP2-4.5). Mean of 19 hexagons.</p>
+      <dl>
+        <dt>Haven today</dt><dt>Haven 2050</dt><dt>Change</dt><dt>Confidence</dt>
+        <dd>69</dd><dd>70</dd><dd>+1</dd><dd>95 %</dd>
+      </dl>
+    </div>
+
+    <div class="notes" style="margin-top: 32px;">
+      <div><h4>Imagery and texture</h4><p>No photos. The map is the only image. Texture is the ruled frame with graticule ticks, and nothing else.</p></div>
+      <div><h4>Motion</h4><p>Quiet. One moment: switching the view wipes the key's ramp across before the map recolours.</p></div>
+      <div><h4>Risk</h4><p>Can tip into newspaper costume (hairlines, square corners). It needs the generous paper margin and the expanded display face to stay a plate, not a form.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= B ================= -->
+<section class="band B" aria-labelledby="b-name">
+  <div class="wrap">
+    <p class="tag">Direction B</p>
+    <h2 class="dname" id="b-name">Night readout</h2>
+    <p class="idea">Every number comes with its range. The app reads like an instrument checked at night: a dark map, a slim rail of controls, and readouts that always show today, 2050 and how far the models spread.</p>
+    <p class="kw">Keywords: readout, range bar, instrument rail, model spread, after dark, steady</p>
+
+    <div class="strip" role="img" aria-label="Palette B">
+      <div style="flex: 60; background: #0F171D; color: #E4EAEE;"><b>Night slate #0F171D</b>Room, 60 %. Deep blue-slate, not black, so the dark Haven ramp (which ends in pale blue) glows.</div>
+      <div style="flex: 30; background: #E4EAEE; color: #0F171D;"><b>Readout white #E4EAEE</b>Voice, 30 %. Numbers and headings; surfaces step up from #17222A to #1F2C35.</div>
+      <div style="flex: 10; background: #C3B1F5; color: #0F171D;"><b>Lilac #C3B1F5</b>Signal, 10 %. The one hue no ramp uses. Marks the active view and the selected place ring. 9.4:1 on slate.</div>
+    </div>
+
+    <div class="row specimen">
+      <div>
+        <p class="big">69 → 70</p>
+        <p class="fontname">Instrument Sans, width 75 %, weight 700 (display and readouts)</p>
+      </div>
+      <div>
+        <p>Of the cells in the global top 10 %, 24 % stay there under at least 7 of 8 individual models. Read regions, not single hexagons.</p>
+        <p>Range bars show the spread of the 8 models; the dot is the median.</p>
+        <p class="fontname">IBM Plex Sans 400 / 500 (text, tabular figures)</p>
+      </div>
+    </div>
+
+    <div class="frames">
+      <div>
+        <p class="frame-label">First screen, 1440 px</p>
+        <div class="desk">
+          <img src="screens/map-dark.jpg" alt="Haven score map, dark theme" />
+          <div class="rail">
+            <h2>Climate Haven 2050</h2>
+            <p class="q">Where on Earth will life be most stable and liveable around 2050, and how sure can we be?</p>
+            <div class="views"><span aria-current="true">Haven score</span><span>Change</span><span>Confidence</span><span>Migration</span></div>
+            <div class="scen"><span>SSP2-4.5</span><span aria-current="true">SSP3-7.0</span><span>SSP5-8.5</span></div>
+          </div>
+          <div class="search">Find a town, region or district</div>
+                    <div class="readout">
+            <p class="name">Connacht, Ireland · Haven score</p>
+            <p class="val">69 <small>→</small> 70</p>
+            <div class="band-bar" aria-hidden="true"><span class="axis"></span><span class="rng"></span><span class="dot t0"></span><span class="dot t1"></span></div>
+            <p class="cap">Today → 2050. Confidence 95 %.</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <p class="frame-label">390 px</p>
+        <div class="phone">
+          <img src="screens/map-dark.jpg" alt="" />
+          <div class="sheet">
+            <div class="grab"></div>
+            <p class="name" style="font-size: 12px; color: var(--muted); margin: 0;">Connacht, Ireland</p>
+            <p class="val">69 <small>→</small> 70</p>
+            <p style="font-size: 12px; color: var(--muted); margin: 0;">95 % confidence</p>
+            <div class="views"><span style="box-shadow: inset 0 -2px 0 var(--signal);">Haven</span><span>Change</span><span>Confidence</span><span>Migration</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="frame-label">Secondary section: indicators with model spread (values real, bar positions illustrative)</p>
+    <div class="sec">
+      <h3>What changes in Connacht</h3>
+      <div class="r"><span>Frost days (Tmin &lt; 0 °C)</span><span class="bar"><i></i><b style="left: 26%; width: 12%"></b><em style="left: 29%"></em></span><span class="n">34 → 30</span></div>
+      <div class="r"><span>Annual mean temperature</span><span class="bar"><i></i><b style="left: 40%; width: 8%"></b><em style="left: 43%"></em></span><span class="n">9.6 → 9.8 °C</span></div>
+      <div class="r"><span>Heaviest 5-day rainfall</span><span class="bar"><i></i><b style="left: 52%; width: 18%"></b><em style="left: 58%"></em></span><span class="n">60 → 64 mm</span></div>
+    </div>
+
+    <div class="notes" style="margin-top: 32px;">
+      <div><h4>Imagery and texture</h4><p>No photos. The dark map is the image; range bars are the recurring mark. No texture.</p></div>
+      <div><h4>Motion</h4><p>One moment: when a place is picked, its readout counts nothing up. The range bar draws from the median outwards (200 ms), then stops.</p></div>
+      <div><h4>Risk</h4><p>Dark-first sits close to the "dark signal" default, and climate dashboards are often dark. The lilac and the range bars have to carry it. A light theme still has to exist and feel equal.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= C ================= -->
+<section class="band C" aria-labelledby="c-name">
+  <div class="wrap">
+    <p class="tag">Direction C</p>
+    <h2 class="dname" id="c-name">A place to stay</h2>
+    <p class="idea">Start from the reader's own place, not the planet. The first screen asks where you live and answers in a sentence; the map rises from the bottom edge as the way in to explore.</p>
+    <p class="kw">Keywords: your town, a sentence first, refuge, high valleys, lichen and moss, hopeful but exact</p>
+
+    <div class="strip" role="img" aria-label="Palette C">
+      <div style="flex: 60; background: #E4E8DC; color: #243020;"><b>Lichen #E4E8DC</b>Room, 60 %. The grey-green of the cool, wet uplands that top the rankings (Cayambe, Connacht).</div>
+      <div style="flex: 30; background: #243020; color: #E4E8DC;"><b>Moss ink #243020</b>Voice, 30 %. Headlines and text. Raised surfaces in #F4F6EF.</div>
+      <div style="flex: 10; background: #6A3FA0; color: #fff;"><b>Heather violet #6A3FA0</b>Signal, 10 %. Upland heather; outside every data ramp. Search button and the key word of a place's sentence. 6.0:1 on lichen.</div>
+    </div>
+
+    <div class="row specimen">
+      <div>
+        <p class="big">Will your place stay liveable?</p>
+        <p class="fontname">Bricolage Grotesque, optical size 96, weight 700 (display)</p>
+      </div>
+      <div>
+        <p>For half of the world's population, the present-day place whose climate best matches their own 2050 climate is more than 296 km away.</p>
+        <p>94 % of people live in cells whose Haven score falls by 2041–2060 (SSP2-4.5).</p>
+        <p class="fontname">Figtree 400 / 600 (text)</p>
+      </div>
+    </div>
+
+    <div class="frames">
+      <div>
+        <p class="frame-label">First screen, 1440 px</p>
+        <div class="desk">
+          <div class="hero-copy">
+            <h2>Will your place stay liveable in 2050?</h2>
+            <p>A climate liveability score for every inhabited hexagon on Earth, today and in 2041–2060, with how sure the models are.</p>
+            <div class="ask"><span>Your town, region or district</span><b>Show my place</b></div>
+          </div>
+          <div class="facts">
+            <p><strong>94 %</strong>of people live where the score falls (SSP2-4.5)</p>
+            <p><strong>296 km</strong>to today's best match for half the world's 2050 climate</p>
+            <p><strong>7 of 8</strong>models agree on the direction for 76 % of people</p>
+          </div>
+          <div class="rise"><img src="screens/map-light.jpg" alt="Haven score 2050 map" /></div>
+        </div>
+      </div>
+      <div>
+        <p class="frame-label">390 px</p>
+        <div class="phone">
+          <div class="pc">
+            <h2>Will your place stay liveable in 2050?</h2>
+            <p>A score for every inhabited hexagon, with how sure the models are.</p>
+            <div class="ask"><span>Your town, region or district</span><b>Show my place</b></div>
+          </div>
+          <div class="rise"><img src="screens/map-light.jpg" alt="" /></div>
+        </div>
+      </div>
+    </div>
+
+    <p class="frame-label">Secondary section: a place, said in a sentence</p>
+    <div class="sec">
+      <p class="lead">Connacht stays <em>about as liveable</em>: 69 today, 70 in 2050.</p>
+      <p>Ireland, 232 k people. Confidence 95 %. Frost days fall from 34 to 30 a year; heavy rain rises a little. Net migration 2000–2019: +6.1 per 1,000 a year.</p>
+      <div class="pair"><div><b>69</b>Haven today</div><div><b>70</b>Haven 2050</div><div><b>95 %</b>confidence</div></div>
+    </div>
+
+    <div class="notes" style="margin-top: 32px;">
+      <div><h4>Imagery and texture</h4><p>No photos (none exist, none invented). The map crop is the image. No texture; contrast comes from the lichen-to-raised surface step.</p></div>
+      <div><h4>Motion</h4><p>One moment: after a search, the map rises to full screen and flies to the place, and the sentence appears beside it.</p></div>
+      <div><h4>Risk</h4><p>Puts a landing step in front of the explorer. Returning users and researchers want the map at once, so a shared link with a hash must skip straight to the map. More copy to keep honest.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer class="board-foot">
+  <h2 style="font-size: 22px;">Compare</h2>
+  <div style="overflow-x: auto;"><table class="cmp">
+    <thead><tr><th></th><th>A. Survey plate</th><th>B. Night readout</th><th>C. A place to stay</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Idea</th><td>A plate from a modern world atlas</td><td>Every number with its range, read at night</td><td>Start from the reader's own place</td></tr>
+      <tr><th scope="row">Base</th><td>Light, cool paper #ECEEEA</td><td>Dark slate #0F171D</td><td>Light lichen #E4E8DC</td></tr>
+      <tr><th scope="row">Accent</th><td>Overprint magenta #B0186A</td><td>Lilac #C3B1F5</td><td>Heather violet #6A3FA0</td></tr>
+      <tr><th scope="row">Type</th><td>Archivo Expanded / Public Sans</td><td>Instrument Sans Condensed / IBM Plex Sans</td><td>Bricolage Grotesque / Figtree</td></tr>
+      <tr><th scope="row">Layout move</th><td>Ruled frame with ticks; title along the bottom; key and gazetteer on the plate</td><td>Slim control rail; floating readout with a range bar; bottom sheet on phones</td><td>Question and search first; map rises from the bottom edge</td></tr>
+      <tr><th scope="row">Uncertainty</th><td>In the key and the gazetteer as text</td><td>Range bars everywhere, as the signature</td><td>In the place sentence, in words</td></tr>
+      <tr><th scope="row">Risk</th><td>Newspaper costume</td><td>Close to the dark-dashboard default</td><td>A landing step in front of the explorer</td></tr>
+    </tbody>
+  </table></div>
+  <p style="margin-top: 24px;">Which one should go forward? Parts can be combined (for example, A's plate with B's range bars), as long as one idea still holds it together.</p>
+</footer>
+</body>
+</html>
