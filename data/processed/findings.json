@@ -16,464 +16,697 @@
  "scenarios": {
   "ssp245": {
    "label": "SSP2-4.5",
-   "pop_share_declining": 0.9246459021893407,
-   "pop_share_improving": 0.07535409781065937,
-   "pop_mean_change": -0.01946931637638871,
-   "area_share_declining": 0.7571469823852152,
+   "pop_share_declining": 0.9415750762882625,
+   "pop_share_improving": 0.05842492371173743,
+   "pop_mean_change": -0.019844813344028257,
+   "area_share_declining": 0.8104507389809151,
    "bands": [
     {
      "band": "tropics (< 23.5\u00b0)",
-     "pop_mean_change": -0.022684255918412433,
-     "pop_share_declining": 0.9565840281165673,
+     "pop_mean_change": -0.024781256203912982,
+     "pop_share_declining": 0.9709270682101687,
      "population": 3122131811.6741447
     },
     {
      "band": "subtropics (23.5\u201340\u00b0)",
-     "pop_mean_change": -0.019082107692042515,
-     "pop_share_declining": 0.9420539665214017,
+     "pop_mean_change": -0.016962234423409408,
+     "pop_share_declining": 0.9389311709120192,
      "population": 3358353447.2455173
     },
     {
      "band": "mid-latitudes (40\u201360\u00b0)",
-     "pop_mean_change": -0.012744732267351976,
-     "pop_share_declining": 0.8039210514215431,
+     "pop_mean_change": -0.01537338780059439,
+     "pop_share_declining": 0.8822954892603349,
      "population": 1192797006.851945
     },
     {
      "band": "high latitudes (> 60\u00b0)",
-     "pop_mean_change": 0.016943482468314546,
-     "pop_share_declining": 0.20366827900791873,
+     "pop_mean_change": 0.0003954975671892414,
+     "pop_share_declining": 0.3286190700582616,
      "population": 19663899.01403939
     }
    ],
-   "pop_share_high_confidence": 0.7663090955975749,
+   "pop_share_high_confidence": 0.7575818798680942,
    "top_countries": [
     {
-     "country": "Lithuania",
-     "combined": 0.7332,
-     "haven": 0.6793,
-     "haven_today": 0.669,
-     "change": 0.0103,
-     "population": 2714016.9544
-    },
-    {
      "country": "Ireland",
-     "combined": 0.7315,
-     "haven": 0.6731,
-     "haven_today": 0.6612,
-     "change": 0.0119,
-     "population": 4747420.2367
+     "combined": 0.7502,
+     "haven": 0.6821,
+     "haven_today": 0.6762,
+     "change": 0.0059,
+     "population": 5419089.4011
     },
     {
-     "country": "Latvia",
-     "combined": 0.7216,
-     "haven": 0.6512,
-     "haven_today": 0.6372,
-     "change": 0.014,
-     "population": 1857654.4675
-    },
-    {
-     "country": "Norway",
-     "combined": 0.7197,
-     "haven": 0.6296,
-     "haven_today": 0.6051,
-     "change": 0.0245,
-     "population": 5387155.0058
+     "country": "Lithuania",
+     "combined": 0.7318,
+     "haven": 0.6619,
+     "haven_today": 0.6568,
+     "change": 0.0051,
+     "population": 2259935.9255
     },
     {
      "country": "Belarus",
-     "combined": 0.7114,
-     "haven": 0.6815,
-     "haven_today": 0.6751,
-     "change": 0.0063,
-     "population": 9459348.7789
+     "combined": 0.7251,
+     "haven": 0.6747,
+     "haven_today": 0.6725,
+     "change": 0.0022,
+     "population": 8568976.793
     },
     {
-     "country": "Finland",
-     "combined": 0.7059,
-     "haven": 0.6389,
-     "haven_today": 0.6237,
-     "change": 0.0152,
-     "population": 5496917.3772
-    },
-    {
-     "country": "United Kingdom",
-     "combined": 0.6914,
-     "haven": 0.6658,
-     "haven_today": 0.6657,
-     "change": 0.0001,
-     "population": 66868503.2133
-    },
-    {
-     "country": "New Zealand",
-     "combined": 0.667,
-     "haven": 0.6446,
-     "haven_today": 0.6465,
-     "change": -0.0019,
-     "population": 4801358.3275
-    },
-    {
-     "country": "Sweden",
-     "combined": 0.6628,
-     "haven": 0.6372,
-     "haven_today": 0.6367,
-     "change": 0.0005,
-     "population": 9809336.9119
+     "country": "Poland",
+     "combined": 0.711,
+     "haven": 0.6808,
+     "haven_today": 0.6824,
+     "change": -0.0016,
+     "population": 33060798.1404
     },
     {
      "country": "Denmark",
-     "combined": 0.6595,
-     "haven": 0.6323,
-     "haven_today": 0.6341,
-     "change": -0.0018,
-     "population": 5907757.5628
+     "combined": 0.7045,
+     "haven": 0.6407,
+     "haven_today": 0.6377,
+     "change": 0.003,
+     "population": 6447211.5533
+    },
+    {
+     "country": "Finland",
+     "combined": 0.7038,
+     "haven": 0.6345,
+     "haven_today": 0.6306,
+     "change": 0.0038,
+     "population": 5602083.9582
+    },
+    {
+     "country": "Latvia",
+     "combined": 0.703,
+     "haven": 0.6357,
+     "haven_today": 0.6328,
+     "change": 0.0029,
+     "population": 1617700.8139
+    },
+    {
+     "country": "Norway",
+     "combined": 0.6974,
+     "haven": 0.6196,
+     "haven_today": 0.6155,
+     "change": 0.0041,
+     "population": 6331234.494
+    },
+    {
+     "country": "Switzerland",
+     "combined": 0.6954,
+     "haven": 0.6689,
+     "haven_today": 0.6717,
+     "change": -0.0028,
+     "population": 8832921.4989
+    },
+    {
+     "country": "Sweden",
+     "combined": 0.6905,
+     "haven": 0.6417,
+     "haven_today": 0.6417,
+     "change": -0.0001,
+     "population": 11433474.986
     }
    ],
    "top_places": [
     {
-     "place": "Ros Comain",
-     "place_country": "Ireland",
-     "country": "Ireland",
-     "combined": 0.8108,
-     "haven_today": 0.7476,
-     "haven": 0.763
-    },
-    {
      "place": "Cayambe",
      "place_country": "Ecuador",
      "country": "Ecuador",
-     "combined": 0.8027,
-     "haven_today": 0.7364,
-     "haven": 0.7517
+     "combined": 0.8271,
+     "haven_today": 0.7657,
+     "haven": 0.7745
+    },
+    {
+     "place": "Ros Comain",
+     "place_country": "Ireland",
+     "country": "Ireland",
+     "combined": 0.803,
+     "haven_today": 0.7517,
+     "haven": 0.7575
+    },
+    {
+     "place": "Omagh",
+     "place_country": "United Kingdom",
+     "country": "United Kingdom",
+     "combined": 0.7983,
+     "haven_today": 0.7207,
+     "haven": 0.7304
     },
     {
      "place": "Cuenca",
      "place_country": "Ecuador",
      "country": "Ecuador",
-     "combined": 0.802,
-     "haven_today": 0.7357,
-     "haven": 0.7509
+     "combined": 0.7975,
+     "haven_today": 0.7339,
+     "haven": 0.741
     },
     {
-     "place": "Riobamba",
-     "place_country": "Ecuador",
-     "country": "Ecuador",
-     "combined": 0.801,
-     "haven_today": 0.7144,
-     "haven": 0.7374
+     "place": "Joensuu",
+     "place_country": "Finland",
+     "country": "Finland",
+     "combined": 0.7913,
+     "haven_today": 0.6874,
+     "haven": 0.7062
     },
     {
-     "place": "Ilave",
-     "place_country": "Peru",
-     "country": "Peru",
-     "combined": 0.795,
-     "haven_today": 0.6338,
-     "haven": 0.7073
+     "place": "Muineachan",
+     "place_country": "Ireland",
+     "country": "United Kingdom",
+     "combined": 0.7912,
+     "haven_today": 0.7105,
+     "haven": 0.7202
     },
     {
-     "place": "\u00d6stersund",
+     "place": "Mariestad",
      "place_country": "Sweden",
      "country": "Sweden",
-     "combined": 0.7948,
-     "haven_today": 0.6389,
-     "haven": 0.7072
+     "combined": 0.7901,
+     "haven_today": 0.6936,
+     "haven": 0.7082
     },
     {
-     "place": "Juliaca",
-     "place_country": "Peru",
-     "country": "Peru",
-     "combined": 0.7948,
-     "haven_today": 0.6513,
-     "haven": 0.7078
+     "place": "Dunedin",
+     "place_country": "New Zealand",
+     "country": "New Zealand",
+     "combined": 0.7892,
+     "haven_today": 0.6911,
+     "haven": 0.7062
     },
     {
-     "place": "Velikiye Luki",
-     "place_country": "Russia",
-     "country": "Russia",
-     "combined": 0.7946,
-     "haven_today": 0.6967,
-     "haven": 0.7236
+     "place": "Sotik",
+     "place_country": "Kenya",
+     "country": "Kenya",
+     "combined": 0.7884,
+     "haven_today": 0.7237,
+     "haven": 0.7304
     },
     {
-     "place": "B\u00e6rum",
-     "place_country": "Norway",
-     "country": "Norway",
-     "combined": 0.7938,
-     "haven_today": 0.6835,
-     "haven": 0.7165
-    },
-    {
-     "place": "Drogheda",
-     "place_country": "Ireland",
-     "country": "Ireland",
-     "combined": 0.7936,
-     "haven_today": 0.717,
-     "haven": 0.7346
+     "place": "Sangolqu\u00ed",
+     "place_country": "Ecuador",
+     "country": "Ecuador",
+     "combined": 0.7863,
+     "haven_today": 0.7472,
+     "haven": 0.7506
     }
    ],
    "largest_country_declines": [
     {
-     "country": "Honduras",
-     "change": -0.054,
-     "population": 9759355.5007
-    },
-    {
      "country": "Gambia",
-     "change": -0.0531,
-     "population": 2715378.4213
+     "change": -0.0504,
+     "population": 4275950.8549
     },
     {
-     "country": "Bosnia and Herz.",
-     "change": -0.0529,
-     "population": 3025084.0352
+     "country": "Venezuela",
+     "change": -0.0464,
+     "population": 41132820.4087
     },
     {
-     "country": "Croatia",
-     "change": -0.0503,
-     "population": 4362592.0636
+     "country": "Nicaragua",
+     "change": -0.044,
+     "population": 7539861.547
     },
     {
-     "country": "El Salvador",
-     "change": -0.0451,
-     "population": 6531065.9158
+     "country": "Honduras",
+     "change": -0.0438,
+     "population": 12976886.1956
+    },
+    {
+     "country": "Qatar",
+     "change": -0.0436,
+     "population": 4189764.3267
     }
    ],
-   "top10_robust_models": 0.5139782123638272,
-   "top10_robust_weights": 0.36343352145950913,
-   "top10_any_model_drop": 0.6653104081900512,
+   "top10_robust_models": 0.23585772411077569,
+   "top10_robust_weights": 0.21708885680535503,
+   "top10_any_model_drop": 0.8980181126132039,
    "analogue_median_km_pop": 299.0996202905269,
    "analogue_share_equatorward_pop": 0.5821350703779594,
    "novel_pop_share": 3.433874423727093e-05,
    "novel_area_share": 0.0006431712279320076,
    "novel_tropics_share": 0.14285714285714285
   },
-  "ssp585": {
-   "label": "SSP5-8.5",
-   "pop_share_declining": 0.9427601526742431,
-   "pop_share_improving": 0.057239847325756855,
-   "pop_mean_change": -0.026141171638048997,
-   "area_share_declining": 0.7921271624707952,
+  "ssp370": {
+   "label": "SSP3-7.0",
+   "pop_share_declining": 0.9394228025204802,
+   "pop_share_improving": 0.06057719747951969,
+   "pop_mean_change": -0.02196762338760463,
+   "area_share_declining": 0.8175780327094216,
    "bands": [
     {
      "band": "tropics (< 23.5\u00b0)",
-     "pop_mean_change": -0.03241912766495188,
-     "pop_share_declining": 0.9800101998415066,
+     "pop_mean_change": -0.02868849430630983,
+     "pop_share_declining": 0.9839926390963651,
      "population": 3122131811.6741447
     },
     {
      "band": "subtropics (23.5\u201340\u00b0)",
-     "pop_mean_change": -0.023253667774868966,
-     "pop_share_declining": 0.9467032802363802,
+     "pop_mean_change": -0.01779539090000715,
+     "pop_share_declining": 0.9231293616248342,
      "population": 3358353447.2455173
     },
     {
      "band": "mid-latitudes (40\u201360\u00b0)",
-     "pop_mean_change": -0.018533246360386158,
-     "pop_share_declining": 0.8455942721651418,
+     "pop_mean_change": -0.016526189097835896,
+     "pop_share_declining": 0.8781035575663145,
      "population": 1192797006.851945
     },
     {
      "band": "high latitudes (> 60\u00b0)",
-     "pop_mean_change": 0.01599885211300912,
-     "pop_share_declining": 0.24896072666130642,
+     "pop_mean_change": 0.0024978707573367416,
+     "pop_share_declining": 0.36515422213923304,
      "population": 19663899.01403939
     }
    ],
-   "pop_share_high_confidence": 0.8322707753232652,
+   "pop_share_high_confidence": 0.7673946222882511,
    "top_countries": [
     {
      "country": "Ireland",
-     "combined": 0.7308,
-     "haven": 0.6696,
-     "haven_today": 0.6612,
-     "change": 0.0084,
-     "population": 4747420.2367
-    },
-    {
-     "country": "Norway",
-     "combined": 0.7138,
-     "haven": 0.6276,
-     "haven_today": 0.6051,
-     "change": 0.0225,
-     "population": 5387155.0058
+     "combined": 0.7481,
+     "haven": 0.6822,
+     "haven_today": 0.6763,
+     "change": 0.0059,
+     "population": 5566643.2678
     },
     {
      "country": "Finland",
-     "combined": 0.7091,
-     "haven": 0.6393,
-     "haven_today": 0.6237,
-     "change": 0.0156,
-     "population": 5496917.3772
-    },
-    {
-     "country": "United Kingdom",
-     "combined": 0.6901,
-     "haven": 0.6629,
-     "haven_today": 0.6657,
-     "change": -0.0028,
-     "population": 66868503.2133
-    },
-    {
-     "country": "New Zealand",
-     "combined": 0.6853,
-     "haven": 0.6461,
-     "haven_today": 0.6465,
-     "change": -0.0005,
-     "population": 4801358.3275
+     "combined": 0.737,
+     "haven": 0.6429,
+     "haven_today": 0.6305,
+     "change": 0.0123,
+     "population": 5868056.2807
     },
     {
      "country": "Sweden",
-     "combined": 0.6846,
-     "haven": 0.6389,
-     "haven_today": 0.6367,
-     "change": 0.0022,
-     "population": 9809336.9119
+     "combined": 0.7216,
+     "haven": 0.648,
+     "haven_today": 0.6415,
+     "change": 0.0065,
+     "population": 10890812.1152
     },
     {
-     "country": "Switzerland",
-     "combined": 0.6628,
-     "haven": 0.6473,
-     "haven_today": 0.6556,
-     "change": -0.0083,
-     "population": 7796068.1477
-    },
-    {
-     "country": "Lithuania",
-     "combined": 0.6496,
-     "haven": 0.6564,
-     "haven_today": 0.669,
-     "change": -0.0126,
-     "population": 2714016.9544
+     "country": "Latvia",
+     "combined": 0.7213,
+     "haven": 0.6418,
+     "haven_today": 0.6351,
+     "change": 0.0068,
+     "population": 1648259.3383
     },
     {
      "country": "Denmark",
-     "combined": 0.6493,
-     "haven": 0.6265,
-     "haven_today": 0.6341,
-     "change": -0.0077,
-     "population": 5907757.5628
+     "combined": 0.7213,
+     "haven": 0.6441,
+     "haven_today": 0.6376,
+     "change": 0.0065,
+     "population": 6415431.1013
     },
     {
-     "country": "Canada",
-     "combined": 0.64,
-     "haven": 0.6158,
-     "haven_today": 0.6213,
-     "change": -0.0055,
-     "population": 37269028.9454
+     "country": "Belarus",
+     "combined": 0.7062,
+     "haven": 0.6711,
+     "haven_today": 0.6727,
+     "change": -0.0015,
+     "population": 8483538.9803
+    },
+    {
+     "country": "Norway",
+     "combined": 0.6991,
+     "haven": 0.6204,
+     "haven_today": 0.6156,
+     "change": 0.0048,
+     "population": 6114150.3512
+    },
+    {
+     "country": "Lithuania",
+     "combined": 0.6937,
+     "haven": 0.6553,
+     "haven_today": 0.6574,
+     "change": -0.0022,
+     "population": 2571741.1625
+    },
+    {
+     "country": "Poland",
+     "combined": 0.6852,
+     "haven": 0.6758,
+     "haven_today": 0.6824,
+     "change": -0.0066,
+     "population": 35487223.0527
+    },
+    {
+     "country": "Estonia",
+     "combined": 0.6849,
+     "haven": 0.6018,
+     "haven_today": 0.5967,
+     "change": 0.0051,
+     "population": 1257670.5048
     }
    ],
    "top_places": [
     {
-     "place": "Riobamba",
-     "place_country": "Ecuador",
-     "country": "Ecuador",
-     "combined": 0.8178,
-     "haven_today": 0.7144,
-     "haven": 0.75
-    },
-    {
-     "place": "Ros Comain",
-     "place_country": "Ireland",
-     "country": "Ireland",
-     "combined": 0.8168,
-     "haven_today": 0.7476,
-     "haven": 0.7653
-    },
-    {
-     "place": "Ibarra",
-     "place_country": "Ecuador",
-     "country": "Ecuador",
-     "combined": 0.803,
-     "haven_today": 0.7549,
-     "haven": 0.764
-    },
-    {
-     "place": "\u00d6stersund",
-     "place_country": "Sweden",
-     "country": "Sweden",
-     "combined": 0.8008,
-     "haven_today": 0.6389,
-     "haven": 0.7155
-    },
-    {
      "place": "Cayambe",
      "place_country": "Ecuador",
      "country": "Ecuador",
-     "combined": 0.7989,
-     "haven_today": 0.7364,
-     "haven": 0.749
+     "combined": 0.8173,
+     "haven_today": 0.7657,
+     "haven": 0.7726
     },
     {
-     "place": "Achacachi",
-     "place_country": "Bolivia",
-     "country": "Bolivia",
-     "combined": 0.7975,
-     "haven_today": 0.6355,
-     "haven": 0.7108
+     "place": "Sotik",
+     "place_country": "Kenya",
+     "country": "Kenya",
+     "combined": 0.8039,
+     "haven_today": 0.7237,
+     "haven": 0.7353
+    },
+    {
+     "place": "Omagh",
+     "place_country": "United Kingdom",
+     "country": "United Kingdom",
+     "combined": 0.7984,
+     "haven_today": 0.7207,
+     "haven": 0.7311
+    },
+    {
+     "place": "Muineachan",
+     "place_country": "Ireland",
+     "country": "United Kingdom",
+     "combined": 0.7931,
+     "haven_today": 0.7105,
+     "haven": 0.7215
+    },
+    {
+     "place": "Cork",
+     "place_country": "Ireland",
+     "country": "Ireland",
+     "combined": 0.7923,
+     "haven_today": 0.7271,
+     "haven": 0.7345
     },
     {
      "place": "Cuenca",
      "place_country": "Ecuador",
      "country": "Ecuador",
-     "combined": 0.7973,
-     "haven_today": 0.7357,
-     "haven": 0.7478
+     "combined": 0.7912,
+     "haven_today": 0.7339,
+     "haven": 0.74
     },
     {
-     "place": "Sangolqu\u00ed",
-     "place_country": "Ecuador",
-     "country": "Ecuador",
-     "combined": 0.7949,
-     "haven_today": 0.7161,
-     "haven": 0.7339
+     "place": "Dunedin",
+     "place_country": "New Zealand",
+     "country": "New Zealand",
+     "combined": 0.7888,
+     "haven_today": 0.6911,
+     "haven": 0.7065
     },
     {
-     "place": "Ilave",
-     "place_country": "Peru",
-     "country": "Peru",
-     "combined": 0.7942,
-     "haven_today": 0.6338,
-     "haven": 0.7063
+     "place": "Joensuu",
+     "place_country": "Finland",
+     "country": "Finland",
+     "combined": 0.7873,
+     "haven_today": 0.6874,
+     "haven": 0.7035
     },
     {
-     "place": "Juliaca",
-     "place_country": "Peru",
-     "country": "Peru",
-     "combined": 0.7933,
-     "haven_today": 0.6513,
-     "haven": 0.7063
+     "place": "Ros Comain",
+     "place_country": "Ireland",
+     "country": "Ireland",
+     "combined": 0.7869,
+     "haven_today": 0.7517,
+     "haven": 0.7546
+    },
+    {
+     "place": "Kilkenny",
+     "place_country": "Ireland",
+     "country": "Ireland",
+     "combined": 0.7864,
+     "haven_today": 0.728,
+     "haven": 0.734
     }
    ],
    "largest_country_declines": [
     {
-     "country": "Bosnia and Herz.",
-     "change": -0.0687,
-     "population": 3025084.0352
+     "country": "Venezuela",
+     "change": -0.0548,
+     "population": 44348657.8286
+    },
+    {
+     "country": "Gambia",
+     "change": -0.0543,
+     "population": 4789158.5662
+    },
+    {
+     "country": "Nicaragua",
+     "change": -0.0521,
+     "population": 9359874.0843
+    },
+    {
+     "country": "Qatar",
+     "change": -0.0517,
+     "population": 3042831.9509
     },
     {
      "country": "Honduras",
-     "change": -0.0667,
-     "population": 9759355.5007
-    },
-    {
-     "country": "Croatia",
-     "change": -0.0613,
-     "population": 4362592.0636
-    },
-    {
-     "country": "El Salvador",
-     "change": -0.0597,
-     "population": 6531065.9158
-    },
-    {
-     "country": "Malawi",
-     "change": -0.0575,
-     "population": 19071590.1644
+     "change": -0.0507,
+     "population": 14925159.8945
     }
    ],
-   "top10_robust_models": 0.5414096338102113,
-   "top10_robust_weights": 0.32300826880168,
-   "top10_any_model_drop": 0.6397164982281139,
+   "top10_robust_models": 0.27457671610447565,
+   "top10_robust_weights": 0.239270245439034,
+   "top10_any_model_drop": 0.8793804961281008,
+   "analogue_median_km_pop": 336.63360428774405,
+   "analogue_share_equatorward_pop": 0.6009832844579567,
+   "novel_pop_share": 0.0005507974561383804,
+   "novel_area_share": 0.001982017457504758,
+   "novel_tropics_share": 0.13245033112582782
+  },
+  "ssp585": {
+   "label": "SSP5-8.5",
+   "pop_share_declining": 0.9646987702567844,
+   "pop_share_improving": 0.03530122974321565,
+   "pop_mean_change": -0.026778167578667685,
+   "area_share_declining": 0.8474391620507705,
+   "bands": [
+    {
+     "band": "tropics (< 23.5\u00b0)",
+     "pop_mean_change": -0.034283596076538456,
+     "pop_share_declining": 0.9897567495835808,
+     "population": 3122131811.6741447
+    },
+    {
+     "band": "subtropics (23.5\u201340\u00b0)",
+     "pop_mean_change": -0.022026911369137737,
+     "pop_share_declining": 0.9634632170336612,
+     "population": 3358353447.2455173
+    },
+    {
+     "band": "mid-latitudes (40\u201360\u00b0)",
+     "pop_mean_change": -0.02084473752827513,
+     "pop_share_declining": 0.9084330471174986,
+     "population": 1192797006.851945
+    },
+    {
+     "band": "high latitudes (> 60\u00b0)",
+     "pop_mean_change": -0.006478948249486976,
+     "pop_share_declining": 0.6101758034506931,
+     "population": 19663899.01403939
+    }
+   ],
+   "pop_share_high_confidence": 0.8591096055054329,
+   "top_countries": [
+    {
+     "country": "Ireland",
+     "combined": 0.7306,
+     "haven": 0.6768,
+     "haven_today": 0.6761,
+     "change": 0.0007,
+     "population": 5234284.6765
+    },
+    {
+     "country": "Switzerland",
+     "combined": 0.6919,
+     "haven": 0.6653,
+     "haven_today": 0.6723,
+     "change": -0.007,
+     "population": 9489975.0685
+    },
+    {
+     "country": "Finland",
+     "combined": 0.686,
+     "haven": 0.6293,
+     "haven_today": 0.6307,
+     "change": -0.0014,
+     "population": 5465177.7511
+    },
+    {
+     "country": "Sweden",
+     "combined": 0.6766,
+     "haven": 0.6366,
+     "haven_today": 0.6419,
+     "change": -0.0053,
+     "population": 11823450.9699
+    },
+    {
+     "country": "Norway",
+     "combined": 0.6718,
+     "haven": 0.6134,
+     "haven_today": 0.6162,
+     "change": -0.0028,
+     "population": 6495371.5026
+    },
+    {
+     "country": "Estonia",
+     "combined": 0.6703,
+     "haven": 0.5968,
+     "haven_today": 0.5967,
+     "change": 0.0002,
+     "population": 1292126.6519
+    },
+    {
+     "country": "United Kingdom",
+     "combined": 0.6662,
+     "haven": 0.6624,
+     "haven_today": 0.6744,
+     "change": -0.0119,
+     "population": 72962573.0696
+    },
+    {
+     "country": "Poland",
+     "combined": 0.6607,
+     "haven": 0.6683,
+     "haven_today": 0.6824,
+     "change": -0.0141,
+     "population": 31347824.6762
+    },
+    {
+     "country": "New Zealand",
+     "combined": 0.6568,
+     "haven": 0.6502,
+     "haven_today": 0.662,
+     "change": -0.0117,
+     "population": 5703017.7372
+    },
+    {
+     "country": "Canada",
+     "combined": 0.654,
+     "haven": 0.6117,
+     "haven_today": 0.6178,
+     "change": -0.0061,
+     "population": 47691466.0841
+    }
+   ],
+   "top_places": [
+    {
+     "place": "Cayambe",
+     "place_country": "Ecuador",
+     "country": "Ecuador",
+     "combined": 0.8156,
+     "haven_today": 0.7657,
+     "haven": 0.7711
+    },
+    {
+     "place": "Ros Comain",
+     "place_country": "Ireland",
+     "country": "Ireland",
+     "combined": 0.8049,
+     "haven_today": 0.7517,
+     "haven": 0.7569
+    },
+    {
+     "place": "Omagh",
+     "place_country": "United Kingdom",
+     "country": "United Kingdom",
+     "combined": 0.7934,
+     "haven_today": 0.7207,
+     "haven": 0.7285
+    },
+    {
+     "place": "Dunedin",
+     "place_country": "New Zealand",
+     "country": "New Zealand",
+     "combined": 0.7917,
+     "haven_today": 0.6911,
+     "haven": 0.7076
+    },
+    {
+     "place": "Muineachan",
+     "place_country": "Ireland",
+     "country": "United Kingdom",
+     "combined": 0.7892,
+     "haven_today": 0.7105,
+     "haven": 0.7191
+    },
+    {
+     "place": "Aberdeen",
+     "place_country": "United Kingdom",
+     "country": "United Kingdom",
+     "combined": 0.7884,
+     "haven_today": 0.6947,
+     "haven": 0.7076
+    },
+    {
+     "place": "Cuenca",
+     "place_country": "Ecuador",
+     "country": "Ecuador",
+     "combined": 0.787,
+     "haven_today": 0.7339,
+     "haven": 0.738
+    },
+    {
+     "place": "Sotik",
+     "place_country": "Kenya",
+     "country": "Kenya",
+     "combined": 0.7849,
+     "haven_today": 0.7237,
+     "haven": 0.7288
+    },
+    {
+     "place": "Invercargill",
+     "place_country": "New Zealand",
+     "country": "New Zealand",
+     "combined": 0.7827,
+     "haven_today": 0.6889,
+     "haven": 0.701
+    },
+    {
+     "place": "Middlesbrough",
+     "place_country": "United Kingdom",
+     "country": "United Kingdom",
+     "combined": 0.7825,
+     "haven_today": 0.724,
+     "haven": 0.7286
+    }
+   ],
+   "largest_country_declines": [
+    {
+     "country": "Venezuela",
+     "change": -0.0612,
+     "population": 39579700.0976
+    },
+    {
+     "country": "Honduras",
+     "change": -0.0586,
+     "population": 10794261.9811
+    },
+    {
+     "country": "Gambia",
+     "change": -0.0575,
+     "population": 3427333.8026
+    },
+    {
+     "country": "Ghana",
+     "change": -0.0566,
+     "population": 40023288.2594
+    },
+    {
+     "country": "Greece",
+     "change": -0.0559,
+     "population": 8519572.5862
+    }
+   ],
+   "top10_robust_models": 0.23848274051712823,
+   "top10_robust_weights": 0.15001968762304765,
+   "top10_any_model_drop": 0.8949993437458984,
    "analogue_median_km_pop": 497.1088362029739,
    "analogue_share_equatorward_pop": 0.6518700570783795,
    "novel_pop_share": 0.002722103494853355,
@@ -481,8 +714,8 @@
    "novel_tropics_share": 0.4867149758454106
   }
  },
- "scenario_change_corr": 0.903124615555246,
- "scenario_change_ratio": 1.3622276369760276,
+ "scenario_change_corr": 0.8720378860026047,
+ "scenario_change_ratio": 1.3752188543126704,
  "validation": [
   {
    "indicator": "mean_temp",
