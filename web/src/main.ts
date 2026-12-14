@@ -331,55 +331,88 @@ async function main(): Promise<void> {
     return cellUnit.adm2[t.cell];
   }
 
+  // Layers keep stable ids and data so deck.gl tessellates each level once; switching level or
+  // colours only toggles visibility or updates colours (rebuilding 49k districts made zooms lag).
+  const lineData = new WeakMap<GeoJSON.MultiLineString, GeoJSON.Feature[]>();
+  const asFeatures = (g: GeoJSON.MultiLineString | null): GeoJSON.Feature[] => {
+    if (!g) return [];
+    let f = lineData.get(g);
+    if (!f) lineData.set(g, (f = [{ type: "Feature", geometry: g, properties: {} }]));
+    return f;
+  };
+  let selCache: { key: string; data: GeoJSON.Feature[] } | null = null;
+
   function renderLayers(): void {
     const ink: [number, number, number] = st.theme === "dark" ? [241, 244, 236] : [31, 42, 28];
     const interactive = st.mode !== "landing";
     const level: RegionLevelName = showAdm2() ? "adm2" : "adm1";
     shownAdm2 = level === "adm2";
-    const o = level === "adm2" && lines2 ? lines2 : lines1;
-    const colors = level === "adm2" ? regionColors2 : regionColors;
     const edge = hexToRgb(RAMPS[st.theme].border);
-    const line = (id: string, data: GeoJSON.MultiLineString | null, width: number, alpha: number): unknown =>
-      new GeoJsonLayer({
-        id,
-        data: data ? [{ type: "Feature", geometry: data, properties: {} }] : [],
-        stroked: true,
-        filled: false,
-        getLineColor: [...edge, alpha],
-        lineWidthUnits: "pixels",
-        getLineWidth: width,
-        updateTriggers: { getLineColor: st.theme },
-      });
-    const layers: unknown[] = [
-      new GeoJsonLayer({
-        id: level,
-        data: o.units,
-        filled: true,
-        stroked: false,
-        getFillColor: (f: GeoJSON.Feature) => {
-          const r = (f.properties as { r: number }).r;
-          return [colors[r * 4], colors[r * 4 + 1], colors[r * 4 + 2], colors[r * 4 + 3]];
-        },
-        pickable: interactive,
-        autoHighlight: interactive,
-        highlightColor: [123, 79, 208, 140],
-        updateTriggers: { getFillColor: colorVersion },
-        onHover: ({ object, x, y }) =>
-          showTooltip(level, object ? ((object as GeoJSON.Feature).properties?.r as number) : undefined, x, y),
-      }),
-      line("lines-inner", o.inner, level === "adm2" ? 0.4 : 0.6, level === "adm2" ? 150 : 210),
-      line("lines-parents", o.parents, 0.9, 230),
-      line("lines-countries", o.countries, 1.4, 255),
+    const layers: unknown[] = [];
+    const levels: [RegionLevelName, Outlines | null, Uint8Array][] = [
+      ["adm1", lines1, regionColors],
+      ["adm2", lines2, regionColors2],
     ];
+    for (const [lv, o, colors] of levels) {
+      if (!o) continue;
+      const visible = lv === level;
+      layers.push(
+        new GeoJsonLayer({
+          id: lv,
+          data: o.units,
+          visible,
+          filled: true,
+          stroked: false,
+          getFillColor: (f: GeoJSON.Feature) => {
+            const r = (f.properties as { r: number }).r;
+            return [colors[r * 4], colors[r * 4 + 1], colors[r * 4 + 2], colors[r * 4 + 3]];
+          },
+          pickable: interactive && visible,
+          autoHighlight: interactive,
+          highlightColor: [123, 79, 208, 140],
+          updateTriggers: { getFillColor: colorVersion },
+          onHover: ({ object, x, y }) =>
+            showTooltip(lv, object ? ((object as GeoJSON.Feature).properties?.r as number) : undefined, x, y),
+        }),
+      );
+      const lines: [string, GeoJSON.MultiLineString | null, number, number][] = [
+        ["inner", o.inner, lv === "adm2" ? 0.4 : 0.6, lv === "adm2" ? 150 : 210],
+        ["parents", o.parents, 0.9, 230],
+        ["countries", o.countries, 1.4, 255],
+      ];
+      for (const [name, g, width, alpha] of lines) {
+        layers.push(
+          new GeoJsonLayer({
+            id: `${lv}-${name}`,
+            data: asFeatures(g),
+            visible,
+            stroked: true,
+            filled: false,
+            getLineColor: [...edge, alpha],
+            lineWidthUnits: "pixels",
+            getLineWidth: width,
+            updateTriggers: { getLineColor: st.theme },
+          }),
+        );
+      }
+    }
+    const o = level === "adm2" && lines2 ? lines2 : lines1;
     const t = st.mode === "answer" ? st.target : null;
     if (t) {
       // On the district map a first-level region is outlined by dissolving its districts, so the
       // outline follows the fills.
       const whole = level === "adm2" && t.kind === "region" && t.level === "adm1";
       const sel = level === "adm2" && !whole ? targetAdm2(t) : targetAdm1(t);
-      const outline: GeoJSON.Feature[] = whole
-        ? [{ type: "Feature", properties: {}, geometry: o.dissolve((r) => ds.adm2Parent[r] === sel) }]
-        : o.units.filter((f) => (f.properties as { r: number }).r === sel);
+      const key = `${level}:${whole}:${sel}`;
+      if (selCache?.key !== key) {
+        selCache = {
+          key,
+          data: whole
+            ? [{ type: "Feature", properties: {}, geometry: o.dissolve((r) => ds.adm2Parent[r] === sel) }]
+            : o.units.filter((f) => (f.properties as { r: number }).r === sel),
+        };
+      }
+      const outline = selCache.data;
       layers.push(
         new GeoJsonLayer({
           id: "adm1-selected",
@@ -943,6 +976,8 @@ async function main(): Promise<void> {
     renderLanding();
     if (st.mode === "answer" && st.target) openAnswer(st.target);
     $("#loading").hidden = true;
+    // Fetch and prepare the districts while idle, so the first zoom past ADM2_ZOOM is smooth.
+    setTimeout(ensureAdm2, 1500);
   });
 }
 
