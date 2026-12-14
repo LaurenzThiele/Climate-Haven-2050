@@ -216,7 +216,7 @@ land* lies within the 99th percentile of the distances between present-day clima
 most similar climate at least 500 km away. That threshold ignores the trivially similar
 neighbouring hexagon (Williams & Jackson 2007).
 
-## 7a. Regions and migration
+## 7a. Regions
 
 **Regions** are an aggregation layer, not a new grid (D40): the climate inputs resolve about
 25 km and three quarters of admin-2 units are smaller than one cell. Each geoBoundaries ADM1 or
@@ -226,11 +226,6 @@ from HRSL, summed from its ~1 km overview, or from the ISIMIP3b 2020 grid in the
 countries; pixel centres rasterised by unit); units too small to own a pixel attach to the
 cell containing their representative point. The web app ships ADM1 outlines for the map and the
 cell lists of every ADM1 and ADM2 unit, and recomputes region values in the browser.
-
-**Net migration 2000–2019** (Niva et al. 2023; D42) is observed context, not a score input. The
-analysis in [migration.md](migration.md) compares it with the Haven scores across the 42,621 Niva
-admin-2 units using population-weighted rank correlations, within-country comparisons and a
-population-density control.
 
 ## 7. Web export
 

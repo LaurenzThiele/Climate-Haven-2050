@@ -36,9 +36,8 @@ from numpy.typing import NDArray
 from haven.analogs.match import ANALOGS_PATH
 from haven.config import load_climate, load_indicators
 from haven.export.regions_web import export_regions, majority_unit, region_names
-from haven.housing import HOUSING_SOURCES
-from haven.paths import PROCESSED_DIR, WEB_DATA_DIR, WEB_REF_DIR
-from haven.regions import MIGRATION_CELLS_PATH, load_regions
+from haven.paths import WEB_DATA_DIR, WEB_REF_DIR
+from haven.regions import load_regions
 from haven.score.model import load_scoring
 from haven.score.pipeline import SCORES_PATH
 from haven.sources.registry import load_sources, natural_earth
@@ -121,30 +120,6 @@ class BinWriter:
     def write(self, path: Path) -> int:
         path.write_bytes(b"".join(self.parts))
         return self.offset
-
-
-def _findings(scenarios: list[str]) -> dict[str, Any]:
-    """Headline statistics from the migration analysis (empty when not run)."""
-    out: dict[str, Any] = {}
-    mig_path = PROCESSED_DIR / "migration_summary.json"
-    if mig_path.exists():
-        mig = json.loads(mig_path.read_text())
-        out["migration"] = {
-            "world_rate": mig["global_mean_rate"],
-            "density_rho": mig["density"]["rho_within_country"],
-            "change_rho": {
-                s: mig["scenarios"][s]["change"]["rho_within_country"]
-                for s in scenarios
-                if s in mig["scenarios"]
-            },
-            # Net people gained (millions) by fifth of projected change, steepest decline first.
-            "fifths_net_m": {
-                s: [f["net_persons_m"] for f in mig["scenarios"][s]["fifths_change"]]
-                for s in scenarios
-                if s in mig["scenarios"]
-            },
-        }
-    return out
 
 
 def ref_code(value16: NDArray[np.uint16]) -> NDArray[np.int64]:
@@ -256,11 +231,6 @@ def run_export(out_dir: Path = WEB_DATA_DIR, ref_dir: Path = WEB_REF_DIR) -> dic
     regions = [*region_names(regs, cnames).tolist(), "—"]
     major = majority_unit(regs["adm1"].share)
     r_idx = np.where(major >= 0, major, len(regions) - 1).astype(np.uint16)
-    mig = pd.read_parquet(MIGRATION_CELLS_PATH)
-    if not (mig["h3"].to_numpy() == base["h3"].to_numpy()).all():
-        raise ValueError("migration table is not aligned; rerun `haven regions`")
-    mig_v = mig["net_migration"].to_numpy(np.float64)
-    mig_range = (float(np.nanmin(mig_v)), float(np.nanmax(mig_v)))
     places, p_idx = _lookup(
         base["place"].astype(str) + ", " + base["place_country"].fillna("").astype(str)
     )
@@ -270,7 +240,6 @@ def run_export(out_dir: Path = WEB_DATA_DIR, ref_dir: Path = WEB_REF_DIR) -> dic
     ctx.add("region", r_idx)
     ctx.add("place", p_idx)
     ctx.add("adaptive", _norm_u8(scores["adaptive_capacity"].to_numpy()))
-    ctx.add("migration", quantise(mig_v, *mig_range, 16))
     sizes["context.bin"] = ctx.write(out_dir / "context.bin")
     region_fields, region_lookup, sizes["regions.bin"], sizes["adm1.geojson"] = export_regions(
         out_dir, regs, cnames
@@ -407,19 +376,9 @@ def run_export(out_dir: Path = WEB_DATA_DIR, ref_dir: Path = WEB_REF_DIR) -> dic
             "regions": region_fields,
             **scen_fields,
         },
-        "migration": {
-            "range": mig_range,
-            "units": "net migrants per 1,000 people per year, 2000–2019",
-            "source": src["niva_migration"].name,
-        },
-        "findings": _findings(scenarios),
         "sizes": sizes,
         "raw_sizes": raw_sizes,
-        "attribution": [
-            {"name": v.name, "licence": v.licence, "url": v.url}
-            for k, v in src.items()
-            if k not in HOUSING_SOURCES  # analysed in docs/housing.md, not shown in the app
-        ],
+        "attribution": [{"name": v.name, "licence": v.licence, "url": v.url} for v in src.values()],
     }
     (out_dir / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1))
     sizes["manifest.json"] = (out_dir / "manifest.json").stat().st_size

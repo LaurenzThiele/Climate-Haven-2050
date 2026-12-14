@@ -100,3 +100,14 @@ two days, and no CDS data were ever downloaded. The published validation numbers
 come from the 1.5° WeatherBench 2 check (D20), so the code is restored to that path (it runs from
 the cached climatology) and the docs say so. The CDS helper stays for the GTSM coastal data.
 D35 is superseded.
+
+## D48 — Migration and housing removed entirely (2026-12-14)
+
+Both analyses gave weak or null results (migration ρ ≈ +0.01 within countries; house prices
+ρ ≈ −0.05 against projected change), and the migration map view added a separate layer with its
+own legend, scale and data for little insight. Everything that the app does not use is removed:
+the `haven migration` and `haven housing` commands, their modules, tests, figures and docs pages,
+the Niva et al. (2023) and the 14 house-price sources in `config/sources.yaml` and the lock file,
+the Migration map view and answer-page section, and the migration fields in the web export. The
+geoBoundaries regions pipeline stays because the map is built on it. D42–D46 are kept as history
+and are superseded by this entry.

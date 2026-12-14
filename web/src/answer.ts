@@ -1,7 +1,6 @@
 /**
- * The answer page for one place or region: a verdict, what changes, its climate analogue,
- * and observed migration. Pure HTML builders over the dataset; main.ts owns
- * state and events.
+ * The answer page for one place or region: a verdict, what changes and its climate analogue.
+ * Pure HTML builders over the dataset; main.ts owns state and events.
  */
 import { cellToLatLng } from "h3-js";
 
@@ -23,9 +22,6 @@ export interface AnswerCtx {
   pop2050: Float32Array;
   /** Unit holding most of each cell's people, per level (-1 none). */
   cellUnit: Record<RegionLevelName, Int32Array>;
-  /** Population-weighted net migration per country index (ds.country), and the world. */
-  countryMigration: Float32Array;
-  worldMigration: number;
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -365,54 +361,6 @@ export function analogueSection(ctx: AnswerCtx, t: Target, name: string): string
   </section>`;
 }
 
-function rate(v: number): string {
-  if (!fin(v)) return "–";
-  const d = Math.abs(v) < 10 ? 1 : 0;
-  return `${v > 0 ? "+" : v < 0 ? "−" : "±"}${Math.abs(v).toFixed(d)}`;
-}
-
-export function migrationSection(ctx: AnswerCtx, t: Target, name: string, rho: { change: number; density: number } | null): string {
-  const { ds } = ctx;
-  const v = targetValue(ctx, t, ds.migration, ds.population);
-  const c = targetCell(ctx, t);
-  if (!fin(v) || c < 0) return "";
-  const rows: [string, number][] = [[name, v]];
-  if (t.kind === "region" && t.level === "adm2") {
-    const p = ds.adm2Parent[t.id];
-    if (p >= 0) rows.push([ds.levels.adm1.names[p], unitMean(ds.levels.adm1, p, ds.migration, ds.population)]);
-  } else if (t.kind === "place") {
-    const a1 = ctx.cellUnit.adm1[c];
-    if (a1 >= 0) rows.push([ds.levels.adm1.names[a1], unitMean(ds.levels.adm1, a1, ds.migration, ds.population)]);
-  }
-  rows.push([countryOf(ds, c), ctx.countryMigration[ds.country[c]]]);
-  rows.push(["World", ctx.worldMigration]);
-  const max = Math.max(...rows.map(([, x]) => (fin(x) ? Math.abs(x) : 0)), 1);
-  const head = v > 1 ? "People kept moving in" : v < -1 ? "People have been leaving" : "About as many left as arrived";
-  const bars = rows
-    .map(
-      ([n, x], i) => `<div class="mbar${i === rows.length - 1 ? " world" : ""}${x < 0 ? " out" : ""}">
-        <span class="n">${escapeHtml(n)}</span>
-        <span class="track"><span class="t" style="${x < 0 ? "right:50%" : "left:50%"};width:${((50 * Math.abs(fin(x) ? x : 0)) / max).toFixed(1)}%"></span></span>
-        <span class="val">${rate(x)}</span></div>`,
-    )
-    .join("");
-  return `<section class="migband" id="a-migration">
-    <div>
-      <p class="kicker">Observed migration</p>
-      <h2>${head}</h2>
-      <p class="lede">Net migration 2000–2019: people who moved in minus people who moved out, per 1,000 residents each year. Observed, not projected.</p>
-      ${rho ? `<p class="note">Across the world, where people moved barely tracks how their climate will change (within-country ρ = ${signedRho(rho.change)}); how dense and urban a place is tracks it more (ρ = ${signedRho(rho.density)}). Source: Niva et al. 2023.</p>` : ""}
-    </div>
-    <div>
-      <div class="num${v < 0 ? " out" : ""}">${rate(v)}</div>
-      <p class="unit">per 1,000 residents a year, ${escapeHtml(name)}</p>
-      <div class="mbars">${bars}</div>
-    </div>
-  </section>`;
-}
-
-const signedRho = (r: number): string => (fin(r) ? `${r >= 0 ? "+" : "−"}${Math.abs(r).toFixed(2)}` : "–");
-
 /** Full indicator table (collapsed by default). */
 export function numbersSection(ctx: AnswerCtx, t: Target): string {
   const { ds } = ctx;
@@ -452,25 +400,5 @@ export function cellUnits(ds: Dataset): Record<RegionLevelName, Int32Array> {
   return out;
 }
 
-/** Population-weighted net migration per country index and for the world. */
-export function migrationByCountry(ds: Dataset): { country: Float32Array; world: number } {
-  const n = ds.lookup.countries.length;
-  const num = new Float64Array(n);
-  const den = new Float64Array(n);
-  let wn = 0;
-  let wd = 0;
-  for (let c = 0; c < ds.cells.length; c++) {
-    const v = ds.migration[c];
-    const p = ds.population[c];
-    if (!fin(v) || !(p > 0)) continue;
-    num[ds.country[c]] += v * p;
-    den[ds.country[c]] += p;
-    wn += v * p;
-    wd += p;
-  }
-  const country = new Float32Array(n);
-  for (let i = 0; i < n; i++) country[i] = den[i] > 0 ? num[i] / den[i] : Number.NaN;
-  return { country, world: wd > 0 ? wn / wd : Number.NaN };
-}
 
 export { population };
