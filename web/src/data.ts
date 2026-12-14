@@ -90,11 +90,6 @@ export interface Manifest {
   files: Record<string, string>;
   fields: Record<string, Record<string, FieldSpec>>;
   sizes: Record<string, number>;
-  migration: { range: [number, number]; units: string; source: string };
-  /** Headline statistics of the migration analysis (absent when not run). */
-  findings?: {
-    migration?: { world_rate: number; density_rho: number; change_rho: Record<string, number>; fifths_net_m?: Record<string, number[]> };
-  };
   attribution: { name: string; licence: string; url: string }[];
 }
 
@@ -210,8 +205,6 @@ export interface Dataset {
   base: Bin;
   scen: Record<string, Bin>;
   countries: GeoJSON.FeatureCollection;
-  /** Net migration 2000–2019 per cell (per 1,000 people per year). */
-  migration: Float32Array;
   levels: Record<RegionLevelName, RegionLevel>;
   /** ADM1 parent of each ADM2 unit (-1 unknown). */
   adm2Parent: Int32Array;
@@ -278,7 +271,6 @@ export async function loadDataset(baseUrl: string, fetcher: Fetcher = fetch): Pr
     base: new Bin(baseBuf, manifest.fields.base),
     scen,
     countries,
-    migration: ctx.decode("migration", ...manifest.migration.range),
     levels: { adm1: level("adm1"), adm2: level("adm2") },
     adm2Parent: rb.raw("adm2.adm1") as Int32Array,
     adm1Geo,

@@ -437,14 +437,6 @@
     "offset": 761860,
     "length": 76186,
     "dtype": "u8"
-   },
-   "migration": {
-    "offset": 838048,
-    "length": 76186,
-    "dtype": "u16",
-    "enc": [
-     "shuffle"
-    ]
    }
   },
   "base": {
@@ -2618,51 +2610,9 @@
    }
   }
  },
- "migration": {
-  "range": [
-   -169.14576198964713,
-   244.93372882666227
-  ],
-  "units": "net migrants per 1,000 people per year, 2000–2019",
-  "source": "Global net migration 2000–2019 (admin-2 polygons, annual rates)"
- },
- "findings": {
-  "migration": {
-   "world_rate": 1.4482698033984036,
-   "density_rho": 0.14657624848105036,
-   "change_rho": {
-    "ssp245": 0.011540381270415857,
-    "ssp370": 0.018176170765752238,
-    "ssp585": 0.01760351801257736
-   },
-   "fifths_net_m": {
-    "ssp245": [
-     71.15460744761369,
-     78.6714586458461,
-     7.634375726993674,
-     27.362953492350307,
-     39.17764085495171
-    ],
-    "ssp370": [
-     67.16411815382259,
-     86.1143702618584,
-     20.44405379120929,
-     23.574638333559303,
-     26.703855627305902
-    ],
-    "ssp585": [
-     66.98586254327202,
-     78.87874350168848,
-     30.952336785303206,
-     11.772841438140683,
-     35.41125189935109
-    ]
-   }
-  }
- },
  "sizes": {
   "cells.bin.gz": 104920,
-  "context.bin.gz": 466845,
+  "context.bin.gz": 357733,
   "regions.bin.gz": 864847,
   "adm1.geojson.gz": 890768,
   "lookup.json.gz": 345366,
@@ -2674,7 +2624,7 @@
  },
  "raw_sizes": {
   "cells.bin": 609488,
-  "context.bin": 990420,
+  "context.bin": 838046,
   "regions.bin": 2446140,
   "adm1.geojson": 4511200,
   "lookup.json": 1037976,
@@ -2731,11 +2681,6 @@
    "url": "https://www.geoboundaries.org/"
   },
   {
-   "name": "Global net migration 2000–2019 (admin-2 polygons, annual rates)",
-   "licence": "CC BY 4.0",
-   "url": "https://doi.org/10.5281/zenodo.7997134"
-  },
-  {
    "name": "Copernicus DEM GLO-90 (COG)",
    "licence": "Copernicus DEM licence (free, worldwide, for any lawful use with attribution): © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
    "url": "https://registry.opendata.aws/copernicus-dem/"
@@ -2751,9 +2696,9 @@
    "url": "https://registry.opendata.aws/dataforgood-fb-hrsl/"
   },
   {
-   "name": "ERA5 at 0.25° — post-processed daily statistics (Tmax, Tmin) and monthly means (T2m, precipitation); validation only",
-   "licence": "CC BY 4.0",
-   "url": "https://cds.climate.copernicus.eu/datasets/derived-era5-single-levels-daily-statistics"
+   "name": "ERA5 daily aggregates (WeatherBench 2, 1.5°) — validation only",
+   "licence": "Copernicus licence for ERA5 (free use with attribution); WeatherBench 2 derived data CC BY 4.0",
+   "url": "https://weatherbench2.readthedocs.io/en/latest/data-guide.html"
   }
  ]
 }

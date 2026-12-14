@@ -20,10 +20,6 @@
   --better: #0e3d7e;
   --better-2: #1757ac;
   --better-pale: #9dc8f7;
-  --migr: #2a9d8f;
-  --migr-pale: #6dbfae;
-  --leave: #c07a2c;
-  --leave-pale: #dba566;
   --display: "Bricolage Grotesque Variable", "Bricolage Grotesque", system-ui, sans-serif;
   --text: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
   --sheet: min(780px, 58vw);
@@ -214,7 +210,7 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-sp
 .jump a { color: #fff; opacity: 0.85; }
 
 .chap { padding: 64px 48px 0; }
-.chap h2, .migband h2 { font: 800 clamp(30px, 3vw, 42px)/1 var(--display); letter-spacing: -0.03em; margin: 0 0 10px; }
+.chap h2 { font: 800 clamp(30px, 3vw, 42px)/1 var(--display); letter-spacing: -0.03em; margin: 0 0 10px; }
 .chap .lede { color: var(--muted); font-size: 16px; margin: 0 0 22px; max-width: 40em; }
 .kicker { font: 700 13px var(--text); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
 .keyrow { display: flex; gap: 20px; flex-wrap: wrap; font-size: 13px; color: var(--muted); margin-bottom: 8px; }
@@ -255,34 +251,7 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-sp
 .bridge small { display: block; position: relative; font-size: 13px; color: var(--muted); }
 #a-analogue .linkbtn { margin-top: 16px; }
 
-.migband { margin: 64px 0 0; background: var(--night); color: var(--pale); padding: 56px 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
-.migband .kicker { color: var(--pale-2); }
-.migband .lede { color: var(--pale-2); font-size: 16px; margin: 0; max-width: 32em; }
-.migband .num { font: 800 clamp(96px, 10vw, 150px)/0.8 var(--display); letter-spacing: -0.06em; color: var(--migr-pale); font-variant-numeric: tabular-nums; }
-.migband .num.out { color: var(--leave-pale); }
-.migband .unit { font-size: 15px; color: var(--pale-2); margin: 12px 0 24px; }
-.mbars { display: grid; gap: 10px; }
-.mbar { display: grid; grid-template-columns: 130px 1fr 52px; gap: 12px; align-items: center; font-size: 14px; }
-.mbar .n { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.mbar .track { position: relative; height: 14px; }
-.mbar .track::before { content: ""; position: absolute; left: 50%; top: -3px; bottom: -3px; width: 1px; background: rgba(241, 244, 236, 0.3); }
-.mbar .t { position: absolute; top: 0; height: 14px; background: var(--migr); border-radius: 0 7px 7px 0; }
-.mbar.out .t { background: var(--leave); border-radius: 7px 0 0 7px; }
-.mbar.world .t { background: #5b665d; }
-.mbar .val { text-align: right; font: 700 17px var(--display); font-variant-numeric: tabular-nums; }
-.migband .note { color: var(--pale-2); font-size: 14px; margin: 18px 0 0; }
 
-.housing .hgrid { display: grid; grid-template-columns: auto 1fr; gap: 40px; align-items: end; margin: 18px 0 8px; }
-.hbig .n { display: block; font: 800 clamp(88px, 9vw, 136px)/0.8 var(--display); letter-spacing: -0.06em; color: #4d9221; font-variant-numeric: tabular-nums; }
-.hbig .u { display: block; font-size: 15px; color: var(--muted); margin-top: 12px; }
-.hbig .sub { font-size: 13px; }
-.hstats { display: grid; gap: 14px; padding-bottom: 4px; }
-.hstat b { display: block; font: 700 26px/1.1 var(--display); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
-.hstat span { color: var(--muted); font-size: 14px; }
-.housing .note, .chap .note { color: var(--muted); font-size: 14px; max-width: 42em; margin: 18px 0 0; }
-.housing .src { font-size: 13px; color: var(--muted); margin: 10px 0 0; }
-.housing.none { margin: 64px 48px 0; padding: 28px 32px; border: 2px dashed #b6bdac; border-radius: 22px; }
-.housing.none h2 { color: var(--muted); font-size: 30px; }
 .numbers { padding-bottom: 72px; }
 .numbers summary { cursor: pointer; font: 700 18px var(--display); }
 .numbers table { margin-top: 12px; background: var(--raised); border-radius: 12px; }
@@ -318,10 +287,6 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-sp
   .db { grid-template-columns: 1fr; gap: 6px; }
   .db .v { text-align: left; }
   .pair { grid-template-columns: 1fr; gap: 12px; }
-  .migband { grid-template-columns: 1fr; padding: 40px 20px; gap: 24px; }
-  .mbar { grid-template-columns: 96px 1fr 44px; font-size: 13px; }
-  .housing .hgrid { grid-template-columns: 1fr; gap: 16px; }
-  .housing.none { margin: 44px 20px 0; padding: 22px; }
   .answer-foot { padding: 0 20px 40px; }
 }
 

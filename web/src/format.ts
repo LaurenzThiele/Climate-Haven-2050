@@ -43,10 +43,3 @@ export function escapeHtml(s: string): string {
     ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c] as string,
   );
 }
-
-/** Net migration rate, e.g. "+4.2 per 1,000 a year". */
-export function migrationText(v: number): string {
-  if (!(v === v)) return "no data";
-  const d = Math.abs(v) < 10 ? 1 : 0;
-  return `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v).toFixed(d)} per 1,000 a year`;
-}

@@ -46,7 +46,7 @@ future: baseline  ## Ensemble deltas -> data/processed/h3_r4_future.parquet
 indicators: future  ## docs/data-sources.md from the source + indicator registries
 	$(RUN) haven indicators
 
-regions: future  ## geoBoundaries ADM1/ADM2 regions + net migration 2000–2019 on the grid
+regions: future  ## geoBoundaries ADM1/ADM2 regions on the grid
 	$(RUN) haven regions
 
 score: indicators regions  ## Scoring model + rankings
@@ -61,9 +61,8 @@ analogs: score  ## Climate analogues
 export: score uncertainty analogs  ## Web assets
 	$(RUN) haven export
 
-docs: export  ## Figures, data-sources page, notebook, migration analysis
+docs: export  ## Figures, data-sources page, notebook
 	$(RUN) haven docs
-	$(RUN) haven migration
 
 web-build: ## Build the static web app (web/dist)
 	cd web && npm ci && npm run build

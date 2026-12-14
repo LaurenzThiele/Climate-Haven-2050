@@ -24,8 +24,6 @@ import {
   describe,
   distanceText,
   haversine,
-  migrationByCountry,
-  migrationSection,
   numbersSection,
   shifts,
   targetCell,
@@ -35,12 +33,12 @@ import {
 } from "./answer";
 import { type RampName, type Theme, RAMPS, cssGradient, interpolate, rampColors } from "./colors";
 import { type Dataset, loadDataset } from "./data";
-import { escapeHtml, migrationText, pct, population, score100, signed } from "./format";
+import { escapeHtml, pct, population, score100, signed } from "./format";
 import { type RankKind, type RankRow, rank } from "./rankings";
 import { type SearchEntry, aggregate, buildSearchIndex, search as searchIndex, unitCells } from "./regions";
 import { Scorer, type Scores } from "./score";
 
-type View = "haven" | "change" | "confidence" | "migration";
+type View = "haven" | "change" | "confidence";
 type Period = "today" | "2050";
 type Mode = "landing" | "explore" | "answer";
 
@@ -74,14 +72,12 @@ const VIEW_TITLES: Record<View, string> = {
   haven: "How liveable is the climate?",
   change: "Where does it get worse?",
   confidence: "How sure are the models?",
-  migration: "Where did people move?",
 };
 
 const VIEW_HINTS: Record<View, string> = {
   haven: "Haven score, 0–100: higher means a more liveable climate, ranked against all inhabited land today and in 2050.",
   change: "How each region's Haven score moves from 1995–2014 to 2041–2060.",
   confidence: "Share of the eight climate models that agree on the direction of the change.",
-  migration: "Observed net migration 2000–2019 (Niva et al. 2023). Not a projection.",
 };
 
 // Example places on the landing page (searched by name; skipped if absent).
@@ -104,7 +100,7 @@ function readHash(ds: Dataset): Partial<State> {
   const p = new URLSearchParams(location.hash.slice(1));
   const out: Partial<State> = {};
   const v = p.get("view");
-  if (v === "haven" || v === "change" || v === "confidence" || v === "migration") out.view = v;
+  if (v === "haven" || v === "change" || v === "confidence") out.view = v;
   const t = p.get("t");
   if (t === "today" || t === "2050") out.period = t;
   const s = p.get("s");
@@ -154,9 +150,6 @@ function quantile(values: Float32Array[], q: number[]): number[] {
   return q.map((x) => all[Math.min(all.length - 1, Math.floor(x * all.length))] ?? 0);
 }
 
-const rho = (r: number | undefined): string =>
-  r === undefined || !(r === r) ? "–" : `${r >= 0 ? "+" : "−"}${Math.abs(r).toFixed(2)}`;
-
 async function main(): Promise<void> {
   const ds = await loadDataset(`${import.meta.env.BASE_URL}data/`);
   const scorer = new Scorer(ds);
@@ -180,7 +173,6 @@ async function main(): Promise<void> {
 
   let scores: Scores = scorer.score(st.scenario, st.weights, st.adaptive);
   const cellUnit = cellUnits(ds);
-  const mig = migrationByCountry(ds);
   const cellIndex = new Map<string, number>();
   ds.cells.forEach((h, i) => cellIndex.set(h, i));
 
@@ -201,8 +193,6 @@ async function main(): Promise<void> {
     agreement: agreement(),
     pop2050: pop2050(),
     cellUnit,
-    countryMigration: mig.country,
-    worldMigration: m.findings?.migration?.world_rate ?? mig.world,
   });
 
   // ---------- map ----------
@@ -255,7 +245,6 @@ async function main(): Promise<void> {
 
   /** Cell values of the current view and the population that weights them in regions. */
   function viewValues(): { values: Float32Array; pop: Float32Array } {
-    if (st.view === "migration") return { values: ds.migration, pop: ds.population };
     if (st.view === "change") return { values: scores.change, pop: pop2050() };
     if (st.view === "confidence") return { values: agreement(), pop: pop2050() };
     return st.period === "today"
@@ -264,9 +253,9 @@ async function main(): Promise<void> {
   }
 
   const rampFor = (view: View): RampName =>
-    view === "haven" ? "haven" : view === "change" ? "diverging" : view === "confidence" ? "confidence" : view;
+    view === "haven" ? "haven" : view === "change" ? "diverging" : "confidence";
 
-  function paint(values: Float32Array, out: Uint8Array, stops: readonly string[], ramp: RampName): void {
+  function paint(values: Float32Array, out: Uint8Array, stops: readonly string[]): void {
     const [lo, hi] = legendDomain;
     const nodata = st.theme === "dark" ? [52, 64, 56] : [196, 203, 190];
     for (let i = 0; i < values.length; i++) {
@@ -280,11 +269,6 @@ async function main(): Promise<void> {
         continue;
       }
       let t = (v - lo) / (hi - lo);
-      if (ramp === "migration") {
-        // Symmetric log scale: most places sit near zero, a few receive or lose very many people.
-        const k = Math.max(Math.abs(lo), Math.abs(hi));
-        t = 0.5 + (0.5 * Math.sign(v) * Math.log1p(Math.abs(v))) / Math.log1p(k);
-      }
       const [r, g, b] = interpolate(stops, t);
       out[o] = r;
       out[o + 1] = g;
@@ -308,7 +292,7 @@ async function main(): Promise<void> {
       const r = Math.max(Math.abs(lo), Math.abs(hi), 1e-6);
       legendDomain = [-r, r];
     }
-    paint(regionValues, regionColors, rampColors(st.theme, ramp), ramp);
+    paint(regionValues, regionColors, rampColors(st.theme, ramp));
     colorVersion++;
     renderLegend(ramp);
     renderLayers();
@@ -404,7 +388,6 @@ async function main(): Promise<void> {
     if (!(v === v)) return "No data";
     if (st.view === "change") return `Change ${signed(v * 100, 0)} points to 2050`;
     if (st.view === "confidence") return `${pct(v)} of models agree`;
-    if (st.view === "migration") return `Net migration ${migrationText(v)}`;
     return `Haven ${score100(v)} / 100 (${st.period === "today" ? "today" : "2050"})`;
   }
 
@@ -438,12 +421,6 @@ async function main(): Promise<void> {
       left = `${signed(lo * 100, 0)} worse`;
       mid = "0";
       right = `${signed(hi * 100, 0)} better`;
-    } else if (ramp === "migration") {
-      title = "Net migration 2000–2019, per 1,000 residents a year";
-      left = `${signed(lo, 0)} people left`;
-      mid = "0";
-      right = `${signed(hi, 0)} arrived`;
-      note = "Logarithmic colour scale";
     } else {
       title = `Model agreement on the direction of change, ${scenLabel()}`;
       left = "50 % split";
@@ -507,7 +484,7 @@ async function main(): Promise<void> {
     $("#ex-title").textContent = VIEW_TITLES[st.view];
     $("#view-hint").textContent = VIEW_HINTS[st.view];
     $("#theme-toggle").textContent = st.theme === "dark" ? "Light map" : "Dark map";
-    const navKey = st.mode === "explore" ? (st.view === "migration" ? st.view : "change") : "landing";
+    const navKey = st.mode === "explore" ? "change" : "landing";
     document.querySelectorAll<HTMLAnchorElement>(".topbar nav a[data-go]").forEach((a) => {
       const k = a.dataset.view ?? a.dataset.go;
       if (k === navKey) a.setAttribute("aria-current", "page");
@@ -725,7 +702,6 @@ async function main(): Promise<void> {
     const confWord = conf >= 0.9 ? "Models agree" : conf >= 0.7 ? "Most models agree" : "Models disagree";
     const crumb = d.crumb.filter((x) => x !== d.title);
     const people = `${population(d.people)} people, ${population(d.people2050)} in 2050`;
-    const f = m.findings;
     $("#answer-body").innerHTML = `
       <header class="verdict ${v.tone}">
         <p class="crumb">${escapeHtml([...crumb, people].join(" · "))}</p>
@@ -741,11 +717,10 @@ async function main(): Promise<void> {
           ${m.scenarios.map((s) => `<button role="radio" data-scen="${s.id}" aria-checked="${s.id === st.scenario}" title="${escapeHtml(s.description ?? "")}">${escapeHtml(SCEN_WORDS[s.id] ?? s.label)}</button>`).join("")}
         </div>
         <p class="scen-note">${escapeHtml(scenLabel())}: ${escapeHtml(m.scenarios.find((s) => s.id === st.scenario)?.description ?? "")}.</p>
-        <nav class="jump" aria-label="On this page"><a href="#a-changes">What changes</a><a href="#a-analogue">Climate twin</a><a href="#a-migration">Migration</a></nav>
+        <nav class="jump" aria-label="On this page"><a href="#a-changes">What changes</a><a href="#a-analogue">Climate twin</a></nav>
       </header>
       ${changesSection(c, t, sh, d.title)}
       ${analogueSection(c, t, d.title)}
-      ${migrationSection(c, t, d.title, f?.migration ? { change: f.migration.change_rho[st.scenario], density: f.migration.density_rho } : null)}
       ${numbersSection(c, t)}
       <p class="answer-foot">${t.kind === "region" ? "Regional values are population-weighted means of the ~25 km climate grid. " : ""}Scores use the “${escapeHtml(st.preset === "custom" ? "custom" : m.presets[st.preset].label)}” weighting. <a href="about.html">How it works</a>.</p>`;
   }
@@ -887,19 +862,6 @@ async function main(): Promise<void> {
   });
 
   // ---------- landing: live findings and example tickets ----------
-  /** Landing headline: net migration 2000–2019 into the places facing the steepest decline. */
-  function migrationFinding(): string {
-    const mf = m.findings?.migration;
-    if (!mf) return "";
-    const link = `<a href="#m=explore&amp;view=migration" data-go2="migration">See the map</a>`;
-    const f5 = mf.fifths_net_m?.[st.scenario];
-    if (f5 && f5.length === 5) {
-      const worst = f5[0] + f5[1];
-      return `<div><b>${Math.round(worst)} M</b>net migrants 2000–2019 settled where the climate declines most (the worst two-fifths of the world's people), against ${Math.round(f5[4])} M in the fifth where it changes least. ${link}</div>`;
-    }
-    return `<div><b>ρ ≈ ${rho(mf.change_rho[st.scenario])}</b>between where people moved 2000–2019 and how their climate will change. ${link}</div>`;
-  }
-
   function renderLanding(): void {
     const p50 = pop2050();
     let worse = 0;
@@ -912,8 +874,7 @@ async function main(): Promise<void> {
       if (d * 100 <= -1) worse += p;
     }
     $("#findings").innerHTML = `
-      <div><b>${Math.round((100 * worse) / all)} %</b>of people in 2050 live where the climate gets less liveable (${escapeHtml(scenLabel())})</div>
-      ${migrationFinding()}`;
+      <div><b>${Math.round((100 * worse) / all)} %</b>of people in 2050 live where the climate gets less liveable (${escapeHtml(scenLabel())}). <a href="#m=explore&amp;view=change" data-go2="change">See the map</a></div>`;
     const seen = new Set<string>();
     const tickets: string[] = [];
     for (const name of TICKETS) {

@@ -51,15 +51,6 @@ a validation against ERA5 reanalysis.
   **340 km** (SSP3-7.0) or **500 km** (SSP5-8.5), usually towards the equator. Truly novel
   climates are still rare by mid-century: under 0.1 % of land (SSP2-4.5) and 1.1 % (SSP5-8.5),
   the latter half in the tropics.
-- **People are moving towards the climates that decline most.** Over 2000–2019, about 150 M net
-  migrants settled in the two-fifths of the world's population facing the steepest decline in
-  Haven score (SSP2-4.5), against 39 M in the fifth that changes least. Within countries, where
-  people moved does not track how their climate will change (ρ = +0.01); it tracks cities and jobs
-  ([docs/migration.md](docs/migration.md)).
-- **House prices do not price in the 2050 climate either.** In 24 countries with official local
-  data (1.7 bn people), price growth 2015–2024 relative to the country followed migration
-  (ρ = +0.37), not projected climate change (ρ = −0.05). This is documented in
-  [docs/housing.md](docs/housing.md) and not shown in the app.
 - **Validated.** The bias-adjusted model baseline matches ERA5 at large scale (mean temperature
   r = 0.99, frost days 0.98, hot days 0.92, precipitation 0.91; ERA5 at 1.5° from WeatherBench 2,
   so this checks large-scale patterns, not fine-scale skill). Aqueduct water stress and ISIMIP3b runoff change agree in sign for
@@ -72,8 +63,8 @@ a validation against ERA5 reanalysis.
 
 | | |
 |---|---|
-| **Your place** | Search a town, region or district (or share your location) and get a straight answer: the Haven score today and in 2050, why it moves, its climate twin, and observed migration |
-| **Four map views** | *Haven score*, *Change*, *Confidence* and *Migration* (2000–2019), all on administrative regions |
+| **Your place** | Search a town, region or district (or share your location) and get a straight answer: the Haven score today and in 2050, why it moves, and its climate twin |
+| **Three map views** | *Haven score*, *Change* and *Confidence*, all on administrative regions |
 | **Scenarios** | SSP2-4.5 (intermediate, near current policies), SSP3-7.0 (regional rivalry, high emissions) and SSP5-8.5 (high-end stress test) |
 | **Your priorities** | Presets *Balanced*, *Escape the heat*, *Water security* and *Coastal safety*, or your own theme weights. All scores are recomputed in the browser |
 | **Rankings** | Places (≥ 50,000 people), regions and countries (population-weighted), and the largest declines |
@@ -81,7 +72,7 @@ a validation against ERA5 reanalysis.
 
 ![Landing page: will your place stay liveable in 2050?](docs/figures/app/landing.png)
 
-![The answer for one place: verdict, what changes, climate twin and migration](docs/figures/app/answer-place.png)
+![The answer for one place: verdict, what changes and climate twin](docs/figures/app/answer-place.png)
 
 ## How it works
 
@@ -201,6 +192,6 @@ licences of their inputs. The most restrictive are CC BY-SA 4.0 (NEX-GDDP-CMIP6)
 3.0 IGO (GAEZ v4). Please cite NASA NEX-GDDP-CMIP6 (Thrasher et al. 2022), WRI Aqueduct 4.0 (Kuzma et al.
 2023), ISIMIP3b (Jägermeyr et al. 2021 and the per-dataset DOIs), IPCC AR6 sea-level projections
 (Garner et al.), GTSM storm-tide indicators (Muis et al. 2020, C3S), FAO/IIASA GAEZ v4, Copernicus DEM (© DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018,
-provided under COPERNICUS by the European Union and ESA), Meta/CIESIN HRSL, geoBoundaries (Runfola et al. 2020), Niva et al. (2023) net migration,
+provided under COPERNICUS by the European Union and ESA), Meta/CIESIN HRSL, geoBoundaries (Runfola et al. 2020),
 ERA5 (Copernicus Climate Change Service) and Natural Earth. See
 [docs/data-sources.md](docs/data-sources.md).

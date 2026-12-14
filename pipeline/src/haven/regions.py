@@ -1,4 +1,4 @@
-"""Administrative regions (geoBoundaries ADM1/ADM2) and observed net migration on the H3 grid.
+"""Administrative regions (geoBoundaries ADM1/ADM2) on the H3 grid.
 
 Scores stay on the H3 grid, whose ~1,770 km² cells match the resolution of the climate inputs
 (0.25°). Regions are an aggregation layer on top: each region value is the population-weighted
@@ -14,9 +14,7 @@ raster:
   cell that contains their representative point.
 
 Each cell's own population (``population`` in the baseline table) is then split across its
-regions in proportion to these overlaps. The same machinery maps Niva et al. (2023) admin-2 net
-migration rates onto the cells; only their attribute values are used, not their (GADM-derived)
-polygons.
+regions in proportion to these overlaps.
 """
 
 from __future__ import annotations
@@ -35,18 +33,15 @@ from numpy.typing import NDArray
 from haven.grid.build import load_grid
 from haven.grid.weights import RegularGrid
 from haven.indicators.hexagg import cached_weights, rasterize_ids
-from haven.paths import INTERIM_DIR, PROCESSED_DIR
+from haven.paths import INTERIM_DIR
 from haven.sources.registry import source_file
 
 log = logging.getLogger(__name__)
 
 GRID_5MIN = RegularGrid(west=-180.0, south=-90.0, east=180.0, north=90.0, nx=4320, ny=2160)
 REGIONS_DIR: Path = INTERIM_DIR / "regions"
-MIGRATION_CELLS_PATH: Path = PROCESSED_DIR / "h3_r4_migration.parquet"
 # People per km² added to every pixel so regions without people still get area weights.
 AREA_EPS = 1e-6
-# Years of the Niva et al. record.
-MIGRATION_YEARS = 20
 
 
 @dataclass
@@ -249,46 +244,3 @@ def build_regions(base: pd.DataFrame) -> dict[str, Regions]:
         )
     save_regions(out)
     return out
-
-
-def niva_units() -> gpd.GeoDataFrame:
-    """Niva et al. (2023) admin-2 units with annual net migration (per 1,000 people per year)."""
-    gdf = gpd.read_file(source_file("niva_migration", "adm2"))
-    years = [f"netMgr_{y}" for y in range(2000, 2000 + MIGRATION_YEARS)]
-    gdf["net_migration"] = gdf[years].mean(axis=1)
-    gdf["area_km2"] = gdf.geometry.to_crs("EPSG:6933").area.to_numpy() / 1e6
-    keep = ["Country", "iso3", "NAME_1", "NAME_2", "GID_2", "net_migration", "area_km2", "geometry"]
-    return gdf[keep].reset_index(drop=True)
-
-
-def niva_regions(base: pd.DataFrame) -> Regions:
-    """The Niva et al. admin-2 units as a region level (attributes only, no geometry kept)."""
-    units = niva_units()
-    share = _row_normalise(_overlap(units, "niva_overlap", base["h3"].to_numpy()))
-    return Regions("niva", pd.DataFrame(units.drop(columns="geometry")), share)
-
-
-def migration_cells(base: pd.DataFrame) -> pd.DataFrame:
-    """Net migration 2000–2019 (per 1,000 people per year) on the baseline cells.
-
-    Each cell takes the people-weighted mean of the rates of the Niva units it overlaps.
-    """
-    niva = niva_regions(base)
-    share = niva.share
-    rate = niva.units["net_migration"].to_numpy(dtype=np.float64)
-    ok = np.isfinite(rate)
-    num = share @ np.where(ok, rate, 0.0)
-    den = share @ ok.astype(np.float64)
-    with np.errstate(invalid="ignore", divide="ignore"):
-        cell = np.where(den > 0.5, num / den, np.nan)
-    df = pd.DataFrame({"h3": base["h3"].to_numpy(), "net_migration": cell})
-    pop = np.nan_to_num(base["population"].to_numpy(dtype=np.float64))
-    fin = np.isfinite(cell)
-    log.info(
-        "net migration on cells: %.1f %% of people covered; population-weighted mean %.2f ‰/yr",
-        100 * pop[fin].sum() / pop.sum(),
-        np.average(cell[fin], weights=pop[fin]),
-    )
-    MIGRATION_CELLS_PATH.parent.mkdir(parents=True, exist_ok=True)
-    df.to_parquet(MIGRATION_CELLS_PATH, index=False)
-    return df
