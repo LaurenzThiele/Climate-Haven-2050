@@ -1,6 +1,6 @@
 /**
  * Colour ramp: diverging red (worse) ↔ grey midpoint ↔ blue (better), arms matched in OKLCH
- * lightness and stepped separately for the dark theme. Checked with the dataviz palette validator.
+ * lightness on the dark map surface. Checked with the dataviz palette validator.
  */
 export type RGB = [number, number, number];
 
@@ -10,31 +10,12 @@ const hex = (h: string): RGB => [
   parseInt(h.slice(5, 7), 16),
 ];
 
-export const RAMPS = {
-  light: {
-    diverging: [
-      "#721c1d", "#9d2b2c", "#de5955", "#f4b0aa", "#efefef",
-      "#9dc8f7", "#338ced", "#1757ac", "#0e3d7e",
-    ],
-    border: "#f8faf5",
-    background: "#e3e7dc",
-  },
-  dark: {
-    diverging: [
-      "#f4b0aa", "#ea8780", "#de5955", "#9d2b2c", "#383838",
-      "#1757ac", "#338ced", "#6aabf1", "#9dc8f7",
-    ],
-    // Moss night: the map sits in the same dark green as the hero bands.
-    border: "#0f1a14",
-    background: "#0f1a14",
-  },
+/** The map is dark only: low values recede into the moss-night surface. */
+export const MAP = {
+  diverging: ["#f4b0aa", "#ea8780", "#de5955", "#9d2b2c", "#383838", "#1757ac", "#338ced", "#6aabf1", "#9dc8f7"],
+  border: "#0f1a14",
+  background: "#0f1a14",
 } as const;
-
-export type Theme = keyof typeof RAMPS;
-/** The map's one ramp: Haven around the typical region and Change around zero both diverge. */
-export function rampColors(theme: Theme): readonly string[] {
-  return RAMPS[theme].diverging;
-}
 
 /** Piecewise-linear interpolation over evenly spaced stops; t in [0, 1]. */
 export function interpolate(stops: readonly string[], t: number): RGB {

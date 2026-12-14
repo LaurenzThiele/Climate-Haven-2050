@@ -70,7 +70,14 @@ def country_population() -> pd.Series:
 
 
 def nearest_places(cells: pd.DataFrame, max_km: float = 150.0) -> pd.DataFrame:
-    """Nearest Natural Earth populated place (name, country, population) for each cell."""
+    """Natural Earth populated place (name, country, population) that labels each cell.
+
+    A cell takes the most populous place inside it; cells without one take the nearest place
+    within ``max_km``. Nearest-only labelling let a smaller neighbour (Faridabad) name the cell
+    that contains a much larger city (Delhi), so that city could not be found at all.
+    """
+    import h3
+
     places = gpd.read_file(natural_earth("places"))[["NAME", "ADM0NAME", "POP_MAX", "geometry"]]
     places = places.rename(
         columns={"NAME": "place", "ADM0NAME": "place_country", "POP_MAX": "place_pop"}
@@ -85,4 +92,20 @@ def nearest_places(cells: pd.DataFrame, max_km: float = 150.0) -> pd.DataFrame:
     )
     near = near[~near.index.duplicated(keep="first")]
     near.loc[near["place_dist_m"] > max_km * 1000, ["place", "place_country", "place_pop"]] = None
+    near = pd.DataFrame(near[["h3", "place", "place_country", "place_pop", "place_dist_m"]])
+
+    res = h3.get_resolution(str(cells["h3"].iloc[0]))
+    inside = places.assign(
+        h3=[h3.latlng_to_cell(g.y, g.x, res) for g in places.geometry],
+    ).sort_values("place_pop", ascending=False)
+    inside = inside[~inside["h3"].duplicated(keep="first")].set_index("h3")
+    own = near["h3"].isin(inside.index)
+    hit = inside.loc[near.loc[own, "h3"]]
+    centres = pts.set_index("h3").loc[near.loc[own, "h3"]].geometry
+    near.loc[own, "place"] = hit["place"].to_numpy()
+    near.loc[own, "place_country"] = hit["place_country"].to_numpy()
+    near.loc[own, "place_pop"] = hit["place_pop"].to_numpy()
+    near.loc[own, "place_dist_m"] = centres.distance(
+        gpd.GeoSeries(hit.geometry.to_numpy(), crs="EPSG:4326").to_crs("EPSG:6933"), align=False
+    ).to_numpy()
     return pd.DataFrame(near[["h3", "place", "place_country", "place_pop", "place_dist_m"]])

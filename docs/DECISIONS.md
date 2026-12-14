@@ -127,3 +127,13 @@ The map has two views: *Haven 2050* and *Change*. The today/2050 toggle is gone 
 already shows the difference, and the Confidence view is gone because model agreement is shown
 on every place page. Both views use the diverging ramp: Change around zero, Haven around the
 median region (the score has no natural zero), so red always means "less liveable".
+
+## D50 — A cell is named after the largest city inside it (2026-12-14)
+
+Cells were labelled with the Natural Earth place nearest their centre. A smaller neighbour could
+then name the cell that contains a megacity, and the megacity disappeared from search and the
+rankings: Tokyo showed as Kawagoe, New York as Newark, Delhi as Faridabad, Paris as Versailles
+(269 cells in all). A cell now takes the most populous place inside it and falls back to the
+nearest place within 150 km only when it contains none. The landing examples are now nine
+cities, at least one per inhabited continent (Phoenix, São Paulo, Madrid, Lagos, Cairo, Delhi,
+Beijing, Jakarta, Melbourne).

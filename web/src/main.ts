@@ -32,7 +32,7 @@ import {
   verdict,
   whySentence,
 } from "./answer";
-import { type Theme, RAMPS, cssGradient, hexToRgb, interpolate, rampColors } from "./colors";
+import { MAP, cssGradient, hexToRgb, interpolate } from "./colors";
 import { type Dataset, type RegionLevelName, loadDataset } from "./data";
 import { escapeHtml, pct, population, score100, signed } from "./format";
 import { type RankKind, type RankRow, rank } from "./rankings";
@@ -52,7 +52,6 @@ interface State {
   rank: RankKind;
   target: Target | null;
   showAnalogue: boolean;
-  theme: Theme;
 }
 
 const THEME_LABELS: Record<string, string> = {
@@ -85,8 +84,9 @@ const SCEN_BLURB: Record<string, string> = {
   ssp585: "a stress test, not an expected outcome",
 };
 
-// Example places on the landing page (searched by name; skipped if absent).
-const TICKETS = ["Phoenix", "Lagos", "Delhi", "Madrid", "Munich", "Toronto", "Jakarta", "Melbourne"];
+// Example places on the landing page, hand-picked across continents and climates, west to east
+// (searched by name; skipped if absent).
+const TICKETS = ["Phoenix", "São Paulo", "Madrid", "Lagos", "Cairo", "Delhi", "Beijing", "Jakarta", "Melbourne"];
 
 const HOME_VIEW = (narrow: boolean): { center: [number, number]; zoom: number } =>
   narrow ? { center: [10, 30], zoom: 0.4 } : { center: [-20, 22], zoom: 1.55 };
@@ -97,9 +97,6 @@ const $ = <T extends HTMLElement>(sel: string): T => {
   return el;
 };
 
-function initialTheme(): Theme {
-  return localStorage.getItem("haven-map") === "light" ? "light" : "dark";
-}
 
 function readHash(ds: Dataset): Partial<State> {
   const p = new URLSearchParams(location.hash.slice(1));
@@ -167,7 +164,6 @@ async function main(): Promise<void> {
     rank: "regions",
     target: null,
     showAnalogue: false,
-    theme: initialTheme(),
     ...readHash(ds),
   };
   if (st.preset !== "custom") st.weights = { ...m.presets[st.preset].weights };
@@ -204,7 +200,7 @@ async function main(): Promise<void> {
       version: 8,
       sources: {},
       // Regions and their borders are drawn by deck.gl from one TopoJSON (see boundaries.ts).
-      layers: [{ id: "bg", type: "background", paint: { "background-color": RAMPS[st.theme].background } }],
+      layers: [{ id: "bg", type: "background", paint: { "background-color": MAP.background } }],
     },
     ...HOME_VIEW(isNarrow()),
     minZoom: 0.3,
@@ -280,7 +276,7 @@ async function main(): Promise<void> {
 
   function paint(values: Float32Array, out: Uint8Array, stops: readonly string[]): void {
     const [lo, hi] = legendDomain;
-    const nodata = st.theme === "dark" ? [52, 64, 56] : [196, 203, 190];
+    const nodata = [52, 64, 56];
     for (let i = 0; i < values.length; i++) {
       const v = values[i];
       const o = i * 4;
@@ -309,8 +305,8 @@ async function main(): Promise<void> {
     const centre = st.view === "haven" ? mid : 0;
     const r = Math.max(Math.abs(lo - centre), Math.abs(hi - centre), 1e-6);
     legendDomain = [centre - r, centre + r];
-    paint(regionValues, regionColors, rampColors(st.theme));
-    if (lines2) paint(regionValues2, regionColors2, rampColors(st.theme));
+    paint(regionValues, regionColors, MAP.diverging);
+    if (lines2) paint(regionValues2, regionColors2, MAP.diverging);
     colorVersion++;
     renderLegend();
     renderLayers();
@@ -343,11 +339,11 @@ async function main(): Promise<void> {
   let selCache: { key: string; data: GeoJSON.Feature[] } | null = null;
 
   function renderLayers(): void {
-    const ink: [number, number, number] = st.theme === "dark" ? [241, 244, 236] : [31, 42, 28];
+    const ink: [number, number, number] = [241, 244, 236];
     const interactive = st.mode !== "landing";
     const level: RegionLevelName = showAdm2() ? "adm2" : "adm1";
     shownAdm2 = level === "adm2";
-    const edge = hexToRgb(RAMPS[st.theme].border);
+    const edge = hexToRgb(MAP.border);
     const layers: unknown[] = [];
     const levels: [RegionLevelName, Outlines | null, Uint8Array][] = [
       ["adm1", lines1, regionColors],
@@ -391,7 +387,6 @@ async function main(): Promise<void> {
             getLineColor: [...edge, alpha],
             lineWidthUnits: "pixels",
             getLineWidth: width,
-            updateTriggers: { getLineColor: st.theme },
           }),
         );
       }
@@ -422,7 +417,6 @@ async function main(): Promise<void> {
           getLineColor: ink,
           lineWidthUnits: "pixels",
           getLineWidth: 2.5,
-          updateTriggers: { getLineColor: st.theme },
         }),
       );
       // The outline marks the place; markers appear only for the climate twin (here and there).
@@ -441,11 +435,10 @@ async function main(): Promise<void> {
             stroked: true,
             radiusUnits: "pixels",
             getRadius: 8,
-            getFillColor: (d) => (d.there ? [123, 79, 208] : st.theme === "dark" ? [15, 26, 20] : [248, 250, 245]),
+            getFillColor: (d) => (d.there ? [123, 79, 208] : [15, 26, 20]),
             lineWidthUnits: "pixels",
             getLineWidth: 3,
             getLineColor: (d) => (d.there ? [255, 255, 255] : ink),
-            updateTriggers: { getFillColor: st.theme, getLineColor: st.theme },
           }),
         );
       }
@@ -477,7 +470,7 @@ async function main(): Promise<void> {
 
   // ---------- legend ----------
   function renderLegend(): void {
-    const stops = rampColors(st.theme);
+    const stops = MAP.diverging;
     const [lo, hi] = legendDomain;
     let left: string;
     let right: string;
@@ -547,7 +540,6 @@ async function main(): Promise<void> {
     });
     $("#ex-title").textContent = VIEW_TITLES[st.view];
     $("#view-hint").textContent = VIEW_HINTS[st.view];
-    $("#theme-toggle").textContent = st.theme === "dark" ? "Light map" : "Dark map";
     const navKey = st.mode === "explore" ? "change" : "landing";
     document.querySelectorAll<HTMLAnchorElement>(".topbar nav a[data-go]").forEach((a) => {
       const k = a.dataset.view ?? a.dataset.go;
@@ -627,14 +619,6 @@ async function main(): Promise<void> {
     $("#adaptive-out").textContent = st.adaptive > 0 ? `${Math.round(st.adaptive * 100)} %` : "off";
     cancelAnimationFrame(pending);
     pending = requestAnimationFrame(rescore);
-  });
-
-  $("#theme-toggle").addEventListener("click", () => {
-    st.theme = st.theme === "dark" ? "light" : "dark";
-    localStorage.setItem("haven-map", st.theme);
-    map.setPaintProperty("bg", "background-color", RAMPS[st.theme].background);
-    syncControls();
-    recolor();
   });
 
   function goExplore(view?: View): void {

@@ -125,7 +125,7 @@ body[data-mode="landing"] #search-top { display: none; }
 .findings ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .findings li strong { display: block; color: var(--pale); font-weight: 600; }
 .tickets { position: absolute; left: 0; right: 0; bottom: 0; display: flex; border-top: 1px solid rgba(241, 244, 236, 0.16); overflow-x: auto; scrollbar-width: none; }
-.ticket { flex: 1 0 160px; padding: 16px 24px 22px; border: 0; border-right: 1px solid rgba(241, 244, 236, 0.12); background: none; color: var(--pale); text-align: left; cursor: pointer; }
+.ticket { flex: 1 0 128px; padding: 16px 14px 22px 18px; border: 0; border-right: 1px solid rgba(241, 244, 236, 0.12); background: none; color: var(--pale); text-align: left; cursor: pointer; }
 .ticket:hover { background: rgba(241, 244, 236, 0.05); }
 .ticket:first-child { padding-left: 56px; }
 .ticket .pl { font-size: 14px; color: var(--pale-2); }
@@ -181,7 +181,6 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-sp
 #rank-table tbody tr { cursor: pointer; }
 #rank-table tbody tr:hover, #rank-table tbody tr:focus { background: var(--sunk); outline: none; }
 #rank-table .pl { font-weight: 600; }
-.maptheme { margin: 10px 0 0; text-align: right; }
 
 #tooltip {
   position: fixed; z-index: 40; pointer-events: none; background: var(--night); color: var(--pale);
