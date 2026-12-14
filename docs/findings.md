@@ -4,15 +4,15 @@
 
 ## Where the climate stays most liveable
 
-Under SSP2-4.5 with the **Balanced** weighting, the countries with the highest population-weighted Combined score are **Lithuania, Ireland, Latvia, Norway, Belarus**. The best-scoring populated places are Ros Comain (Ireland), Cayambe (Ecuador), Cuenca (Ecuador), Riobamba (Ecuador), Ilave (Peru).
+Under SSP2-4.5 with the **Balanced** weighting, the countries with the highest population-weighted Combined score are **Ireland, Lithuania, Belarus, Poland, Denmark**. The best-scoring populated places are Cayambe (Ecuador), Ros Comain (Ireland), Omagh (United Kingdom), Cuenca (Ecuador), Joensuu (Finland).
 
 ## Most people live where the climate gets worse
 
-**92 % of the world's population** (SSP2-4.5) and 94 % (SSP5-8.5) live in cells whose Haven score falls by 2041–2060. Population-weighted change by latitude: tropics (< 23.5°) −2.3 points; subtropics (23.5–40°) −1.9 points; mid-latitudes (40–60°) −1.3 points; high latitudes (> 60°) +1.7 points; the high latitudes (> 60°) fare best and the tropics (< 23.5°) worst. The largest national declines: Honduras (−5.4), Gambia (−5.3), Bosnia and Herz. (−5.3), Croatia (−5.0), El Salvador (−4.5).
+Share of the world's population living in cells whose Haven score falls by 2041–2060: **94 % (SSP2-4.5), 94 % (SSP3-7.0) and 96 % (SSP5-8.5)**. Population-weighted change by latitude (SSP2-4.5): tropics (< 23.5°) −2.5 points; subtropics (23.5–40°) −1.7 points; mid-latitudes (40–60°) −1.5 points; high latitudes (> 60°) +0.0 points; the high latitudes (> 60°) fare best and the tropics (< 23.5°) worst. The largest national declines: Gambia (−5.0), Venezuela (−4.6), Nicaragua (−4.4), Honduras (−4.4), Qatar (−4.4).
 
 ## How sure can we be?
 
-For 77 % of people, at least 7 of the 8 models agree on the direction of their Haven change. Of the cells in the global top 10 %, 51 % stay there under at least 7 of 8 individual models, and 36 % stay there in at least 90 % of 1,000 random weightings, so individual top places depend noticeably on model choice or weights and single cells should be read with care. By 2050 the scenario changes the size of the shift more than its pattern: the change patterns of the two scenarios correlate at r = 0.90, and SSP5-8.5 changes are 1.4× as large (median).
+For 76 % of people, at least 7 of the 8 models agree on the direction of their Haven change. Of the cells in the global top 10 %, 24 % stay there under at least 7 of 8 individual models, and 22 % stay there in at least 90 % of 1,000 random weightings, so individual top places depend noticeably on model choice or weights and single cells should be read with care. By 2050 the scenario changes the size of the shift more than its pattern: the change patterns of SSP2-4.5 and SSP5-8.5 correlate at r = 0.87, and SSP5-8.5 changes are 1.4× as large (median).
 
 ## Climates on the move
 

@@ -144,7 +144,8 @@ def compute_findings() -> dict[str, Any]:
             "novel_tropics_share": float(np.mean(alat[novel] < 23.5)) if novel.any() else 0.0,
         }
         out["scenarios"][s] = d
-    s1, s2 = ccfg.periods["future"].scenarios[:2]
+    scen_ids = ccfg.periods["future"].scenarios
+    s1, s2 = scen_ids[0], scen_ids[-1]
     c1 = sc[f"{p}__change_{s1}"].to_numpy()
     c2 = sc[f"{p}__change_{s2}"].to_numpy()
     ok = np.isfinite(c1) & np.isfinite(c2)
@@ -187,7 +188,12 @@ def _place(r: dict[str, Any]) -> str:
 def render(f: dict[str, Any]) -> list[tuple[str, str]]:
     """(heading, paragraph) pairs; paragraphs are plain text with **bold** markers."""
     sids = list(f["scenarios"])
-    a, b = (f["scenarios"][s] for s in sids[:2])
+    a, b = f["scenarios"][sids[0]], f["scenarios"][sids[-1]]
+    shares = [
+        f"{_pct(f['scenarios'][s]['pop_share_declining'])} ({f['scenarios'][s]['label']})"
+        for s in sids
+    ]
+    shares_text = ", ".join(shares[:-1]) + " and " + shares[-1] if len(shares) > 1 else shares[0]
     top_c = ", ".join(r["country"] for r in a["top_countries"][:5])
     top_p = ", ".join(_place(r) for r in a["top_places"][:5])
     bands = "; ".join(f"{x['band']} {_pts(x['pop_mean_change'])} points" for x in a["bands"])
@@ -224,9 +230,9 @@ def render(f: dict[str, Any]) -> list[tuple[str, str]]:
             "Most people live where the climate gets worse"
             if a["pop_share_declining"] > 0.5
             else "Most people live where the climate holds or improves",
-            f"**{_pct(a['pop_share_declining'])} of the world's population** ({a['label']}) and "
-            f"{_pct(b['pop_share_declining'])} ({b['label']}) live in cells whose Haven score "
-            f"falls by 2041–2060. Population-weighted change by latitude: {bands}; the "
+            f"Share of the world's population living in cells whose Haven score falls by "
+            f"2041–2060: **{shares_text}**. "
+            f"Population-weighted change by latitude ({a['label']}): {bands}; the "
             f"{best['band']} fare best and the {worst['band']} worst. "
             f"The largest national declines: {dec}.",
         ),
@@ -238,7 +244,8 @@ def render(f: dict[str, Any]) -> list[tuple[str, str]]:
             f"models, and {_pct(a['top10_robust_weights'])} stay there in at least 90 % of "
             f"1,000 random weightings, {verdict}. By 2050 the scenario changes the size of the "
             f"shift more than its pattern: the change patterns "
-            f"of the two scenarios correlate at r = {f['scenario_change_corr']:.2f}, and "
+            f"of {a['label']} and {b['label']} correlate at r = "
+            f"{f['scenario_change_corr']:.2f}, and "
             f"{b['label']} changes are {f['scenario_change_ratio']:.1f}× as large (median).",
         ),
         (

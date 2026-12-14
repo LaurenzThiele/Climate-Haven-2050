@@ -1,0 +1,85 @@
+{
+ "fields": {
+  "ssp245": {
+   "ref.balanced.combined": {
+    "offset": 0,
+    "length": 76186,
+    "dtype": "u16"
+   },
+   "ref.escape_heat.combined": {
+    "offset": 152372,
+    "length": 76186,
+    "dtype": "u16"
+   },
+   "ref.water_security.combined": {
+    "offset": 304744,
+    "length": 76186,
+    "dtype": "u16"
+   },
+   "ref.coastal_safety.combined": {
+    "offset": 457116,
+    "length": 76186,
+    "dtype": "u16"
+   },
+   "ref.haven_today": {
+    "offset": 609488,
+    "length": 76186,
+    "dtype": "u16"
+   }
+  },
+  "ssp370": {
+   "ref.balanced.combined": {
+    "offset": 0,
+    "length": 76186,
+    "dtype": "u16"
+   },
+   "ref.escape_heat.combined": {
+    "offset": 152372,
+    "length": 76186,
+    "dtype": "u16"
+   },
+   "ref.water_security.combined": {
+    "offset": 304744,
+    "length": 76186,
+    "dtype": "u16"
+   },
+   "ref.coastal_safety.combined": {
+    "offset": 457116,
+    "length": 76186,
+    "dtype": "u16"
+   },
+   "ref.haven_today": {
+    "offset": 609488,
+    "length": 76186,
+    "dtype": "u16"
+   }
+  },
+  "ssp585": {
+   "ref.balanced.combined": {
+    "offset": 0,
+    "length": 76186,
+    "dtype": "u16"
+   },
+   "ref.escape_heat.combined": {
+    "offset": 152372,
+    "length": 76186,
+    "dtype": "u16"
+   },
+   "ref.water_security.combined": {
+    "offset": 304744,
+    "length": 76186,
+    "dtype": "u16"
+   },
+   "ref.coastal_safety.combined": {
+    "offset": 457116,
+    "length": 76186,
+    "dtype": "u16"
+   },
+   "ref.haven_today": {
+    "offset": 609488,
+    "length": 76186,
+    "dtype": "u16"
+   }
+  }
+ }
+}

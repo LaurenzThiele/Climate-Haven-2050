@@ -2,7 +2,7 @@
 # needs no code changes to add a NEX-GDDP-based indicator (any key produced by
 # haven.indicators.daily_indices.annual_indices can be used as `variable`).
 #
-# method:      nex_ensemble | aqueduct | coastal | gaez
+# method:      nex_ensemble | aqueduct | coastal | gaez | isimip_fire | ssp_population
 # direction:   higher_is_better | lower_is_better
 # optimum:     if set, the score uses |value - optimum| (lower is better)
 # bounds:      physical [lower, upper] used to clip absolute future values
@@ -110,16 +110,17 @@ indicators:
     units: score 0–5
     direction: lower_is_better
     method: aqueduct
-    variable: ws40
-    aggregation: area-weighted mean of the Aqueduct 0–5 score over sub-basins
-    baseline_period: 2010 (Aqueduct baseline); future = 2040
+    variable: ws_x_s
+    aggregation: area-weighted mean of the Aqueduct 0–5 score over catchments
+    baseline_period: 1979–2019 (Aqueduct 4.0 baseline); future = 2050
     bounds: [0, 5]
-    source: aqueduct_projections
+    source: aqueduct40
     licence: CC BY 4.0
-    citation: Luck et al. (2015)
+    citation: Kuzma et al. (2023)
     description: >-
       Ratio of water withdrawals to renewable supply, scored 0–5 (1 = 10 %, 4 = 80 %);
-      arid, low-use basins score 5. Future values are for 2040, the latest Aqueduct horizon.
+      arid, low-use catchments score 5. Aqueduct 4.0, 2050 horizon; SSP2-4.5 is interpolated
+      between SSP1-2.6 and SSP3-7.0 by global warming level.
 
   - id: dry_spells
     name: Longest dry spell (CDD)
@@ -174,15 +175,16 @@ indicators:
     direction: lower_is_better
     method: coastal
     variable: share_below_esl
-    aggregation: share of cell land ≤ 2 m extreme water allowance + sea-level rise (Copernicus DEM, 90 m)
-    baseline_period: 1995-2014 sea level
+    aggregation: share of cell land ≤ local 100-year water level + regional sea-level rise (Copernicus DEM, 90 m)
+    baseline_period: 1985–2014 extremes (GTSM); sea-level rise relative to 1995–2014
     bounds: [0, 1]
     source: copernicus_dem
-    licence: Copernicus DEM licence
-    citation: ESA Copernicus DEM; Fox-Kemper et al. (2021) AR6 Table 9.9
+    licence: Copernicus DEM licence; CC BY 4.0 (GTSM, AR6)
+    citation: ESA Copernicus DEM; C3S GTSM indicators (Muis et al. 2020); Garner et al. (2021) AR6 sea level
     description: >-
-      Share of the cell's land lying at or below a 2 m extreme coastal water level, raised by
-      IPCC AR6 global-mean sea-level rise to 2050 (bathtub model, no flood defences).
+      Share of the cell's land lying at or below the local 1-in-100-year coastal water level
+      (tide + surge, GTSM reanalysis), raised by IPCC AR6 regional relative sea-level rise to
+      2050 including vertical land motion (bathtub model, no flood defences).
 
   - id: fire_weather
     name: Hot-dry days (fire-weather proxy)
@@ -201,6 +203,26 @@ indicators:
       Days that are both hot and dry, a simple proxy for fire-favourable weather (no wind or fuel
       information; not a substitute for the Canadian Fire Weather Index).
 
+  - id: burned_area
+    name: Burned area (fire models)
+    theme: fire
+    units: "% of area/yr"
+    direction: lower_is_better
+    method: isimip_fire
+    variable: burntarea-total
+    aggregation: annual burned share of the cell, mean over 1995–2014 / 2041–2060, area-weighted to H3
+    baseline_period: 1995-2014 (BuRNN1.1, 5 GCMs); 2050 = baseline × relative change of 15 members
+    bounds: [0, 100]
+    source: isimip3b
+    licence: CC0 1.0
+    citation: ISIMIP3b fire models (LPJmL5.7.10-fire, VISIT, BuRNN1.1)
+    description: >-
+      Share of land burned each year, simulated by three fire-enabled vegetation models driven by
+      five bias-adjusted CMIP6 GCMs with human ignitions and land use fixed at 2015 levels, so the
+      change reflects climate and CO2 only. The baseline is BuRNN1.1, a model trained on
+      satellite burned area (the process models differ up to 10× in absolute levels); the 2050
+      value applies each member's own relative change to it.
+
   - id: crop_suitability
     name: Staple-crop suitability
     theme: food
@@ -209,9 +231,30 @@ indicators:
     method: gaez
     variable: suHr_max
     aggregation: best rain-fed high-input suitability of wheat, maize, wetland rice, soybean, sorghum
-    baseline_period: 1981-2010; future = 2041-2070
+    baseline_period: 1981-2010 (GAEZ); 2050 change from ISIMIP3b crop models (2041-2060 vs 1995-2014)
     bounds: [0, 10000]
     source: gaez_v4
-    licence: CC BY-NC-SA 3.0 IGO
-    citation: FAO & IIASA (2021)
-    description: How well the land can grow at least one major staple crop under rain-fed conditions.
+    licence: CC BY-NC-SA 3.0 IGO (GAEZ); CC0 1.0 (ISIMIP3b)
+    citation: FAO & IIASA (2021); ISIMIP3b GGCMI phase 3 (LPJmL, EPIC-IIASA, PEPIC)
+    description: >-
+      How well the land can grow at least one major staple crop under rain-fed conditions today
+      (GAEZ v4), scaled to 2050 by the change in rain-fed staple yields simulated by three crop
+      models driven by five CMIP6 GCMs (with CO2 fertilisation, fixed 2015 management).
+
+  - id: pop_density
+    name: Population density (pressure)
+    theme: pressure
+    units: people/km²
+    direction: lower_is_better
+    method: ssp_population
+    variable: total-population
+    aggregation: people per km² of land; 2050 = present population × SSP growth factor 2020→2050
+    baseline_period: present day (GHS-POP / HRSL); future = 2050 under SSP2, SSP3, SSP5
+    bounds: [0, 100000]
+    source: ssp_population
+    licence: CC0 1.0
+    citation: ISIMIP3b gridded SSP population (Gao 2017/2020, rescaled to national SSP totals)
+    description: >-
+      How crowded a place is and will be. Weight 0 by default: it describes pressure on land,
+      water and housing rather than climate, and including it would favour empty land. Raise it
+      to ask "where is liveable AND not crowded in 2050?".

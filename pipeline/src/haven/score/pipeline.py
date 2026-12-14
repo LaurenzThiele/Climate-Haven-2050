@@ -77,9 +77,19 @@ def load_inputs() -> ScoreInputs:
             rows_fut[s].append(si.normalise(ind, f[s]))
     si.n_today = np.vstack(rows_today)
     si.n_future = {s: np.vstack(r) for s, r in rows_fut.items()}
-    gdp = df["gdp_pc_usd"].to_numpy(dtype=np.float64)
-    si.adaptive = percentile_rank(np.log(np.where(gdp > 0, gdp, np.nan)))
+    si.adaptive = adaptive_capacity(df, load_scoring().adaptive_capacity.source)
     return si
+
+
+def adaptive_capacity(df: pd.DataFrame, source: str) -> Array:
+    """Percentile rank (0–1) of the chosen adaptive-capacity measure of each cell's country."""
+    if source == "ndgain_readiness":
+        from haven.indicators.ndgain import readiness_by_iso3
+
+        r = df["iso3"].map(readiness_by_iso3()).to_numpy(dtype=np.float64)
+        return percentile_rank(r)
+    gdp = df["gdp_pc_usd"].to_numpy(dtype=np.float64)
+    return percentile_rank(np.log(np.where(gdp > 0, gdp, np.nan)))
 
 
 def preset_scores(
@@ -121,6 +131,11 @@ def rankings(
     """Write cell, region, country and decline rankings for one preset and scenario."""
     rc = cfg.rankings
     cols = [f"combined_{scen}", f"haven_{scen}", f"change_{scen}", "haven_today"]
+    # Rankings are about 2050: filter places and weight regions/countries by 2050 population.
+    pop_col = f"population_2050_{scen}"
+    base = base.assign(population_today=base["population"])
+    if pop_col in base.columns:
+        base = base.assign(population=base[pop_col])
     df = pd.concat(
         [
             base[
@@ -129,6 +144,7 @@ def rankings(
                     "lat",
                     "lon",
                     "population",
+                    "population_today",
                     "area_km2",
                     "land_frac",
                     "place",

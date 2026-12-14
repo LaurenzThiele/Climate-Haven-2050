@@ -19,6 +19,7 @@ PROCESSED_DIR: Path = DATA_DIR / "processed"
 DOCS_DIR: Path = REPO_ROOT / "docs"
 FIGURES_DIR: Path = DOCS_DIR / "figures"
 WEB_DATA_DIR: Path = REPO_ROOT / "web" / "public" / "data"
+WEB_REF_DIR: Path = REPO_ROOT / "web" / "tests" / "fixtures"
 
 
 def ensure_dirs() -> None:

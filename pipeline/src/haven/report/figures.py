@@ -25,7 +25,10 @@ from haven.validate.uncertainty import UNCERTAINTY_PATH
 
 log = logging.getLogger(__name__)
 
-SOURCE = "Climate Haven 2050 · NEX-GDDP-CMIP6 (8 models), WRI Aqueduct, FAO GAEZ v4, Copernicus DEM"
+SOURCE = (
+    "Climate Haven 2050 · NEX-GDDP-CMIP6 (8 models), WRI Aqueduct 4.0, ISIMIP3b, FAO GAEZ v4, "
+    "IPCC AR6 sea level, GTSM, Copernicus DEM"
+)
 INK = "#191919"
 MUTED = "#666666"
 HAIR = "#e7e7e7"

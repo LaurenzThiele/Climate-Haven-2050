@@ -35,6 +35,8 @@ MODELS_PATH: Path = PROCESSED_DIR / "h3_r4_future_models.parquet"
 CLIMATE_PATH: Path = PROCESSED_DIR / "h3_r4_climate.parquet"
 ANALOG_VARS = [f"tmean_m{m:02d}" for m in range(1, 13)] + [f"pr_m{m:02d}" for m in range(1, 13)]
 # Changes smaller than this (in indicator units) count as "no change" for sign agreement.
+# Burned share (%/yr) below which a fire member's relative change counts as "no change".
+MIN_BURNED = 0.1
 AGREE_TOL = {"days/yr": 0.5, "nights/yr": 0.5, "days": 0.5, "°C": 0.05, "mm": 1.0, "mm/yr": 5.0}
 
 
@@ -63,6 +65,7 @@ class TableBuilder:
         self.fut: dict[str, NDArray[np.float64]] = {}
         self.models: dict[str, NDArray[np.float64]] = {}
         self.climate: dict[str, NDArray[np.float64]] = {}
+        self._ctx: pd.DataFrame | None = None
 
     # --- NEX-GDDP ensemble ------------------------------------------------------------------
     def add_nex(self, include_future: bool = True) -> None:
@@ -132,26 +135,84 @@ class TableBuilder:
                 # Sea level rises in every AR6 projection: exposure cannot decrease.
                 self.fut[f"{ind.id}__{s}__agree"] = np.ones(len(base))
 
-    # --- GAEZ -------------------------------------------------------------------------------
+    # --- GAEZ × ISIMIP3b crops -----------------------------------------------------------------
     def add_gaez(self, include_future: bool = True) -> None:
-        """Crop suitability: 5 CMIP5 GCMs, deltas against the observation-driven baseline."""
-        from haven.indicators.gaez import GCMS, suitability_h3
+        """Crop suitability: GAEZ baseline scaled by ISIMIP3b member yield ratios (15 members)."""
+        from haven.indicators.gaez import baseline_suitability_h3
+        from haven.indicators.isimip import crop_yield_ratios
 
         ind = next(i for i in self.reg.indicators if i.method == "gaez")
-        data = suitability_h3()
-        base = data["baseline"]
+        base = baseline_suitability_h3()
         self.base[f"{ind.id}__base"] = base
         if include_future:
             lo, hi = _bounds(ind)
+            ratios = crop_yield_ratios()
             for s in self.scenarios:
-                fut = np.vstack([data[f"{s}__{g}"] for g in GCMS])
-                hist = np.tile(base, (len(GCMS), 1))
+                keys = sorted(k for k in ratios if k.startswith(f"{s}__"))
+                fut = np.vstack([base * ratios[k] for k in keys])
+                hist = np.tile(base, (len(keys), 1))
                 r = ensemble_stats(hist, fut, lower=lo, upper=hi, tolerance=50.0)
                 _put(self.fut, ind.id, s, r)
 
+    # --- ISIMIP3b fire ----------------------------------------------------------------------
+    def add_isimip_fire(self, include_future: bool = True) -> None:
+        """Burned area: BuRNN baseline scaled by each member's own relative change (15 members).
+
+        The fire models disagree on absolute burned area by up to an order of magnitude, so the
+        baseline is the ensemble of BuRNN1.1, which is trained on satellite (GFED) burned area,
+        and the 2050 change is multiplicative: A_m = B * F_m / H_m, ratio clipped to [0, 5].
+        """
+        from haven.indicators.isimip import BASELINE_FIRE_MODEL, burned_area
+
+        ind = next(i for i in self.reg.indicators if i.method == "isimip_fire")
+        data = burned_area()
+        members = sorted(k.split("__", 1)[1] for k in data if k.startswith("historical__"))
+        ref = [m for m in members if m.startswith(f"{BASELINE_FIRE_MODEL}__")]
+        lo, hi = _bounds(ind)
+        base = np.clip(np.nanmedian([data[f"historical__{m}"] for m in ref], axis=0), lo, hi)
+        self.base[f"{ind.id}__base"] = base
+        if include_future:
+            for s in self.scenarios:
+                fut = []
+                for m in members:
+                    h, f = data[f"historical__{m}"], data[f"{s}__{m}"]
+                    with np.errstate(divide="ignore", invalid="ignore"):
+                        ratio = np.where(h > MIN_BURNED, f / h, 1.0)
+                    fut.append(base * np.clip(np.nan_to_num(ratio, nan=1.0), 0.0, 5.0))
+                hist = np.tile(base, (len(members), 1))
+                r = ensemble_stats(hist, np.vstack(fut), lower=lo, upper=hi, tolerance=0.1)
+                _put(self.fut, ind.id, s, r)
+
+    # --- SSP population ---------------------------------------------------------------------
+    def add_population(self, include_future: bool = True) -> None:
+        """Population density today and in 2050 per SSP (single projection, no ensemble)."""
+        from haven.indicators.ssp_population import population_2050
+
+        ctx = self.context()
+        land = (ctx["area_km2"] * ctx["land_frac"]).to_numpy()
+        pop = ctx["population"].fillna(0.0).to_numpy()
+        with np.errstate(divide="ignore", invalid="ignore"):
+            dens = np.where(land > 0, pop / land, np.nan)
+        ind = next(i for i in self.reg.indicators if i.method == "ssp_population")
+        self.base[f"{ind.id}__base"] = dens
+        if not include_future:
+            return
+        p50 = population_2050(pop, ctx["iso3"].fillna("").to_numpy(), self.scenarios)
+        for s in self.scenarios:
+            self.base[f"population_2050_{s}"] = p50[s]
+            with np.errstate(divide="ignore", invalid="ignore"):
+                v = np.where(land > 0, p50[s] / land, np.nan)
+            self.fut[f"{ind.id}__{s}__p50"] = v
+            self.fut[f"{ind.id}__{s}__lo"] = v
+            self.fut[f"{ind.id}__{s}__hi"] = v
+            self.fut[f"{ind.id}__{s}__delta"] = v - dens
+            self.fut[f"{ind.id}__{s}__agree"] = np.full(len(v), np.nan)
+
     # --- Context ----------------------------------------------------------------------------
     def context(self) -> pd.DataFrame:
-        """Location, population and administrative attribution."""
+        """Location, population and administrative attribution (computed once)."""
+        if self._ctx is not None:
+            return self._ctx
         from haven.indicators.admin import admin_attributes, nearest_places
         from haven.indicators.population import population_h3
 
@@ -159,6 +220,7 @@ class TableBuilder:
         df = c.merge(population_h3(), on="h3", how="left")
         df = df.merge(admin_attributes(c), on="h3", how="left")
         df = df.merge(nearest_places(c), on="h3", how="left")
+        self._ctx = df
         return df
 
     # --- Output -----------------------------------------------------------------------------
@@ -195,4 +257,8 @@ def build_tables(*, include_future: bool = True, allow_partial: bool = False) ->
         tb.add_coastal(include_future)
     if "gaez" in methods:
         tb.add_gaez(include_future)
+    if "isimip_fire" in methods:
+        tb.add_isimip_fire(include_future)
+    if "ssp_population" in methods:
+        tb.add_population(include_future)
     tb.write(include_future=include_future)

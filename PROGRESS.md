@@ -3,23 +3,25 @@
 Living status file. Read this first when resuming.
 
 ## Current phase
-Phase 10 (final audit). Full 8-model run complete (240/240 NEX jobs, 14:10 UTC); all tables,
-scores, uncertainty, analogues, web data, figures, findings and notebook regenerated from it.
+Data upgrades (v1.1, branch `claude/data-upgrades-1797044374`): SSP3-7.0 added and six source
+upgrades (decisions D28–D39). v1.0 (two scenarios) is on `main`.
 
-## Phase status
-| Phase | Status |
+## Upgrade status
+| Item | Status |
 |---|---|
-| 0 Scaffolding | done (CI green) |
-| 1 Grid + baseline slice | done: H3 r4 grid, mask, DEM, population; QA checks pass |
-| 2 Future + ensemble | done (8 models, all checks pass) |
-| 3 All indicators | done: 13 indicators, aqueduct / coastal / GAEZ cached |
-| 4 Scoring | done |
-| 5 Uncertainty & validation | done (ERA5 r ≥ 0.91; notebook executed) |
-| 6 Analogues | done |
-| 7 Web export | done: gzip assets 13 MB, JS/Python parity test passes |
-| 8 Web app | done; screenshots + GIF in docs/figures/app |
-| 9 Polish | done: README case study, findings, coverage (40 %, docs/coverage.txt) |
-| 10 Final audit | done: clean-clone lint/test/build pass, export byte-identical, CI green |
+| SSP3-7.0 NEX (8 models × 10 years) | done |
+| Aqueduct 4.0 water stress (2050; SSP2-4.5 bridged by warming level) | done |
+| Coastal: GTSM 100-yr levels (CDS) + AR6 regional SLR (Zenodo range reads) | done |
+| ISIMIP3b crops (food 2050) + burned area (new fire indicator) | done |
+| ISIMIP3b runoff vs Aqueduct (evaluation) | done (sign agreement 62 % of cells, 74 % where stress ≥ 2) |
+| ERA5 0.25° validation via CDS | **pending**: jobs queued at CDS since 03:26 UTC, none started; findings still quote the v1.0 1.5° WeatherBench2 check |
+| SSP population 2050 + pressure theme (weight 0) + 2050-population rankings | done |
+| ND-GAIN readiness | loader + option done; zip cannot be fetched automatically (bot-trap 403), GDP proxy stays default |
+| Rebuild tables/scores/uncertainty/analogues/web, docs, screenshots | done (web payload 18.9 MB; parity reference scores moved to web/tests/fixtures) |
+| PR into `main` | open |
 
 ## Remaining steps
-None. v1.0.0 tagged; PR into main opened. Optional upgrades are listed in docs/methodology.md.
+1. When the CDS queue delivers (`era5_climatology`, log in data/interim/logs/era5.log), run
+   `uv run haven uncertainty && haven docs`, update README "Validated" bullet, commit to the PR.
+2. Next idea (not started, waiting for the go-ahead): migration analysis (observed net
+   migration vs Haven change), then housing prices.

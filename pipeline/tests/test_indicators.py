@@ -10,9 +10,10 @@ from shapely.geometry import box
 
 from haven.ensemble.nex_h3 import NEX_GRID, nearest_fill, to_north_up
 from haven.grid.weights import RegularGrid
-from haven.indicators.aqueduct import ARID_LABEL, basin_scores, water_stress_score
-from haven.indicators.coastal import BIN_EDGES, share_below
+from haven.indicators.aqueduct import basin_scores
+from haven.indicators.coastal import BIN_EDGES, nearest_values, share_below
 from haven.indicators.hexagg import ids_to_values, rasterize_ids
+from haven.scenarios import gwl_weight, interpolate_by_warming
 
 
 def test_rasterize_ids_places_polygons_correctly() -> None:
@@ -26,27 +27,27 @@ def test_rasterize_ids_places_polygons_correctly() -> None:
     assert vals[9, 0] == 10.0 and vals[0, 9] == 20.0 and np.isnan(vals[5, 5])
 
 
-def test_water_stress_score_thresholds() -> None:
-    r = np.array([0.0, 0.1, 0.2, 0.4, 0.8, 5.0])
-    np.testing.assert_allclose(water_stress_score(r), [0.0, 1.0, 2.0, 3.0, 4.0, 5.0])
-
-
-def test_basin_scores_baseline_and_arid() -> None:
-    df = pd.DataFrame(
+def test_basin_scores_maps_scenarios_and_interpolates() -> None:
+    baseline = pd.DataFrame({"pfaf_id": [1, 1, 2, 3], "bws_score": [2.0, 2.0, 5.0, -9999.0]})
+    future = pd.DataFrame(
         {
-            "ws4024tr": [0.4, 0.05, 0.3],
-            "ws4024cr": [2.0, 0.0, 1.0],
-            "ws4024tl": ["High", "Low", ARID_LABEL],
-            "ws4028tr": [0.8, 0.05, 0.3],
-            "ws4028cr": [4.0, 0.0, 1.0],
-            "ws4028tl": ["High", "Low", ARID_LABEL],
+            "pfaf_id": [1, 2, 3],
+            "opt50_ws_x_s": [2.0, 5.0, 1.0],
+            "bau50_ws_x_s": [3.0, 5.0, 1.0],
+            "pes50_ws_x_s": [4.0, 5.0, -9999.0],
         }
     )
-    s = basin_scores(df)
-    assert s.loc[0, "baseline"] == pytest.approx(2.0)  # 0.4 / 2 = 0.2 -> score 2
-    assert s.loc[0, "ssp585"] == pytest.approx(4.0)
-    assert s.loc[1, "baseline"] == s.loc[1, "ssp245"]  # undefined change -> no change
-    assert (s.loc[2] == 5.0).all()  # arid and low water use
+    s = basin_scores(baseline, future)
+    assert s.loc[1, "baseline"] == 2.0 and s.loc[1, "ssp370"] == 3.0 and s.loc[1, "ssp585"] == 4.0
+    # SSP2-4.5 lies 75 % of the way from SSP1-2.6 (1.7 °C) to SSP3-7.0 (2.1 °C).
+    assert s.loc[1, "ssp245"] == pytest.approx(2.75)
+    assert (s.loc[2] == 5.0).all()  # arid and low water use stays at the maximum
+    assert np.isnan(s.loc[3, "baseline"]) and np.isnan(s.loc[3, "ssp585"])
+
+
+def test_gwl_weight_matches_ar6_best_estimates() -> None:
+    assert gwl_weight("ssp245", "ssp126", "ssp370") == pytest.approx(0.75)
+    np.testing.assert_allclose(interpolate_by_warming([0.0], [4.0]), [3.0])
 
 
 def test_share_below_interpolates_and_bounds() -> None:
@@ -58,6 +59,23 @@ def test_share_below_interpolates_and_bounds() -> None:
     assert share_below(hist, area, -1.0)[0] == pytest.approx(0.0)
     assert share_below(hist, area, 0.05)[0] == pytest.approx(0.05)
     assert share_below(hist, area, 3.0)[0] == pytest.approx(0.10)
+    # Per-cell levels broadcast over the histogram rows.
+    two = np.vstack([hist, hist])
+    np.testing.assert_allclose(
+        share_below(two, np.r_[area, area], np.array([0.05, 3.0])), [0.05, 0.1]
+    )
+
+
+def test_nearest_values_skips_missing_and_far_points() -> None:
+    src_lat = np.array([0.0, 0.0, 10.0])
+    src_lon = np.array([0.0, 1.0, 0.0])
+    vals = np.array([[np.nan, 1.0], [2.0, 3.0], [4.0, 5.0]])
+    out = nearest_values(
+        np.array([0.0, 9.0, 30.0]), np.array([0.1, 0.0, 0.0]), src_lat, src_lon, vals
+    )
+    np.testing.assert_allclose(out[0], [2.0, 3.0])  # nearest point has a NaN -> next finite one
+    np.testing.assert_allclose(out[1], [4.0, 5.0])
+    assert np.isnan(out[2]).all()  # > 400 km from any source point
 
 
 def test_to_north_up_orientation() -> None:
