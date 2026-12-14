@@ -73,7 +73,7 @@ pipeline/src/haven/
   export/        web assets (typed arrays, TopoJSON outlines via mapshaper)
   report/        key findings for the How it works page
 web/             Vite + TypeScript app (MapLibre, deck.gl, topojson-client, h3-js)
-screenshots/     the README GIF (`make screenshots`)
+screenshots/     the README GIF
 ```
 
 ## Licence

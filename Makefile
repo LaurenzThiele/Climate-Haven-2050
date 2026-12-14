@@ -5,7 +5,7 @@ RUN := $(UV) run
 WORKERS ?= 3
 
 .PHONY: help setup lint format typecheck test coverage all grid nex baseline future \
-        regions score uncertainty analogs export findings web web-dev web-build screenshots clean
+        regions score uncertainty analogs export findings web web-dev web-build clean
 
 help:  ## Show this help
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN{FS=":.*?## "}{printf "  %-14s %s\n",$$1,$$2}'
@@ -66,9 +66,6 @@ web-build: ## Build the static web app (web/dist)
 
 web-dev:  ## Vite dev server
 	cd web && npm run dev
-
-screenshots:  ## README GIF into screenshots/ (needs `make web-dev` running)
-	node web/scripts/screenshot.cjs http://localhost:5173/
 
 all: findings web-build  ## Full rebuild (pipeline + web)
 

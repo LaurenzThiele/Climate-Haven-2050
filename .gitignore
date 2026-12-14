@@ -5,13 +5,8 @@ __pycache__/
 .ruff_cache/
 .pytest_cache/
 .coverage
-htmlcov/
 coverage.xml
-.ipynb_checkpoints/
-data/raw/
-data/interim/
-data/processed/*
-!data/processed/.gitkeep
+data/
 web/node_modules/
 web/dist/
 *.part
