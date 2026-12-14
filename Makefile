@@ -67,7 +67,7 @@ web-build: ## Build the static web app (web/dist)
 web-dev:  ## Vite dev server
 	cd web && npm run dev
 
-screenshots:  ## App screenshots into docs/screenshots (needs `make web-dev` running)
+screenshots:  ## App screenshots into screenshots/ (needs `make web-dev` running)
 	node web/scripts/screenshot.cjs http://localhost:5173/
 
 all: findings web-build  ## Full rebuild (pipeline + web)

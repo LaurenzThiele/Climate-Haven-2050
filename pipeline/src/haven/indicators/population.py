@@ -9,7 +9,7 @@ Australia, Iran, Myanmar, Sudan, Ukraine, ...). For every country where HRSL cap
 Natural Earth population estimate (``POP_EST``, ~2019), cells take their 2020 population from the
 ISIMIP3b gridded population (15′, census-calibrated), aggregated with exact area weights. An
 earlier built-up-area (ESA WorldCover) allocation placed far too many people on the built-up North
-China Plain and too few in Sichuan (D41). The ``pop_source`` column records which method was used.
+China Plain and too few in Sichuan. The ``pop_source`` column records which method was used.
 """
 
 from __future__ import annotations

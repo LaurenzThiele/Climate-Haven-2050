@@ -43,7 +43,8 @@ def _read(rel: str) -> NDArray[np.float64]:
         a = ds.read(1).astype(np.float64)
     # -9 marks ocean. -1 covers land GAEZ excludes from crop modelling (hot and cold deserts,
     # boreal and polar zones: no length of growing period), which is "not suitable" (0), not
-    # missing; see docs/DECISIONS.md.
+    # missing. Treating it as missing would drop food from the score exactly where it is worst
+    # (it coincides with the Sahara, Siberia, northern Canada and central Australia).
     a[a == -1] = 0.0
     a[a < 0] = np.nan
     return a
