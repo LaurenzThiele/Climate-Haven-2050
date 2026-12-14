@@ -977,13 +977,11 @@ async function main(): Promise<void> {
     renderLanding();
     if (st.mode === "answer" && st.target) openAnswer(st.target);
     $("#loading").hidden = true;
-    // While idle: the other scenarios, so switching is instant, and the districts, so the first
-    // zoom past ADM2_ZOOM is smooth.
+    // While idle: the other scenarios, one at a time, so switching is instant. The districts
+    // (2.2 MB) are fetched only when someone zooms towards them (see the zoom handler).
     setTimeout(() => {
-      // One at a time, so each finishes as early as possible.
       void m.scenarios.reduce<Promise<unknown>>((p, sc) => p.then(() => ds.loadScenario(sc.id)), Promise.resolve());
     }, 500);
-    setTimeout(ensureAdm2, 1500);
   });
 }
 
