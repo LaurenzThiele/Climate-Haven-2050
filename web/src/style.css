@@ -38,6 +38,7 @@ small { font-size: 12px; }
 
 #map { position: fixed; inset: 0; }
 body[data-mode="landing"] #map { pointer-events: none; }
+body[data-mode="landing"] .maplibregl-ctrl-bottom-right { display: none; } /* the landing map is a backdrop */
 body[data-mode="answer"] #map { right: var(--sheet); }
 
 /* ---------- top bar ---------- */
@@ -120,6 +121,9 @@ body[data-mode="landing"] #search-top { display: none; }
 .findings div { background: rgba(15, 26, 20, 0.78); backdrop-filter: blur(8px); border-radius: 14px; padding: 14px 16px; font-size: 14px; line-height: 1.35; color: var(--pale-2); box-shadow: inset 0 0 0 1px rgba(241, 244, 236, 0.08); }
 .findings b { display: block; font: 700 32px/1 var(--display); color: var(--pale); margin-bottom: 6px; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .findings a { color: var(--pale); }
+.findings h3 { font: 700 17px/1.2 var(--display); color: var(--pale); margin: 0 0 8px; letter-spacing: -0.01em; }
+.findings ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.findings li strong { display: block; color: var(--pale); font-weight: 600; }
 .tickets { position: absolute; left: 0; right: 0; bottom: 0; display: flex; border-top: 1px solid rgba(241, 244, 236, 0.16); overflow-x: auto; scrollbar-width: none; }
 .ticket { flex: 1 0 160px; padding: 16px 24px 22px; border: 0; border-right: 1px solid rgba(241, 244, 236, 0.12); background: none; color: var(--pale); text-align: left; cursor: pointer; }
 .ticket:hover { background: rgba(241, 244, 236, 0.05); }
@@ -302,12 +306,17 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-sp
 
 /* ---------- methodology page ---------- */
 body.doc { overflow: auto; background: var(--room); color: var(--ink); font-size: 16px; line-height: 1.6; }
-body.doc article { max-width: 780px; margin: 0 auto; padding: 40px 24px 80px; }
-body.doc h1 { font: 800 56px/1 var(--display); letter-spacing: -0.035em; margin: 24px 0 18px; }
+body.doc .topbar { position: sticky; background: var(--night); box-shadow: 0 1px 0 rgba(241, 244, 236, 0.08); }
+body.doc .topbar nav a[aria-current="page"] { opacity: 1; font-weight: 600; box-shadow: 0 2px 0 var(--signal); }
+.doc-hero { background: var(--night); color: var(--pale); padding: 64px 24px 56px; }
+.doc-hero .inner { max-width: 732px; margin: 0 auto; }
+.doc-hero h1 { font: 800 clamp(48px, 6vw, 84px)/0.92 var(--display); letter-spacing: -0.04em; margin: 0 0 20px; }
+body.doc .doc-hero .lede { color: var(--pale-2); margin: 0; max-width: 36em; }
+body.doc article { max-width: 780px; margin: 0 auto; padding: 32px 24px 80px; }
 body.doc h2 { font: 800 32px/1.1 var(--display); letter-spacing: -0.025em; margin: 48px 0 12px; }
 body.doc h3 { font: 700 20px var(--display); margin: 28px 0 8px; }
 body.doc .lede { font-size: 19px; color: var(--muted); }
-body.doc a { color: var(--signal); }
+body.doc article a { color: var(--signal); }
 body.doc .toc { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; background: var(--raised); border-radius: 12px; padding: 12px 16px; }
 body.doc dt { font-weight: 700; margin-top: 12px; }
 body.doc dd { margin-left: 0; }

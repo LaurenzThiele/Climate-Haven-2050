@@ -79,6 +79,13 @@ const VIEW_HINTS: Record<View, string> = {
   change: "How each region's Haven score moves from 1995–2014 to 2041–2060.",
 };
 
+// One line per scenario for the landing card.
+const SCEN_BLURB: Record<string, string> = {
+  ssp245: "roughly where today's policies lead",
+  ssp370: "regional rivalry and slow progress",
+  ssp585: "a stress test, not an expected outcome",
+};
+
 // Example places on the landing page (searched by name; skipped if absent).
 const TICKETS = ["Phoenix", "Lagos", "Delhi", "Madrid", "Munich", "Toronto", "Jakarta", "Melbourne"];
 
@@ -223,6 +230,11 @@ async function main(): Promise<void> {
   });
 
   const tooltip = $("#tooltip");
+  // deck.gl only reports hover while the pointer is on the canvas; leaving onto a panel or the
+  // search list must hide the tooltip too.
+  map.getCanvasContainer().addEventListener("mouseleave", () => {
+    tooltip.hidden = true;
+  });
   const adm1 = ds.levels.adm1;
   const nAdm1 = adm1.ptr.length - 1;
   const regionColors = new Uint8Array(nAdm1 * 4);
@@ -798,6 +810,7 @@ async function main(): Promise<void> {
         )
         .join("");
       list.hidden = hits.length === 0;
+      if (hits.length) tooltip.hidden = true;
       input.setAttribute("aria-expanded", String(hits.length > 0));
       if (active >= 0) input.setAttribute("aria-activedescendant", `${listId}-${active}`);
       else input.removeAttribute("aria-activedescendant");
@@ -900,7 +913,10 @@ async function main(): Promise<void> {
       if (d * 100 <= -1) worse += p;
     }
     $("#findings").innerHTML = `
-      <div><b>${Math.round((100 * worse) / all)} %</b>of people in 2050 live where the climate gets less liveable (${escapeHtml(scenLabel())}). <a href="#m=explore&amp;view=change" data-go2="change">See the map</a></div>`;
+      <div><b>${Math.round((100 * worse) / all)} %</b>of people in 2050 live where the climate gets less liveable (${escapeHtml(scenLabel())}). <a href="#m=explore&amp;view=change" data-go2="change">See the map</a></div>
+      <div class="scen-card"><h3>Three possible futures</h3><ul>${m.scenarios
+        .map((x) => `<li><strong>${escapeHtml(SCEN_WORDS[x.id] ?? x.label)}</strong> ${escapeHtml(x.label)}: ${escapeHtml(SCEN_BLURB[x.id] ?? "")}</li>`)
+        .join("")}</ul></div>`;
     const seen = new Set<string>();
     const tickets: string[] = [];
     for (const name of TICKETS) {
