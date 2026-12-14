@@ -1,15 +1,11 @@
+import "@fontsource-variable/bricolage-grotesque";
+import "@fontsource/figtree/400.css";
+import "@fontsource/figtree/600.css";
+import "@fontsource/figtree/700.css";
 import "./style.css";
 
 import type { Manifest } from "./data";
 import { escapeHtml } from "./format";
-
-const stored = localStorage.getItem("haven-theme");
-document.documentElement.dataset.theme =
-  stored === "light" || stored === "dark"
-    ? stored
-    : matchMedia("(prefers-color-scheme: dark)").matches
-      ? "dark"
-      : "light";
 
 async function main(): Promise<void> {
   const base = `${import.meta.env.BASE_URL}data/`;

@@ -2619,8 +2619,8 @@
   "ssp245.bin.gz": 4227256,
   "ssp370.bin.gz": 4242375,
   "ssp585.bin.gz": 4270778,
-  "adm1.topo.json.gz": 375265,
-  "adm2.topo.json.gz": 2021468
+  "adm1.topo.json.gz": 310218,
+  "adm2.topo.json.gz": 2194612
  },
  "raw_sizes": {
   "cells.bin": 609488,
@@ -2631,8 +2631,8 @@
   "ssp245.bin": 8837674,
   "ssp370.bin": 8837674,
   "ssp585.bin": 8837674,
-  "adm1.topo.json": 1368521,
-  "adm2.topo.json": 8704087
+  "adm1.topo.json": 1146482,
+  "adm2.topo.json": 9356699
  },
  "attribution": [
   {

@@ -119,8 +119,9 @@ top came from Natural Earth, so the two drifted apart, and neighbouring fills le
 export now writes `adm1.topo.json` and `adm2.topo.json` with mapshaper (pinned in
 `web/package.json`), simplified on the shared topology; the browser draws fills, region borders
 and country borders from the same arcs, and the Natural Earth basemap is gone. ADM2 districts
-replace the ADM1 fills from zoom 4.5 (outlines load on first use). To stay under the 20 MB budget
-ADM1 keeps 1.5 % of vertices and ADM2 0.8 % (Visvalingam, weighted), on a ~1 km grid.
+replace the ADM1 fills from zoom 4.5 (outlines load on first use). Both levels are simplified to
+the same 4 km distance tolerance on a ~1.3 km grid, so the districts are never coarser than the
+regions (a percentage of vertices left ADM2 visibly coarser); that is what fits the 20 MB budget.
 
 The map has two views: *Haven 2050* and *Change*. The today/2050 toggle is gone because Change
 already shows the difference, and the Confidence view is gone because model agreement is shown

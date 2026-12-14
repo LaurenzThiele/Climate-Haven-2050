@@ -7,15 +7,29 @@
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><g fill='%237B4FD0'><path d='M5 17a11 11 0 0 1 22 0z'/><rect x='3' y='20' width='26' height='3' rx='1.5'/><rect x='8' y='25.5' width='16' height='3' rx='1.5'/></g></svg>" />
   </head>
   <body class="doc">
+    <header class="topbar">
+      <a class="wordmark" href="index.html">
+        <svg viewBox="3 6 26 22.5" aria-hidden="true" fill="currentColor"><path d="M5 17a11 11 0 0 1 22 0z"/><rect x="3" y="20" width="26" height="3" rx="1.5"/><rect x="8" y="25.5" width="16" height="3" rx="1.5"/></svg>
+        Climate Haven 2050
+      </a>
+      <nav aria-label="Main">
+        <a href="index.html">Your place</a>
+        <a href="index.html#m=explore&amp;view=change">Explore the map</a>
+        <a href="about.html" aria-current="page">How it works</a>
+      </nav>
+    </header>
+    <header class="doc-hero">
+      <div class="inner">
+        <h1>How it works</h1>
+        <p class="lede">
+          Climate Haven 2050 asks where on Earth the climate is likely to be most stable and liveable
+          around 2050, and how sure we can be. It combines 13 open indicators for today (1995–2014)
+          and for 2041–2060 under three emissions scenarios, computed on a global grid of 76,000 cells
+          of about 1,770 km² each and shown for administrative regions and districts.
+        </p>
+      </div>
+    </header>
     <article>
-      <p><a href="index.html">← Back to the map</a></p>
-      <h1>Methodology &amp; data</h1>
-      <p class="lede">
-        Climate Haven 2050 asks where on Earth the climate is likely to be most stable and liveable
-        around 2050, and how sure we can be. It combines 13 open indicators for today (1995–2014)
-        and for 2041–2060 under two emissions scenarios, on a global grid of 76,000 hexagons of
-        about 1,770 km² each (H3 resolution 4).
-      </p>
 
       <nav class="toc" aria-label="Contents">
         <a href="#findings">Findings</a> <a href="#scores">Scores</a> <a href="#climate">Climate data</a>
@@ -29,7 +43,7 @@
       </section>
 
       <section id="scores">
-        <h2>The three views</h2>
+        <h2>The scores</h2>
         <dl>
           <dt>Haven score (0–100)</dt>
           <dd>
@@ -42,7 +56,11 @@
             theme the indicators share its weight equally.
           </dd>
           <dt>Change</dt>
-          <dd>Haven 2050 minus Haven today, in score points. Red means the place becomes less liveable.</dd>
+          <dd>
+            Haven 2050 minus Haven today, in score points. Red means the place becomes less liveable.
+            On the map, the Haven view is coloured around the typical region (red below, blue above)
+            and the Change view around zero.
+          </dd>
           <dt>Model agreement</dt>
           <dd>
             The share of the eight climate models whose own Haven change points the same way as the
@@ -75,9 +93,10 @@
           changes.
         </p>
         <p>
-          <strong>Scenarios.</strong> SSP2-4.5 is an intermediate pathway close to current policies.
-          SSP5-8.5 is a high-end stress test, not an expected outcome. By 2050 the two have not yet
-          diverged strongly; most of the difference comes after mid-century.
+          <strong>Scenarios.</strong> SSP2-4.5 is an intermediate pathway close to current policies,
+          SSP3-7.0 a world of regional rivalry with high emissions, and SSP5-8.5 a high-end stress
+          test, not an expected outcome. By 2050 they have not yet diverged strongly; most of the
+          difference comes after mid-century.
         </p>
       </section>
 

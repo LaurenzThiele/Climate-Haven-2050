@@ -30,9 +30,10 @@ from haven.regions import Regions, load_units
 
 log = logging.getLogger(__name__)
 
-# Share of vertices kept (Visvalingam, weighted) and TopoJSON grid (world bbox / steps): ADM1 is
-# drawn below zoom ~5, ADM2 up to zoom 7 (~1 km per pixel).
-TOPO = {"adm1": ("1.5%", 40000), "adm2": ("0.8%", 30000)}
+# One distance tolerance for both levels, so zooming in to districts never shows coarser shapes
+# than the regions; TopoJSON grid = world bbox / QUANT steps (~1.3 km). Sized for the 20 MB budget.
+SIMPLIFY_M = 4000
+QUANT = 30000
 WEB_DIR = Path(__file__).resolve().parents[4] / "web"
 SHARE_TOP = 65534
 
@@ -102,13 +103,12 @@ def export_outlines(out_dir: Path, level: str, r: Regions) -> int:
     ):
         raise ValueError(f"{level} outlines do not match the region table; rerun `haven regions`")
     geo = geo.assign(r=np.arange(len(geo), dtype=np.int32))[["r", "geometry"]]
-    pct, quant = TOPO[level]
     path = out_dir / f"{level}.topo.json"
     with tempfile.TemporaryDirectory() as tmp:
         src = Path(tmp) / f"{level}.geojson"
         geo.to_file(src, driver="GeoJSON")
-        cmd = [exe, str(src), "name=" + level, "-simplify", pct, "weighted", "keep-shapes"]
-        cmd += ["-o", f"quantization={quant}", "format=topojson", str(path)]
+        cmd = [exe, str(src), "name=" + level, "-simplify", f"interval={SIMPLIFY_M}", "keep-shapes"]
+        cmd += ["-o", f"quantization={QUANT}", "format=topojson", str(path)]
         subprocess.run(
             cmd,
             check=True,
