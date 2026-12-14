@@ -393,6 +393,8 @@
   "lookup": "lookup.json.gz",
   "base": "base.bin.gz",
   "countries": "countries.geojson.gz",
+  "regions": "regions.bin.gz",
+  "adm1": "adm1.geojson.gz",
   "ssp245": "ssp245.bin.gz",
   "ssp370": "ssp370.bin.gz",
   "ssp585": "ssp585.bin.gz"
@@ -402,191 +404,385 @@
    "population": {
     "offset": 0,
     "length": 76186,
-    "dtype": "f32"
+    "dtype": "f32",
+    "enc": [
+     "shuffle"
+    ]
    },
    "country": {
     "offset": 304744,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "region": {
     "offset": 457116,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "place": {
     "offset": 609488,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "adaptive": {
     "offset": 761860,
     "length": 76186,
     "dtype": "u8"
+   },
+   "migration": {
+    "offset": 838048,
+    "length": 76186,
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    }
   },
   "base": {
    "hot_days.value": {
     "offset": 0,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "hot_days.norm": {
     "offset": 152372,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "humid_heat_days.value": {
     "offset": 304744,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "humid_heat_days.norm": {
     "offset": 457116,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "tropical_nights.value": {
     "offset": 609488,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "tropical_nights.norm": {
     "offset": 761860,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "mean_temp.value": {
     "offset": 914232,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "mean_temp.norm": {
     "offset": 1066604,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "seasonal_range.value": {
     "offset": 1218976,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "seasonal_range.norm": {
     "offset": 1371348,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "frost_days.value": {
     "offset": 1523720,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "frost_days.norm": {
     "offset": 1676092,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "water_stress.value": {
     "offset": 1828464,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "water_stress.norm": {
     "offset": 1980836,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "dry_spells.value": {
     "offset": 2133208,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "dry_spells.norm": {
     "offset": 2285580,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "annual_precip.value": {
     "offset": 2437952,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "heavy_rain.value": {
     "offset": 2590324,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "heavy_rain.norm": {
     "offset": 2742696,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "coastal_exposure.value": {
     "offset": 2895068,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "coastal_exposure.norm": {
     "offset": 3047440,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "fire_weather.value": {
     "offset": 3199812,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "fire_weather.norm": {
     "offset": 3352184,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "burned_area.value": {
     "offset": 3504556,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "burned_area.norm": {
     "offset": 3656928,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "crop_suitability.value": {
     "offset": 3809300,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "crop_suitability.norm": {
     "offset": 3961672,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "pop_density.value": {
     "offset": 4114044,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "pop_density.norm": {
     "offset": 4266416,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
+   }
+  },
+  "regions": {
+   "adm1.ptr": {
+    "offset": 0,
+    "length": 3225,
+    "dtype": "u32",
+    "enc": [
+     "shuffle"
+    ]
+   },
+   "adm1.cell": {
+    "offset": 12900,
+    "length": 104526,
+    "dtype": "u32",
+    "enc": [
+     "delta",
+     "shuffle"
+    ]
+   },
+   "adm1.share": {
+    "offset": 431004,
+    "length": 104526,
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
+   },
+   "adm2.ptr": {
+    "offset": 640056,
+    "length": 49350,
+    "dtype": "u32",
+    "enc": [
+     "shuffle"
+    ]
+   },
+   "adm2.cell": {
+    "offset": 837456,
+    "length": 217690,
+    "dtype": "u32",
+    "enc": [
+     "delta",
+     "shuffle"
+    ]
+   },
+   "adm2.share": {
+    "offset": 1708216,
+    "length": 217690,
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
+   },
+   "adm1.country": {
+    "offset": 2143596,
+    "length": 3224,
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
+   },
+   "adm2.country": {
+    "offset": 2150044,
+    "length": 49349,
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
+   },
+   "adm2.adm1": {
+    "offset": 2248744,
+    "length": 49349,
+    "dtype": "i32",
+    "enc": [
+     "shuffle"
+    ]
    }
   },
   "ssp245": {
    "hot_days.value": {
     "offset": 0,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "hot_days.lo": {
     "offset": 152372,
     "length": 76186,
-    "dtype": "u8"
+    "dtype": "u8",
+    "ref": {
+     "field": "hot_days.value",
+     "sign": -1
+    }
    },
    "hot_days.hi": {
     "offset": 228560,
     "length": 76186,
-    "dtype": "u8"
+    "dtype": "u8",
+    "ref": {
+     "field": "hot_days.value",
+     "sign": 1
+    }
    },
    "hot_days.agree": {
     "offset": 304748,
@@ -596,22 +792,36 @@
    "hot_days.norm": {
     "offset": 380936,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "humid_heat_days.value": {
     "offset": 533308,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "humid_heat_days.lo": {
     "offset": 685680,
     "length": 76186,
-    "dtype": "u8"
+    "dtype": "u8",
+    "ref": {
+     "field": "humid_heat_days.value",
+     "sign": -1
+    }
    },
    "humid_heat_days.hi": {
     "offset": 761868,
     "length": 76186,
-    "dtype": "u8"
+    "dtype": "u8",
+    "ref": {
+     "field": "humid_heat_days.value",
+     "sign": 1
+    }
    },
    "humid_heat_days.agree": {
     "offset": 838056,
@@ -621,22 +831,36 @@
    "humid_heat_days.norm": {
     "offset": 914244,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "tropical_nights.value": {
     "offset": 1066616,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "tropical_nights.lo": {
     "offset": 1218988,
     "length": 76186,
-    "dtype": "u8"
+    "dtype": "u8",
+    "ref": {
+     "field": "tropical_nights.value",
+     "sign": -1
+    }
    },
    "tropical_nights.hi": {
     "offset": 1295176,
     "length": 76186,
-    "dtype": "u8"
+    "dtype": "u8",
+    "ref": {
+     "field": "tropical_nights.value",
+     "sign": 1
+    }
    },
    "tropical_nights.agree": {
     "offset": 1371364,
@@ -646,22 +870,36 @@
    "tropical_nights.norm": {
     "offset": 1447552,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "mean_temp.value": {
     "offset": 1599924,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "mean_temp.lo": {
     "offset": 1752296,
     "length": 76186,
-    "dtype": "u8"
+    "dtype": "u8",
+    "ref": {
+     "field": "mean_temp.value",
+     "sign": -1
+    }
    },
    "mean_temp.hi": {
     "offset": 1828484,
     "length": 76186,
-    "dtype": "u8"
+    "dtype": "u8",
+    "ref": {
+     "field": "mean_temp.value",
+     "sign": 1
+    }
    },
    "mean_temp.agree": {
     "offset": 1904672,
@@ -671,22 +909,36 @@
    "mean_temp.norm": {
     "offset": 1980860,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "seasonal_range.value": {
     "offset": 2133232,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "seasonal_range.lo": {
     "offset": 2285604,
     "length": 76186,
-    "dtype": "u8"
+    "dtype": "u8",
+    "ref": {
+     "field": "seasonal_range.value",
+     "sign": -1
+    }
    },
    "seasonal_range.hi": {
     "offset": 2361792,
     "length": 76186,
-    "dtype": "u8"
+    "dtype": "u8",
+    "ref": {
+     "field": "seasonal_range.value",
+     "sign": 1
+    }
    },
    "seasonal_range.agree": {
     "offset": 2437980,
@@ -696,22 +948,36 @@
    "seasonal_range.norm": {
     "offset": 2514168,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "frost_days.value": {
     "offset": 2666540,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "frost_days.lo": {
     "offset": 2818912,
     "length": 76186,
-    "dtype": "u8"
+    "dtype": "u8",
+    "ref": {
+     "field": "frost_days.value",
+     "sign": -1
+    }
    },
    "frost_days.hi": {
     "offset": 2895100,
     "length": 76186,
-    "dtype": "u8"
+    "dtype": "u8",
+    "ref": {
+     "field": "frost_days.value",
+     "sign": 1
+    }
    },
    "frost_days.agree": {
     "offset": 2971288,
@@ -721,22 +987,36 @@
    "frost_days.norm": {
     "offset": 3047476,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "water_stress.value": {
     "offset": 3199848,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "water_stress.lo": {
     "offset": 3352220,
     "length": 76186,
-    "dtype": "u8"
+    "dtype": "u8",
+    "ref": {
+     "field": "water_stress.value",
+     "sign": -1
+    }
    },
    "water_stress.hi": {
     "offset": 3428408,
     "length": 76186,
-    "dtype": "u8"
+    "dtype": "u8",
+    "ref": {
+     "field": "water_stress.value",
+     "sign": 1
+    }
    },
    "water_stress.agree": {
     "offset": 3504596,
@@ -746,22 +1026,36 @@
    "water_stress.norm": {
     "offset": 3580784,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "dry_spells.value": {
     "offset": 3733156,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "dry_spells.lo": {
     "offset": 3885528,
     "length": 76186,
-    "dtype": "u8"
+    "dtype": "u8",
+    "ref": {
+     "field": "dry_spells.value",
+     "sign": -1
+    }
    },
    "dry_spells.hi": {
     "offset": 3961716,
     "length": 76186,
-    "dtype": "u8"
+    "dtype": "u8",
+    "ref": {
+     "field": "dry_spells.value",
+     "sign": 1
+    }
    },
    "dry_spells.agree": {
     "offset": 4037904,
@@ -771,22 +1065,36 @@
    "dry_spells.norm": {
     "offset": 4114092,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "annual_precip.value": {
     "offset": 4266464,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "annual_precip.lo": {
     "offset": 4418836,
     "length": 76186,
-    "dtype": "u8"
+    "dtype": "u8",
+    "ref": {
+     "field": "annual_precip.value",
+     "sign": -1
+    }
    },
    "annual_precip.hi": {
     "offset": 4495024,
     "length": 76186,
-    "dtype": "u8"
+    "dtype": "u8",
+    "ref": {
+     "field": "annual_precip.value",
+     "sign": 1
+    }
    },
    "annual_precip.agree": {
     "offset": 4571212,
@@ -796,17 +1104,28 @@
    "heavy_rain.value": {
     "offset": 4647400,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "heavy_rain.lo": {
     "offset": 4799772,
     "length": 76186,
-    "dtype": "u8"
+    "dtype": "u8",
+    "ref": {
+     "field": "heavy_rain.value",
+     "sign": -1
+    }
    },
    "heavy_rain.hi": {
     "offset": 4875960,
     "length": 76186,
-    "dtype": "u8"
+    "dtype": "u8",
+    "ref": {
+     "field": "heavy_rain.value",
+     "sign": 1
+    }
    },
    "heavy_rain.agree": {
     "offset": 4952148,
@@ -816,22 +1135,36 @@
    "heavy_rain.norm": {
     "offset": 5028336,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "coastal_exposure.value": {
     "offset": 5180708,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "coastal_exposure.lo": {
     "offset": 5333080,
     "length": 76186,
-    "dtype": "u8"
+    "dtype": "u8",
+    "ref": {
+     "field": "coastal_exposure.value",
+     "sign": -1
+    }
    },
    "coastal_exposure.hi": {
     "offset": 5409268,
     "length": 76186,
-    "dtype": "u8"
+    "dtype": "u8",
+    "ref": {
+     "field": "coastal_exposure.value",
+     "sign": 1
+    }
    },
    "coastal_exposure.agree": {
     "offset": 5485456,
@@ -841,22 +1174,36 @@
    "coastal_exposure.norm": {
     "offset": 5561644,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "fire_weather.value": {
     "offset": 5714016,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "fire_weather.lo": {
     "offset": 5866388,
     "length": 76186,
-    "dtype": "u8"
+    "dtype": "u8",
+    "ref": {
+     "field": "fire_weather.value",
+     "sign": -1
+    }
    },
    "fire_weather.hi": {
     "offset": 5942576,
     "length": 76186,
-    "dtype": "u8"
+    "dtype": "u8",
+    "ref": {
+     "field": "fire_weather.value",
+     "sign": 1
+    }
    },
    "fire_weather.agree": {
     "offset": 6018764,
@@ -866,22 +1213,36 @@
    "fire_weather.norm": {
     "offset": 6094952,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "burned_area.value": {
     "offset": 6247324,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "burned_area.lo": {
     "offset": 6399696,
     "length": 76186,
-    "dtype": "u8"
+    "dtype": "u8",
+    "ref": {
+     "field": "burned_area.value",
+     "sign": -1
+    }
    },
    "burned_area.hi": {
     "offset": 6475884,
     "length": 76186,
-    "dtype": "u8"
+    "dtype": "u8",
+    "ref": {
+     "field": "burned_area.value",
+     "sign": 1
+    }
    },
    "burned_area.agree": {
     "offset": 6552072,
@@ -891,22 +1252,36 @@
    "burned_area.norm": {
     "offset": 6628260,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "crop_suitability.value": {
     "offset": 6780632,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "crop_suitability.lo": {
     "offset": 6933004,
     "length": 76186,
-    "dtype": "u8"
+    "dtype": "u8",
+    "ref": {
+     "field": "crop_suitability.value",
+     "sign": -1
+    }
    },
    "crop_suitability.hi": {
     "offset": 7009192,
     "length": 76186,
-    "dtype": "u8"
+    "dtype": "u8",
+    "ref": {
+     "field": "crop_suitability.value",
+     "sign": 1
+    }
    },
    "crop_suitability.agree": {
     "offset": 7085380,
@@ -916,22 +1291,36 @@
    "crop_suitability.norm": {
     "offset": 7161568,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "pop_density.value": {
     "offset": 7313940,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "pop_density.lo": {
     "offset": 7466312,
     "length": 76186,
-    "dtype": "u8"
+    "dtype": "u8",
+    "ref": {
+     "field": "pop_density.value",
+     "sign": -1
+    }
    },
    "pop_density.hi": {
     "offset": 7542500,
     "length": 76186,
-    "dtype": "u8"
+    "dtype": "u8",
+    "ref": {
+     "field": "pop_density.value",
+     "sign": 1
+    }
    },
    "pop_density.agree": {
     "offset": 7618688,
@@ -941,12 +1330,18 @@
    "pop_density.norm": {
     "offset": 7694876,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "population_2050": {
     "offset": 7847248,
     "length": 76186,
-    "dtype": "f32"
+    "dtype": "f32",
+    "enc": [
+     "shuffle"
+    ]
    },
    "model_top10": {
     "offset": 8151992,
@@ -966,7 +1361,10 @@
    "analog": {
     "offset": 8380556,
     "length": 76186,
-    "dtype": "i32"
+    "dtype": "i32",
+    "enc": [
+     "shuffle"
+    ]
    },
    "analog_dist": {
     "offset": 8685300,
@@ -983,17 +1381,28 @@
    "hot_days.value": {
     "offset": 0,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "hot_days.lo": {
     "offset": 152372,
     "length": 76186,
-    "dtype": "u8"
+    "dtype": "u8",
+    "ref": {
+     "field": "hot_days.value",
+     "sign": -1
+    }
    },
    "hot_days.hi": {
     "offset": 228560,
     "length": 76186,
-    "dtype": "u8"
+    "dtype": "u8",
+    "ref": {
+     "field": "hot_days.value",
+     "sign": 1
+    }
    },
    "hot_days.agree": {
     "offset": 304748,
@@ -1003,22 +1412,36 @@
    "hot_days.norm": {
     "offset": 380936,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "humid_heat_days.value": {
     "offset": 533308,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "humid_heat_days.lo": {
     "offset": 685680,
     "length": 76186,
-    "dtype": "u8"
+    "dtype": "u8",
+    "ref": {
+     "field": "humid_heat_days.value",
+     "sign": -1
+    }
    },
    "humid_heat_days.hi": {
     "offset": 761868,
     "length": 76186,
-    "dtype": "u8"
+    "dtype": "u8",
+    "ref": {
+     "field": "humid_heat_days.value",
+     "sign": 1
+    }
    },
    "humid_heat_days.agree": {
     "offset": 838056,
@@ -1028,22 +1451,36 @@
    "humid_heat_days.norm": {
     "offset": 914244,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "tropical_nights.value": {
     "offset": 1066616,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "tropical_nights.lo": {
     "offset": 1218988,
     "length": 76186,
-    "dtype": "u8"
+    "dtype": "u8",
+    "ref": {
+     "field": "tropical_nights.value",
+     "sign": -1
+    }
    },
    "tropical_nights.hi": {
     "offset": 1295176,
     "length": 76186,
-    "dtype": "u8"
+    "dtype": "u8",
+    "ref": {
+     "field": "tropical_nights.value",
+     "sign": 1
+    }
    },
    "tropical_nights.agree": {
     "offset": 1371364,
@@ -1053,22 +1490,36 @@
    "tropical_nights.norm": {
     "offset": 1447552,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "mean_temp.value": {
     "offset": 1599924,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "mean_temp.lo": {
     "offset": 1752296,
     "length": 76186,
-    "dtype": "u8"
+    "dtype": "u8",
+    "ref": {
+     "field": "mean_temp.value",
+     "sign": -1
+    }
    },
    "mean_temp.hi": {
     "offset": 1828484,
     "length": 76186,
-    "dtype": "u8"
+    "dtype": "u8",
+    "ref": {
+     "field": "mean_temp.value",
+     "sign": 1
+    }
    },
    "mean_temp.agree": {
     "offset": 1904672,
@@ -1078,22 +1529,36 @@
    "mean_temp.norm": {
     "offset": 1980860,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "seasonal_range.value": {
     "offset": 2133232,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "seasonal_range.lo": {
     "offset": 2285604,
     "length": 76186,
-    "dtype": "u8"
+    "dtype": "u8",
+    "ref": {
+     "field": "seasonal_range.value",
+     "sign": -1
+    }
    },
    "seasonal_range.hi": {
     "offset": 2361792,
     "length": 76186,
-    "dtype": "u8"
+    "dtype": "u8",
+    "ref": {
+     "field": "seasonal_range.value",
+     "sign": 1
+    }
    },
    "seasonal_range.agree": {
     "offset": 2437980,
@@ -1103,22 +1568,36 @@
    "seasonal_range.norm": {
     "offset": 2514168,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "frost_days.value": {
     "offset": 2666540,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "frost_days.lo": {
     "offset": 2818912,
     "length": 76186,
-    "dtype": "u8"
+    "dtype": "u8",
+    "ref": {
+     "field": "frost_days.value",
+     "sign": -1
+    }
    },
    "frost_days.hi": {
     "offset": 2895100,
     "length": 76186,
-    "dtype": "u8"
+    "dtype": "u8",
+    "ref": {
+     "field": "frost_days.value",
+     "sign": 1
+    }
    },
    "frost_days.agree": {
     "offset": 2971288,
@@ -1128,22 +1607,36 @@
    "frost_days.norm": {
     "offset": 3047476,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "water_stress.value": {
     "offset": 3199848,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "water_stress.lo": {
     "offset": 3352220,
     "length": 76186,
-    "dtype": "u8"
+    "dtype": "u8",
+    "ref": {
+     "field": "water_stress.value",
+     "sign": -1
+    }
    },
    "water_stress.hi": {
     "offset": 3428408,
     "length": 76186,
-    "dtype": "u8"
+    "dtype": "u8",
+    "ref": {
+     "field": "water_stress.value",
+     "sign": 1
+    }
    },
    "water_stress.agree": {
     "offset": 3504596,
@@ -1153,22 +1646,36 @@
    "water_stress.norm": {
     "offset": 3580784,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "dry_spells.value": {
     "offset": 3733156,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "dry_spells.lo": {
     "offset": 3885528,
     "length": 76186,
-    "dtype": "u8"
+    "dtype": "u8",
+    "ref": {
+     "field": "dry_spells.value",
+     "sign": -1
+    }
    },
    "dry_spells.hi": {
     "offset": 3961716,
     "length": 76186,
-    "dtype": "u8"
+    "dtype": "u8",
+    "ref": {
+     "field": "dry_spells.value",
+     "sign": 1
+    }
    },
    "dry_spells.agree": {
     "offset": 4037904,
@@ -1178,22 +1685,36 @@
    "dry_spells.norm": {
     "offset": 4114092,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "annual_precip.value": {
     "offset": 4266464,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "annual_precip.lo": {
     "offset": 4418836,
     "length": 76186,
-    "dtype": "u8"
+    "dtype": "u8",
+    "ref": {
+     "field": "annual_precip.value",
+     "sign": -1
+    }
    },
    "annual_precip.hi": {
     "offset": 4495024,
     "length": 76186,
-    "dtype": "u8"
+    "dtype": "u8",
+    "ref": {
+     "field": "annual_precip.value",
+     "sign": 1
+    }
    },
    "annual_precip.agree": {
     "offset": 4571212,
@@ -1203,17 +1724,28 @@
    "heavy_rain.value": {
     "offset": 4647400,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "heavy_rain.lo": {
     "offset": 4799772,
     "length": 76186,
-    "dtype": "u8"
+    "dtype": "u8",
+    "ref": {
+     "field": "heavy_rain.value",
+     "sign": -1
+    }
    },
    "heavy_rain.hi": {
     "offset": 4875960,
     "length": 76186,
-    "dtype": "u8"
+    "dtype": "u8",
+    "ref": {
+     "field": "heavy_rain.value",
+     "sign": 1
+    }
    },
    "heavy_rain.agree": {
     "offset": 4952148,
@@ -1223,22 +1755,36 @@
    "heavy_rain.norm": {
     "offset": 5028336,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "coastal_exposure.value": {
     "offset": 5180708,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "coastal_exposure.lo": {
     "offset": 5333080,
     "length": 76186,
-    "dtype": "u8"
+    "dtype": "u8",
+    "ref": {
+     "field": "coastal_exposure.value",
+     "sign": -1
+    }
    },
    "coastal_exposure.hi": {
     "offset": 5409268,
     "length": 76186,
-    "dtype": "u8"
+    "dtype": "u8",
+    "ref": {
+     "field": "coastal_exposure.value",
+     "sign": 1
+    }
    },
    "coastal_exposure.agree": {
     "offset": 5485456,
@@ -1248,22 +1794,36 @@
    "coastal_exposure.norm": {
     "offset": 5561644,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "fire_weather.value": {
     "offset": 5714016,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "fire_weather.lo": {
     "offset": 5866388,
     "length": 76186,
-    "dtype": "u8"
+    "dtype": "u8",
+    "ref": {
+     "field": "fire_weather.value",
+     "sign": -1
+    }
    },
    "fire_weather.hi": {
     "offset": 5942576,
     "length": 76186,
-    "dtype": "u8"
+    "dtype": "u8",
+    "ref": {
+     "field": "fire_weather.value",
+     "sign": 1
+    }
    },
    "fire_weather.agree": {
     "offset": 6018764,
@@ -1273,22 +1833,36 @@
    "fire_weather.norm": {
     "offset": 6094952,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "burned_area.value": {
     "offset": 6247324,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "burned_area.lo": {
     "offset": 6399696,
     "length": 76186,
-    "dtype": "u8"
+    "dtype": "u8",
+    "ref": {
+     "field": "burned_area.value",
+     "sign": -1
+    }
    },
    "burned_area.hi": {
     "offset": 6475884,
     "length": 76186,
-    "dtype": "u8"
+    "dtype": "u8",
+    "ref": {
+     "field": "burned_area.value",
+     "sign": 1
+    }
    },
    "burned_area.agree": {
     "offset": 6552072,
@@ -1298,22 +1872,36 @@
    "burned_area.norm": {
     "offset": 6628260,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "crop_suitability.value": {
     "offset": 6780632,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "crop_suitability.lo": {
     "offset": 6933004,
     "length": 76186,
-    "dtype": "u8"
+    "dtype": "u8",
+    "ref": {
+     "field": "crop_suitability.value",
+     "sign": -1
+    }
    },
    "crop_suitability.hi": {
     "offset": 7009192,
     "length": 76186,
-    "dtype": "u8"
+    "dtype": "u8",
+    "ref": {
+     "field": "crop_suitability.value",
+     "sign": 1
+    }
    },
    "crop_suitability.agree": {
     "offset": 7085380,
@@ -1323,22 +1911,36 @@
    "crop_suitability.norm": {
     "offset": 7161568,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "pop_density.value": {
     "offset": 7313940,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "pop_density.lo": {
     "offset": 7466312,
     "length": 76186,
-    "dtype": "u8"
+    "dtype": "u8",
+    "ref": {
+     "field": "pop_density.value",
+     "sign": -1
+    }
    },
    "pop_density.hi": {
     "offset": 7542500,
     "length": 76186,
-    "dtype": "u8"
+    "dtype": "u8",
+    "ref": {
+     "field": "pop_density.value",
+     "sign": 1
+    }
    },
    "pop_density.agree": {
     "offset": 7618688,
@@ -1348,12 +1950,18 @@
    "pop_density.norm": {
     "offset": 7694876,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "population_2050": {
     "offset": 7847248,
     "length": 76186,
-    "dtype": "f32"
+    "dtype": "f32",
+    "enc": [
+     "shuffle"
+    ]
    },
    "model_top10": {
     "offset": 8151992,
@@ -1373,7 +1981,10 @@
    "analog": {
     "offset": 8380556,
     "length": 76186,
-    "dtype": "i32"
+    "dtype": "i32",
+    "enc": [
+     "shuffle"
+    ]
    },
    "analog_dist": {
     "offset": 8685300,
@@ -1390,17 +2001,28 @@
    "hot_days.value": {
     "offset": 0,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "hot_days.lo": {
     "offset": 152372,
     "length": 76186,
-    "dtype": "u8"
+    "dtype": "u8",
+    "ref": {
+     "field": "hot_days.value",
+     "sign": -1
+    }
    },
    "hot_days.hi": {
     "offset": 228560,
     "length": 76186,
-    "dtype": "u8"
+    "dtype": "u8",
+    "ref": {
+     "field": "hot_days.value",
+     "sign": 1
+    }
    },
    "hot_days.agree": {
     "offset": 304748,
@@ -1410,22 +2032,36 @@
    "hot_days.norm": {
     "offset": 380936,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "humid_heat_days.value": {
     "offset": 533308,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "humid_heat_days.lo": {
     "offset": 685680,
     "length": 76186,
-    "dtype": "u8"
+    "dtype": "u8",
+    "ref": {
+     "field": "humid_heat_days.value",
+     "sign": -1
+    }
    },
    "humid_heat_days.hi": {
     "offset": 761868,
     "length": 76186,
-    "dtype": "u8"
+    "dtype": "u8",
+    "ref": {
+     "field": "humid_heat_days.value",
+     "sign": 1
+    }
    },
    "humid_heat_days.agree": {
     "offset": 838056,
@@ -1435,22 +2071,36 @@
    "humid_heat_days.norm": {
     "offset": 914244,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "tropical_nights.value": {
     "offset": 1066616,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "tropical_nights.lo": {
     "offset": 1218988,
     "length": 76186,
-    "dtype": "u8"
+    "dtype": "u8",
+    "ref": {
+     "field": "tropical_nights.value",
+     "sign": -1
+    }
    },
    "tropical_nights.hi": {
     "offset": 1295176,
     "length": 76186,
-    "dtype": "u8"
+    "dtype": "u8",
+    "ref": {
+     "field": "tropical_nights.value",
+     "sign": 1
+    }
    },
    "tropical_nights.agree": {
     "offset": 1371364,
@@ -1460,22 +2110,36 @@
    "tropical_nights.norm": {
     "offset": 1447552,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "mean_temp.value": {
     "offset": 1599924,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "mean_temp.lo": {
     "offset": 1752296,
     "length": 76186,
-    "dtype": "u8"
+    "dtype": "u8",
+    "ref": {
+     "field": "mean_temp.value",
+     "sign": -1
+    }
    },
    "mean_temp.hi": {
     "offset": 1828484,
     "length": 76186,
-    "dtype": "u8"
+    "dtype": "u8",
+    "ref": {
+     "field": "mean_temp.value",
+     "sign": 1
+    }
    },
    "mean_temp.agree": {
     "offset": 1904672,
@@ -1485,22 +2149,36 @@
    "mean_temp.norm": {
     "offset": 1980860,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "seasonal_range.value": {
     "offset": 2133232,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "seasonal_range.lo": {
     "offset": 2285604,
     "length": 76186,
-    "dtype": "u8"
+    "dtype": "u8",
+    "ref": {
+     "field": "seasonal_range.value",
+     "sign": -1
+    }
    },
    "seasonal_range.hi": {
     "offset": 2361792,
     "length": 76186,
-    "dtype": "u8"
+    "dtype": "u8",
+    "ref": {
+     "field": "seasonal_range.value",
+     "sign": 1
+    }
    },
    "seasonal_range.agree": {
     "offset": 2437980,
@@ -1510,22 +2188,36 @@
    "seasonal_range.norm": {
     "offset": 2514168,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "frost_days.value": {
     "offset": 2666540,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "frost_days.lo": {
     "offset": 2818912,
     "length": 76186,
-    "dtype": "u8"
+    "dtype": "u8",
+    "ref": {
+     "field": "frost_days.value",
+     "sign": -1
+    }
    },
    "frost_days.hi": {
     "offset": 2895100,
     "length": 76186,
-    "dtype": "u8"
+    "dtype": "u8",
+    "ref": {
+     "field": "frost_days.value",
+     "sign": 1
+    }
    },
    "frost_days.agree": {
     "offset": 2971288,
@@ -1535,22 +2227,36 @@
    "frost_days.norm": {
     "offset": 3047476,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "water_stress.value": {
     "offset": 3199848,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "water_stress.lo": {
     "offset": 3352220,
     "length": 76186,
-    "dtype": "u8"
+    "dtype": "u8",
+    "ref": {
+     "field": "water_stress.value",
+     "sign": -1
+    }
    },
    "water_stress.hi": {
     "offset": 3428408,
     "length": 76186,
-    "dtype": "u8"
+    "dtype": "u8",
+    "ref": {
+     "field": "water_stress.value",
+     "sign": 1
+    }
    },
    "water_stress.agree": {
     "offset": 3504596,
@@ -1560,22 +2266,36 @@
    "water_stress.norm": {
     "offset": 3580784,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "dry_spells.value": {
     "offset": 3733156,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "dry_spells.lo": {
     "offset": 3885528,
     "length": 76186,
-    "dtype": "u8"
+    "dtype": "u8",
+    "ref": {
+     "field": "dry_spells.value",
+     "sign": -1
+    }
    },
    "dry_spells.hi": {
     "offset": 3961716,
     "length": 76186,
-    "dtype": "u8"
+    "dtype": "u8",
+    "ref": {
+     "field": "dry_spells.value",
+     "sign": 1
+    }
    },
    "dry_spells.agree": {
     "offset": 4037904,
@@ -1585,22 +2305,36 @@
    "dry_spells.norm": {
     "offset": 4114092,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "annual_precip.value": {
     "offset": 4266464,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "annual_precip.lo": {
     "offset": 4418836,
     "length": 76186,
-    "dtype": "u8"
+    "dtype": "u8",
+    "ref": {
+     "field": "annual_precip.value",
+     "sign": -1
+    }
    },
    "annual_precip.hi": {
     "offset": 4495024,
     "length": 76186,
-    "dtype": "u8"
+    "dtype": "u8",
+    "ref": {
+     "field": "annual_precip.value",
+     "sign": 1
+    }
    },
    "annual_precip.agree": {
     "offset": 4571212,
@@ -1610,17 +2344,28 @@
    "heavy_rain.value": {
     "offset": 4647400,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "heavy_rain.lo": {
     "offset": 4799772,
     "length": 76186,
-    "dtype": "u8"
+    "dtype": "u8",
+    "ref": {
+     "field": "heavy_rain.value",
+     "sign": -1
+    }
    },
    "heavy_rain.hi": {
     "offset": 4875960,
     "length": 76186,
-    "dtype": "u8"
+    "dtype": "u8",
+    "ref": {
+     "field": "heavy_rain.value",
+     "sign": 1
+    }
    },
    "heavy_rain.agree": {
     "offset": 4952148,
@@ -1630,22 +2375,36 @@
    "heavy_rain.norm": {
     "offset": 5028336,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "coastal_exposure.value": {
     "offset": 5180708,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "coastal_exposure.lo": {
     "offset": 5333080,
     "length": 76186,
-    "dtype": "u8"
+    "dtype": "u8",
+    "ref": {
+     "field": "coastal_exposure.value",
+     "sign": -1
+    }
    },
    "coastal_exposure.hi": {
     "offset": 5409268,
     "length": 76186,
-    "dtype": "u8"
+    "dtype": "u8",
+    "ref": {
+     "field": "coastal_exposure.value",
+     "sign": 1
+    }
    },
    "coastal_exposure.agree": {
     "offset": 5485456,
@@ -1655,22 +2414,36 @@
    "coastal_exposure.norm": {
     "offset": 5561644,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "fire_weather.value": {
     "offset": 5714016,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "fire_weather.lo": {
     "offset": 5866388,
     "length": 76186,
-    "dtype": "u8"
+    "dtype": "u8",
+    "ref": {
+     "field": "fire_weather.value",
+     "sign": -1
+    }
    },
    "fire_weather.hi": {
     "offset": 5942576,
     "length": 76186,
-    "dtype": "u8"
+    "dtype": "u8",
+    "ref": {
+     "field": "fire_weather.value",
+     "sign": 1
+    }
    },
    "fire_weather.agree": {
     "offset": 6018764,
@@ -1680,22 +2453,36 @@
    "fire_weather.norm": {
     "offset": 6094952,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "burned_area.value": {
     "offset": 6247324,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "burned_area.lo": {
     "offset": 6399696,
     "length": 76186,
-    "dtype": "u8"
+    "dtype": "u8",
+    "ref": {
+     "field": "burned_area.value",
+     "sign": -1
+    }
    },
    "burned_area.hi": {
     "offset": 6475884,
     "length": 76186,
-    "dtype": "u8"
+    "dtype": "u8",
+    "ref": {
+     "field": "burned_area.value",
+     "sign": 1
+    }
    },
    "burned_area.agree": {
     "offset": 6552072,
@@ -1705,22 +2492,36 @@
    "burned_area.norm": {
     "offset": 6628260,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "crop_suitability.value": {
     "offset": 6780632,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "crop_suitability.lo": {
     "offset": 6933004,
     "length": 76186,
-    "dtype": "u8"
+    "dtype": "u8",
+    "ref": {
+     "field": "crop_suitability.value",
+     "sign": -1
+    }
    },
    "crop_suitability.hi": {
     "offset": 7009192,
     "length": 76186,
-    "dtype": "u8"
+    "dtype": "u8",
+    "ref": {
+     "field": "crop_suitability.value",
+     "sign": 1
+    }
    },
    "crop_suitability.agree": {
     "offset": 7085380,
@@ -1730,22 +2531,36 @@
    "crop_suitability.norm": {
     "offset": 7161568,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "pop_density.value": {
     "offset": 7313940,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "pop_density.lo": {
     "offset": 7466312,
     "length": 76186,
-    "dtype": "u8"
+    "dtype": "u8",
+    "ref": {
+     "field": "pop_density.value",
+     "sign": -1
+    }
    },
    "pop_density.hi": {
     "offset": 7542500,
     "length": 76186,
-    "dtype": "u8"
+    "dtype": "u8",
+    "ref": {
+     "field": "pop_density.value",
+     "sign": 1
+    }
    },
    "pop_density.agree": {
     "offset": 7618688,
@@ -1755,12 +2570,18 @@
    "pop_density.norm": {
     "offset": 7694876,
     "length": 76186,
-    "dtype": "u16"
+    "dtype": "u16",
+    "enc": [
+     "shuffle"
+    ]
    },
    "population_2050": {
     "offset": 7847248,
     "length": 76186,
-    "dtype": "f32"
+    "dtype": "f32",
+    "enc": [
+     "shuffle"
+    ]
    },
    "model_top10": {
     "offset": 8151992,
@@ -1780,7 +2601,10 @@
    "analog": {
     "offset": 8380556,
     "length": 76186,
-    "dtype": "i32"
+    "dtype": "i32",
+    "enc": [
+     "shuffle"
+    ]
    },
    "analog_dist": {
     "offset": 8685300,
@@ -1794,20 +2618,66 @@
    }
   }
  },
+ "migration": {
+  "range": [
+   -169.14576198964713,
+   244.93372882666227
+  ],
+  "units": "net migrants per 1,000 people per year, 2000–2019",
+  "source": "Global net migration 2000–2019 (admin-2 polygons, annual rates)"
+ },
+ "findings": {
+  "migration": {
+   "world_rate": 1.4482698033984036,
+   "density_rho": 0.14657624848105036,
+   "change_rho": {
+    "ssp245": 0.011540381270415857,
+    "ssp370": 0.018176170765752238,
+    "ssp585": 0.01760351801257736
+   },
+   "fifths_net_m": {
+    "ssp245": [
+     71.15460744761369,
+     78.6714586458461,
+     7.634375726993674,
+     27.362953492350307,
+     39.17764085495171
+    ],
+    "ssp370": [
+     67.16411815382259,
+     86.1143702618584,
+     20.44405379120929,
+     23.574638333559303,
+     26.703855627305902
+    ],
+    "ssp585": [
+     66.98586254327202,
+     78.87874350168848,
+     30.952336785303206,
+     11.772841438140683,
+     35.41125189935109
+    ]
+   }
+  }
+ },
  "sizes": {
   "cells.bin.gz": 104920,
-  "context.bin.gz": 323661,
-  "lookup.json.gz": 71529,
-  "base.bin.gz": 3138662,
-  "ssp245.bin.gz": 4953684,
-  "ssp370.bin.gz": 4961494,
-  "ssp585.bin.gz": 4975987,
+  "context.bin.gz": 466845,
+  "regions.bin.gz": 864847,
+  "adm1.geojson.gz": 890768,
+  "lookup.json.gz": 345366,
+  "base.bin.gz": 2988475,
+  "ssp245.bin.gz": 4227256,
+  "ssp370.bin.gz": 4242375,
+  "ssp585.bin.gz": 4270778,
   "countries.geojson.gz": 322381
  },
  "raw_sizes": {
   "cells.bin": 609488,
-  "context.bin": 838046,
-  "lookup.json": 250268,
+  "context.bin": 990420,
+  "regions.bin": 2446140,
+  "adm1.geojson": 4511200,
+  "lookup.json": 1037976,
   "base.bin": 4418788,
   "ssp245.bin": 8837674,
   "ssp370.bin": 8837674,
@@ -1856,6 +2726,16 @@
    "url": "https://gain.nd.edu/our-work/country-index/download-data/"
   },
   {
+   "name": "geoBoundaries CGAZ (Comprehensive Global Administrative Zones) ADM1 and ADM2",
+   "licence": "Per country, all open with attribution: mostly ODbL 1.0, CC BY 3.0 IGO / 4.0 and public domain; a few CC BY-SA. Per-boundary licences are listed in geoBoundariesOpen-meta.csv. geoBoundaries' own derivative work is CC BY 4.0.",
+   "url": "https://www.geoboundaries.org/"
+  },
+  {
+   "name": "Global net migration 2000–2019 (admin-2 polygons, annual rates)",
+   "licence": "CC BY 4.0",
+   "url": "https://doi.org/10.5281/zenodo.7997134"
+  },
+  {
    "name": "Copernicus DEM GLO-90 (COG)",
    "licence": "Copernicus DEM licence (free, worldwide, for any lawful use with attribution): © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
    "url": "https://registry.opendata.aws/copernicus-dem/"
@@ -1869,11 +2749,6 @@
    "name": "Meta / CIESIN High Resolution Settlement Layer (HRSL) general population v1.5",
    "licence": "CC BY 4.0",
    "url": "https://registry.opendata.aws/dataforgood-fb-hrsl/"
-  },
-  {
-   "name": "ESA WorldCover 10 m 2021 v200 (built-up class, for dasymetric population fallback)",
-   "licence": "CC BY 4.0",
-   "url": "https://registry.opendata.aws/esa-worldcover-vito/"
   },
   {
    "name": "ERA5 at 0.25° — post-processed daily statistics (Tmax, Tmin) and monthly means (T2m, precipitation); validation only",

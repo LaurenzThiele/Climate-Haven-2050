@@ -44,3 +44,59 @@ Newest entries at the bottom. Dates are build dates.
 | D37 | 2026-12-12 | **Population-pressure theme** (people per km² of land, today and 2050) with **weight 0 in every preset**; the Dirichlet weight sampler keeps zero-weight themes at 0. | Weight > 0 by default | Density is not a climate property and a positive default would reward empty land; users can raise it in the app. |
 | D38 | 2026-12-12 | **ND-GAIN readiness supported but not the default** adaptive-capacity source (`adaptive_capacity.source`). | Make ND-GAIN the default | `gain.nd.edu` answers automated requests with a bot-trap 403 even though the host is allowed, so the zip cannot be fetched reproducibly. The loader reads `data/raw/ndgain/ndgain_countryindex_2026.zip` once placed manually and fails loudly if selected without it; GDP per capita remains the default proxy. |
 | D39 | 2026-12-12 | **ISIMIP3b runoff as an evaluation of Aqueduct 4.0** (H08, WaterGAP2-2e, MIROC-INTEG-LAND × 5 GCMs, SSP3-7.0): sign consistency between Aqueduct's stress change and the multi-model runoff change, not an input to the score. | Add runoff as a scored indicator | Aqueduct already integrates supply and demand; scoring runoff too would double-count water. |
+| D40 | 2026-12-12 | **Regions as an aggregation layer, not a new grid.** Scores stay on H3 r4; geoBoundaries CGAZ ADM1 (3,224 units) is a map layer and ADM2 (49,349) is searchable with a details panel. A region value is the population-weighted mean of the cells it overlaps, each cell split by the share of its people living in the region (overlaps measured on a 5′ population raster: HRSL summed to 5′, ISIMIP3b 2020 in the HRSL gap countries, matching the cell population sources — spreading the 15′ ISIMIP grid evenly gave small suburban units the people of the whole city around them; units too small to own a 5′ pixel attach to the cell containing their representative point). The browser recomputes region values from the cell scores, so custom weights work for regions too. Region rankings (Python and web) use this ADM1 aggregation; each cell's region label is the ADM1 unit holding most of its people. | Score admin-2 units directly; ship ADM2 outlines | The climate inputs resolve ~25 km and 74 % of admin-2 units are smaller than one cell, so admin-2 scores would mostly repeat a pixel with false precision. ADM2 outlines would add several MB against the 20 MB budget. geoBoundaries is used because GADM (the basis of most admin datasets, incl. Niva et al.) forbids redistribution; geoBoundaries boundaries are all openly licensed per country (mostly ODbL / CC BY / public domain, a few CC BY-SA). |
+| D41 | 2026-12-12 | **Present-day population outside HRSL from the ISIMIP3b 2020 grid** (supersedes the ESA WorldCover built-up dasymetric fallback). Affects the ~2.1 bn people in countries where HRSL covers < 50 % of the national total (China, Russia, Iran, …). | Keep the built-up allocation | Building the ADM1 layer exposed that the built-up allocation put 162 M people in Shandong and 138 M in Hebei (census ~101 M and ~75 M) and 34 M in Sichuan (~84 M): built-up area is a poor proxy across a country as varied as China. The ISIMIP 2020 grid reproduces provincial totals closely and agrees with HRSL where both exist (India 1,388 vs 1,384 M; USA 329 vs 329 M). Scores and population-weighted results were rebuilt. |
+| D42 | 2026-12-12 | **Observed net migration 2000–2019** from Niva et al. (2023, Zenodo 7997134, CC BY 4.0), admin-2 table (mean of the 20 annual rates). Used as context (web view, details) and for `docs/migration.md`; not part of any score. The analysis uses the 42,621 Niva units directly (scores aggregated to them as in D40); the web shows the rate per cell (people-weighted mean of the overlapping units). | Niva's 5′ gridded rasters | The grid's per-pixel rates are relative to the authors' own population grid, which is not published; with any other population weights the global mean was far from zero (±140 ‰ over 20 years). The admin-2 table passes that check (−0.4 ‰/yr) and is the aggregation level the authors recommend. Only attribute values are used; Niva's GADM-derived polygons are not redistributed. |
+| D43 | 2026-12-12 | **Local house prices from official open sources, as growth 2015–2024 relative to the country** (`haven.housing`, `docs/housing.md`). Finest source per country: RWI-GEO-REDX 1 km grid (DEU), UK HPI local authorities (GBR), FHFA counties (USA), SCB kommuner (SWE), MLIT official land-price points (JPN); OECD regional indices (TL2/TL3) for 16 more countries via `config/housing_oecd_regions.yaml`. Source units reach the cells through the Niva/GADM admin-2 polygons (name match within a country) or their coordinates. Cells carry nominal growth, growth minus the national mean of the same source (pp/yr) and, where levels exist, the level relative to the national mean. Not part of any score. | Zillow ZHVI, Census ACS, Lepetit et al. 192-city levels, Eurostat national HPI | Zillow's terms page refuses automated reads, so its licence could not be checked; ACS needs an API key in the URL, which the credential proxy cannot inject; city snapshots give no growth; national indices say nothing about where in a country. Within-country relative growth removes national inflation, rates and policy and makes indices, mix-adjusted averages and land prices comparable inside a country. RWI forbids redistributing the dataset: only cell aggregates are exported. The OECD licence could not be verified from the build environment and is marked as such in `config/sources.yaml`. |
+
+### D44 — Regions only in the interface; the answer page leads (2026-12-12)
+
+The map shows first-level administrative regions only; the H3 grid stays the computation unit
+(the climate inputs resolve ~25 km) and is explained in the methods, not drawn. The app opens on
+the question "Will your place stay liveable in 2050?" and answers it for a place, region or
+district: verdict and score, the largest indicator shifts with the model range, the climate
+analogue, observed migration (unit, parent region, country, world) and local house prices where
+open data cover at least half of its people. Housing statistics group cells by the *source's*
+country, so border cells filled from a neighbour's data are compared with that neighbour (this
+changed the country count from 26 grid countries to the 20 source countries; ρ moved by <0.01).
+Map clicks are picked through MapLibre's click event, because the interleaved deck.gl overlay
+did not forward clicks to the layer.
+
+## D45 — Eight more national house-price sources (2026-12-12)
+
+Added official open sources for China (NBS 70-city second-hand index, via a pinned MIT-licensed
+GitHub compilation), Taiwan (MOI actual-price registration, county medians per m²), Norway (SSB
+06035, detached houses, carried across the 2017–2024 municipal mergers with KLASS code changes),
+Poland (GUS BDL powiat medians; GADM names powiats by seat, so adjectives are matched by prefix
+plus a short table of irregular ones), the Netherlands (CBS 83625NED, municipalities with the
+same code in both years), France (DVF commune medians aggregated to départements), Ireland (CSO
+HPA02 county medians) and Colombia (DANE IPVN, new dwellings, from 2016). Coverage went from 20
+countries and 1.1 bn people to 24 countries and 1.68 bn; within-country ρ of relative growth
+with net migration is +0.37 and with Haven change (SSP2-4.5) −0.05, so the finding stands.
+The OECD regional index still fills cells a national source misses (merged Dutch municipalities,
+Alsace-Moselle). API responses are cached but not pinned in the checksum lock, since providers
+regenerate them. Not used: Mexico SHF (gob.mx terms forbid redistribution), the Anjuke/58.com
+panels (scraped, rights unclear), Finland's StatFin (CC BY 4.0, but only at the same region
+level as the OECD series already used) and Luxembourg (46 communes, apartments only). Blocked
+by bot protection: Stats SA, Statbel, NZ tenancy; INE Portugal returned 403. The NBS's own terms
+of use could not be read from the build environment; only derived growth rates are published.
+
+## D46 — House prices are a docs-only analysis (2026-12-12)
+
+The housing result is a null finding: within countries, price growth follows migration, not
+projected climate change. It is kept as a short write-up (docs/housing.md, README key findings)
+and the pipeline stays runnable (`haven housing`). It is removed from the app: no Housing map
+view, no place-page section, no landing finding, no per-cell price fields in the export. The
+housing sources are also left out of the app's attribution list. That also keeps the
+non-commercial RWI data and the sources whose terms could not be verified (OECD, NBS) out of
+the published app. The landing page now leads with the stronger migration result: about 150 M
+net migrants 2000–2019 settled where the climate declines most (SSP2-4.5).
+
+## D47 — ERA5 validation stays at 1.5° (2026-12-14)
+
+D35 planned a 0.25° ERA5 validation from the Copernicus CDS. It needs about 500 requests (two
+daily counts × 20 years × 12 months, plus monthly means); none was processed by the CDS queue in
+two days, and no CDS data were ever downloaded. The published validation numbers have always
+come from the 1.5° WeatherBench 2 check (D20), so the code is restored to that path (it runs from
+the cached climatology) and the docs say so. The CDS helper stays for the GTSM coastal data.
+D35 is superseded.

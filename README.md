@@ -51,9 +51,18 @@ a validation against ERA5 reanalysis.
   **340 km** (SSP3-7.0) or **500 km** (SSP5-8.5), usually towards the equator. Truly novel
   climates are still rare by mid-century: under 0.1 % of land (SSP2-4.5) and 1.1 % (SSP5-8.5),
   the latter half in the tropics.
+- **People are moving towards the climates that decline most.** Over 2000–2019, about 150 M net
+  migrants settled in the two-fifths of the world's population facing the steepest decline in
+  Haven score (SSP2-4.5), against 39 M in the fifth that changes least. Within countries, where
+  people moved does not track how their climate will change (ρ = +0.01); it tracks cities and jobs
+  ([docs/migration.md](docs/migration.md)).
+- **House prices do not price in the 2050 climate either.** In 24 countries with official local
+  data (1.7 bn people), price growth 2015–2024 relative to the country followed migration
+  (ρ = +0.37), not projected climate change (ρ = −0.05). This is documented in
+  [docs/housing.md](docs/housing.md) and not shown in the app.
 - **Validated.** The bias-adjusted model baseline matches ERA5 at large scale (mean temperature
-  r = 0.99, frost days 0.98, hot days 0.92, precipitation 0.91; 1.5° WeatherBench2 check, the
-  0.25° CDS rerun is pending). Aqueduct water stress and ISIMIP3b runoff change agree in sign for
+  r = 0.99, frost days 0.98, hot days 0.92, precipitation 0.91; ERA5 at 1.5° from WeatherBench 2,
+  so this checks large-scale patterns, not fine-scale skill). Aqueduct water stress and ISIMIP3b runoff change agree in sign for
   62 % of cells and 74 % of high-stress cells.
 
 ![Change in Haven score by 2041–2060 under SSP5-8.5](docs/figures/change_ssp585.png)
@@ -63,13 +72,16 @@ a validation against ERA5 reanalysis.
 
 | | |
 |---|---|
-| **Three views** | *Haven score* (0–100, today or 2050), *Change* (red = less liveable) and *Confidence* (share of the 8 models that agree on the direction of change) |
+| **Your place** | Search a town, region or district (or share your location) and get a straight answer: the Haven score today and in 2050, why it moves, its climate twin, and observed migration |
+| **Four map views** | *Haven score*, *Change*, *Confidence* and *Migration* (2000–2019), all on administrative regions |
 | **Scenarios** | SSP2-4.5 (intermediate, near current policies), SSP3-7.0 (regional rivalry, high emissions) and SSP5-8.5 (high-end stress test) |
 | **Your priorities** | Presets *Balanced*, *Escape the heat*, *Water security* and *Coastal safety*, or your own theme weights. All scores are recomputed in the browser |
 | **Rankings** | Places (≥ 50,000 people), regions and countries (population-weighted), and the largest declines |
 | **Any place** | Today vs 2050 for every indicator with the model range, rank stability, and its **climate analogue**: the place whose climate today most resembles this place's 2050 climate |
 
-![Desktop view: Haven score 2050 with rankings and cell details](docs/figures/app/desktop-haven-2050.png)
+![Landing page: will your place stay liveable in 2050?](docs/figures/app/landing.png)
+
+![The answer for one place: verdict, what changes, climate twin and migration](docs/figures/app/answer-place.png)
 
 ## How it works
 
@@ -80,7 +92,7 @@ flowchart LR
   DEM[Copernicus DEM<br/>+ AR6 regional SLR + GTSM] --> TAB
   ISI[ISIMIP3b crops, fire,<br/>SSP population] --> TAB
   GAEZ[FAO GAEZ v4] --> TAB
-  POP[HRSL + WorldCover] --> TAB
+  POP[HRSL + ISIMIP3b 2020] --> TAB
   NE[Natural Earth] --> GRID[H3 r4 grid<br/>habitability mask] --> TAB
   DELTA --> TAB[15 indicators<br/>today · 2050 × 3 SSPs]
   TAB --> SCORE[pooled percentiles<br/>→ Haven · Change · Combined]
@@ -101,8 +113,8 @@ flowchart LR
 3. **Other hazards.** Water stress (Aqueduct 4.0, CMIP6-based), coastal exposure (bathtub model
    on the 90 m Copernicus DEM with IPCC AR6 regional relative sea-level rise plus the GTSM
    100-year storm tide), crop yield (GAEZ v4 baseline × ISIMIP3b yield change, 3 crop models ×
-   5 GCMs), burned area (ISIMIP3b fire models), population today (Meta HRSL with an ESA
-   WorldCover fallback) and in 2050 (ISIMIP3b SSP gridded population). SSP2-4.5 is bridged from
+   5 GCMs), burned area (ISIMIP3b fire models), population today (Meta HRSL, with the
+   ISIMIP3b 2020 grid where HRSL has gaps) and in 2050 (ISIMIP3b SSP gridded population). SSP2-4.5 is bridged from
    SSP1-2.6 and SSP3-7.0 by global warming level where a source lacks it.
 4. **Scores.** Indicators become pooled percentile ranks across today *and* 2050, so both
    periods share one scale. Theme weights give the **Haven** score; **Change** = 2050 − today;
@@ -189,6 +201,6 @@ licences of their inputs. The most restrictive are CC BY-SA 4.0 (NEX-GDDP-CMIP6)
 3.0 IGO (GAEZ v4). Please cite NASA NEX-GDDP-CMIP6 (Thrasher et al. 2022), WRI Aqueduct 4.0 (Kuzma et al.
 2023), ISIMIP3b (Jägermeyr et al. 2021 and the per-dataset DOIs), IPCC AR6 sea-level projections
 (Garner et al.), GTSM storm-tide indicators (Muis et al. 2020, C3S), FAO/IIASA GAEZ v4, Copernicus DEM (© DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018,
-provided under COPERNICUS by the European Union and ESA), Meta/CIESIN HRSL, ESA WorldCover,
+provided under COPERNICUS by the European Union and ESA), Meta/CIESIN HRSL, geoBoundaries (Runfola et al. 2020), Niva et al. (2023) net migration,
 ERA5 (Copernicus Climate Change Service) and Natural Earth. See
 [docs/data-sources.md](docs/data-sources.md).

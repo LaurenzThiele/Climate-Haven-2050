@@ -71,6 +71,40 @@ def qa(include_future: bool = True) -> None:
     run_qa(include_future=include_future)
 
 
+@app.command("regions")
+def regions() -> None:
+    """geoBoundaries ADM1/ADM2 regions and observed net migration (Niva et al.) on the grid."""
+    import pandas as pd
+
+    from haven.regions import build_regions, migration_cells
+    from haven.tables import BASELINE_PATH
+
+    base = pd.read_parquet(BASELINE_PATH)
+    build_regions(base)
+    migration_cells(base)
+
+
+@app.command("migration")
+def migration() -> None:
+    """Observed net migration 2000–2019 vs Haven scores: docs/migration.md and figures."""
+    from haven.report.migration import run_migration
+
+    run_migration()
+
+
+@app.command("housing")
+def housing() -> None:
+    """Local house prices on the grid and vs Haven scores: docs/housing.md and figures."""
+    import pandas as pd
+
+    from haven.housing import build_housing
+    from haven.report.housing import run_housing
+    from haven.tables import BASELINE_PATH
+
+    build_housing(pd.read_parquet(BASELINE_PATH))
+    run_housing()
+
+
 @app.command("score")
 def score() -> None:
     """Scoring model, presets and rankings."""

@@ -1,7 +1,8 @@
 /**
  * Colour ramps. Sequential = one hue light→dark (stepped separately for the dark theme);
  * diverging = red (worse) ↔ grey midpoint ↔ blue (better), arms matched in OKLCH lightness.
- * Ramps were checked with the dataviz palette validator (monotone lightness, single hue).
+ * Ramps were checked with the dataviz palette validator (monotone lightness, single hue; each
+ * migration arm also clears 2:1 at its light end).
  */
 export type RGB = [number, number, number];
 
@@ -21,9 +22,14 @@ export const RAMPS = {
       "#721c1d", "#9d2b2c", "#de5955", "#f4b0aa", "#efefef",
       "#9dc8f7", "#338ced", "#1757ac", "#0e3d7e",
     ],
-    land: "#e4e4e4",
-    border: "#ffffff",
-    background: "#f9f9f9",
+    // Migration: brown (people leave) ↔ grey ↔ teal (people arrive); no better/worse reading.
+    migration: [
+      "#6b350a", "#9a5214", "#c07a2c", "#dba566", "#efefef",
+      "#6dbfae", "#2a9d8f", "#137a70", "#0b4f49",
+    ],
+    land: "#d3d9cb",
+    border: "#f8faf5",
+    background: "#e3e7dc",
   },
   dark: {
     // Dark theme: low values recede into the surface, high values are brightest.
@@ -33,14 +39,19 @@ export const RAMPS = {
       "#f4b0aa", "#ea8780", "#de5955", "#9d2b2c", "#383838",
       "#1757ac", "#338ced", "#6aabf1", "#9dc8f7",
     ],
-    land: "#2a2a2a",
-    border: "#191919",
-    background: "#0b0b0b",
+    migration: [
+      "#dba566", "#c07a2c", "#9a5214", "#6b350a", "#383838",
+      "#0b4f49", "#137a70", "#2a9d8f", "#6dbfae",
+    ],
+    // Moss night: the map sits in the same dark green as the hero bands.
+    land: "#1f2b24",
+    border: "#0f1a14",
+    background: "#0f1a14",
   },
 } as const;
 
 export type Theme = keyof typeof RAMPS;
-export type RampName = "haven" | "confidence" | "diverging";
+export type RampName = "haven" | "confidence" | "diverging" | "migration";
 
 export function rampColors(theme: Theme, name: RampName): readonly string[] {
   return RAMPS[theme][name];

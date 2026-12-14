@@ -3,6 +3,7 @@
  * `pop` is the scenario's 2050 population per cell.
  */
 import type { Dataset } from "./data";
+import { aggregate, mainCell, unitPopulation } from "./regions";
 import type { Scores } from "./score";
 
 export interface RankRow {
@@ -15,6 +16,8 @@ export interface RankRow {
   population: number;
   /** Representative cell (most populous) for fly-to. */
   cell: number;
+  /** ADM1 unit for region rows. */
+  region?: number;
 }
 
 export type RankKind = "places" | "regions" | "countries" | "declines";
@@ -100,13 +103,33 @@ export function rank(ds: Dataset, s: Scores, kind: RankKind, pop: Float32Array):
     }
     return out;
   }
-  if (kind === "regions") {
-    return groupRows(s, ds.region, ds.lookup.regions, pop)
-      .filter((r) => r.population >= rc.min_population)
-      .sort(byCombined)
-      .slice(0, rc.top_n);
-  }
+  if (kind === "regions") return regionRows(ds, s, pop).filter((r) => r.population >= rc.min_population).sort(byCombined).slice(0, rc.top_n);
   return groupRows(s, ds.country, ds.lookup.countries, pop)
     .filter((r) => r.population >= rc.min_country_population)
     .sort(byCombined);
+}
+
+/** geoBoundaries ADM1 regions: cells split by population share (mirrors score.pipeline.region_table). */
+function regionRows(ds: Dataset, s: Scores, pop: Float32Array): RankRow[] {
+  const l = ds.levels.adm1;
+  const comb = aggregate(l, s.combined, pop);
+  const haven = aggregate(l, s.haven, pop);
+  const today = aggregate(l, s.havenToday, pop);
+  const change = aggregate(l, s.change, pop);
+  const rows: RankRow[] = [];
+  for (let u = 0; u < comb.length; u++) {
+    if (!(comb[u] === comb[u])) continue;
+    rows.push({
+      label: l.names[u],
+      sub: ds.lookup.region_countries[l.country[u]] ?? "",
+      combined: comb[u],
+      haven: haven[u],
+      havenToday: today[u],
+      change: change[u],
+      population: unitPopulation(l, u, pop),
+      cell: mainCell(l, u, pop),
+      region: u,
+    });
+  }
+  return rows;
 }

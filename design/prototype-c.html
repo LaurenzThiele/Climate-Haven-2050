@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Climate Haven 2050: direction C, round 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  /* Tokens: direction C, round 2. Light only in this prototype. */
+  :root {
+    --room: #EEF1EA;      /* lichen, 60 % */
+    --raised: #F8FAF5;    /* raised surface */
+    --sunk: #E3E7DC;      /* recessed (inputs, gaps) */
+    --ink: #1F2A1C;       /* moss ink, 30 % */
+    --muted: #596355;     /* 5.5:1 on room */
+    --hair: #D3D9CB;
+    --signal: #5B34A0;    /* heather violet, 10 %: the main action only */
+    --worse: #9d2b2c;     /* = the change ramp's decline step: the verdict wears the data colour */
+    --better: #1757ac;    /* = the change ramp's gain step */
+    --display: "Bricolage Grotesque", sans-serif;
+    --text: "Figtree", sans-serif;
+    /* 4 px spacing scale: inside a group / between groups / between sections */
+    --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 72px; --s9: 112px;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #d9ddd4; font: 16px/1.5 var(--text); color: var(--ink); }
+  .stage { display: flex; flex-wrap: wrap; gap: 48px; padding: 48px; align-items: flex-start; }
+  .cap { font: 13px system-ui, sans-serif; color: #444; margin: 0 0 8px; }
+  .frame { background: var(--room); overflow: hidden; position: relative; box-shadow: 0 1px 0 rgba(0,0,0,.06), 0 12px 40px rgba(0,0,0,.12); }
+  .desk { width: 1440px; }
+  .phone { width: 390px; border-radius: 28px; }
+
+  /* Nav */
+  .nav { display: flex; align-items: center; gap: var(--s6); height: 64px; padding: 0 var(--s7); }
+  .wordmark { font: 700 18px/1 var(--display); letter-spacing: -0.02em; display: flex; align-items: center; gap: 10px; }
+  .wordmark svg { width: 20px; height: 20px; }
+  .nav nav { display: flex; gap: var(--s5); font-size: 15px; color: var(--muted); }
+  .nav nav a { color: inherit; text-decoration: none; }
+  .nav nav a[aria-current] { color: var(--ink); font-weight: 600; }
+  .nav .end { margin-left: auto; font-size: 14px; color: var(--muted); }
+  .nav .mini-search { margin-left: auto; width: 340px; height: 40px; border-radius: 10px; background: var(--sunk); display: flex; align-items: center; padding: 0 14px; font-size: 15px; gap: 10px; }
+  .nav .mini-search svg { width: 16px; height: 16px; color: var(--muted); }
+
+  /* Landing */
+  .landing { height: 900px; }
+  .land-grid { display: grid; grid-template-columns: 620px 1fr; gap: var(--s7); padding: 0 0 0 var(--s7); height: 836px; }
+  .land-copy { padding-top: 104px; }
+  .land-copy h1 { font: 700 84px/0.94 var(--display); letter-spacing: -0.035em; margin: 0 0 var(--s5); font-variation-settings: "opsz" 96; }
+  .land-copy .sub { font-size: 19px; line-height: 1.45; color: var(--muted); margin: 0 0 var(--s6); max-width: 30em; }
+  .ask { display: flex; gap: var(--s2); }
+  .ask .field { flex: 1; height: 56px; border-radius: 12px; background: var(--raised); box-shadow: inset 0 0 0 1px var(--hair); display: flex; align-items: center; gap: 12px; padding: 0 18px; font-size: 17px; color: var(--muted); }
+  .ask .field svg { width: 20px; height: 20px; }
+  .btn { height: 56px; border-radius: 12px; background: var(--signal); color: #fff; font: 600 17px var(--text); display: inline-flex; align-items: center; padding: 0 24px; border: 0; box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 1px 2px rgba(59,24,110,.4); }
+  .try { margin-top: var(--s4); font-size: 14px; color: var(--muted); display: flex; gap: var(--s2); align-items: center; flex-wrap: wrap; }
+  .try span { padding: 4px 12px; border-radius: 999px; background: var(--raised); box-shadow: inset 0 0 0 1px var(--hair); color: var(--ink); }
+  .land-map { position: relative; margin-top: var(--s5); border-radius: 20px 0 0 0; overflow: hidden; }
+  .land-map img { width: 100%; display: block; margin-top: -40px; }
+  .land-map figcaption { position: absolute; left: var(--s5); bottom: 150px; background: var(--raised); border-radius: 10px; padding: 10px 14px; font-size: 13px; line-height: 1.35; max-width: 280px; box-shadow: 0 6px 20px rgba(31,42,28,.14); }
+  .land-map .ramp { height: 8px; border-radius: 4px; margin: 8px 0 4px; background: linear-gradient(to right, #721c1d, #9d2b2c, #de5955, #f4b0aa, #efefef, #9dc8f7, #338ced, #1757ac); }
+  .land-map .ends { display: flex; justify-content: space-between; color: var(--muted); font-size: 12px; }
+  .facts { position: absolute; left: 0; bottom: 0; width: 620px; padding: 0 0 var(--s7) var(--s7); display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s5); }
+  .facts div { border-top: 1px solid var(--hair); padding-top: var(--s3); font-size: 14px; line-height: 1.35; color: var(--muted); }
+  .facts strong { display: block; font: 700 30px/1 var(--display); color: var(--ink); letter-spacing: -0.02em; margin-bottom: 6px; font-variant-numeric: tabular-nums; }
+
+  /* Answer page */
+  .answer { padding-bottom: var(--s9); }
+  .verdict { display: grid; grid-template-columns: 1fr 520px; gap: var(--s8); padding: var(--s8) var(--s7) 0; }
+  .crumb { font-size: 15px; color: var(--muted); margin: 0 0 var(--s4); }
+  .verdict h1 { font: 700 68px/0.98 var(--display); letter-spacing: -0.035em; margin: 0 0 var(--s5); font-variation-settings: "opsz" 96; }
+  .verdict h1 .worse { color: var(--worse); }
+  .scale { margin: var(--s6) 0 var(--s4); position: relative; height: 64px; }
+  .scale .track { position: absolute; left: 0; right: 0; top: 30px; height: 4px; border-radius: 2px; background: linear-gradient(to right, #e3effd, #9dc8f7, #338ced, #1757ac, #0e3d7e); }
+  .scale .tick { position: absolute; top: 44px; font-size: 12px; color: var(--muted); transform: translateX(-50%); white-space: nowrap; }
+  .scale .mark { position: absolute; top: 22px; width: 20px; height: 20px; border-radius: 50%; transform: translateX(-50%); }
+  .scale .m0 { background: var(--raised); box-shadow: inset 0 0 0 3px var(--ink); }
+  .scale .m1 { background: var(--ink); box-shadow: 0 0 0 3px var(--raised); }
+  .scale .lab { position: absolute; top: 0; font: 600 13px var(--text); transform: translateX(-50%); white-space: nowrap; }
+  .scale .arrow { position: absolute; top: 31px; height: 2px; background: var(--worse); }
+  .why { font-size: 17px; line-height: 1.5; max-width: 38em; margin: 0; }
+  .why b { font-weight: 600; }
+  .scen { display: inline-flex; gap: 2px; background: var(--sunk); border-radius: 10px; padding: 3px; margin-top: var(--s5); font-size: 14px; }
+  .scen span { padding: 6px 12px; border-radius: 8px; color: var(--muted); }
+  .scen span[aria-checked] { background: var(--raised); color: var(--ink); font-weight: 600; box-shadow: 0 1px 2px rgba(31,42,28,.14); }
+  .vmap { border-radius: 20px; overflow: hidden; position: relative; height: 560px; }
+  .vmap img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 46%; display: block; }
+  .vmap .key { position: absolute; left: var(--s4); bottom: var(--s4); background: var(--raised); border-radius: 10px; padding: 10px 14px; font-size: 13px; line-height: 1.5; box-shadow: 0 6px 20px rgba(31,42,28,.14); }
+  .vmap .key i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 8px; vertical-align: -1px; }
+
+  .chapters { padding: var(--s9) var(--s7) 0; display: grid; grid-template-columns: 1fr 1fr; gap: var(--s8) var(--s8); }
+  .chapter h2 { font: 700 30px/1.1 var(--display); letter-spacing: -0.02em; margin: 0 0 var(--s2); }
+  .chapter .lede { color: var(--muted); margin: 0 0 var(--s5); max-width: 36em; }
+  .chapter.wide { grid-column: 1 / -1; }
+  /* dumbbells */
+  .db { display: grid; grid-template-columns: 300px 1fr 150px; align-items: center; gap: var(--s5); padding: 14px 0; border-top: 1px solid var(--hair); }
+  .db .n { font-weight: 500; }
+  .db .n small { display: block; color: var(--muted); font-size: 13px; font-weight: 400; }
+  .db .plot { position: relative; height: 24px; }
+  .db .plot .ax { position: absolute; left: 0; right: 0; top: 11px; height: 2px; background: var(--hair); }
+  .db .plot .rng { position: absolute; top: 6px; height: 12px; border-radius: 6px; background: rgba(157,43,44,.22); }
+  .db .plot .a { position: absolute; top: 5px; width: 14px; height: 14px; border-radius: 50%; background: var(--raised); box-shadow: inset 0 0 0 3px var(--ink); transform: translateX(-50%); }
+  .db .plot .b { position: absolute; top: 5px; width: 14px; height: 14px; border-radius: 50%; background: var(--worse); transform: translateX(-50%); }
+  .db .v { text-align: right; font-variant-numeric: tabular-nums; font-size: 15px; }
+  .db .v b { font: 700 20px var(--display); }
+  .axis { display: grid; grid-template-columns: 300px 1fr 150px; gap: var(--s5); font-size: 12px; color: var(--muted); padding-top: 6px; }
+  .axis div { display: flex; justify-content: space-between; }
+  .legend-dots { display: flex; gap: var(--s5); font-size: 13px; color: var(--muted); margin-bottom: var(--s3); }
+  .legend-dots i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+  /* analogue */
+  .km { font: 700 120px/0.85 var(--display); letter-spacing: -0.05em; margin: var(--s2) 0 var(--s4); font-variant-numeric: tabular-nums; }
+  .km small { font-size: 36px; letter-spacing: -0.02em; margin-left: 6px; }
+  /* migration */
+  .bars { display: grid; gap: var(--s3); margin-top: var(--s2); }
+  .bar { display: grid; grid-template-columns: 170px 1fr 70px; gap: var(--s4); align-items: center; font-size: 15px; }
+  .bar .t { height: 20px; border-radius: 0 4px 4px 0; background: #2a9d8f; }
+  .bar .val { text-align: right; font: 700 18px var(--display); font-variant-numeric: tabular-nums; }
+  .bar.ctx .t { background: #6dbfae; }
+  .note { font-size: 14px; color: var(--muted); margin: var(--s4) 0 0; max-width: 38em; }
+  /* gap block */
+  .gapblock { border: 2px dashed #b6bdac; border-radius: 16px; padding: var(--s5) var(--s6); display: grid; grid-template-columns: 1fr 1fr; gap: var(--s6); align-items: start; }
+  .gapblock h2 { color: var(--muted); }
+  .gapblock .flag { display: inline-block; font-size: 13px; font-weight: 600; color: var(--muted); background: var(--sunk); border-radius: 6px; padding: 2px 8px; margin-bottom: var(--s3); }
+  .gapblock ul { margin: 0; padding-left: 20px; color: var(--muted); font-size: 15px; }
+
+  /* Phone */
+  .phone .nav { padding: 0 20px; height: 56px; }
+  .phone .nav nav, .phone .nav .end { display: none; }
+  .p-pad { padding: 0 20px; }
+  .phone h1 { font: 700 44px/0.96 var(--display); letter-spacing: -0.035em; margin: 32px 0 16px; font-variation-settings: "opsz" 96; }
+  .phone .sub { font-size: 16px; color: var(--muted); margin: 0 0 24px; }
+  .phone .ask { flex-direction: column; }
+  .phone .ask .field, .phone .btn { height: 52px; justify-content: center; }
+  .phone .ask .field { justify-content: flex-start; }
+  .phone .p-map { margin: 32px 0 0; height: 300px; overflow: hidden; border-radius: 18px 18px 0 0; }
+  .phone .p-map img { width: 150%; margin-left: -20%; margin-top: -30px; }
+  .phone .facts-p { display: grid; gap: 0; }
+  .phone .facts-p div { border-top: 1px solid var(--hair); padding: 12px 0; font-size: 14px; color: var(--muted); }
+  .phone .facts-p strong { font: 700 24px/1 var(--display); color: var(--ink); margin-right: 8px; }
+  .phone .verdict-p h1 { font-size: 38px; margin-top: 24px; }
+  .phone .scale { margin-top: 20px; }
+  .phone .db { grid-template-columns: 1fr; gap: 6px; }
+  .phone .db .v { text-align: left; }
+  .phone .km { font-size: 84px; }
+  .phone .chapter { margin-top: 48px; }
+  .phone .chapter h2 { font-size: 24px; }
+  .phone .bar { grid-template-columns: 110px 1fr 48px; font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="stage">
+
+<!-- =============== LANDING, DESKTOP =============== -->
+<div>
+<p class="cap">1 · Landing, 1440 × 900</p>
+<div class="frame desk landing" id="landing-desk">
+  <header class="nav">
+    <span class="wordmark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2l12 7v14l-12 7-12-7V9z" fill="#1F2A1C"/></svg>Climate Haven 2050</span>
+    <nav><a href="#" aria-current="page">Your place</a><a href="#">Explore the map</a><a href="#">Migration</a><a href="#">How it works</a></nav>
+    <span class="end">Open data and code</span>
+  </header>
+  <div class="land-grid">
+    <div class="land-copy">
+      <h1>Will your place stay liveable in 2050?</h1>
+      <p class="sub">A climate score for every inhabited place on Earth, today and around 2050, with how sure eight climate models are and where people have actually been moving.</p>
+      <div class="ask">
+        <div class="field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Your town, region or district</div>
+        <button class="btn">Show my place</button>
+      </div>
+      <div class="try">Try <span>Phoenix</span><span>Lagos</span><span>Munich</span><span>Connacht</span></div>
+    </div>
+    <figure class="land-map" style="margin: 24px 0 0;">
+      <img src="screens/map-change-world.jpg" alt="Change in Haven score by 2041–2060 under SSP2-4.5" />
+      <figcaption><b>Change by 2041–2060</b>, intermediate emissions (SSP2-4.5)
+        <div class="ramp"></div><div class="ends"><span>less liveable</span><span>more liveable</span></div></figcaption>
+    </figure>
+  </div>
+  <div class="facts">
+    <div><strong>94 %</strong>of people live where the score falls</div>
+    <div><strong>296 km</strong>to today's match for half the world's 2050 climate</div>
+    <div><strong>ρ ≈ 0</strong>between where people moved 2000–2019 and how their climate changes</div>
+  </div>
+</div>
+</div>
+
+<!-- =============== LANDING, PHONE =============== -->
+<div>
+<p class="cap">2 · Landing, 390 px</p>
+<div class="frame phone" id="landing-phone">
+  <header class="nav"><span class="wordmark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2l12 7v14l-12 7-12-7V9z" fill="#1F2A1C"/></svg>Climate Haven 2050</span></header>
+  <div class="p-pad">
+    <h1>Will your place stay liveable in 2050?</h1>
+    <p class="sub">A climate score for every inhabited place, today and around 2050, with how sure the models are.</p>
+    <div class="ask">
+      <div class="field">Your town, region or district</div>
+      <button class="btn">Show my place</button>
+    </div>
+    <div class="try">Try <span>Phoenix</span><span>Lagos</span><span>Munich</span></div>
+    <div class="facts-p" style="margin-top: 28px;">
+      <div><strong>94 %</strong>of people live where the score falls</div>
+      <div><strong>296 km</strong>to today's match for half the world's 2050 climate</div>
+    </div>
+  </div>
+  <div class="p-map"><img src="screens/map-change-world.jpg" alt="" /></div>
+</div>
+</div>
+
+<!-- =============== ANSWER, DESKTOP (full page) =============== -->
+<div>
+<p class="cap">3 · The answer for one place, 1440 px, full page</p>
+<div class="frame desk answer" id="answer-desk">
+  <header class="nav">
+    <span class="wordmark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2l12 7v14l-12 7-12-7V9z" fill="#1F2A1C"/></svg>Climate Haven 2050</span>
+    <nav><a href="#" aria-current="page">Your place</a><a href="#">Explore the map</a><a href="#">Migration</a><a href="#">How it works</a></nav>
+    <div class="mini-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Phoenix, Arizona</div>
+  </header>
+
+  <section class="verdict">
+    <div>
+      <p class="crumb">Phoenix, Arizona, United States · 440 k people today, 545 k in 2050</p>
+      <h1>Phoenix gets <span class="worse">less liveable</span>: 41 today, 37 in 2050.</h1>
+      <div class="scale" aria-label="Haven score 41 today, 37 in 2050, on a 0 to 100 scale">
+        <div class="track"></div>
+        <span class="arrow" style="left: 37%; width: 4%;"></span>
+        <span class="mark m0" style="left: 41%"></span><span class="mark m1" style="left: 37%"></span>
+        <span class="lab" style="left: 44.5%">Today 41</span><span class="lab" style="left: 33%">2050 37</span>
+        <span class="tick" style="left: 0%; transform: none;">0, least liveable</span><span class="tick" style="left: 50%">50</span><span class="tick" style="left: 100%; transform: translateX(-100%);">100, most liveable</span>
+      </div>
+      <p class="why">More hot days, warmer nights and more fire weather. <b>Confidence 100 %</b>: every model points the same way. Its 2050 climate already exists today 48 km to the south.</p>
+      <div class="scen" role="radiogroup" aria-label="Emissions scenario"><span aria-checked="true">Current policies (SSP2-4.5)</span><span>High (SSP3-7.0)</span><span>Very high (SSP5-8.5)</span></div>
+    </div>
+    <figure class="vmap" style="margin: 0;">
+      <img src="screens/map-phoenix.jpg" alt="Change map around Phoenix" />
+      <div class="key"><div><i style="background:#1F2A1C"></i>Phoenix</div><div><i style="background:#e68c64"></i>Casa Grande, its 2050 climate today</div></div>
+    </figure>
+  </section>
+
+  <section class="chapters">
+    <div class="chapter wide">
+      <h2>What changes</h2>
+      <p class="lede">The three largest shifts, in days a year. The band is the spread of the eight models.</p>
+      <div class="legend-dots"><span><i style="box-shadow: inset 0 0 0 3px #1F2A1C; background: #F8FAF5;"></i>1995–2014</span><span><i style="background:#9d2b2c"></i>2041–2060 model median</span><span><i style="background: rgba(157,43,44,.22); border-radius: 6px; width: 24px;"></i>model range</span></div>
+      <div class="db"><div class="n">Hot days<small>maximum above 35 °C</small></div><div class="plot"><span class="ax"></span><span class="rng" style="left: 73.5%; width: 7%"></span><span class="a" style="left: 67.5%"></span><span class="b" style="left: 77%"></span></div><div class="v"><b>135 → 154</b> days</div></div>
+      <div class="db"><div class="n">Hot-dry days<small>fire-weather proxy</small></div><div class="plot"><span class="ax"></span><span class="rng" style="left: 71.5%; width: 9%"></span><span class="a" style="left: 70.5%"></span><span class="b" style="left: 76.5%"></span></div><div class="v"><b>141 → 153</b> days</div></div>
+      <div class="db"><div class="n">Tropical nights<small>minimum above 20 °C</small></div><div class="plot"><span class="ax"></span><span class="rng" style="left: 60.5%; width: 6.5%"></span><span class="a" style="left: 52%"></span><span class="b" style="left: 63%"></span></div><div class="v"><b>104 → 126</b> nights</div></div>
+      <div class="axis"><span></span><div><span>0</span><span>100</span><span>200 days</span></div><span></span></div>
+    </div>
+
+    <div class="chapter">
+      <h2>Its 2050 climate already exists</h2>
+      <p class="lede">The place whose climate today best matches Phoenix around 2050:</p>
+      <p class="km">48<small>km</small></p>
+      <p class="why">Casa Grande, Arizona, 0.3° towards the equator. For half the world's people the match is more than 296 km away; Phoenix's climate moves a short way into an already hot one.</p>
+    </div>
+
+    <div class="chapter">
+      <h2>People kept moving in</h2>
+      <p class="lede">Net migration 2000–2019, people per 1,000 residents a year (moved in minus moved out).</p>
+      <div class="bars">
+        <div class="bar"><span>Maricopa County</span><span class="t" style="width: 75%"></span><span class="val">+15</span></div>
+        <div class="bar ctx"><span>Arizona</span><span class="t" style="width: 85%"></span><span class="val">+17</span></div>
+      </div>
+      <p class="note">Observed, not projected (Niva et al. 2023). Worldwide, where people moved barely tracks how their climate will change (within-country ρ ≈ 0); population density, a sign of cities, tracks it more (ρ = +0.15).</p>
+    </div>
+
+    <div class="chapter wide gapblock">
+      <div>
+        <span class="flag">Not analysed yet</span>
+        <h2>House prices</h2>
+        <p class="lede" style="margin: 0;">Would show how prices here have moved and whether climate-exposed places are already priced differently.</p>
+      </div>
+      <ul>
+        <li>No open, global dataset of regional house prices exists.</li>
+        <li>OECD regional house-price indices: 27 countries, an index rather than a price level.</li>
+        <li>Germany: RWI regional price index (Zenodo), down to districts.</li>
+      </ul>
+    </div>
+  </section>
+</div>
+</div>
+
+<!-- =============== ANSWER, PHONE =============== -->
+<div>
+<p class="cap">4 · The answer, 390 px, full page</p>
+<div class="frame phone answer" id="answer-phone">
+  <header class="nav"><span class="wordmark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2l12 7v14l-12 7-12-7V9z" fill="#1F2A1C"/></svg>Climate Haven 2050</span></header>
+  <div class="p-pad verdict-p">
+    <p class="crumb" style="margin-top: 16px;">Phoenix, Arizona · 440 k people</p>
+    <h1>Phoenix gets <span style="color: var(--worse)">less liveable</span>: 41 today, 37 in 2050.</h1>
+    <div class="scale">
+      <div class="track"></div>
+      <span class="arrow" style="left: 37%; width: 4%;"></span>
+      <span class="mark m0" style="left: 41%"></span><span class="mark m1" style="left: 37%"></span>
+      <span class="lab" style="left: 50%">Today 41</span><span class="lab" style="left: 22%">2050 37</span>
+      <span class="tick" style="left: 0%; transform: none;">0</span><span class="tick" style="left: 100%; transform: translateX(-100%);">100</span>
+    </div>
+    <p class="why" style="font-size: 16px;">More hot days, warmer nights and more fire weather. <b>Confidence 100 %.</b></p>
+    <div class="vmap" style="height: 280px; margin-top: 20px;"><img src="screens/map-phoenix.jpg" alt="" /></div>
+    <div class="chapter">
+      <h2>What changes</h2>
+      <div class="db"><div class="n">Hot days<small>above 35 °C</small></div><div class="plot"><span class="ax"></span><span class="rng" style="left: 73.5%; width: 7%"></span><span class="a" style="left: 67.5%"></span><span class="b" style="left: 77%"></span></div><div class="v"><b>135 → 154</b> days</div></div>
+      <div class="db"><div class="n">Tropical nights<small>above 20 °C</small></div><div class="plot"><span class="ax"></span><span class="rng" style="left: 60.5%; width: 6.5%"></span><span class="a" style="left: 52%"></span><span class="b" style="left: 63%"></span></div><div class="v"><b>104 → 126</b> nights</div></div>
+    </div>
+    <div class="chapter">
+      <h2>Its 2050 climate already exists</h2>
+      <p class="km">48<small>km</small></p>
+      <p class="why" style="font-size: 15px;">Casa Grande, Arizona, today.</p>
+    </div>
+    <div class="chapter">
+      <h2>People kept moving in</h2>
+      <div class="bars">
+        <div class="bar"><span>Maricopa</span><span class="t" style="width: 75%"></span><span class="val">+15</span></div>
+        <div class="bar ctx"><span>Arizona</span><span class="t" style="width: 85%"></span><span class="val">+17</span></div>
+      </div>
+      <p class="note">Per 1,000 residents a year, 2000–2019.</p>
+    </div>
+    <div class="chapter gapblock" style="grid-template-columns: 1fr; padding: 20px; margin-bottom: 40px;">
+      <div><span class="flag">Not analysed yet</span><h2 style="margin: 0;">House prices</h2></div>
+    </div>
+  </div>
+</div>
+</div>
+
+</div>
+</body>
+</html>

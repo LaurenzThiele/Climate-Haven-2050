@@ -2,7 +2,7 @@
  "preset": "balanced",
  "preset_label": "Balanced",
  "n_cells": 76186,
- "population_total": 7692946164.785646,
+ "population_total": 7734130304.6311035,
  "models": [
   "INM-CM5-0",
   "NorESM2-MM",
@@ -16,37 +16,37 @@
  "scenarios": {
   "ssp245": {
    "label": "SSP2-4.5",
-   "pop_share_declining": 0.9415750762882625,
-   "pop_share_improving": 0.05842492371173743,
-   "pop_mean_change": -0.019844813344028257,
+   "pop_share_declining": 0.9415608771626099,
+   "pop_share_improving": 0.05843912283739001,
+   "pop_mean_change": -0.020008612483297914,
    "area_share_declining": 0.8104507389809151,
    "bands": [
     {
      "band": "tropics (< 23.5\u00b0)",
-     "pop_mean_change": -0.024781256203912982,
-     "pop_share_declining": 0.9709270682101687,
-     "population": 3122131811.6741447
+     "pop_mean_change": -0.024754455225462078,
+     "pop_share_declining": 0.9698799183165918,
+     "population": 3137053863.362876
     },
     {
      "band": "subtropics (23.5\u201340\u00b0)",
-     "pop_mean_change": -0.016962234423409408,
-     "pop_share_declining": 0.9389311709120192,
-     "population": 3358353447.2455173
+     "pop_mean_change": -0.017400335338080223,
+     "pop_share_declining": 0.9395947018205298,
+     "population": 3433731609.243113
     },
     {
      "band": "mid-latitudes (40\u201360\u00b0)",
-     "pop_mean_change": -0.01537338780059439,
-     "pop_share_declining": 0.8822954892603349,
-     "population": 1192797006.851945
+     "pop_mean_change": -0.015168612242260812,
+     "pop_share_declining": 0.8802535628713499,
+     "population": 1144862990.2028189
     },
     {
      "band": "high latitudes (> 60\u00b0)",
-     "pop_mean_change": 0.0003954975671892414,
-     "pop_share_declining": 0.3286190700582616,
-     "population": 19663899.01403939
+     "pop_mean_change": 0.0011312438816108513,
+     "pop_share_declining": 0.2977633600631244,
+     "population": 18481841.82229615
     }
    ],
-   "pop_share_high_confidence": 0.7575818798680942,
+   "pop_share_high_confidence": 0.7577288529884784,
    "top_countries": [
     {
      "country": "Ireland",
@@ -219,8 +219,8 @@
     },
     {
      "country": "Venezuela",
-     "change": -0.0464,
-     "population": 41132820.4087
+     "change": -0.0459,
+     "population": 40733971.2175
     },
     {
      "country": "Nicaragua",
@@ -241,45 +241,45 @@
    "top10_robust_models": 0.23585772411077569,
    "top10_robust_weights": 0.21708885680535503,
    "top10_any_model_drop": 0.8980181126132039,
-   "analogue_median_km_pop": 299.0996202905269,
-   "analogue_share_equatorward_pop": 0.5821350703779594,
-   "novel_pop_share": 3.433874423727093e-05,
+   "analogue_median_km_pop": 296.1160773659534,
+   "analogue_share_equatorward_pop": 0.5726058447899245,
+   "novel_pop_share": 4.5203357093451875e-05,
    "novel_area_share": 0.0006431712279320076,
    "novel_tropics_share": 0.14285714285714285
   },
   "ssp370": {
    "label": "SSP3-7.0",
-   "pop_share_declining": 0.9394228025204802,
-   "pop_share_improving": 0.06057719747951969,
-   "pop_mean_change": -0.02196762338760463,
+   "pop_share_declining": 0.9374791379571934,
+   "pop_share_improving": 0.06252086204280669,
+   "pop_mean_change": -0.022246495574893364,
    "area_share_declining": 0.8175780327094216,
    "bands": [
     {
      "band": "tropics (< 23.5\u00b0)",
-     "pop_mean_change": -0.02868849430630983,
-     "pop_share_declining": 0.9839926390963651,
-     "population": 3122131811.6741447
+     "pop_mean_change": -0.028693991194590974,
+     "pop_share_declining": 0.9833079830698558,
+     "population": 3137053863.362876
     },
     {
      "band": "subtropics (23.5\u201340\u00b0)",
-     "pop_mean_change": -0.01779539090000715,
-     "pop_share_declining": 0.9231293616248342,
-     "population": 3358353447.2455173
+     "pop_mean_change": -0.018501541011499038,
+     "pop_share_declining": 0.924040800934314,
+     "population": 3433731609.243113
     },
     {
      "band": "mid-latitudes (40\u201360\u00b0)",
-     "pop_mean_change": -0.016526189097835896,
-     "pop_share_declining": 0.8781035575663145,
-     "population": 1192797006.851945
+     "pop_mean_change": -0.016229366299236516,
+     "pop_share_declining": 0.862102205945433,
+     "population": 1144862990.2028189
     },
     {
      "band": "high latitudes (> 60\u00b0)",
-     "pop_mean_change": 0.0024978707573367416,
-     "pop_share_declining": 0.36515422213923304,
-     "population": 19663899.01403939
+     "pop_mean_change": 0.003626659974948877,
+     "pop_share_declining": 0.3245719755309329,
+     "population": 18481841.82229615
     }
    ],
-   "pop_share_high_confidence": 0.7673946222882511,
+   "pop_share_high_confidence": 0.7707086323516728,
    "top_countries": [
     {
      "country": "Ireland",
@@ -446,14 +446,14 @@
    ],
    "largest_country_declines": [
     {
-     "country": "Venezuela",
-     "change": -0.0548,
-     "population": 44348657.8286
-    },
-    {
      "country": "Gambia",
      "change": -0.0543,
      "population": 4789158.5662
+    },
+    {
+     "country": "Venezuela",
+     "change": -0.0542,
+     "population": 43875715.7323
     },
     {
      "country": "Nicaragua",
@@ -474,45 +474,45 @@
    "top10_robust_models": 0.27457671610447565,
    "top10_robust_weights": 0.239270245439034,
    "top10_any_model_drop": 0.8793804961281008,
-   "analogue_median_km_pop": 336.63360428774405,
-   "analogue_share_equatorward_pop": 0.6009832844579567,
-   "novel_pop_share": 0.0005507974561383804,
+   "analogue_median_km_pop": 333.3844453663464,
+   "analogue_share_equatorward_pop": 0.5828523839007311,
+   "novel_pop_share": 0.0005848056895553074,
    "novel_area_share": 0.001982017457504758,
    "novel_tropics_share": 0.13245033112582782
   },
   "ssp585": {
    "label": "SSP5-8.5",
-   "pop_share_declining": 0.9646987702567844,
-   "pop_share_improving": 0.03530122974321565,
-   "pop_mean_change": -0.026778167578667685,
+   "pop_share_declining": 0.9655451436410017,
+   "pop_share_improving": 0.034454856358998476,
+   "pop_mean_change": -0.027042050455600014,
    "area_share_declining": 0.8474391620507705,
    "bands": [
     {
      "band": "tropics (< 23.5\u00b0)",
-     "pop_mean_change": -0.034283596076538456,
-     "pop_share_declining": 0.9897567495835808,
-     "population": 3122131811.6741447
+     "pop_mean_change": -0.034303295222177066,
+     "pop_share_declining": 0.9889137828781427,
+     "population": 3137053863.362876
     },
     {
      "band": "subtropics (23.5\u201340\u00b0)",
-     "pop_mean_change": -0.022026911369137737,
-     "pop_share_declining": 0.9634632170336612,
-     "population": 3358353447.2455173
+     "pop_mean_change": -0.022474227483535465,
+     "pop_share_declining": 0.9630216723710776,
+     "population": 3433731609.243113
     },
     {
      "band": "mid-latitudes (40\u201360\u00b0)",
-     "pop_mean_change": -0.02084473752827513,
-     "pop_share_declining": 0.9084330471174986,
-     "population": 1192797006.851945
+     "pop_mean_change": -0.02118765047138493,
+     "pop_share_declining": 0.9150410590329902,
+     "population": 1144862990.2028189
     },
     {
      "band": "high latitudes (> 60\u00b0)",
-     "pop_mean_change": -0.006478948249486976,
-     "pop_share_declining": 0.6101758034506931,
-     "population": 19663899.01403939
+     "pop_mean_change": -0.005845464357524484,
+     "pop_share_declining": 0.5963449481368701,
+     "population": 18481841.82229615
     }
    ],
-   "pop_share_high_confidence": 0.8591096055054329,
+   "pop_share_high_confidence": 0.8619926087457505,
    "top_countries": [
     {
      "country": "Ireland",
@@ -588,11 +588,11 @@
     },
     {
      "country": "Canada",
-     "combined": 0.654,
-     "haven": 0.6117,
-     "haven_today": 0.6178,
-     "change": -0.0061,
-     "population": 47691466.0841
+     "combined": 0.6529,
+     "haven": 0.6127,
+     "haven_today": 0.6193,
+     "change": -0.0066,
+     "population": 47985597.3854
     }
    ],
    "top_places": [
@@ -680,8 +680,8 @@
    "largest_country_declines": [
     {
      "country": "Venezuela",
-     "change": -0.0612,
-     "population": 39579700.0976
+     "change": -0.0609,
+     "population": 39229967.8141
     },
     {
      "country": "Honduras",
@@ -707,9 +707,9 @@
    "top10_robust_models": 0.23848274051712823,
    "top10_robust_weights": 0.15001968762304765,
    "top10_any_model_drop": 0.8949993437458984,
-   "analogue_median_km_pop": 497.1088362029739,
-   "analogue_share_equatorward_pop": 0.6518700570783795,
-   "novel_pop_share": 0.002722103494853355,
+   "analogue_median_km_pop": 493.40194979493265,
+   "analogue_share_equatorward_pop": 0.6447104200898978,
+   "novel_pop_share": 0.0024579583906405404,
    "novel_area_share": 0.01086828115770821,
    "novel_tropics_share": 0.4867149758454106
   }

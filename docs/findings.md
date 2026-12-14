@@ -8,7 +8,7 @@ Under SSP2-4.5 with the **Balanced** weighting, the countries with the highest p
 
 ## Most people live where the climate gets worse
 
-Share of the world's population living in cells whose Haven score falls by 2041–2060: **94 % (SSP2-4.5), 94 % (SSP3-7.0) and 96 % (SSP5-8.5)**. Population-weighted change by latitude (SSP2-4.5): tropics (< 23.5°) −2.5 points; subtropics (23.5–40°) −1.7 points; mid-latitudes (40–60°) −1.5 points; high latitudes (> 60°) +0.0 points; the high latitudes (> 60°) fare best and the tropics (< 23.5°) worst. The largest national declines: Gambia (−5.0), Venezuela (−4.6), Nicaragua (−4.4), Honduras (−4.4), Qatar (−4.4).
+Share of the world's population living in cells whose Haven score falls by 2041–2060: **94 % (SSP2-4.5), 94 % (SSP3-7.0) and 97 % (SSP5-8.5)**. Population-weighted change by latitude (SSP2-4.5): tropics (< 23.5°) −2.5 points; subtropics (23.5–40°) −1.7 points; mid-latitudes (40–60°) −1.5 points; high latitudes (> 60°) +0.1 points; the high latitudes (> 60°) fare best and the tropics (< 23.5°) worst. The largest national declines: Gambia (−5.0), Venezuela (−4.6), Nicaragua (−4.4), Honduras (−4.4), Qatar (−4.4).
 
 ## How sure can we be?
 
@@ -16,7 +16,7 @@ For 76 % of people, at least 7 of the 8 models agree on the direction of their H
 
 ## Climates on the move
 
-For half of the world's population, the present-day place whose climate best matches their own 2050 climate (SSP2-4.5) is more than **299 km away**, and for 58 % it lies towards the equator. Less than 1 % of people (less than 1 % under SSP5-8.5) face a 2050 climate that has no close match anywhere on land today; novel climates cover less than 1 % of habitable land (1 %), and 14 % of those cells are in the tropics.
+For half of the world's population, the present-day place whose climate best matches their own 2050 climate (SSP2-4.5) is more than **296 km away**, and for 57 % it lies towards the equator. Less than 1 % of people (less than 1 % under SSP5-8.5) face a 2050 climate that has no close match anywhere on land today; novel climates cover less than 1 % of habitable land (1 %), and 14 % of those cells are in the tropics.
 
 ## Checks
 

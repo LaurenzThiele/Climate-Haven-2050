@@ -15,9 +15,9 @@ flowchart LR
     DEM[Copernicus GLO-90 DEM<br/>+ GTSM extremes + AR6 regional SLR]
     GAEZ[FAO GAEZ v4 baseline<br/>× ISIMIP3b crop yields]
     FIRE[ISIMIP3b fire models<br/>burned area]
-    POP[HRSL + WorldCover<br/>× ISIMIP3b SSP population]
+    POP[HRSL + ISIMIP3b 2020<br/>× ISIMIP3b SSP population]
     NE[Natural Earth<br/>land, ice, admin]
-    ERA[ERA5 0.25° · CDS<br/>validation only]
+    ERA[ERA5 1.5° · WeatherBench 2<br/>validation only]
   end
   NEX -->|annual indices, 10 yrs/period| CLIM[per-model climatologies]
   CLIM -->|delta method| ENS[ensemble median + p10–p90<br/>+ model agreement]
@@ -133,6 +133,10 @@ within 400 km. Regional sea-level change ranges from about −1 m where land is 
 rebound in the Gulf of Bothnia and Alaska) to +0.6 m. Cells with no station within 400 km
 (0.1 % of habitable cells; Caspian shore, upper St. Lawrence) are left missing.
 
+**Population today.** Meta/CIESIN HRSL (~2020) summed per cell; in countries where HRSL holds
+less than half of the national population (China, Russia, Iran, …, ~2.1 bn people), the
+ISIMIP3b 2020 gridded population (15′) instead (D41).
+
 **Population in 2050.** ISIMIP3b's gridded SSP population (Gao's NCAR SSP grids rescaled to the
 national SSP totals) supplies a growth factor P2050 / P2020 for each cell's 15′ neighbourhood
 (the national factor where the grid holds fewer than 500 people). Today's population times this
@@ -165,7 +169,8 @@ indicator also gets a QA map (`docs/figures/qa/`).
    readiness (`adaptive_capacity.source`; the ND-GAIN zip must be placed manually because
    gain.nd.edu refuses automated downloads).
 8. **Rankings:** cells with at least 50,000 people **in 2050** under the selected scenario (one
-   row per named place), first-level regions and countries with at least 1 million people.
+   row per named place), first-level regions (geoBoundaries ADM1, see §7a) and countries with
+   at least 1 million people.
    Group scores are means weighted by 2050 population.
 
 The web app recomputes steps 3–7 in the browser whenever weights change. A parity test
@@ -184,11 +189,12 @@ scores for every preset and scenario (99th-percentile difference < 0.002).
   the preset (concentration 20: the standard deviation of each theme weight is about 40 % of
   its value for the largest themes and more for small ones). Themes the preset switches off
   (population pressure) stay at 0. For each cell, the share of draws that keep it in the top 10 %.
-* **Validation against ERA5 (0.25°, Copernicus CDS):** for the same sampled years, hot days and
-  frost days from ERA5's post-processed daily maximum and minimum temperature, and mean
-  temperature and annual precipitation from ERA5 monthly means. ERA5 points are averaged within
-  each H3 cell, so the comparison is at the scale of our grid. Bias, RMSE and Pearson r, globally
-  and by latitude band (`data/processed/validation_era5.csv`).
+* **Validation against ERA5 (1.5°, WeatherBench 2):** for the same sampled years, hot days,
+  frost days, mean temperature and annual precipitation from ERA5 daily aggregates, sampled at
+  each H3 cell centre. Bias, RMSE and Pearson r, globally and by latitude band
+  (`data/processed/validation_era5.csv`). 1.5° smooths extremes and mountains, so this checks the
+  large-scale pattern, not fine-scale skill. A 0.25° check from the Copernicus CDS was planned
+  but the CDS queue never processed the ~500 requests it needs (D47).
 * **Water evaluation:** the direction of Aqueduct 4.0's SSP3-7.0 water-stress change is compared
   with the ISIMIP3b multi-model change in total runoff (H08, WaterGAP2-2e, MIROC-INTEG-LAND × 5
   GCMs, 2015 water use): falling runoff should go with rising stress. Demand growth also raises
@@ -210,11 +216,27 @@ land* lies within the 99th percentile of the distances between present-day clima
 most similar climate at least 500 km away. That threshold ignores the trivially similar
 neighbouring hexagon (Williams & Jackson 2007).
 
+## 7a. Regions and migration
+
+**Regions** are an aggregation layer, not a new grid (D40): the climate inputs resolve about
+25 km and three quarters of admin-2 units are smaller than one cell. Each geoBoundaries ADM1 or
+ADM2 unit takes the population-weighted mean of the cells it overlaps, each cell split by the
+share of its people living in the unit. Shares are measured on a 5′ raster (people per pixel
+from HRSL, summed from its ~1 km overview, or from the ISIMIP3b 2020 grid in the HRSL gap
+countries; pixel centres rasterised by unit); units too small to own a pixel attach to the
+cell containing their representative point. The web app ships ADM1 outlines for the map and the
+cell lists of every ADM1 and ADM2 unit, and recomputes region values in the browser.
+
+**Net migration 2000–2019** (Niva et al. 2023; D42) is observed context, not a score input. The
+analysis in [migration.md](migration.md) compares it with the Haven scores across the 42,621 Niva
+admin-2 units using population-weighted rank correlations, within-country comparisons and a
+population-density control.
+
 ## 7. Web export
 
 The processed tables are written as little-endian typed arrays: 16-bit indicator values and
 scores, and 8-bit ranges, agreement and uncertainty fields, with the top code reserved for
-missing values. They are gzip-compressed (about 13 MB in total) and decompressed in the browser.
+missing values. They are gzip-compressed (under 20 MB in total) and decompressed in the browser.
 `web/public/data/manifest.json` describes every field, range and source.
 
 ## 8. Limitations
@@ -234,6 +256,11 @@ missing values. They are gzip-compressed (about 13 MB in total) and decompressed
   fertilisation; with fixed CO2 the projected losses would be larger. Irrigation is ignored.
 * **Fire** models are uncertain and their baseline is simulated, not observed; human ignitions
   and fire suppression are held at 2015 levels.
+* **Present-day population** is HRSL where available. HRSL and the ISIMIP3b 2020 grid disagree
+  by more than a factor of two in 43 of 1,661 first-level regions with over 300,000 people
+  (~37 M people in total; e.g. rural Angola and Madagascar, Bulawayo, and western Ireland,
+  where HRSL v1.1 places only about 40 % of Connacht's census population). Neither source is
+  right everywhere, so the gaps are reported rather than patched.
 * **Population projections** rescale today's distribution by coarse SSP growth factors; they do
   not model internal migration or urbanisation in detail.
 * **Border effects:** hexagons mix conditions across coasts, borders and elevation gradients.
@@ -252,7 +279,7 @@ missing values. They are gzip-compressed (about 13 MB in total) and decompressed
 | ND-GAIN readiness as adaptive capacity | Supported (`adaptive_capacity.source: ndgain_readiness`), but gain.nd.edu refuses automated downloads, so the zip must be placed in `data/raw/ndgain/` by hand; GDP per capita is the default |
 | ISIMIP3b runoff | Used to evaluate Aqueduct 4.0, not scored (it would double-count water) |
 | geoBoundaries, GeoNames | Not reachable; Natural Earth used instead |
-| WorldClim / CHELSA validation | Not reachable; ERA5 0.25° from the CDS used |
+| WorldClim / CHELSA validation | Not reachable; ERA5 1.5° (WeatherBench 2) used; 0.25° from the CDS not delivered (D47) |
 | Seismic and volcanic hazards | GEM and Smithsonian GVP not reachable |
 
 ## References

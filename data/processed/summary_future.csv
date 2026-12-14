@@ -220,16 +220,16 @@ crop_suitability__ssp585__lo,"index 0–10,000",0.02,0,0,3256,9145,1e+04
 crop_suitability__ssp585__hi,"index 0–10,000",0.02,0,0,4218,1e+04,1e+04
 crop_suitability__ssp585__delta,"index 0–10,000",0.02,-2856,-355.6,0,1063,3171
 crop_suitability__ssp585__agree,"index 0–10,000",0.02,0.06667,0.5333,0.9333,1,1
-pop_density__base,people/km²,0,0,0,1.701,315.2,2.262e+04
-pop_density__ssp245__p50,people/km²,0,0,0,1.92,384.1,2.937e+04
-pop_density__ssp245__lo,people/km²,0,0,0,1.92,384.1,2.937e+04
-pop_density__ssp245__hi,people/km²,0,0,0,1.92,384.1,2.937e+04
-pop_density__ssp245__delta,people/km²,0,-671.3,-9.414,0.00424,69.75,1.26e+04
-pop_density__ssp370__p50,people/km²,0,0,0,2.073,426.4,3.158e+04
-pop_density__ssp370__lo,people/km²,0,0,0,2.073,426.4,3.158e+04
-pop_density__ssp370__hi,people/km²,0,0,0,2.073,426.4,3.158e+04
-pop_density__ssp370__delta,people/km²,0,-1010,-6.542,0.007191,106.1,1.481e+04
-pop_density__ssp585__p50,people/km²,0,0,0,1.789,348.6,2.939e+04
-pop_density__ssp585__lo,people/km²,0,0,0,1.789,348.6,2.939e+04
-pop_density__ssp585__hi,people/km²,0,0,0,1.789,348.6,2.939e+04
-pop_density__ssp585__delta,people/km²,0,-948.1,-11.03,0,38.8,6763
+pop_density__base,people/km²,0,0,0,2.911,324.1,2.262e+04
+pop_density__ssp245__p50,people/km²,0,0,0,3.253,387,2.937e+04
+pop_density__ssp245__lo,people/km²,0,0,0,3.253,387,2.937e+04
+pop_density__ssp245__hi,people/km²,0,0,0,3.253,387,2.937e+04
+pop_density__ssp245__delta,people/km²,0,-512.4,-11.6,0.02298,69.55,1.26e+04
+pop_density__ssp370__p50,people/km²,0,0,0,3.528,429.3,3.158e+04
+pop_density__ssp370__lo,people/km²,0,0,0,3.528,429.3,3.158e+04
+pop_density__ssp370__hi,people/km²,0,0,0,3.528,429.3,3.158e+04
+pop_density__ssp370__delta,people/km²,0,-1010,-8.051,0.02611,106.7,1.481e+04
+pop_density__ssp585__p50,people/km²,0,0,0,3.054,351.2,2.939e+04
+pop_density__ssp585__lo,people/km²,0,0,0,3.054,351.2,2.939e+04
+pop_density__ssp585__hi,people/km²,0,0,0,3.054,351.2,2.939e+04
+pop_density__ssp585__delta,people/km²,0,-723.6,-13.54,0.006447,38.36,6763
