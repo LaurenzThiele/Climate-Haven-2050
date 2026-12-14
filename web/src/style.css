@@ -139,9 +139,12 @@ body[data-mode="landing"] #search-top { display: none; }
 /* ---------- explore card ---------- */
 .explore {
   position: fixed; z-index: 10; top: 80px; left: 16px; width: 372px; max-height: calc(100vh - 96px); max-height: calc(100dvh - 96px);
-  overflow-y: auto; background: var(--raised); border-radius: 18px; padding: 18px 18px 14px;
+  display: flex; flex-direction: column; overflow: hidden; background: var(--raised); border-radius: 18px;
   box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
 }
+/* The card scrolls inside, not itself: a full-width fixed scroller over the map canvas stops
+   Chromium drawing most of the map (seen on the phone bottom sheet). */
+.ex-scroll { overflow-y: auto; min-height: 0; padding: 18px 18px 14px; }
 .ex-head h2 { font: 800 26px/1.05 var(--display); letter-spacing: -0.025em; margin: 0 0 4px; }
 .ex-head { margin-bottom: 12px; }
 .seg { display: flex; gap: 2px; background: var(--sunk); border-radius: 10px; padding: 3px; }
@@ -291,6 +294,9 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-sp
   .ticket .sc { font-size: 26px; }
   .explore { top: auto; bottom: 0; left: 0; right: 0; width: auto; max-height: 52vh; border-radius: 18px 18px 0 0; }
   .verdict { padding: 24px 20px 32px; }
+  .verdict .scen { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; }
+  .verdict .scen button { padding: 8px 6px; line-height: 1.2; }
+  body:not([data-mode="landing"]) .wordmark .wm-text { display: none; }
   .bignum { flex-wrap: wrap; gap: 14px; }
   .bignum .arrow { padding-bottom: 30px; }
   .bignum .lbl { white-space: nowrap; }

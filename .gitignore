@@ -20,3 +20,5 @@ web/dist/
 *.part
 .DS_Store
 docs/coverage.txt
+docs/figures/*
+!docs/figures/app/

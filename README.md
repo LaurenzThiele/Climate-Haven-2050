@@ -56,7 +56,7 @@ a validation against ERA5 reanalysis.
   so this checks large-scale patterns, not fine-scale skill). Aqueduct water stress and ISIMIP3b runoff change agree in sign for
   62 % of cells and 74 % of high-stress cells.
 
-![Change in Haven score by 2041–2060 under SSP5-8.5](docs/figures/change_ssp585.png)
+![The Change view in the app: how each region's Haven score moves by 2050 under SSP5-8.5](docs/figures/app/explore-change.png)
 
 
 ## What you can do in the app

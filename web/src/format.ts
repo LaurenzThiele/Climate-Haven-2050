@@ -2,7 +2,7 @@
 import type { IndicatorMeta } from "./data";
 
 export const pct = (v: number, digits = 0): string =>
-  v === v ? `${(v * 100).toFixed(digits)} %` : "–";
+  v === v ? `${(v * 100).toFixed(digits)}\u00a0%` : "–";
 
 export const score100 = (v: number): string => (v === v ? (v * 100).toFixed(0) : "–");
 
@@ -23,7 +23,7 @@ export function indicatorValue(ind: IndicatorMeta, v: number): string {
   if (!(v === v)) return "–";
   switch (ind.units) {
     case "share of land":
-      return `${(v * 100).toFixed(1)} %`;
+      return `${(v * 100).toFixed(1)}\u00a0%`;
     case "index 0–10,000":
       return v.toFixed(0);
     case "score 0–5":

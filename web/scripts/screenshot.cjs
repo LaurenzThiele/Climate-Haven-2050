@@ -51,26 +51,18 @@ const title = (page) => page.evaluate(() => document.querySelector(".verdict h1"
   await find(page, "#search-hero input", "Phoenix");
   if (!(await title(page)).startsWith("Phoenix")) errors.push(`search did not open Phoenix (got "${await title(page)}")`);
   await page.screenshot({ path: path.join(out, "answer-place.png") });
-  for (const id of ["a-changes"]) {
-    await page.evaluate((id) => document.getElementById(id)?.scrollIntoView(), id);
-    await page.waitForTimeout(300);
-    await page.screenshot({ path: path.join(out, `answer-${id.slice(2)}.png`) });
-  }
 
   // A district from search.
   await find(page, "#search-top input", "Connacht");
   if (!(await title(page)).includes("Connacht")) errors.push(`search did not open Connacht (got "${await title(page)}")`);
-  await page.screenshot({ path: path.join(out, "answer-region.png") });
   await ctx.close();
 
   // Explore views; a map click must open an answer.
   ctx = await browser.newContext(desk);
   page = await ctx.newPage();
   track(page, "explore");
-  for (const view of ["change", "haven"]) {
-    await open(page, `m=explore&view=${view}&s=ssp245&p=balanced`);
-    await page.screenshot({ path: path.join(out, `explore-${view}.png`) });
-  }
+  await open(page, "m=explore&view=change&s=ssp585&p=balanced");
+  await page.screenshot({ path: path.join(out, "explore-change.png") });
   await page.mouse.click(900, 300);
   await page.waitForTimeout(2000);
   if (!(await title(page))) errors.push("clicking the map did not open an answer");
@@ -81,9 +73,8 @@ const title = (page) => page.evaluate(() => document.querySelector(".verdict h1"
   page = await ctx.newPage();
   track(page, "mobile");
   await open(page);
-  await page.screenshot({ path: path.join(out, "mobile-landing.png") });
   await find(page, "#search-hero input", "Munich");
-  await page.screenshot({ path: path.join(out, "mobile-answer.png") });
+  if (!(await title(page)).startsWith("Munich")) errors.push(`phone search did not open Munich (got "${await title(page)}")`);
   await ctx.close();
 
   // GIF frames: the map with the explore card, so each frame says what it shows.

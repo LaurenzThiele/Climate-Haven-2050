@@ -536,7 +536,7 @@ async function main(): Promise<void> {
       const t = inp.dataset.themeWeight as string;
       inp.value = String(st.weights[t] ?? 0);
       const out = sliders.querySelector<HTMLOutputElement>(`output[data-out="${t}"]`);
-      if (out) out.textContent = `${Math.round(((st.weights[t] ?? 0) / total) * 100)} %`;
+      if (out) out.textContent = `${Math.round(((st.weights[t] ?? 0) / total) * 100)}\u00a0%`;
     });
     $("#ex-title").textContent = VIEW_TITLES[st.view];
     $("#view-hint").textContent = VIEW_HINTS[st.view];
@@ -565,6 +565,9 @@ async function main(): Promise<void> {
     tooltip.hidden = true;
     // Always: on first load the mode can arrive from the URL before the map has its final size.
     if (before !== mode || mode === "answer") map.resize();
+    // On a phone the explore card is a bottom sheet: centre the map in the part above it.
+    const sheet = mode === "explore" && isNarrow() ? $("#explore").offsetHeight : 0;
+    if (map.getPadding().bottom !== sheet) map.setPadding({ top: 0, right: 0, left: 0, bottom: sheet });
     renderLayers();
     writeHash(st, ds);
   }
@@ -616,7 +619,7 @@ async function main(): Promise<void> {
   const adaptiveInput = $<HTMLInputElement>("#adaptive");
   adaptiveInput.addEventListener("input", () => {
     st.adaptive = Number(adaptiveInput.value);
-    $("#adaptive-out").textContent = st.adaptive > 0 ? `${Math.round(st.adaptive * 100)} %` : "off";
+    $("#adaptive-out").textContent = st.adaptive > 0 ? `${Math.round(st.adaptive * 100)}\u00a0%` : "off";
     cancelAnimationFrame(pending);
     pending = requestAnimationFrame(rescore);
   });
@@ -655,7 +658,7 @@ async function main(): Promise<void> {
     rows = rank(ds, scores, st.rank, pop2050());
     const rc = m.rankings;
     const hints: Record<RankKind, string> = {
-      places: `Top ${rc.top_n} places with at least ${population(rc.min_population)} people, by Combined score (${Math.round(m.blend.haven * 100)} % Haven 2050 + ${Math.round(m.blend.change * 100)} % Change rank).`,
+      places: `Top ${rc.top_n} places with at least ${population(rc.min_population)} people, by Combined score (${Math.round(m.blend.haven * 100)}\u00a0% Haven 2050 + ${Math.round(m.blend.change * 100)}\u00a0% Change rank).`,
       regions: "First-level regions, population-weighted.",
       countries: `Countries with at least ${population(rc.min_country_population)} people, population-weighted.`,
       declines: `Places with at least ${population(rc.min_population)} people whose Haven score falls the most.`,
@@ -922,7 +925,7 @@ async function main(): Promise<void> {
       if (d * 100 <= -1) worse += p;
     }
     $("#findings").innerHTML = `
-      <div><b>${Math.round((100 * worse) / all)} %</b>of people in 2050 live where the climate gets less liveable (${escapeHtml(scenLabel())}). <a href="#m=explore&amp;view=change" data-go2="change">See the map</a></div>
+      <div><b>${Math.round((100 * worse) / all)}&nbsp;%</b>of people in 2050 live where the climate gets less liveable (${escapeHtml(scenLabel())}). <a href="#m=explore&amp;view=change" data-go2="change">See the map</a></div>
       <div class="scen-card"><h3>Three possible futures</h3><ul>${m.scenarios
         .map((x) => `<li><strong>${escapeHtml(SCEN_WORDS[x.id] ?? x.label)}</strong> ${escapeHtml(x.label)}: ${escapeHtml(SCEN_BLURB[x.id] ?? "")}</li>`)
         .join("")}</ul></div>`;

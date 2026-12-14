@@ -15,9 +15,9 @@
     <div id="map" role="application" aria-label="World map of regions"></div>
 
     <header class="topbar">
-      <a class="wordmark" href="#" data-go="landing">
+      <a class="wordmark" href="#" data-go="landing" aria-label="Climate Haven 2050, home">
         <svg viewBox="3 6 26 22.5" aria-hidden="true" fill="currentColor"><path d="M5 17a11 11 0 0 1 22 0z"/><rect x="3" y="20" width="26" height="3" rx="1.5"/><rect x="8" y="25.5" width="16" height="3" rx="1.5"/></svg>
-        Climate Haven 2050
+        <span class="wm-text">Climate Haven 2050</span>
       </a>
       <nav aria-label="Main">
         <a href="#" data-go="landing">Your place</a>
@@ -51,6 +51,7 @@
     </section>
 
     <aside id="explore" class="explore" aria-label="Map controls" hidden>
+      <div class="ex-scroll">
       <div class="ex-head">
         <h2 id="ex-title">Explore the map</h2>
         <p class="hint" id="view-hint"></p>
@@ -84,6 +85,7 @@
         <p class="hint" id="rank-hint"></p>
         <div class="table-wrap"><table id="rank-table"></table></div>
       </details>
+      </div>
     </aside>
 
     <article id="answer" class="answer" aria-label="Answer for the selected place" hidden>
