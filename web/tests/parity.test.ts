@@ -33,6 +33,7 @@ describe("parity with Python reference scores", async () => {
   const ds = await loadDataset("", fileFetch);
   const scorer = new Scorer(ds);
   const m = ds.manifest;
+  for (const s of m.scenarios) await ds.loadScenario(s.id);
   const refs: Record<string, Bin> = {};
   for (const s of m.scenarios) refs[s.id] = await refBin(s.id);
 

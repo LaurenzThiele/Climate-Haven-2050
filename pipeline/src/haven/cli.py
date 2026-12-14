@@ -18,6 +18,9 @@ def _setup(verbose: bool = typer.Option(False, "--verbose", "-v")) -> None:
         format="%(asctime)s %(levelname)s %(name)s: %(message)s",
         datefmt="%H:%M:%S",
     )
+    from haven.paths import ensure_dirs
+
+    ensure_dirs()
 
 
 @app.command("nex")

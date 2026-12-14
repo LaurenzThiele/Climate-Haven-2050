@@ -104,7 +104,7 @@ function readHash(ds: Dataset): Partial<State> {
   const v = p.get("view");
   if (v === "haven" || v === "change") out.view = v;
   const s = p.get("s");
-  if (s && s in ds.scen) out.scenario = s;
+  if (s && ds.manifest.scenarios.some((x) => x.id === s)) out.scenario = s;
   const pr = p.get("p");
   if (pr && pr in ds.manifest.presets) out.preset = pr;
   const r = p.get("r");
@@ -150,7 +150,9 @@ function quantile(values: Float32Array[], q: number[]): number[] {
 }
 
 async function main(): Promise<void> {
-  const ds = await loadDataset(`${import.meta.env.BASE_URL}data/`);
+  // Load the scenario the link asks for first; the others follow in the background.
+  const linked = new URLSearchParams(location.hash.slice(1)).get("s") ?? undefined;
+  const ds = await loadDataset(`${import.meta.env.BASE_URL}data/`, fetch, linked);
   const scorer = new Scorer(ds);
   const m = ds.manifest;
 
@@ -548,6 +550,21 @@ async function main(): Promise<void> {
     });
   }
 
+  // Switch scenario once its data is there (usually already, from the background load).
+  async function setScenario(id: string): Promise<void> {
+    if (id === st.scenario) return;
+    if (!(id in ds.scen)) {
+      // Still downloading: show which button is waiting.
+      const btns = document.querySelectorAll<HTMLElement>(`[data-value="${id}"], [data-scen="${id}"]`);
+      btns.forEach((b) => b.setAttribute("aria-busy", "true"));
+      await ds.loadScenario(id);
+      btns.forEach((b) => b.removeAttribute("aria-busy"));
+    }
+    st.scenario = id;
+    syncControls();
+    rescore();
+  }
+
   function rescore(): void {
     scores = scorer.score(st.scenario, st.weights, st.adaptive);
     recolor();
@@ -583,13 +600,14 @@ async function main(): Promise<void> {
         renderRankings();
         return;
       }
-      (st as unknown as Record<string, string>)[key] = b.dataset.value;
-      syncControls();
-      if (key === "scenario") rescore();
-      else {
-        recolor();
-        writeHash(st, ds);
+      if (key === "scenario") {
+        void setScenario(b.dataset.value);
+        return;
       }
+      st.view = b.dataset.value as State["view"];
+      syncControls();
+      recolor();
+      writeHash(st, ds);
     });
   });
 
@@ -779,11 +797,7 @@ async function main(): Promise<void> {
     const el = e.target as HTMLElement;
     const sb = el.closest<HTMLElement>("[data-scen]");
     if (sb?.dataset.scen) {
-      if (sb.dataset.scen !== st.scenario) {
-        st.scenario = sb.dataset.scen;
-        syncControls();
-        rescore();
-      }
+      void setScenario(sb.dataset.scen);
       return;
     }
     const jump = el.closest<HTMLAnchorElement>(".jump a");
@@ -963,8 +977,11 @@ async function main(): Promise<void> {
     renderLanding();
     if (st.mode === "answer" && st.target) openAnswer(st.target);
     $("#loading").hidden = true;
-    // Fetch and prepare the districts while idle, so the first zoom past ADM2_ZOOM is smooth.
-    setTimeout(ensureAdm2, 1500);
+    // While idle: the other scenarios, one at a time, so switching is instant. The districts
+    // (2.2 MB) are fetched only when someone zooms towards them (see the zoom handler).
+    setTimeout(() => {
+      void m.scenarios.reduce<Promise<unknown>>((p, sc) => p.then(() => ds.loadScenario(sc.id)), Promise.resolve());
+    }, 500);
   });
 }
 
