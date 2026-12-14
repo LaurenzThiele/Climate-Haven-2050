@@ -138,11 +138,19 @@ nearest place within 150 km only when it contains none. The landing examples are
 cities, at least one per inhabited continent (Phoenix, São Paulo, Madrid, Lagos, Cairo, Delhi,
 Beijing, Jakarta, Melbourne).
 
-## D51 — Only source and hand-checked outputs in git (2026-12-14)
+## D51 — One place for the method; only source in git (2026-12-14)
 
-Everything the pipeline writes is rebuilt by `make`, so it is not committed: ranking CSVs,
-`summary_future.csv`, `findings.json`, the coverage report and the static matplotlib maps and QA
-maps in `docs/figures/`. The repository keeps the three small evidence tables the methodology
-cites, the web data the app serves, and only the app screenshots the README shows (regenerated
-with `make screenshots`). The README shows the map as it looks in the app, not a separate
-matplotlib rendering.
+The app's How it works page is the single description of the method, findings, limitations,
+sources and references; the README is a short entry point for developers that links to it.
+`docs/methodology.md`, `docs/findings.md` and `docs/data-sources.md` repeated that page (and had
+drifted from it), so they are gone. The uncertainty notebook only displayed numbers the pipeline
+already computes, so it and its Jupyter dependencies are gone too, along with the static
+matplotlib figures it and the old README used. `haven findings` writes the findings fragment the
+page loads. Everything the pipeline produces under `data/processed` (rankings, summaries,
+validation tables, local QA maps) is rebuilt by `make` and not committed. `docs/` holds only this
+log and the README screenshots. `.python-version` and the pre-commit config are gone:
+`requires-python` already pins 3.12, and `make lint` runs the same checks.
+Config files hold only what the pipeline reads: the config models reject unknown keys, and
+fields that were notes (source provider and resolution, per-indicator citation, licence,
+aggregation and period, model TCR) are gone. Source citations are shown in the Sources table on
+the How it works page, which now replaces the hand-written data references.

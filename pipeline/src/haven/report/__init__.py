@@ -1,1 +1,1 @@
-"""Generated documentation: data-sources page, methodology figures and findings."""
+"""Key findings for the web app's How it works page."""

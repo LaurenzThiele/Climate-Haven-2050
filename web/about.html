@@ -33,7 +33,7 @@
 
       <nav class="toc" aria-label="Contents">
         <a href="#findings">Findings</a> <a href="#scores">Scores</a> <a href="#climate">Climate data</a>
-        <a href="#indicators">Indicators</a> <a href="#uncertainty">Uncertainty</a>
+        <a href="#other">Other data</a> <a href="#indicators">Indicators</a> <a href="#regions">Regions</a> <a href="#uncertainty">Uncertainty</a>
         <a href="#analogues">Analogues</a> <a href="#limits">Limitations</a> <a href="#sources">Sources &amp; licences</a>
       </nav>
 
@@ -78,25 +78,46 @@
       <section id="climate">
         <h2>Climate data and the ensemble</h2>
         <p>
-          Daily climate comes from <strong>NASA NEX-GDDP-CMIP6</strong> (0.25°, bias-adjusted and
-          statistically downscaled). Eight models were chosen to span the CMIP6 range while avoiding the
-          "hot models" whose climate sensitivity (ECS &gt; 5 °C) is outside the IPCC AR6 assessed
-          range: INM-CM5-0, NorESM2-MM, MIROC6, GFDL-ESM4, MPI-ESM1-2-HR, MRI-ESM2-0, EC-Earth3 and
-          ACCESS-CM2. Indices are computed from daily data for every second year of each 20-year period
-          (10 years per period and model), then averaged and aggregated to hexagons with exact
-          area weights.
+          Daily climate comes from <strong>NASA NEX-GDDP-CMIP6</strong> v2.0 (0.25°, bias-adjusted and
+          statistically downscaled; maximum and minimum temperature, precipitation and humidity). Eight
+          models span climate sensitivities of 1.9–4.7 °C: INM-CM5-0, NorESM2-MM, MIROC6, GFDL-ESM4,
+          MPI-ESM1-2-HR, MRI-ESM2-0, EC-Earth3 and ACCESS-CM2. The "hot models" (sensitivity above 5 °C,
+          outside the IPCC AR6 very likely range) are left out rather than down-weighted. Indices are
+          computed for every second year of each 20-year period (10 years per period and model), and
+          files are streamed, checksum-verified and deleted, so no daily data is kept.
         </p>
         <p>
           <strong>Delta method.</strong> Each model's 2041–2060 value is compared with its <em>own</em>
-          historical run, so model biases cancel. The 2050 value shown is today's ensemble-median
-          baseline plus the median change across models; the range is the 10th–90th percentile of model
-          changes.
+          1995–2014 run, so model biases cancel. The 2050 value is today's ensemble-median baseline plus
+          the median change across models; the range is the 10th–90th percentile of model changes.
+          Model agreement is the share of models whose change has the sign of the median; changes too
+          small to matter count as no change.
         </p>
         <p>
           <strong>Scenarios.</strong> SSP2-4.5 is an intermediate pathway close to current policies,
           SSP3-7.0 a world of regional rivalry with high emissions, and SSP5-8.5 a high-end stress
           test, not an expected outcome. By 2050 they have not yet diverged strongly; most of the
-          difference comes after mid-century.
+          difference comes after mid-century. Aqueduct 4.0 and ISIMIP3b do not publish SSP2-4.5, so for
+          them it is interpolated between SSP1-2.6 and SSP3-7.0 by the global warming each reaches in
+          2041–2060 (IPCC AR6: 1.7, 2.0 and 2.1 °C).
+        </p>
+      </section>
+
+      <section id="other">
+        <h2>Water, coast, food, fire and people</h2>
+        <ul>
+          <li><strong>Water stress:</strong> WRI Aqueduct 4.0, the 1979–2019 baseline and 2050 projections for river catchments.</li>
+          <li><strong>Coastal flooding:</strong> the share of a cell's land (Copernicus 90 m elevation model) below the local 1-in-100-year storm tide (GTSM, 1985–2014) plus IPCC AR6 regional sea-level rise to 2050, which includes land rising or sinking.</li>
+          <li><strong>Food:</strong> FAO GAEZ v4 suitability for the best of wheat, maize, rice, soybean and sorghum, scaled by the ISIMIP3b rain-fed yield change (3 crop models × 5 climate models).</li>
+          <li><strong>Fire:</strong> a hot-and-dry-days index from the climate data, and burned area from ISIMIP3b fire models (3 models × 5 climate models) with human influence fixed at 2015.</li>
+          <li><strong>People:</strong> present-day population from Meta/CIESIN HRSL (the ISIMIP3b 2020 grid where HRSL covers less than half a country, e.g. China and Russia), grown to 2050 with the ISIMIP3b SSP population grids. Rankings use 2050 population.</li>
+        </ul>
+        <p>
+          The ISIMIP3b sources carry their own 10th–90th percentile range and model agreement, coastal
+          flooding uses the AR6 likely range of sea-level rise, and Aqueduct and the population
+          projections have one projection per scenario. Automatic plausibility checks (Riyadh has more
+          than 100 hot days a year, Moscow more than 100 frost days, Denver no coastal flooding, …) stop
+          the build if an indicator looks wrong.
         </p>
       </section>
 
@@ -104,8 +125,20 @@
         <h2>Indicators</h2>
         <div class="table-wrap"><table id="ind-table"></table></div>
         <p class="hint">
-          Places are scored only if they pass a habitability mask: at least 10 % land, at most 50 % ice,
-          mean elevation under 4,000 m and north of 60° S.
+          The world is divided into equal-area cells of about 1,770 km² (H3 resolution 4), and every
+          dataset is averaged over each cell with exact area weights. A cell is scored if it has at
+          least 10 % land, at most 50 % ice, a mean elevation under 4,000 m and lies north of 60° S:
+          76,186 cells.
+        </p>
+      </section>
+
+      <section id="regions">
+        <h2>Regions and districts</h2>
+        <p>
+          The map shows 3,224 first-level regions and, when zoomed in, 49,349 districts
+          (geoBoundaries). Each takes the population-weighted mean of the cells it overlaps, each cell
+          split by the share of its people living there. The climate data resolve about 25 km, so
+          small districts mostly repeat their neighbours' values.
         </p>
       </section>
 
@@ -113,11 +146,17 @@
         <h2>How sure can we be?</h2>
         <ul>
           <li><strong>Model spread:</strong> every indicator carries a 10th–90th percentile range and a model-agreement share.</li>
+          <li><strong>Model agreement on a place:</strong> its Haven change is recomputed with each model's own 2050 climate; the share of models that agree on the direction is shown on every place page.</li>
           <li><strong>Rank stability:</strong> for every cell, how many of the 8 individual models place it in the global top 10 %.</li>
           <li><strong>Weight sensitivity:</strong> 1,000 random weightings drawn around each preset (Dirichlet, concentration 20) show how much the top places depend on subjective weights.</li>
-          <li><strong>Validation:</strong> the bias-adjusted model baseline is compared with ERA5 reanalysis (WeatherBench2, 1.5°) for hot days, frost days, mean temperature and precipitation.</li>
-          <li><strong>Redundancy:</strong> Spearman correlations between indicators are reported, so double-counting is visible.</li>
+          <li><strong>Validation:</strong> the bias-adjusted model baseline is compared with ERA5 reanalysis (WeatherBench 2, 1.5°) for hot days, frost days, mean temperature and precipitation. At 1.5° this checks large-scale patterns, not fine-scale skill.</li>
+          <li><strong>Water check:</strong> the direction of Aqueduct's water-stress change is compared with the ISIMIP3b change in runoff.</li>
+          <li><strong>Redundancy:</strong> the temperature indicators correlate strongly but sit in different themes (heat, comfort, cold), so no theme counts the same thing twice.</li>
         </ul>
+        <p>
+          The browser recomputes every score when you change weights; a test keeps it identical to the
+          Python pipeline for every preset and scenario.
+        </p>
       </section>
 
       <section id="analogues">
@@ -125,8 +164,9 @@
         <p>
           For each cell, the 2050 climate (annual, warmest- and coldest-month temperature, log annual
           precipitation and precipitation seasonality, standardised) is matched to the most similar
-          present-day climate among inhabited cells with at least 10,000 people. If even the best match
-          is further away than 99 % of present-day nearest-neighbour distances, the cell is flagged as a
+          present-day climate among inhabited cells with at least 10,000 people, so the climate twin is
+          a place you can visit. If no present-day climate anywhere is as close as 99 % of present-day
+          climates are to their nearest match at least 500 km away, the cell is flagged as a
           <strong>novel climate</strong>.
         </p>
       </section>
@@ -134,14 +174,14 @@
       <section id="limits">
         <h2>Limitations</h2>
         <ul>
-          <li>Global climate models are coarse; 0.25° downscaling does not resolve mountains, coasts or cities (no urban heat island).</li>
-          <li>Tropical cyclones and storm surges are not represented explicitly; coastal exposure is a bathtub model with global-mean sea-level rise and a uniform 2 m extreme-water allowance, without subsidence.</li>
-          <li>Water stress uses WRI Aqueduct's 2015 projections, whose scenario pairs (SSP2-RCP4.5, SSP2-RCP8.5) are mapped to SSP2-4.5 and SSP5-8.5.</li>
-          <li>Crop suitability comes from GAEZ v4, driven by CMIP5 models under RCP4.5/8.5.</li>
-          <li>Hexagons do not respect borders; values near coasts and frontiers mix neighbouring conditions.</li>
-          <li>The score is about <em>climate and environment only</em>. Politics, economy, health care, conflict, migration and culture all matter more for where people can actually live, and none are included.</li>
+          <li>The score is about <em>climate and environment only</em>. Politics, economy, health care, conflict, migration and culture often matter more for where people can actually live, and none are included.</li>
+          <li>Even at 0.25° the climate data do not resolve mountains, coasts or cities (no urban heat island), and bias adjustment treats each variable separately, not compound events.</li>
+          <li>Tropical cyclones enter only through GTSM's 1985–2014 storm-tide statistics. Coastal flooding is a bathtub model without flood defences, waves or connectivity.</li>
+          <li>Where Aqueduct and ISIMIP3b lack SSP2-4.5 it is interpolated by warming level, without SSP2's own demand, land-use and population assumptions.</li>
+          <li>Aqueduct's future water stress includes demand growth; crop yield changes include CO₂ fertilisation and ignore irrigation; fire models simulate their own baseline.</li>
+          <li>HRSL and the ISIMIP3b 2020 grid disagree by more than a factor of two in 43 of 1,661 larger regions (about 37 million people, e.g. rural Angola and western Ireland). Population projections scale today's pattern and do not model internal migration.</li>
+          <li>Cells straddle coasts and borders, so values near them mix neighbouring conditions.</li>
           <li>Weights are subjective. The presets and the weight-sensitivity analysis show how much results depend on them.</li>
-          <li>Several inputs carry non-commercial or share-alike licences (below), which apply to derived data.</li>
         </ul>
       </section>
 
@@ -149,7 +189,19 @@
         <h2>Sources &amp; licences</h2>
         <div class="table-wrap"><table id="src-table"></table></div>
         <p>
-          Code: MIT. Full methodology, decisions log and pipeline:
+          Derived scores inherit the most restrictive input licences: share-alike from NEX-GDDP-CMIP6
+          and non-commercial share-alike from GAEZ v4.
+        </p>
+        <h3>Method references</h3>
+        <ul class="refs">
+          <li>Fitzpatrick &amp; Dunn (2019). Contemporary climatic analogs for 540 North American urban areas in the late 21st century. <em>Nature Communications</em> 10, 614.</li>
+          <li>Hausfather et al. (2022). Climate simulations: recognize the 'hot model' problem. <em>Nature</em> 605, 26–29.</li>
+          <li>Stull (2011). Wet-bulb temperature from relative humidity and air temperature. <em>J. Appl. Meteor. Climatol.</em> 50, 2267–2269.</li>
+          <li>Williams, Jackson &amp; Kutzbach (2007). Projected distributions of novel and disappearing climates by 2100 AD. <em>PNAS</em> 104, 5738–5742.</li>
+          <li>Xu et al. (2020). Future of the human climate niche. <em>PNAS</em> 117, 11350–11355.</li>
+        </ul>
+        <p>
+          Code (MIT), pipeline and decision log:
           <a href="https://github.com/laurenzthiele/climate-haven-2050">github.com/laurenzthiele/climate-haven-2050</a>.
         </p>
       </section>

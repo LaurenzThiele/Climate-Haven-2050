@@ -53,7 +53,6 @@ export interface IndicatorMeta {
   description: string;
   range: [number, number];
   source: string;
-  licence: string;
   has_ensemble: boolean;
   range_label: string;
 }
@@ -92,7 +91,7 @@ export interface Manifest {
   files: Record<string, string>;
   fields: Record<string, Record<string, FieldSpec>>;
   sizes: Record<string, number>;
-  attribution: { name: string; licence: string; url: string }[];
+  attribution: { name: string; licence: string; url: string; citation: string }[];
 }
 
 export type Typed = Uint8Array | Uint16Array | Uint32Array | Int32Array | Float32Array;

@@ -24,10 +24,10 @@ import yaml
 from exactextract import exact_extract
 from exactextract.raster import NumPyRasterSource
 from numpy.typing import NDArray
-from pydantic import BaseModel
 from rasterio.features import rasterize
 from rasterio.transform import from_origin
 
+from haven.config import StrictModel
 from haven.grid.h3grid import all_cells, cells_to_geodataframe
 from haven.indicators.dem import build_mosaic
 from haven.paths import CONFIG_DIR, PROCESSED_DIR
@@ -38,7 +38,7 @@ log = logging.getLogger(__name__)
 GRID_PATH: Path = PROCESSED_DIR / "h3_r4_grid.parquet"
 
 
-class MaskConfig(BaseModel):
+class MaskConfig(StrictModel):
     """Habitability thresholds."""
 
     min_land_frac: float
@@ -47,7 +47,7 @@ class MaskConfig(BaseModel):
     min_lat: float
 
 
-class GridConfig(BaseModel):
+class GridConfig(StrictModel):
     """``config/grid.yaml``."""
 
     resolution: int

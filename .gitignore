@@ -12,13 +12,7 @@ data/raw/
 data/interim/
 data/processed/*
 !data/processed/.gitkeep
-!data/processed/validation_era5.csv
-!data/processed/indicator_correlation.csv
-!data/processed/region_model_stability.csv
 web/node_modules/
 web/dist/
 *.part
 .DS_Store
-docs/coverage.txt
-docs/figures/*
-!docs/figures/app/
