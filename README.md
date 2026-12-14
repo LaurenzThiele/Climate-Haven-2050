@@ -65,9 +65,6 @@ against published MD5 checksums or a committed SHA-256 lockfile
 and uses `WORKERS=3` processes by default. Every step can be run on its own
 (`uv run haven score`; `make score` also runs the steps before it).
 
-`.github/workflows/pages.yml` deploys the app to GitHub Pages on every push to `main`. Enable it once
-under *Settings → Pages → Source: GitHub Actions*.
-
 ```
 config/          indicators, scoring, climate, sources, grid (YAML) and the checksum lockfile
 pipeline/src/haven/
