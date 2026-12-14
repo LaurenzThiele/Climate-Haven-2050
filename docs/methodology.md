@@ -147,7 +147,7 @@ Jacobabad have more than 100 hot days a year, London fewer than 2; Singapore has
 tropical nights; Moscow has more than 100 frost days; Amsterdam has more than 30 % of its land
 exposed to coastal flooding while Denver has none. No indicator may have more than 5 % missing
 cells, and values must stay within physical bounds. A failed check stops the pipeline. Every
-indicator also gets a QA map (`docs/figures/qa/`).
+indicator also gets a QA map, written to `docs/figures/qa/` when you run the pipeline (not committed).
 
 ## 4. Scoring
 

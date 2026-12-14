@@ -137,3 +137,12 @@ rankings: Tokyo showed as Kawagoe, New York as Newark, Delhi as Faridabad, Paris
 nearest place within 150 km only when it contains none. The landing examples are now nine
 cities, at least one per inhabited continent (Phoenix, São Paulo, Madrid, Lagos, Cairo, Delhi,
 Beijing, Jakarta, Melbourne).
+
+## D51: Only source and hand-checked outputs in git
+
+Everything the pipeline writes is rebuilt by `make`, so it is not committed: ranking CSVs,
+`summary_future.csv`, `findings.json`, the coverage report and the static matplotlib maps and QA
+maps in `docs/figures/`. The repository keeps the three small evidence tables the methodology
+cites, the web data the app serves, and only the app screenshots the README shows (regenerated
+with `make screenshots`). The README shows the map as it looks in the app, not a separate
+matplotlib rendering.
