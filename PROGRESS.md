@@ -14,7 +14,7 @@ upgrades (decisions D28–D39). v1.0 (two scenarios) is on `main`.
 | Coastal: GTSM 100-yr levels (CDS) + AR6 regional SLR (Zenodo range reads) | done |
 | ISIMIP3b crops (food 2050) + burned area (new fire indicator) | done |
 | ISIMIP3b runoff vs Aqueduct (evaluation) | done (sign agreement 62 % of cells, 74 % where stress ≥ 2) |
-| ERA5 0.25° validation via CDS | **pending**: jobs queued at CDS since 03:26 UTC, none started; findings still quote the v1.0 1.5° WeatherBench2 check |
+| ERA5 0.25° validation via CDS | **dropped** (D47): the CDS queue never processed the ~500 requests; validation stays on ERA5 1.5° (WeatherBench 2) |
 | SSP population 2050 + pressure theme (weight 0) + 2050-population rankings | done |
 | ND-GAIN readiness | loader + option done; zip cannot be fetched automatically (bot-trap 403), GDP proxy stays default |
 | Rebuild tables/scores/uncertainty/analogues/web, docs, screenshots | done (web payload 18.9 MB; parity reference scores moved to web/tests/fixtures) |

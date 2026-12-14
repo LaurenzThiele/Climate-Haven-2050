@@ -91,3 +91,12 @@ housing sources are also left out of the app's attribution list. That also keeps
 non-commercial RWI data and the sources whose terms could not be verified (OECD, NBS) out of
 the published app. The landing page now leads with the stronger migration result: about 150 M
 net migrants 2000–2019 settled where the climate declines most (SSP2-4.5).
+
+## D47 — ERA5 validation stays at 1.5° (2026-12-14)
+
+D35 planned a 0.25° ERA5 validation from the Copernicus CDS. It needs about 500 requests (two
+daily counts × 20 years × 12 months, plus monthly means); none was processed by the CDS queue in
+two days, and no CDS data were ever downloaded. The published validation numbers have always
+come from the 1.5° WeatherBench 2 check (D20), so the code is restored to that path (it runs from
+the cached climatology) and the docs say so. The CDS helper stays for the GTSM coastal data.
+D35 is superseded.

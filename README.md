@@ -61,8 +61,8 @@ a validation against ERA5 reanalysis.
   (ρ = +0.37), not projected climate change (ρ = −0.05). This is documented in
   [docs/housing.md](docs/housing.md) and not shown in the app.
 - **Validated.** The bias-adjusted model baseline matches ERA5 at large scale (mean temperature
-  r = 0.99, frost days 0.98, hot days 0.92, precipitation 0.91; 1.5° WeatherBench2 check, the
-  0.25° CDS rerun is pending). Aqueduct water stress and ISIMIP3b runoff change agree in sign for
+  r = 0.99, frost days 0.98, hot days 0.92, precipitation 0.91; ERA5 at 1.5° from WeatherBench 2,
+  so this checks large-scale patterns, not fine-scale skill). Aqueduct water stress and ISIMIP3b runoff change agree in sign for
   62 % of cells and 74 % of high-stress cells.
 
 ![Change in Haven score by 2041–2060 under SSP5-8.5](docs/figures/change_ssp585.png)

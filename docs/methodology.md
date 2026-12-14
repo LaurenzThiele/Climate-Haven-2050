@@ -17,7 +17,7 @@ flowchart LR
     FIRE[ISIMIP3b fire models<br/>burned area]
     POP[HRSL + ISIMIP3b 2020<br/>× ISIMIP3b SSP population]
     NE[Natural Earth<br/>land, ice, admin]
-    ERA[ERA5 0.25° · CDS<br/>validation only]
+    ERA[ERA5 1.5° · WeatherBench 2<br/>validation only]
   end
   NEX -->|annual indices, 10 yrs/period| CLIM[per-model climatologies]
   CLIM -->|delta method| ENS[ensemble median + p10–p90<br/>+ model agreement]
@@ -189,11 +189,12 @@ scores for every preset and scenario (99th-percentile difference < 0.002).
   the preset (concentration 20: the standard deviation of each theme weight is about 40 % of
   its value for the largest themes and more for small ones). Themes the preset switches off
   (population pressure) stay at 0. For each cell, the share of draws that keep it in the top 10 %.
-* **Validation against ERA5 (0.25°, Copernicus CDS):** for the same sampled years, hot days and
-  frost days from ERA5's post-processed daily maximum and minimum temperature, and mean
-  temperature and annual precipitation from ERA5 monthly means. ERA5 points are averaged within
-  each H3 cell, so the comparison is at the scale of our grid. Bias, RMSE and Pearson r, globally
-  and by latitude band (`data/processed/validation_era5.csv`).
+* **Validation against ERA5 (1.5°, WeatherBench 2):** for the same sampled years, hot days,
+  frost days, mean temperature and annual precipitation from ERA5 daily aggregates, sampled at
+  each H3 cell centre. Bias, RMSE and Pearson r, globally and by latitude band
+  (`data/processed/validation_era5.csv`). 1.5° smooths extremes and mountains, so this checks the
+  large-scale pattern, not fine-scale skill. A 0.25° check from the Copernicus CDS was planned
+  but the CDS queue never processed the ~500 requests it needs (D47).
 * **Water evaluation:** the direction of Aqueduct 4.0's SSP3-7.0 water-stress change is compared
   with the ISIMIP3b multi-model change in total runoff (H08, WaterGAP2-2e, MIROC-INTEG-LAND × 5
   GCMs, 2015 water use): falling runoff should go with rising stress. Demand growth also raises
@@ -278,7 +279,7 @@ missing values. They are gzip-compressed (under 20 MB in total) and decompressed
 | ND-GAIN readiness as adaptive capacity | Supported (`adaptive_capacity.source: ndgain_readiness`), but gain.nd.edu refuses automated downloads, so the zip must be placed in `data/raw/ndgain/` by hand; GDP per capita is the default |
 | ISIMIP3b runoff | Used to evaluate Aqueduct 4.0, not scored (it would double-count water) |
 | geoBoundaries, GeoNames | Not reachable; Natural Earth used instead |
-| WorldClim / CHELSA validation | Not reachable; ERA5 0.25° from the CDS used |
+| WorldClim / CHELSA validation | Not reachable; ERA5 1.5° (WeatherBench 2) used; 0.25° from the CDS not delivered (D47) |
 | Seismic and volcanic hazards | GEM and Smithsonian GVP not reachable |
 
 ## References
