@@ -180,7 +180,7 @@ scores for every preset and scenario (99th-percentile difference < 0.002).
 ## 5. Uncertainty and validation
 
 * **Model spread:** the indicator ranges and agreement shares above.
-* **Confidence view:** for each cell, the Haven change is recomputed with each model's own 2050
+* **Model agreement (on place pages):** for each cell, the Haven change is recomputed with each model's own 2050
   climate (baseline median + that model's delta, other sources unchanged). Confidence is the
   share of models whose change has the sign of the ensemble change.
 * **Rank stability:** the share of models under which a cell's Combined score is in the global
@@ -224,8 +224,10 @@ ADM2 unit takes the population-weighted mean of the cells it overlaps, each cell
 share of its people living in the unit. Shares are measured on a 5′ raster (people per pixel
 from HRSL, summed from its ~1 km overview, or from the ISIMIP3b 2020 grid in the HRSL gap
 countries; pixel centres rasterised by unit); units too small to own a pixel attach to the
-cell containing their representative point. The web app ships ADM1 outlines for the map and the
-cell lists of every ADM1 and ADM2 unit, and recomputes region values in the browser.
+cell containing their representative point. The web app ships ADM1 and ADM2 outlines as TopoJSON
+(simplified on the shared topology with mapshaper, so fills and borders come from the same arcs;
+districts replace first-level regions when zoomed in) and the cell lists of every unit, and
+recomputes region values in the browser.
 
 ## 7. Web export
 

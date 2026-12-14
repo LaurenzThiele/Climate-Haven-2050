@@ -1,15 +1,23 @@
-"""Web assets for the administrative regions (geoBoundaries ADM1 map layer, ADM2 search).
+"""Web assets for the administrative regions (geoBoundaries ADM1 and ADM2 map layers and search).
 
 ``regions.bin`` holds, per level, a compressed-sparse-row list of the cells each unit overlaps and
 the share of each cell's people that lives in the unit (u16, share × 65534). The browser computes
 any region value as the population-weighted mean of its cells (weights = share × cell
-population), so custom weights and every view work for regions too. ``adm1.geojson`` holds
-simplified ADM1 outlines (property ``r`` = unit index); ADM2 outlines are not shipped.
+population), so custom weights and every view work for regions too.
+
+``adm1.topo.json`` and ``adm2.topo.json`` hold the unit outlines as TopoJSON (property ``r`` = unit
+index). Mapshaper simplifies them on the shared topology, so neighbouring units keep a common edge,
+and the browser draws region borders, country borders and the coastline from the same arcs as
+the fills. Mapshaper is pinned in ``web/package.json``.
 """
 
 from __future__ import annotations
 
 import logging
+import os
+import shutil
+import subprocess
+import tempfile
 from pathlib import Path
 from typing import Any
 
@@ -22,7 +30,10 @@ from haven.regions import Regions, load_units
 
 log = logging.getLogger(__name__)
 
-SIMPLIFY_DEG = 0.03
+# Share of vertices kept (Visvalingam, weighted) and TopoJSON grid (world bbox / steps): ADM1 is
+# drawn below zoom ~5, ADM2 up to zoom 7 (~1 km per pixel).
+TOPO = {"adm1": ("1.5%", 40000), "adm2": ("0.8%", 30000)}
+WEB_DIR = Path(__file__).resolve().parents[4] / "web"
 SHARE_TOP = 65534
 
 
@@ -51,8 +62,8 @@ def majority_unit(share: sp.csr_matrix) -> NDArray[np.int32]:
 
 def export_regions(
     out_dir: Path, regions: dict[str, Regions], country_names: dict[str, str]
-) -> tuple[dict[str, Any], dict[str, Any], int, int]:
-    """Write regions.bin and adm1.geojson; return (fields, lookup additions, bin size, geo size)."""
+) -> tuple[dict[str, Any], dict[str, Any], int, dict[str, int]]:
+    """Write regions.bin and the unit outlines; return (fields, lookup, bin size, outline sizes)."""
     from haven.export.web import BinWriter
 
     bw = BinWriter()
@@ -75,15 +86,37 @@ def export_regions(
     lookup["adm2"] = [str(x) or "—" for x in a2["name"]]
     size = bw.write(out_dir / "regions.bin")
 
-    geo = load_units("adm1")
-    if len(geo) != len(a1) or not (geo["shape_id"].to_numpy() == a1["shape_id"].to_numpy()).all():
-        raise ValueError("ADM1 outlines do not match the region table; rerun `haven regions`")
+    sizes = {f"{k}.topo.json": export_outlines(out_dir, k, regions[k]) for k in ("adm1", "adm2")}
+    return bw.fields, lookup, size, sizes
+
+
+def export_outlines(out_dir: Path, level: str, r: Regions) -> int:
+    """Topology-preserving simplified outlines of one level as ``{level}.topo.json``."""
+    exe = shutil.which("mapshaper", path=str(WEB_DIR / "node_modules" / ".bin"))
+    if exe is None:
+        raise RuntimeError("mapshaper not found; run `npm ci` in web/")
+    geo = load_units(level)
+    if (
+        len(geo) != len(r.units)
+        or not (geo["shape_id"].to_numpy() == r.units["shape_id"].to_numpy()).all()
+    ):
+        raise ValueError(f"{level} outlines do not match the region table; rerun `haven regions`")
     geo = geo.assign(r=np.arange(len(geo), dtype=np.int32))[["r", "geometry"]]
-    geo["geometry"] = geo.geometry.simplify(SIMPLIFY_DEG, preserve_topology=True)
-    geo = geo[~geo.geometry.is_empty]
-    path = out_dir / "adm1.geojson"
-    geo.to_file(path, driver="GeoJSON", COORDINATE_PRECISION=2)
-    return bw.fields, lookup, size, path.stat().st_size
+    pct, quant = TOPO[level]
+    path = out_dir / f"{level}.topo.json"
+    with tempfile.TemporaryDirectory() as tmp:
+        src = Path(tmp) / f"{level}.geojson"
+        geo.to_file(src, driver="GeoJSON")
+        cmd = [exe, str(src), "name=" + level, "-simplify", pct, "weighted", "keep-shapes"]
+        cmd += ["-o", f"quantization={quant}", "format=topojson", str(path)]
+        subprocess.run(
+            cmd,
+            check=True,
+            capture_output=True,
+            env={"NODE_OPTIONS": "--max-old-space-size=12000", "PATH": os.environ["PATH"]},
+        )
+    log.info("%s outlines: %d units, %.2f MB", level, len(geo), path.stat().st_size / 1e6)
+    return path.stat().st_size
 
 
 def region_names(regions: dict[str, Regions], country_names: dict[str, str]) -> pd.Series:

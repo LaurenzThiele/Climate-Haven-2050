@@ -25,7 +25,6 @@ sources:
       admin1: 10m_cultural/ne_10m_admin_1_states_provinces
       places: 10m_cultural/ne_10m_populated_places
       countries_110m: 110m_cultural/ne_110m_admin_0_countries
-      countries_50m: 50m_cultural/ne_50m_admin_0_countries
     base_url: https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2
   aqueduct40:
     name: WRI Aqueduct 4.0 water risk data (baseline annual; 2030/2050/2080 under opt/bau/pes)

@@ -392,9 +392,9 @@
   "context": "context.bin.gz",
   "lookup": "lookup.json.gz",
   "base": "base.bin.gz",
-  "countries": "countries.geojson.gz",
   "regions": "regions.bin.gz",
-  "adm1": "adm1.geojson.gz",
+  "adm1": "adm1.topo.json.gz",
+  "adm2": "adm2.topo.json.gz",
   "ssp245": "ssp245.bin.gz",
   "ssp370": "ssp370.bin.gz",
   "ssp585": "ssp585.bin.gz"
@@ -2614,25 +2614,25 @@
   "cells.bin.gz": 104920,
   "context.bin.gz": 357733,
   "regions.bin.gz": 864847,
-  "adm1.geojson.gz": 890768,
   "lookup.json.gz": 345366,
   "base.bin.gz": 2988475,
   "ssp245.bin.gz": 4227256,
   "ssp370.bin.gz": 4242375,
   "ssp585.bin.gz": 4270778,
-  "countries.geojson.gz": 322381
+  "adm1.topo.json.gz": 375265,
+  "adm2.topo.json.gz": 2021468
  },
  "raw_sizes": {
   "cells.bin": 609488,
   "context.bin": 838046,
   "regions.bin": 2446140,
-  "adm1.geojson": 4511200,
   "lookup.json": 1037976,
   "base.bin": 4418788,
   "ssp245.bin": 8837674,
   "ssp370.bin": 8837674,
   "ssp585.bin": 8837674,
-  "countries.geojson": 1107687
+  "adm1.topo.json": 1368521,
+  "adm2.topo.json": 8704087
  },
  "attribution": [
   {

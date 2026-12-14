@@ -111,3 +111,18 @@ the Niva et al. (2023) and the 14 house-price sources in `config/sources.yaml` a
 the Migration map view and answer-page section, and the migration fields in the web export. The
 geoBoundaries regions pipeline stays because the map is built on it. D42–D46 are kept as history
 and are superseded by this entry.
+
+## D49 — Shared-topology boundaries, districts on the map, two map views (2026-12-14)
+
+The region fills were simplified per polygon (geoBoundaries) while the borders and coastline on
+top came from Natural Earth, so the two drifted apart, and neighbouring fills left slivers. The
+export now writes `adm1.topo.json` and `adm2.topo.json` with mapshaper (pinned in
+`web/package.json`), simplified on the shared topology; the browser draws fills, region borders
+and country borders from the same arcs, and the Natural Earth basemap is gone. ADM2 districts
+replace the ADM1 fills from zoom 4.5 (outlines load on first use). To stay under the 20 MB budget
+ADM1 keeps 1.5 % of vertices and ADM2 0.8 % (Visvalingam, weighted), on a ~1 km grid.
+
+The map has two views: *Haven 2050* and *Change*. The today/2050 toggle is gone because Change
+already shows the difference, and the Confidence view is gone because model agreement is shown
+on every place page. Both views use the diverging ramp: Change around zero, Haven around the
+median region (the score has no natural zero), so red always means "less liveable".

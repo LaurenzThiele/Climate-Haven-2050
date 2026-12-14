@@ -8,7 +8,7 @@ Layout (all little-endian typed arrays; ``manifest.json`` describes every file a
 * ``{scenario}.bin`` Per indicator: Uint16 2050 value, Uint8 low/high (quantised on the same
   range), Uint8 model agreement, Uint16 normalised score; then rank-stability and analogue fields.
 * ``lookup.json``   Country, region and place names.
-* ``countries.geojson`` Simplified Natural Earth 1:50m country outlines for the basemap.
+* ``regions.bin``, ``adm1.topo.json``, ``adm2.topo.json`` Administrative regions (``regions_web``).
 
 Every file except ``manifest.json`` is stored gzip-compressed (``*.gz``, deterministic, mtime 0)
 and decompressed in the browser with ``DecompressionStream``; static hosts such as GitHub Pages do
@@ -27,7 +27,6 @@ import logging
 from pathlib import Path
 from typing import Any
 
-import geopandas as gpd
 import h3
 import numpy as np
 import pandas as pd
@@ -40,7 +39,7 @@ from haven.paths import WEB_DATA_DIR, WEB_REF_DIR
 from haven.regions import load_regions
 from haven.score.model import load_scoring
 from haven.score.pipeline import SCORES_PATH
-from haven.sources.registry import load_sources, natural_earth
+from haven.sources.registry import load_sources
 from haven.tables import BASELINE_PATH, FUTURE_PATH
 from haven.validate.uncertainty import UNCERTAINTY_PATH
 
@@ -161,15 +160,6 @@ def _lookup(values: pd.Series) -> tuple[list[str], NDArray[np.uint16]]:
     return [str(c) for c in cats.categories], cats.codes.astype(np.uint16)
 
 
-def export_basemap(out_dir: Path) -> int:
-    """Simplified country outlines (GeoJSON, 3-decimal coordinates)."""
-    gdf = gpd.read_file(natural_earth("countries_50m"))[["ADM0_A3", "NAME", "geometry"]]
-    gdf["geometry"] = gdf.geometry.simplify(0.02, preserve_topology=True)
-    path = out_dir / "countries.geojson"
-    gdf.to_file(path, driver="GeoJSON", COORDINATE_PRECISION=3)
-    return path.stat().st_size
-
-
 def gzip_file(path: Path) -> Path:
     """Replace ``path`` with a deterministic ``path.gz`` (no timestamp or file name inside)."""
     out = path.with_name(path.name + ".gz")
@@ -241,7 +231,7 @@ def run_export(out_dir: Path = WEB_DATA_DIR, ref_dir: Path = WEB_REF_DIR) -> dic
     ctx.add("place", p_idx)
     ctx.add("adaptive", _norm_u8(scores["adaptive_capacity"].to_numpy()))
     sizes["context.bin"] = ctx.write(out_dir / "context.bin")
-    region_fields, region_lookup, sizes["regions.bin"], sizes["adm1.geojson"] = export_regions(
+    region_fields, region_lookup, sizes["regions.bin"], outline_sizes = export_regions(
         out_dir, regs, cnames
     )
     (out_dir / "lookup.json").write_text(
@@ -316,15 +306,15 @@ def run_export(out_dir: Path = WEB_DATA_DIR, ref_dir: Path = WEB_REF_DIR) -> dic
         ref_fields[s] = rw.fields
     (ref_dir / "ref_manifest.json").write_text(json.dumps({"fields": ref_fields}, indent=1))
 
-    sizes["countries.geojson"] = export_basemap(out_dir)
+    sizes.update(outline_sizes)
     files = {
         "cells": "cells.bin",
         "context": "context.bin",
         "lookup": "lookup.json",
         "base": "base.bin",
-        "countries": "countries.geojson",
         "regions": "regions.bin",
-        "adm1": "adm1.geojson",
+        "adm1": "adm1.topo.json",
+        "adm2": "adm2.topo.json",
         **{s: f"{s}.bin" for s in scenarios},
     }
     raw_sizes = dict(sizes)
