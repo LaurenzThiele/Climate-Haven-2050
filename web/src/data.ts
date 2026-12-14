@@ -204,7 +204,9 @@ export interface Dataset {
   adaptive: Float32Array;
   lookup: Lookup;
   base: Bin;
+  /** Scenarios loaded so far; `loadScenario` fetches the others on demand. */
   scen: Record<string, Bin>;
+  loadScenario: (id: string) => Promise<Bin>;
   levels: Record<RegionLevelName, RegionLevel>;
   /** ADM1 parent of each ADM2 unit (-1 unknown). */
   adm2Parent: Int32Array;
@@ -225,7 +227,15 @@ export function h3FromPair(lo: number, hi: number): string {
 
 type Fetcher = (path: string) => Promise<Response>;
 
-export async function loadDataset(baseUrl: string, fetcher: Fetcher = fetch): Promise<Dataset> {
+/**
+ * Loads everything the first screen needs, with one scenario (`first`, else the first in the
+ * manifest). The others (~4 MB each) are fetched with `loadScenario` when wanted.
+ */
+export async function loadDataset(
+  baseUrl: string,
+  fetcher: Fetcher = fetch,
+  first?: string,
+): Promise<Dataset> {
   // Assets are stored gzip-compressed (static hosts do not compress binary files). Some servers
   // (e.g. Vite's dev server) add Content-Encoding for *.gz and the browser decompresses already,
   // so sniff the gzip magic bytes instead of trusting the file name.
@@ -241,23 +251,26 @@ export async function loadDataset(baseUrl: string, fetcher: Fetcher = fetch): Pr
   const manifest = (await (await get("manifest.json")).json()) as Manifest;
   const f = manifest.files;
   const scenIds = manifest.scenarios.map((s) => s.id);
-  const [cellsBuf, ctxBuf, lookup, baseBuf, regBuf, adm1Topo, ...scenBufs] = await Promise.all([
+  const scen: Record<string, Bin> = {};
+  const pending: Record<string, Promise<Bin>> = {};
+  const loadScenario = (id: string): Promise<Bin> =>
+    (pending[id] ??= get(f[id])
+      .then((r) => r.arrayBuffer())
+      .then((buf) => (scen[id] = new Bin(buf, manifest.fields[id]))));
+  const firstId = first && scenIds.includes(first) ? first : scenIds[0];
+  const [cellsBuf, ctxBuf, lookup, baseBuf, regBuf, adm1Topo] = await Promise.all([
     get(f.cells).then((r) => r.arrayBuffer()),
     get(f.context).then((r) => r.arrayBuffer()),
     get(f.lookup).then((r) => r.json() as Promise<Lookup>),
     get(f.base).then((r) => r.arrayBuffer()),
     get(f.regions).then((r) => r.arrayBuffer()),
     get(f.adm1).then((r) => r.json() as Promise<Topology>),
-    ...scenIds.map((s) => get(f[s]).then((r) => r.arrayBuffer())),
+    loadScenario(firstId),
   ]);
   const pairs = new Uint32Array(cellsBuf);
   const cells = new Array<string>(manifest.n_cells);
   for (let i = 0; i < manifest.n_cells; i++) cells[i] = h3FromPair(pairs[2 * i], pairs[2 * i + 1]);
   const ctx = new Bin(ctxBuf, manifest.fields.context);
-  const scen: Record<string, Bin> = {};
-  scenIds.forEach((s, k) => {
-    scen[s] = new Bin(scenBufs[k], manifest.fields[s]);
-  });
   const rb = new Bin(regBuf, manifest.fields.regions);
   const level = (k: RegionLevelName): RegionLevel => ({
     ptr: rb.raw(`${k}.ptr`) as Uint32Array,
@@ -277,6 +290,7 @@ export async function loadDataset(baseUrl: string, fetcher: Fetcher = fetch): Pr
     lookup,
     base: new Bin(baseBuf, manifest.fields.base),
     scen,
+    loadScenario,
     levels: { adm1: level("adm1"), adm2: level("adm2") },
     adm2Parent: rb.raw("adm2.adm1") as Int32Array,
     adm1Topo,

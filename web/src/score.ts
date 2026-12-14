@@ -72,9 +72,6 @@ export class Scorer {
     this.indicators = ds.manifest.indicators.filter((i) => i.in_score);
     this.today = this.indicators.map((i) => ds.base.unit(`${i.id}.norm`));
     this.future = {};
-    for (const s of Object.keys(ds.scen)) {
-      this.future[s] = this.indicators.map((i) => ds.scen[s].unit(`${i.id}.norm`));
-    }
   }
 
   score(
@@ -84,6 +81,8 @@ export class Scorer {
   ): Scores {
     const w = themeWeights(this.indicators, weights);
     const havenToday = weightedScore(this.today, w);
+    // The scenario must be loaded (Dataset.loadScenario) before it is scored.
+    this.future[scenario] ??= this.indicators.map((i) => this.ds.scen[scenario].unit(`${i.id}.norm`));
     const haven = weightedScore(this.future[scenario], w);
     const n = haven.length;
     const change = new Float32Array(n);

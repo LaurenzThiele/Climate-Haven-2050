@@ -327,3 +327,8 @@ body.doc dt { font-weight: 700; margin-top: 12px; }
 body.doc dd { margin-left: 0; }
 body.doc table { background: var(--raised); border-radius: 12px; }
 body.doc img { max-width: 100%; border-radius: 12px; }
+
+/* A scenario button whose data is still downloading. */
+button[aria-busy="true"] { cursor: progress; animation: busy 0.9s ease-in-out infinite alternate; }
+@keyframes busy { to { opacity: 0.45; } }
+@media (prefers-reduced-motion: reduce) { button[aria-busy="true"] { animation: none; opacity: 0.6; } }
