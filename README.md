@@ -8,7 +8,7 @@
 **[Open the map →](https://laurenzthiele.github.io/Climate-Haven-2050/)**
 &nbsp;&nbsp;**[How it works →](https://laurenzthiele.github.io/Climate-Haven-2050/about.html)**
 
-![Haven score in 2050 and its change under three scenarios](docs/screenshots/haven-2050.gif)
+![Haven score in 2050 and its change under three scenarios](screenshots/haven-2050.gif)
 
 An open-data pipeline and interactive map that scores the climate liveability of every
 inhabited region and district for today (1995–2014) and 2041–2060 under three emissions
@@ -19,32 +19,32 @@ says how sure the models are.
 The method, the key findings, the limitations and every source with its licence are on the
 app's **[How it works](https://laurenzthiele.github.io/Climate-Haven-2050/about.html)** page.
 
-![Landing page: will your place stay liveable in 2050?](docs/screenshots/landing.png)
+![Landing page: will your place stay liveable in 2050?](screenshots/landing.png)
 
-![The answer for one place: verdict, what changes and climate twin](docs/screenshots/answer-place.png)
+![The answer for one place: verdict, what changes and climate twin](screenshots/answer-place.png)
 
-![The Change view: how each region's Haven score moves by 2050 under SSP5-8.5](docs/screenshots/explore-change.png)
+![The Change view: how each region's Haven score moves by 2050 under SSP5-8.5](screenshots/explore-change.png)
 
-## Pipeline
+## How the pipeline works
 
-```mermaid
-flowchart LR
-  NEX[NEX-GDDP-CMIP6<br/>8 models, daily, 0.25°] -->|annual indices| DELTA[delta method<br/>median + p10–p90<br/>model agreement]
-  AQ[WRI Aqueduct 4.0] --> TAB
-  DEM[Copernicus DEM<br/>+ AR6 regional SLR + GTSM] --> TAB
-  ISI[ISIMIP3b crops, fire,<br/>SSP population] --> TAB
-  GAEZ[FAO GAEZ v4] --> TAB
-  POP[HRSL + ISIMIP3b 2020] --> TAB
-  NE[Natural Earth] --> GRID[H3 r4 grid<br/>habitability mask] --> TAB
-  DELTA --> TAB[15 indicators<br/>today and 2050 × 3 SSPs]
-  TAB --> SCORE[pooled percentiles<br/>→ Haven, Change, Combined]
-  SCORE --> UNC[rank stability<br/>weight sensitivity]
-  ERA[ERA5 reanalysis] --> VAL[validation]
-  TAB --> ANA[climate analogues]
-  GB[geoBoundaries<br/>ADM1 + ADM2] --> REG[regions<br/>population shares] --> WEB
-  SCORE & UNC & ANA --> WEB[gzip typed arrays<br/>+ TopoJSON outlines<br/>< 20 MB] --> APP[static web app<br/>MapLibre + deck.gl]
-```
+The pipeline turns raw climate and environmental data into scores for every region. The app only
+reads its result, the files in `web/public/data`, which are committed, so you can work on the app
+without running the pipeline. Each row is one `make` target, run in this order:
 
+| Step | What it does | Data it brings in |
+|---|---|---|
+| 1. `grid` | Divides the land into about 76,000 equal-area cells of ~1,770 km² (H3) and drops cells that are mostly water, ice or above 4,000 m | Natural Earth, Copernicus elevation |
+| 2. `nex` | Downloads daily climate from 8 climate models and counts, for each year, things like hot days, frost days and the longest dry spell. Takes about 2 hours | NASA NEX-GDDP-CMIP6 |
+| 3. `baseline`, `future` | Averages every dataset over each cell: the 15 indicators for today (1995–2014) and for 2041–2060 under 3 emissions scenarios, with the spread between models. Plausibility checks stop the build if a value looks wrong | Aqueduct (water), sea level and storm tides (coast), GAEZ and ISIMIP (food, fire), HRSL and ISIMIP (population) |
+| 4. `regions` | Links cells to regions and districts, by how many people of each region live in each cell | geoBoundaries |
+| 5. `score` | Turns the indicators into the Haven score (0–100), the Change by 2050 and the rankings, using the weights in `config/scoring.yaml` | |
+| 6. `uncertainty` | Measures how much the results depend on the climate model and on the weights, and checks the models against observed climate | ERA5, ISIMIP runoff |
+| 7. `analogs` | Finds, for every cell, the place whose climate today is most like that cell's 2050 climate | |
+| 8. `export` | Packs everything into compact files for the app (under 20 MB) | |
+| 9. `findings` | Writes the key-findings text on the How it works page | |
+
+The browser then recomputes the scores itself when you change the weights; a test keeps the
+browser and Python versions identical.
 
 ## Run it yourself
 
@@ -59,15 +59,13 @@ make lint test    # ruff, mypy, tsc; pytest + vitest (incl. JS/Python scoring pa
 make web-dev      # http://localhost:5173
 ```
 
-`make all` runs, in order: `grid → nex → baseline → future → regions → score → uncertainty →
-analogs → export → findings → web-build`. Each step caches its outputs. Downloads are verified
+`make all` runs the steps above and builds the app. Each step caches its outputs. Downloads are verified
 against published MD5 checksums or a committed SHA-256 lockfile
-([`config/checksums.lock.json`](config/checksums.lock.json)). The NEX step is resumable and
-takes about 2 hours on 4 cores (`WORKERS=3`). Every step can be run on its own
-(`uv run haven --help`), and plausibility checks stop the build if an indicator looks wrong.
+([`config/checksums.lock.json`](config/checksums.lock.json)). The `nex` step can be resumed
+and uses `WORKERS=3` processes by default. Every step can be run on its own
+(`uv run haven score`; `make score` also runs the steps before it).
 
-The committed `web/public/data` lets the app build without running the pipeline;
-`.github/workflows/pages.yml` deploys it to GitHub Pages on every push to `main`. Enable it once
+`.github/workflows/pages.yml` deploys the app to GitHub Pages on every push to `main`. Enable it once
 under *Settings → Pages → Source: GitHub Actions*.
 
 ```
@@ -84,7 +82,7 @@ pipeline/src/haven/
   export/        web assets (typed arrays, TopoJSON outlines via mapshaper)
   report/        key findings for the How it works page
 web/             Vite + TypeScript app (MapLibre, deck.gl, topojson-client, h3-js)
-docs/            decision log (DECISIONS.md) and the README screenshots
+screenshots/     the README screenshots (`make screenshots`)
 ```
 
 ## Licence
