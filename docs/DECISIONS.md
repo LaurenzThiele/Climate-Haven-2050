@@ -138,7 +138,7 @@ nearest place within 150 km only when it contains none. The landing examples are
 cities, at least one per inhabited continent (Phoenix, São Paulo, Madrid, Lagos, Cairo, Delhi,
 Beijing, Jakarta, Melbourne).
 
-## D51: Only source and hand-checked outputs in git
+## D51 — Only source and hand-checked outputs in git (2026-12-14)
 
 Everything the pipeline writes is rebuilt by `make`, so it is not committed: ranking CSVs,
 `summary_future.csv`, `findings.json`, the coverage report and the static matplotlib maps and QA
