@@ -28,12 +28,11 @@ import {
   haversine,
   numbersSection,
   shifts,
-  targetCell,
   targetValue,
   verdict,
   whySentence,
 } from "./answer";
-import { type Theme, RAMPS, cssGradient, hexToRgb, interpolate, rampColors } from "./colors";
+import { MAP, cssGradient, hexToRgb, interpolate } from "./colors";
 import { type Dataset, type RegionLevelName, loadDataset } from "./data";
 import { escapeHtml, pct, population, score100, signed } from "./format";
 import { type RankKind, type RankRow, rank } from "./rankings";
@@ -53,7 +52,6 @@ interface State {
   rank: RankKind;
   target: Target | null;
   showAnalogue: boolean;
-  theme: Theme;
 }
 
 const THEME_LABELS: Record<string, string> = {
@@ -86,8 +84,9 @@ const SCEN_BLURB: Record<string, string> = {
   ssp585: "a stress test, not an expected outcome",
 };
 
-// Example places on the landing page (searched by name; skipped if absent).
-const TICKETS = ["Phoenix", "Lagos", "Delhi", "Madrid", "Munich", "Toronto", "Jakarta", "Melbourne"];
+// Example places on the landing page, hand-picked across continents and climates, west to east
+// (searched by name; skipped if absent).
+const TICKETS = ["Phoenix", "São Paulo", "Madrid", "Lagos", "Cairo", "Delhi", "Beijing", "Jakarta", "Melbourne"];
 
 const HOME_VIEW = (narrow: boolean): { center: [number, number]; zoom: number } =>
   narrow ? { center: [10, 30], zoom: 0.4 } : { center: [-20, 22], zoom: 1.55 };
@@ -98,9 +97,6 @@ const $ = <T extends HTMLElement>(sel: string): T => {
   return el;
 };
 
-function initialTheme(): Theme {
-  return localStorage.getItem("haven-map") === "light" ? "light" : "dark";
-}
 
 function readHash(ds: Dataset): Partial<State> {
   const p = new URLSearchParams(location.hash.slice(1));
@@ -168,7 +164,6 @@ async function main(): Promise<void> {
     rank: "regions",
     target: null,
     showAnalogue: false,
-    theme: initialTheme(),
     ...readHash(ds),
   };
   if (st.preset !== "custom") st.weights = { ...m.presets[st.preset].weights };
@@ -205,7 +200,7 @@ async function main(): Promise<void> {
       version: 8,
       sources: {},
       // Regions and their borders are drawn by deck.gl from one TopoJSON (see boundaries.ts).
-      layers: [{ id: "bg", type: "background", paint: { "background-color": RAMPS[st.theme].background } }],
+      layers: [{ id: "bg", type: "background", paint: { "background-color": MAP.background } }],
     },
     ...HOME_VIEW(isNarrow()),
     minZoom: 0.3,
@@ -281,7 +276,7 @@ async function main(): Promise<void> {
 
   function paint(values: Float32Array, out: Uint8Array, stops: readonly string[]): void {
     const [lo, hi] = legendDomain;
-    const nodata = st.theme === "dark" ? [52, 64, 56] : [196, 203, 190];
+    const nodata = [52, 64, 56];
     for (let i = 0; i < values.length; i++) {
       const v = values[i];
       const o = i * 4;
@@ -310,8 +305,8 @@ async function main(): Promise<void> {
     const centre = st.view === "haven" ? mid : 0;
     const r = Math.max(Math.abs(lo - centre), Math.abs(hi - centre), 1e-6);
     legendDomain = [centre - r, centre + r];
-    paint(regionValues, regionColors, rampColors(st.theme));
-    if (lines2) paint(regionValues2, regionColors2, rampColors(st.theme));
+    paint(regionValues, regionColors, MAP.diverging);
+    if (lines2) paint(regionValues2, regionColors2, MAP.diverging);
     colorVersion++;
     renderLegend();
     renderLayers();
@@ -332,55 +327,87 @@ async function main(): Promise<void> {
     return cellUnit.adm2[t.cell];
   }
 
+  // Layers keep stable ids and data so deck.gl tessellates each level once; switching level or
+  // colours only toggles visibility or updates colours (rebuilding 49k districts made zooms lag).
+  const lineData = new WeakMap<GeoJSON.MultiLineString, GeoJSON.Feature[]>();
+  const asFeatures = (g: GeoJSON.MultiLineString | null): GeoJSON.Feature[] => {
+    if (!g) return [];
+    let f = lineData.get(g);
+    if (!f) lineData.set(g, (f = [{ type: "Feature", geometry: g, properties: {} }]));
+    return f;
+  };
+  let selCache: { key: string; data: GeoJSON.Feature[] } | null = null;
+
   function renderLayers(): void {
-    const ink: [number, number, number] = st.theme === "dark" ? [241, 244, 236] : [31, 42, 28];
+    const ink: [number, number, number] = [241, 244, 236];
     const interactive = st.mode !== "landing";
     const level: RegionLevelName = showAdm2() ? "adm2" : "adm1";
     shownAdm2 = level === "adm2";
-    const o = level === "adm2" && lines2 ? lines2 : lines1;
-    const colors = level === "adm2" ? regionColors2 : regionColors;
-    const edge = hexToRgb(RAMPS[st.theme].border);
-    const line = (id: string, data: GeoJSON.MultiLineString | null, width: number, alpha: number): unknown =>
-      new GeoJsonLayer({
-        id,
-        data: data ? [{ type: "Feature", geometry: data, properties: {} }] : [],
-        stroked: true,
-        filled: false,
-        getLineColor: [...edge, alpha],
-        lineWidthUnits: "pixels",
-        getLineWidth: width,
-        updateTriggers: { getLineColor: st.theme },
-      });
-    const layers: unknown[] = [
-      new GeoJsonLayer({
-        id: level,
-        data: o.units,
-        filled: true,
-        stroked: false,
-        getFillColor: (f: GeoJSON.Feature) => {
-          const r = (f.properties as { r: number }).r;
-          return [colors[r * 4], colors[r * 4 + 1], colors[r * 4 + 2], colors[r * 4 + 3]];
-        },
-        pickable: interactive,
-        autoHighlight: interactive,
-        highlightColor: [123, 79, 208, 140],
-        updateTriggers: { getFillColor: colorVersion },
-        onHover: ({ object, x, y }) =>
-          showTooltip(level, object ? ((object as GeoJSON.Feature).properties?.r as number) : undefined, x, y),
-      }),
-      line("lines-inner", o.inner, level === "adm2" ? 0.4 : 0.6, level === "adm2" ? 150 : 210),
-      line("lines-parents", o.parents, 0.9, 230),
-      line("lines-countries", o.countries, 1.4, 255),
+    const edge = hexToRgb(MAP.border);
+    const layers: unknown[] = [];
+    const levels: [RegionLevelName, Outlines | null, Uint8Array][] = [
+      ["adm1", lines1, regionColors],
+      ["adm2", lines2, regionColors2],
     ];
+    for (const [lv, o, colors] of levels) {
+      if (!o) continue;
+      const visible = lv === level;
+      layers.push(
+        new GeoJsonLayer({
+          id: lv,
+          data: o.units,
+          visible,
+          filled: true,
+          stroked: false,
+          getFillColor: (f: GeoJSON.Feature) => {
+            const r = (f.properties as { r: number }).r;
+            return [colors[r * 4], colors[r * 4 + 1], colors[r * 4 + 2], colors[r * 4 + 3]];
+          },
+          pickable: interactive && visible,
+          autoHighlight: interactive,
+          highlightColor: [123, 79, 208, 140],
+          updateTriggers: { getFillColor: colorVersion },
+          onHover: ({ object, x, y }) =>
+            showTooltip(lv, object ? ((object as GeoJSON.Feature).properties?.r as number) : undefined, x, y),
+        }),
+      );
+      const lines: [string, GeoJSON.MultiLineString | null, number, number][] = [
+        ["inner", o.inner, lv === "adm2" ? 0.4 : 0.6, lv === "adm2" ? 150 : 210],
+        ["parents", o.parents, 0.9, 230],
+        ["countries", o.countries, 1.4, 255],
+      ];
+      for (const [name, g, width, alpha] of lines) {
+        layers.push(
+          new GeoJsonLayer({
+            id: `${lv}-${name}`,
+            data: asFeatures(g),
+            visible,
+            stroked: true,
+            filled: false,
+            getLineColor: [...edge, alpha],
+            lineWidthUnits: "pixels",
+            getLineWidth: width,
+          }),
+        );
+      }
+    }
+    const o = level === "adm2" && lines2 ? lines2 : lines1;
     const t = st.mode === "answer" ? st.target : null;
     if (t) {
       // On the district map a first-level region is outlined by dissolving its districts, so the
       // outline follows the fills.
       const whole = level === "adm2" && t.kind === "region" && t.level === "adm1";
       const sel = level === "adm2" && !whole ? targetAdm2(t) : targetAdm1(t);
-      const outline: GeoJSON.Feature[] = whole
-        ? [{ type: "Feature", properties: {}, geometry: o.dissolve((r) => ds.adm2Parent[r] === sel) }]
-        : o.units.filter((f) => (f.properties as { r: number }).r === sel);
+      const key = `${level}:${whole}:${sel}`;
+      if (selCache?.key !== key) {
+        selCache = {
+          key,
+          data: whole
+            ? [{ type: "Feature", properties: {}, geometry: o.dissolve((r) => ds.adm2Parent[r] === sel) }]
+            : o.units.filter((f) => (f.properties as { r: number }).r === sel),
+        };
+      }
+      const outline = selCache.data;
       layers.push(
         new GeoJsonLayer({
           id: "adm1-selected",
@@ -390,21 +417,13 @@ async function main(): Promise<void> {
           getLineColor: ink,
           lineWidthUnits: "pixels",
           getLineWidth: 2.5,
-          updateTriggers: { getLineColor: st.theme },
         }),
       );
-      // Markers: the place itself (a district's most populous spot) and, on request, its analogue.
+      // The outline marks the place; markers appear only for the climate twin (here and there).
       const marks: { c: number; there: boolean }[] = [];
-      if (t.kind === "place" || t.level === "adm2") {
-        const c = targetCell(ctx(), t);
-        if (c >= 0) marks.push({ c, there: false });
-      }
       if (st.showAnalogue) {
         const b = analogueBrief({ ds, scenario: st.scenario }, t);
-        if (b) {
-          if (!marks.length) marks.push({ c: b.here, there: false });
-          marks.push({ c: b.there, there: true });
-        }
+        if (b) marks.push({ c: b.here, there: false }, { c: b.there, there: true });
       }
       if (marks.length) {
         layers.push(
@@ -416,11 +435,10 @@ async function main(): Promise<void> {
             stroked: true,
             radiusUnits: "pixels",
             getRadius: 8,
-            getFillColor: (d) => (d.there ? [123, 79, 208] : st.theme === "dark" ? [15, 26, 20] : [248, 250, 245]),
+            getFillColor: (d) => (d.there ? [123, 79, 208] : [15, 26, 20]),
             lineWidthUnits: "pixels",
             getLineWidth: 3,
             getLineColor: (d) => (d.there ? [255, 255, 255] : ink),
-            updateTriggers: { getFillColor: st.theme, getLineColor: st.theme },
           }),
         );
       }
@@ -452,7 +470,7 @@ async function main(): Promise<void> {
 
   // ---------- legend ----------
   function renderLegend(): void {
-    const stops = rampColors(st.theme);
+    const stops = MAP.diverging;
     const [lo, hi] = legendDomain;
     let left: string;
     let right: string;
@@ -522,7 +540,6 @@ async function main(): Promise<void> {
     });
     $("#ex-title").textContent = VIEW_TITLES[st.view];
     $("#view-hint").textContent = VIEW_HINTS[st.view];
-    $("#theme-toggle").textContent = st.theme === "dark" ? "Light map" : "Dark map";
     const navKey = st.mode === "explore" ? "change" : "landing";
     document.querySelectorAll<HTMLAnchorElement>(".topbar nav a[data-go]").forEach((a) => {
       const k = a.dataset.view ?? a.dataset.go;
@@ -602,14 +619,6 @@ async function main(): Promise<void> {
     $("#adaptive-out").textContent = st.adaptive > 0 ? `${Math.round(st.adaptive * 100)} %` : "off";
     cancelAnimationFrame(pending);
     pending = requestAnimationFrame(rescore);
-  });
-
-  $("#theme-toggle").addEventListener("click", () => {
-    st.theme = st.theme === "dark" ? "light" : "dark";
-    localStorage.setItem("haven-map", st.theme);
-    map.setPaintProperty("bg", "background-color", RAMPS[st.theme].background);
-    syncControls();
-    recolor();
   });
 
   function goExplore(view?: View): void {
@@ -951,6 +960,8 @@ async function main(): Promise<void> {
     renderLanding();
     if (st.mode === "answer" && st.target) openAnswer(st.target);
     $("#loading").hidden = true;
+    // Fetch and prepare the districts while idle, so the first zoom past ADM2_ZOOM is smooth.
+    setTimeout(ensureAdm2, 1500);
   });
 }
 

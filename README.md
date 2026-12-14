@@ -12,9 +12,9 @@
 ![Haven score in 2050 and its change under three scenarios](docs/figures/app/haven-2050.gif)
 
 Climate Haven 2050 is an open-data pipeline and an interactive map. It scores the climate
-liveability of every inhabited hexagon on Earth (76,186 cells of ~1,770 km²) for **today
-(1995–2014)** and for **2041–2060** under **SSP2-4.5**, **SSP3-7.0** and **SSP5-8.5**. It
-combines 15 indicators (heat stress, humid heat, comfort, cold, water stress, drought,
+liveability of every inhabited part of the Earth (76,186 H3 cells of ~1,770 km²) for **today
+(1995–2014)** and for **2041–2060** under **SSP2-4.5**, **SSP3-7.0** and **SSP5-8.5**, and shows
+the result for administrative regions and districts. It combines 15 indicators (heat stress, humid heat, comfort, cold, water stress, drought,
 extreme rain, coastal flooding, fire weather, burned area, crop yield and an optional
 2050 crowding theme) from an **8-model
 CMIP6 ensemble**, the **ISIMIP3b** impact models, **WRI Aqueduct 4.0**, **IPCC AR6 regional sea
@@ -63,12 +63,11 @@ a validation against ERA5 reanalysis.
 
 | | |
 |---|---|
-| **Your place** | Search a town, region or district (or share your location) and get a straight answer: the Haven score today and in 2050, why it moves, and its climate twin |
-| **Two map views** | *Haven 2050* and *Change*, on first-level regions, and on districts when you zoom in |
+| **Your place** | Search a town, region or district (or share your location) and get a straight answer: the Haven score today and in 2050, what changes for every indicator with the model range, how sure the models are, and its **climate twin**: the place whose climate today most resembles this place's 2050 climate |
+| **Two map views** | *Haven 2050* and *Change* for 3,224 first-level regions, and for 49,349 districts when you zoom in |
 | **Scenarios** | SSP2-4.5 (intermediate, near current policies), SSP3-7.0 (regional rivalry, high emissions) and SSP5-8.5 (high-end stress test) |
 | **Your priorities** | Presets *Balanced*, *Escape the heat*, *Water security* and *Coastal safety*, or your own theme weights. All scores are recomputed in the browser |
 | **Rankings** | Places (≥ 50,000 people), regions and countries (population-weighted), and the largest declines |
-| **Any place** | Today vs 2050 for every indicator with the model range, rank stability, and its **climate analogue**: the place whose climate today most resembles this place's 2050 climate |
 
 ![Landing page: will your place stay liveable in 2050?](docs/figures/app/landing.png)
 
@@ -78,19 +77,20 @@ a validation against ERA5 reanalysis.
 
 ```mermaid
 flowchart LR
-  NEX[NEX-GDDP-CMIP6<br/>8 models · daily · 0.25°] -->|annual indices| DELTA[delta method<br/>median + p10–p90<br/>model agreement]
+  NEX[NEX-GDDP-CMIP6<br/>8 models, daily, 0.25°] -->|annual indices| DELTA[delta method<br/>median + p10–p90<br/>model agreement]
   AQ[WRI Aqueduct 4.0] --> TAB
   DEM[Copernicus DEM<br/>+ AR6 regional SLR + GTSM] --> TAB
   ISI[ISIMIP3b crops, fire,<br/>SSP population] --> TAB
   GAEZ[FAO GAEZ v4] --> TAB
   POP[HRSL + ISIMIP3b 2020] --> TAB
   NE[Natural Earth] --> GRID[H3 r4 grid<br/>habitability mask] --> TAB
-  DELTA --> TAB[15 indicators<br/>today · 2050 × 3 SSPs]
-  TAB --> SCORE[pooled percentiles<br/>→ Haven · Change · Combined]
+  DELTA --> TAB[15 indicators<br/>today and 2050 × 3 SSPs]
+  TAB --> SCORE[pooled percentiles<br/>→ Haven, Change, Combined]
   SCORE --> UNC[rank stability<br/>weight sensitivity]
   ERA[ERA5 reanalysis] --> VAL[validation]
   TAB --> ANA[climate analogues]
-  SCORE & UNC & ANA --> WEB[gzip typed arrays<br/>~19 MB] --> APP[static web app<br/>MapLibre + deck.gl]
+  GB[geoBoundaries<br/>ADM1 + ADM2] --> REG[regions<br/>population shares] --> WEB
+  SCORE & UNC & ANA --> WEB[gzip typed arrays<br/>+ TopoJSON outlines<br/>< 20 MB] --> APP[static web app<br/>MapLibre + deck.gl]
 ```
 
 1. **Grid.** H3 resolution 4 hexagons. A cell is scored if it has ≥ 10 % land, ≤ 50 % ice,
@@ -114,12 +114,15 @@ flowchart LR
    weightings, ERA5 validation, an Aqueduct-vs-ISIMIP runoff check and an indicator
    correlation check, in
    [the notebook](notebooks/uncertainty_validation.ipynb).
-6. **Web.** The tables are exported as quantised, gzip-compressed typed arrays (~19 MB). The
-   browser re-implements the scoring model, and a CI parity test keeps it identical to Python.
+6. **Regions.** Each geoBoundaries region or district takes the population-weighted mean of
+   the cells it overlaps, each cell split by the share of its people living there.
+7. **Web.** The tables are exported as quantised, gzip-compressed typed arrays, and the region
+   outlines as TopoJSON simplified on their shared borders (under 20 MB in total). The browser
+   re-implements the scoring model, and a CI parity test keeps it identical to Python.
 
-Full details: **[docs/methodology.md](docs/methodology.md)** ·
-decisions and fallbacks: **[docs/DECISIONS.md](docs/DECISIONS.md)** ·
-sources and licences: **[docs/data-sources.md](docs/data-sources.md)**.
+Full details: **[docs/methodology.md](docs/methodology.md)**; decisions and fallbacks:
+**[docs/DECISIONS.md](docs/DECISIONS.md)**; sources and licences:
+**[docs/data-sources.md](docs/data-sources.md)**.
 
 ## Run it yourself
 
@@ -134,8 +137,8 @@ make lint test    # ruff, mypy, tsc; pytest + vitest (incl. JS/Python scoring pa
 make web-dev      # http://localhost:5173
 ```
 
-`make all` runs, in order: `grid → nex → baseline → future → indicators → score → uncertainty
-→ analogs → export → docs → web-build`. Each step caches its outputs. Downloads are verified
+`make all` runs, in order: `grid → nex → baseline → future → indicators → regions → score →
+uncertainty → analogs → export → docs → web-build`. Each step caches its outputs. Downloads are verified
 against published MD5 checksums or a committed SHA-256 lockfile
 ([`config/checksums.lock.json`](config/checksums.lock.json)). The NEX step is resumable and
 takes about 2 hours on 4 cores (`WORKERS=3`). Every step can be run on its own
@@ -146,8 +149,9 @@ The committed `web/public/data` lets the app build without running the pipeline;
 under *Settings → Pages → Source: GitHub Actions*.
 
 ```
-config/          indicators.yaml · scoring.yaml · climate.yaml · sources.yaml · grid.yaml
+config/          indicators, scoring, climate, sources, grid (YAML) and the checksum lockfile
 pipeline/src/haven/
+  regions.py     geoBoundaries ADM1/ADM2 regions and their population shares of each cell
   grid/          H3 grid, exact-area weights, habitability mask
   sources/       checksummed downloads, NEX index, source registry
   indicators/    daily indices (incl. wet-bulb), NEX jobs, Aqueduct, coastal, GAEZ, population, admin
@@ -155,11 +159,11 @@ pipeline/src/haven/
   score/         goodness, pooled percentiles, presets, rankings
   validate/      QA maps and plausibility checks, uncertainty, ERA5 validation
   analogs/       climate analogues and novelty
-  export/        web assets
+  export/        web assets (typed arrays, TopoJSON outlines via mapshaper)
   report/        data-sources page, figures, findings
-web/             Vite + TypeScript app (MapLibre, deck.gl, h3-js)
+web/             Vite + TypeScript app (MapLibre, deck.gl, topojson-client, h3-js)
 notebooks/       uncertainty_validation.ipynb
-docs/            methodology, decisions, findings, data sources, figures
+docs/            methodology, decisions, findings, data sources, figures and app screenshots
 ```
 
 ## Limitations
