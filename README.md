@@ -8,7 +8,7 @@
 **[Open the map →](https://laurenzthiele.github.io/Climate-Haven-2050/)**
 &nbsp;&nbsp;**[How it works →](https://laurenzthiele.github.io/Climate-Haven-2050/about.html)**
 
-![Haven score in 2050 and its change under three scenarios](screenshots/haven-2050.gif)
+![The app: landing page, the answer for a place, the Haven 2050 map and the Change map under three scenarios](screenshots/climate-haven-2050.gif)
 
 An open-data pipeline and interactive map that scores the climate liveability of every
 inhabited region and district for today (1995–2014) and 2041–2060 under three emissions
@@ -18,12 +18,6 @@ says how sure the models are.
 
 The method, the key findings, the limitations and every source with its licence are on the
 app's **[How it works](https://laurenzthiele.github.io/Climate-Haven-2050/about.html)** page.
-
-![Landing page: will your place stay liveable in 2050?](screenshots/landing.png)
-
-![The answer for one place: verdict, what changes and climate twin](screenshots/answer-place.png)
-
-![The Change view: how each region's Haven score moves by 2050 under SSP5-8.5](screenshots/explore-change.png)
 
 ## How the pipeline works
 
@@ -79,7 +73,7 @@ pipeline/src/haven/
   export/        web assets (typed arrays, TopoJSON outlines via mapshaper)
   report/        key findings for the How it works page
 web/             Vite + TypeScript app (MapLibre, deck.gl, topojson-client, h3-js)
-screenshots/     the README screenshots (`make screenshots`)
+screenshots/     the README GIF (`make screenshots`)
 ```
 
 ## Licence

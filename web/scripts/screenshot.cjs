@@ -1,7 +1,7 @@
-// Screenshots of the running app (landing, answers, explore views, mobile) and an animated GIF
-// of the map (Haven 2050, then Change under each scenario). Also regression checks: a map click opens an answer,
-// search opens a district, and the page logs no errors.
-// Usage: node scripts/screenshot.cjs [url] [outdir] [scale]
+// The README GIF of the running app: landing, the answer for a place, the Haven 2050 map and the
+// Change map under each scenario. Also regression checks: search opens a place and a district (also
+// on a phone), a map click opens an answer, and the page logs no errors.
+// Usage: node scripts/screenshot.cjs [url] [outdir]
 const { chromium, devices } = require("playwright");
 const { execFileSync } = require("node:child_process");
 const fs = require("node:fs");
@@ -9,8 +9,7 @@ const path = require("node:path");
 
 const url = process.argv[2] ?? "http://localhost:5173/";
 const out = process.argv[3] ?? path.resolve(__dirname, "../../screenshots");
-const scale = Number(process.argv[4] ?? 2);
-const desk = { viewport: { width: 1440, height: 900 }, deviceScaleFactor: scale };
+const desk = { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 };
 
 async function open(page, hash = "") {
   await page.goto(`${url}${hash ? `#${hash}` : ""}`);
@@ -30,7 +29,6 @@ const title = (page) => page.evaluate(() => document.querySelector(".verdict h1"
 
 (async () => {
   fs.mkdirSync(out, { recursive: true });
-  for (const f of fs.readdirSync(out)) if (f.endsWith(".png")) fs.rmSync(path.join(out, f));
   const browser = await chromium.launch();
   const errors = [];
   const track = (page, name) => {
@@ -39,36 +37,50 @@ const title = (page) => page.evaluate(() => document.querySelector(".verdict h1"
       if (m.type() === "error") errors.push(`${name}: ${m.text()}`);
     });
   };
+  const tmp = path.join(out, "_frames");
+  fs.rmSync(tmp, { recursive: true, force: true });
+  fs.mkdirSync(tmp, { recursive: true });
+  let k = 0;
+  const frame = (page) => page.screenshot({ path: path.join(tmp, `f${k++}.png`) });
 
-  // Landing.
+  // GIF frames, all at 1440 × 900: landing, the answer for a place, then the map.
   let ctx = await browser.newContext(desk);
   let page = await ctx.newPage();
   track(page, "landing");
   await open(page);
-  await page.screenshot({ path: path.join(out, "landing.png") });
-
-  // Answer for a searched place, top and the changes section.
+  await frame(page);
   await find(page, "#search-hero input", "Phoenix");
   if (!(await title(page)).startsWith("Phoenix")) errors.push(`search did not open Phoenix (got "${await title(page)}")`);
-  await page.screenshot({ path: path.join(out, "answer-place.png") });
+  await frame(page);
 
   // A district from search.
   await find(page, "#search-top input", "Connacht");
   if (!(await title(page)).includes("Connacht")) errors.push(`search did not open Connacht (got "${await title(page)}")`);
   await ctx.close();
 
-  // Explore views; a map click must open an answer.
+  // Map views with the explore card, so each frame says what it shows.
   ctx = await browser.newContext(desk);
   page = await ctx.newPage();
   track(page, "explore");
-  await open(page, "m=explore&view=change&s=ssp585&p=balanced");
-  await page.screenshot({ path: path.join(out, "explore-change.png") });
+  for (const hash of [
+    "m=explore&view=haven&s=ssp245&p=balanced",
+    "m=explore&view=change&s=ssp245&p=balanced",
+    "m=explore&view=change&s=ssp370&p=balanced",
+    "m=explore&view=change&s=ssp585&p=balanced",
+  ]) {
+    await open(page, hash);
+    await page.evaluate(() => {
+      for (const id of ["ranks", "weights"]) document.getElementById(id)?.removeAttribute("open");
+    });
+    await frame(page);
+  }
+  // A map click must open an answer.
   await page.mouse.click(900, 300);
   await page.waitForTimeout(2000);
   if (!(await title(page))) errors.push("clicking the map did not open an answer");
   await ctx.close();
 
-  // Phone.
+  // Phone: search must open an answer.
   ctx = await browser.newContext({ ...devices["iPhone 13"] });
   page = await ctx.newPage();
   track(page, "mobile");
@@ -77,29 +89,10 @@ const title = (page) => page.evaluate(() => document.querySelector(".verdict h1"
   if (!(await title(page)).startsWith("Munich")) errors.push(`phone search did not open Munich (got "${await title(page)}")`);
   await ctx.close();
 
-  // GIF frames: the map with the explore card, so each frame says what it shows.
-  ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
-  page = await ctx.newPage();
-  const frames = [
-    "m=explore&view=haven&s=ssp245&p=balanced",
-    "m=explore&view=change&s=ssp245&p=balanced",
-    "m=explore&view=change&s=ssp370&p=balanced",
-    "m=explore&view=change&s=ssp585&p=balanced",
-  ];
-  const tmp = path.join(out, "_frames");
-  fs.mkdirSync(tmp, { recursive: true });
-  for (const [k, hash] of frames.entries()) {
-    await open(page, hash);
-    await page.evaluate(() => {
-      for (const id of ["ranks", "weights"]) document.getElementById(id)?.removeAttribute("open");
-    });
-    await page.screenshot({ path: path.join(tmp, `f${k}.png`), clip: { x: 0, y: 64, width: 1440, height: 760 } });
-  }
-  await ctx.close();
   execFileSync("ffmpeg", [
-    "-y", "-loglevel", "error", "-framerate", "0.5", "-i", path.join(tmp, "f%d.png"),
-    "-vf", "scale=960:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=128[p];[b][p]paletteuse",
-    "-loop", "0", path.join(out, "haven-2050.gif"),
+    "-y", "-loglevel", "error", "-framerate", "0.4", "-i", path.join(tmp, "f%d.png"),
+    "-vf", "scale=960:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=160[p];[b][p]paletteuse",
+    "-loop", "0", path.join(out, "climate-haven-2050.gif"),
   ]);
   fs.rmSync(tmp, { recursive: true });
 
