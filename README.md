@@ -9,7 +9,7 @@
 
 **[Open the interactive map →](https://laurenzthiele.github.io/Climate-Haven-2050/)**
 
-![Haven score today, in 2050, its change and model confidence (SSP5-8.5)](docs/figures/app/haven-2050.gif)
+![Haven score in 2050 and its change under three scenarios](docs/figures/app/haven-2050.gif)
 
 Climate Haven 2050 is an open-data pipeline and an interactive map. It scores the climate
 liveability of every inhabited hexagon on Earth (76,186 cells of ~1,770 km²) for **today
@@ -64,7 +64,7 @@ a validation against ERA5 reanalysis.
 | | |
 |---|---|
 | **Your place** | Search a town, region or district (or share your location) and get a straight answer: the Haven score today and in 2050, why it moves, and its climate twin |
-| **Three map views** | *Haven score*, *Change* and *Confidence*, all on administrative regions |
+| **Two map views** | *Haven 2050* and *Change*, on first-level regions, and on districts when you zoom in |
 | **Scenarios** | SSP2-4.5 (intermediate, near current policies), SSP3-7.0 (regional rivalry, high emissions) and SSP5-8.5 (high-end stress test) |
 | **Your priorities** | Presets *Balanced*, *Escape the heat*, *Water security* and *Coastal safety*, or your own theme weights. All scores are recomputed in the browser |
 | **Rankings** | Places (≥ 50,000 people), regions and countries (population-weighted), and the largest declines |

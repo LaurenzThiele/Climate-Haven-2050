@@ -1,5 +1,5 @@
 // Screenshots of the running app (landing, answers, explore views, mobile) and an animated GIF
-// of the map (today -> 2050 -> change). Also regression checks: a map click opens an answer,
+// of the map (Haven 2050, then Change under each scenario). Also regression checks: a map click opens an answer,
 // search opens a district, and the page logs no errors.
 // Usage: node scripts/screenshot.cjs [url] [outdir] [scale]
 const { chromium, devices } = require("playwright");
@@ -67,8 +67,8 @@ const title = (page) => page.evaluate(() => document.querySelector(".verdict h1"
   ctx = await browser.newContext(desk);
   page = await ctx.newPage();
   track(page, "explore");
-  for (const view of ["change", "haven", "confidence"]) {
-    await open(page, `m=explore&view=${view}&t=2050&s=ssp245&p=balanced`);
+  for (const view of ["change", "haven"]) {
+    await open(page, `m=explore&view=${view}&s=ssp245&p=balanced`);
     await page.screenshot({ path: path.join(out, `explore-${view}.png`) });
   }
   await page.mouse.click(900, 300);
@@ -90,10 +90,10 @@ const title = (page) => page.evaluate(() => document.querySelector(".verdict h1"
   ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
   page = await ctx.newPage();
   const frames = [
-    "m=explore&view=haven&t=today&s=ssp585&p=balanced",
-    "m=explore&view=haven&t=2050&s=ssp585&p=balanced",
-    "m=explore&view=change&t=2050&s=ssp585&p=balanced",
-    "m=explore&view=confidence&t=2050&s=ssp585&p=balanced",
+    "m=explore&view=haven&s=ssp245&p=balanced",
+    "m=explore&view=change&s=ssp245&p=balanced",
+    "m=explore&view=change&s=ssp370&p=balanced",
+    "m=explore&view=change&s=ssp585&p=balanced",
   ];
   const tmp = path.join(out, "_frames");
   fs.mkdirSync(tmp, { recursive: true });

@@ -1,5 +1,7 @@
 /** Loading and decoding of the pipeline's web export (see pipeline/src/haven/export/web.py). */
 
+import type { Topology } from "topojson-specification";
+
 export type Dtype = "u8" | "u16" | "u32" | "i32" | "f32";
 
 export interface FieldSpec {
@@ -204,11 +206,18 @@ export interface Dataset {
   lookup: Lookup;
   base: Bin;
   scen: Record<string, Bin>;
-  countries: GeoJSON.FeatureCollection;
   levels: Record<RegionLevelName, RegionLevel>;
   /** ADM1 parent of each ADM2 unit (-1 unknown). */
   adm2Parent: Int32Array;
-  adm1Geo: GeoJSON.FeatureCollection;
+  /** ADM1 outlines (TopoJSON, object "adm1", property r = unit index). */
+  adm1Topo: Topology;
+  /** Loads the ADM2 outlines (TopoJSON, object "adm2") on first use; they are only drawn zoomed in. */
+  adm2Topo: () => Promise<Topology>;
+}
+
+function once<T>(fn: () => Promise<T>): () => Promise<T> {
+  let p: Promise<T> | undefined;
+  return () => (p ??= fn());
 }
 
 export function h3FromPair(lo: number, hi: number): string {
@@ -233,14 +242,13 @@ export async function loadDataset(baseUrl: string, fetcher: Fetcher = fetch): Pr
   const manifest = (await (await get("manifest.json")).json()) as Manifest;
   const f = manifest.files;
   const scenIds = manifest.scenarios.map((s) => s.id);
-  const [cellsBuf, ctxBuf, lookup, baseBuf, countries, regBuf, adm1Geo, ...scenBufs] = await Promise.all([
+  const [cellsBuf, ctxBuf, lookup, baseBuf, regBuf, adm1Topo, ...scenBufs] = await Promise.all([
     get(f.cells).then((r) => r.arrayBuffer()),
     get(f.context).then((r) => r.arrayBuffer()),
     get(f.lookup).then((r) => r.json() as Promise<Lookup>),
     get(f.base).then((r) => r.arrayBuffer()),
-    get(f.countries).then((r) => r.json() as Promise<GeoJSON.FeatureCollection>),
     get(f.regions).then((r) => r.arrayBuffer()),
-    get(f.adm1).then((r) => r.json() as Promise<GeoJSON.FeatureCollection>),
+    get(f.adm1).then((r) => r.json() as Promise<Topology>),
     ...scenIds.map((s) => get(f[s]).then((r) => r.arrayBuffer())),
   ]);
   const pairs = new Uint32Array(cellsBuf);
@@ -270,9 +278,9 @@ export async function loadDataset(baseUrl: string, fetcher: Fetcher = fetch): Pr
     lookup,
     base: new Bin(baseBuf, manifest.fields.base),
     scen,
-    countries,
     levels: { adm1: level("adm1"), adm2: level("adm2") },
     adm2Parent: rb.raw("adm2.adm1") as Int32Array,
-    adm1Geo,
+    adm1Topo,
+    adm2Topo: once(() => get(f.adm2).then((r) => r.json() as Promise<Topology>)),
   };
 }
