@@ -7,25 +7,24 @@ from functools import lru_cache
 from pathlib import Path
 
 import yaml
-from pydantic import BaseModel
+from pydantic import Field
 
+from haven.config import StrictModel
 from haven.paths import CONFIG_DIR, RAW_DIR
 from haven.sources.http import fetch
 
 SHAPEFILE_PARTS = (".shp", ".shx", ".dbf", ".prj", ".cpg")
 
 
-class SourceSpec(BaseModel):
+class SourceSpec(StrictModel):
     """One external dataset and its provenance."""
 
     name: str
-    provider: str
     url: str
     licence: str
     citation: str
-    resolution: str
     base_url: str | None = None
-    files: dict[str, str] = {}
+    files: dict[str, str] = Field(default_factory=dict)
 
 
 @lru_cache(maxsize=1)

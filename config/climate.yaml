@@ -4,21 +4,20 @@
 # Models with ECS > 5 °C ("hot models": CanESM5, UKESM1-0-LL, CESM2, CESM2-WACCM,
 # HadGEM3-GC31-LL/MM) are deliberately excluded, following Hausfather et al. (2022, Nature
 # 605:26-29), because AR6 assesses the very likely ECS range as 2–5 °C. The ensemble median ECS
-# (~2.8 °C) is close to the AR6 best estimate of 3 °C. ECS/TCR values are from Zelinka et al. (2020)
-# and Meehl et al. (2020) and are informational only (not used numerically).
-source: nex_gddp_cmip6
+# (~2.8 °C) is close to the AR6 best estimate of 3 °C (ECS from Zelinka et al. 2020 and Meehl et al. 2020;
+# a test fails if a model above 5 °C is added).
 base_url: https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com
 md5_index: index_v2.0_md5.txt
 version_suffix: _v2.0
 models:
-  - {name: INM-CM5-0,     member: r1i1p1f1, grid: gr1, ecs: 1.92, tcr: 1.41}
-  - {name: NorESM2-MM,    member: r1i1p1f1, grid: gn,  ecs: 2.49, tcr: 1.33}
-  - {name: MIROC6,        member: r1i1p1f1, grid: gn,  ecs: 2.61, tcr: 1.55}
-  - {name: GFDL-ESM4,     member: r1i1p1f1, grid: gr1, ecs: 2.65, tcr: 1.63}
-  - {name: MPI-ESM1-2-HR, member: r1i1p1f1, grid: gn,  ecs: 2.98, tcr: 1.66}
-  - {name: MRI-ESM2-0,    member: r1i1p1f1, grid: gn,  ecs: 3.13, tcr: 1.64}
-  - {name: EC-Earth3,     member: r1i1p1f1, grid: gr,  ecs: 4.26, tcr: 2.30}
-  - {name: ACCESS-CM2,    member: r1i1p1f1, grid: gn,  ecs: 4.66, tcr: 2.10}
+  - {name: INM-CM5-0,     member: r1i1p1f1, grid: gr1, ecs: 1.92}
+  - {name: NorESM2-MM,    member: r1i1p1f1, grid: gn, ecs: 2.49}
+  - {name: MIROC6,        member: r1i1p1f1, grid: gn, ecs: 2.61}
+  - {name: GFDL-ESM4,     member: r1i1p1f1, grid: gr1, ecs: 2.65}
+  - {name: MPI-ESM1-2-HR, member: r1i1p1f1, grid: gn, ecs: 2.98}
+  - {name: MRI-ESM2-0,    member: r1i1p1f1, grid: gn, ecs: 3.13}
+  - {name: EC-Earth3,     member: r1i1p1f1, grid: gr, ecs: 4.26}
+  - {name: ACCESS-CM2,    member: r1i1p1f1, grid: gn, ecs: 4.66}
 variables: [tasmax, tasmin, pr, hurs]
 periods:
   # Every second year of each 20-year window (10 of 20 years) to bound download volume

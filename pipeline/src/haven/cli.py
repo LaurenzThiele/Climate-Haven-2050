@@ -118,35 +118,12 @@ def export() -> None:
     run_export()
 
 
-@app.command("indicators")
-def indicators() -> None:
-    """Regenerate docs/data-sources.md from the source and indicator registries."""
-    from haven.report.sources_doc import write_sources_doc
-
-    log.info("wrote %s", write_sources_doc())
-
-
-@app.command("docs")
-def docs(
-    notebook: Annotated[bool, typer.Option(help="Execute the uncertainty notebook")] = True,
-) -> None:
-    """Methodology figures, findings (docs + web) and the executed uncertainty notebook."""
-    import subprocess
-
-    from haven.paths import REPO_ROOT
-    from haven.report.figures import write_figures
+@app.command("findings")
+def findings() -> None:
+    """Key findings for the app's How it works page (web/public/data/findings.html)."""
     from haven.report.findings import write_findings
-    from haven.report.sources_doc import write_sources_doc
 
-    write_sources_doc()
-    write_figures()
     write_findings()
-    if notebook:
-        nb = REPO_ROOT / "notebooks" / "uncertainty_validation.ipynb"
-        subprocess.run(
-            ["jupyter", "nbconvert", "--to", "notebook", "--execute", "--inplace", str(nb)],
-            check=True,
-        )
 
 
 if __name__ == "__main__":

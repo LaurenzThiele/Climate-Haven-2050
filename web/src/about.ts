@@ -24,7 +24,7 @@ async function main(): Promise<void> {
     src.innerHTML = `<thead><tr><th scope="col">Dataset</th><th scope="col">Licence</th></tr></thead><tbody>${m.attribution
       .map(
         (a) =>
-          `<tr><td><a href="${escapeHtml(a.url)}" rel="noopener">${escapeHtml(a.name)}</a></td><td>${escapeHtml(a.licence)}</td></tr>`,
+          `<tr><td><a href="${escapeHtml(a.url)}" rel="noopener">${escapeHtml(a.name)}</a><span class="sub">${escapeHtml(a.citation)}</span></td><td>${escapeHtml(a.licence)}</td></tr>`,
       )
       .join("")}</tbody>`;
   }

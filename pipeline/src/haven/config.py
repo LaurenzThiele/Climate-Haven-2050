@@ -12,22 +12,27 @@ from pathlib import Path
 from typing import Literal
 
 import yaml
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from haven.paths import CONFIG_DIR
 
 
-class ModelSpec(BaseModel):
+class StrictModel(BaseModel):
+    """Base for config files: an unknown key is an error, so every field in config/ is used."""
+
+    model_config = ConfigDict(extra="forbid")
+
+
+class ModelSpec(StrictModel):
     """One CMIP6 model in the ensemble."""
 
     name: str
     member: str
     grid: str
     ecs: float
-    tcr: float
 
 
-class PeriodSpec(BaseModel):
+class PeriodSpec(StrictModel):
     """A climatological window sampled every ``step`` years."""
 
     scenario: str | list[str]
@@ -46,17 +51,16 @@ class PeriodSpec(BaseModel):
         return [self.scenario] if isinstance(self.scenario, str) else list(self.scenario)
 
 
-class ScenarioSpec(BaseModel):
+class ScenarioSpec(StrictModel):
     """Human-facing scenario metadata."""
 
     label: str
     description: str
 
 
-class ClimateConfig(BaseModel):
+class ClimateConfig(StrictModel):
     """The climate-model ensemble (``config/climate.yaml``)."""
 
-    source: str
     base_url: str
     md5_index: str
     version_suffix: str
@@ -86,7 +90,7 @@ Theme = Literal[
 ]
 
 
-class IndicatorSpec(BaseModel):
+class IndicatorSpec(StrictModel):
     """One indicator in ``config/indicators.yaml``."""
 
     id: str
@@ -95,12 +99,8 @@ class IndicatorSpec(BaseModel):
     units: str
     direction: Direction
     source: str
-    licence: str
-    citation: str
     method: Literal["nex_ensemble", "aqueduct", "coastal", "gaez", "isimip_fire", "ssp_population"]
     variable: str
-    aggregation: str
-    baseline_period: str
     future: bool = True
     description: str = ""
     optimum: float | None = Field(
@@ -118,7 +118,7 @@ class IndicatorSpec(BaseModel):
         return v
 
 
-class IndicatorRegistry(BaseModel):
+class IndicatorRegistry(StrictModel):
     """The full indicator registry."""
 
     indicators: list[IndicatorSpec]

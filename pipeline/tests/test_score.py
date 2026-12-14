@@ -26,12 +26,8 @@ def _ind(**kw: object) -> IndicatorSpec:
         units="u",
         direction="lower_is_better",
         source="s",
-        licence="l",
-        citation="c",
         method="nex_ensemble",
         variable="v",
-        aggregation="a",
-        baseline_period="p",
     )
     base.update(kw)
     return IndicatorSpec.model_validate(base)

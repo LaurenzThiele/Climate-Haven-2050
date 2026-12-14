@@ -342,7 +342,6 @@ def run_export(out_dir: Path = WEB_DATA_DIR, ref_dir: Path = WEB_REF_DIR) -> dic
                 "description": i.description.strip(),
                 "range": ranges[i.id],
                 "source": src[i.source].name,
-                "licence": i.licence,
                 "has_ensemble": i.method in ("nex_ensemble", "gaez"),
                 "range_label": "AR6 likely range (17–83 %)"
                 if i.method == "coastal"
@@ -368,7 +367,10 @@ def run_export(out_dir: Path = WEB_DATA_DIR, ref_dir: Path = WEB_REF_DIR) -> dic
         },
         "sizes": sizes,
         "raw_sizes": raw_sizes,
-        "attribution": [{"name": v.name, "licence": v.licence, "url": v.url} for v in src.values()],
+        "attribution": [
+            {"name": v.name, "licence": v.licence, "url": v.url, "citation": v.citation.strip()}
+            for v in src.values()
+        ],
     }
     (out_dir / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1))
     sizes["manifest.json"] = (out_dir / "manifest.json").stat().st_size

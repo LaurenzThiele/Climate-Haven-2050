@@ -3,7 +3,7 @@
 For each (model, scenario) the sampled annual index fields are averaged over years on the native
 0.25° land points, re-gridded to a north-up −180…180° raster and aggregated to H3 cells with exact
 area weights. A few small-island cells contain no NEX land point; they take the value of the
-nearest cell with data if it lies within ``FILL_MAX_KM`` (documented in the methodology).
+nearest cell with data if it lies within ``FILL_MAX_KM`` (see the How it works page).
 """
 
 from __future__ import annotations

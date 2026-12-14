@@ -8,15 +8,15 @@ import numpy as np
 import pandas as pd
 
 from haven.config import load_climate, load_indicators
-from haven.paths import FIGURES_DIR, PROCESSED_DIR
+from haven.paths import PROCESSED_DIR
 from haven.tables import BASELINE_PATH, FUTURE_PATH
 from haven.validate.checks import run_place_checks, run_range_checks, summary_table
 from haven.validate.maps import hex_map
 
 log = logging.getLogger(__name__)
 
-QA_DIR = FIGURES_DIR / "qa"
-SOURCE_NOTE = "Climate Haven 2050 · H3 resolution 4 · see docs/data-sources.md"
+QA_DIR = PROCESSED_DIR / "qa"  # local QA maps, not committed
+SOURCE_NOTE = "Climate Haven 2050, H3 resolution 4"
 
 
 def _cmap(direction: str) -> str:
@@ -30,7 +30,9 @@ def run_qa(*, include_future: bool = True) -> None:
     reg = load_indicators()
     base = pd.read_parquet(BASELINE_PATH)
     df = base
-    scenarios = load_climate().periods["future"].scenarios
+    clim = load_climate()
+    scenarios = clim.periods["future"].scenarios
+    period = clim.periods["baseline"]
     if include_future and FUTURE_PATH.exists():
         df = base.merge(pd.read_parquet(FUTURE_PATH), on="h3", how="left")
     passes = run_place_checks(df)
@@ -54,7 +56,7 @@ def run_qa(*, include_future: bool = True) -> None:
             vals,
             title=f"{ind.name} — baseline",
             units=ind.units,
-            subtitle=f"{ind.baseline_period}",
+            subtitle=f"{period.start}–{period.end}",
             cmap=_cmap(ind.direction),
             vmin=float(np.nanmin(vals)),
             vmax=hi,

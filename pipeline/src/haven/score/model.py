@@ -29,16 +29,15 @@ from typing import Literal
 import numpy as np
 import yaml
 from numpy.typing import NDArray
-from pydantic import BaseModel
 from scipy.stats import rankdata
 
-from haven.config import IndicatorSpec
+from haven.config import IndicatorSpec, StrictModel
 from haven.paths import CONFIG_DIR
 
 Array = NDArray[np.float64]
 
 
-class Preset(BaseModel):
+class Preset(StrictModel):
     """A named set of theme weights."""
 
     label: str
@@ -46,21 +45,21 @@ class Preset(BaseModel):
     weights: dict[str, float]
 
 
-class Blend(BaseModel):
+class Blend(StrictModel):
     """Weights of Haven and Change in the combined score."""
 
     haven: float
     change: float
 
 
-class AdaptiveCapacity(BaseModel):
+class AdaptiveCapacity(StrictModel):
     """Optional adaptive-capacity modifier."""
 
     strength: float = 0.0
     source: Literal["gdp_per_capita", "ndgain_readiness"] = "gdp_per_capita"
 
 
-class RankingConfig(BaseModel):
+class RankingConfig(StrictModel):
     """Ranking parameters."""
 
     top_n: int
@@ -69,7 +68,7 @@ class RankingConfig(BaseModel):
     top_share: float
 
 
-class UncertaintyConfig(BaseModel):
+class UncertaintyConfig(StrictModel):
     """Monte Carlo parameters for weight sensitivity."""
 
     dirichlet_concentration: float
@@ -77,7 +76,7 @@ class UncertaintyConfig(BaseModel):
     seed: int
 
 
-class ScoringConfig(BaseModel):
+class ScoringConfig(StrictModel):
     """``config/scoring.yaml``."""
 
     blend: Blend

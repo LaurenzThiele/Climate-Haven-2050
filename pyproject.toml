@@ -43,13 +43,9 @@ dev = [
   "pytest-cov>=5.0",
   "ruff>=0.5",
   "mypy>=1.10",
-  "pre-commit>=3.7",
   "types-PyYAML",
   "types-requests",
   "pandas-stubs",
-  "jupyter>=1.0",
-  "nbconvert>=7.16",
-  "ipykernel>=6.29",
 ]
 
 [project.scripts]
@@ -70,9 +66,6 @@ src = ["pipeline/src", "pipeline/tests"]
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP", "N", "SIM", "RUF", "NPY", "PD", "PTH"]
 ignore = ["PD901", "PD011", "RUF001", "RUF002", "RUF003"]
-
-[tool.ruff.lint.per-file-ignores]
-"notebooks/*" = ["E402", "B018", "E501", "PD010", "PD013"]
 
 [tool.mypy]
 python_version = "3.12"
