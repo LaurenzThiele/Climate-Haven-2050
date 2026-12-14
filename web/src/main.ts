@@ -28,7 +28,6 @@ import {
   haversine,
   numbersSection,
   shifts,
-  targetCell,
   targetValue,
   verdict,
   whySentence,
@@ -393,18 +392,11 @@ async function main(): Promise<void> {
           updateTriggers: { getLineColor: st.theme },
         }),
       );
-      // Markers: the place itself (a district's most populous spot) and, on request, its analogue.
+      // The outline marks the place; markers appear only for the climate twin (here and there).
       const marks: { c: number; there: boolean }[] = [];
-      if (t.kind === "place" || t.level === "adm2") {
-        const c = targetCell(ctx(), t);
-        if (c >= 0) marks.push({ c, there: false });
-      }
       if (st.showAnalogue) {
         const b = analogueBrief({ ds, scenario: st.scenario }, t);
-        if (b) {
-          if (!marks.length) marks.push({ c: b.here, there: false });
-          marks.push({ c: b.there, there: true });
-        }
+        if (b) marks.push({ c: b.here, there: false }, { c: b.there, there: true });
       }
       if (marks.length) {
         layers.push(
